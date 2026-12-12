@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java Backend Engineer — Resume-Based Interview Preparation</title>
+<style>
+:root{--bg:#f5f7fb;--paper:#fff;--ink:#182230;--muted:#596579;--line:#dce3ed;--blue:#2457c5;--blue2:#eaf0ff;--green:#147a50;--amber:#9a6200;--red:#a33b3b;--shadow:0 8px 28px rgba(20,35,60,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#12284c,#2457c5);color:white;padding:44px 22px 36px}
+.hero{max-width:1180px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;font-weight:700;opacity:.8}
+h1{font-size:clamp(2rem,4vw,3.2rem);line-height:1.12;margin:.5rem 0 1rem}.hero p{max-width:820px;color:#e3eaff;font-size:1.08rem}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.pill{border:1px solid #ffffff55;border-radius:99px;padding:5px 12px;font-size:.88rem}
+.layout{max-width:1400px;margin:24px auto;padding:0 18px;display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px}
+nav{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+nav strong{display:block;margin:0 0 10px}.navlink{display:block;color:#33445d;text-decoration:none;padding:6px 8px;border-radius:7px;font-size:.9rem}.navlink:hover{background:var(--blue2);color:var(--blue)}
+main{min-width:0}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.toolbar input{flex:1;min-width:220px;padding:11px 13px;border:1px solid var(--line);border-radius:9px;font:inherit;background:white}.btn{border:0;border-radius:9px;background:var(--blue);color:white;padding:10px 14px;font:600 .9rem inherit;cursor:pointer}.btn.secondary{background:#e8edf5;color:#25334a}
+section{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px;margin:0 0 18px;box-shadow:var(--shadow);scroll-margin-top:18px}
+h2{font-size:1.55rem;line-height:1.25;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+h3{font-size:1.15rem;margin:25px 0 8px;color:#1f3f78}h4{margin:16px 0 5px;font-size:1rem}
+p{margin:8px 0}.muted{color:var(--muted)}.callout{background:#f0f5ff;border-left:4px solid var(--blue);padding:12px 15px;border-radius:7px;margin:14px 0}
+.warning{background:#fff7e8;border-left:4px solid #d49a25;padding:12px 15px;border-radius:7px;margin:14px 0}
+.q{border:1px solid var(--line);border-radius:10px;padding:15px 17px;margin:14px 0;background:#fff}
+.qhead{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+.level{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;border-radius:99px;padding:3px 9px;background:#edf1f7;color:#34445c;white-space:nowrap}
+.level.advanced{background:#fff1dd;color:#8a5100}.level.expert{background:#fdeaea;color:#963333}
+.answer{background:#f7f9fc;border-radius:8px;padding:11px 13px;margin-top:10px}
+.answer b{color:#1f3f78}.follow{margin:8px 0 0;padding-left:22px}.follow li{margin:6px 0}
+code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}code{background:#eef2f8;padding:2px 5px;border-radius:4px}pre{overflow:auto;background:#172235;color:#eef4ff;padding:15px;border-radius:9px;font-size:.88rem;line-height:1.5}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.94rem}th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}th{background:#f0f4fa}
+ul,ol{padding-left:24px}li{margin:4px 0}.checklist label{display:block;padding:6px 0}.checklist input{margin-right:9px}
+.progress{height:9px;background:#e8edf5;border-radius:99px;overflow:hidden;margin:8px 0 14px}.bar{height:100%;background:#21845d;width:0}
+footer{text-align:center;color:var(--muted);padding:25px}
+.hidden{display:none!important}
+@media(max-width:900px){.layout{grid-template-columns:1fr}nav{position:relative;top:auto;max-height:none}nav .navitems{columns:2}}
+@media(max-width:560px){section{padding:18px}.navitems{columns:1!important}}
+@media print{body{background:white;font-size:11pt}.layout{display:block;margin:0;padding:0}nav,.toolbar,.btn{display:none!important}section{box-shadow:none;break-inside:avoid;border:0;padding:12px 0}header{background:#18386f!important;print-color-adjust:exact}.q{break-inside:avoid}.answer{background:#f5f5f5}}
+</style>
+</head>
+<body>
+<header><div class="hero">
+<div class="eyebrow">Personal interview workbook</div>
+<h1>Java Backend Engineer<br>Resume-Based Interview Preparation</h1>
+<p>A structured study guide built around the uploaded resume and the experience details confirmed by the candidate. Use it to prepare spoken answers, understand the technical foundations, and practise project deep-dives.</p>
+<div class="meta"><span class="pill">3.5+ years experience</span><span class="pill">Java · Spring Boot</span><span class="pill">Microservices · Kafka</span><span class="pill">Authorization · gRPC</span><span class="pill">Hyderabad, India</span></div>
+</div></header>
+<div class="layout">
+<nav><strong>Contents</strong><div class="navitems">
+<a class="navlink" href="#readme">How to use this guide</a>
+<a class="navlink" href="#profile">Resume profile & evidence</a>
+<a class="navlink" href="#intro">A. Resume & experience</a>
+<a class="navlink" href="#java">B. Core Java</a>
+<a class="navlink" href="#concurrency">C. Concurrency & JVM</a>
+<a class="navlink" href="#spring">D. Spring Boot</a>
+<a class="navlink" href="#microservices">E. Microservices</a>
+<a class="navlink" href="#database">F. Databases & SQL</a>
+<a class="navlink" href="#kafka">G. Kafka</a>
+<a class="navlink" href="#redis">H. Redis & idempotency</a>
+<a class="navlink" href="#security">I. Authorization & security</a>
+<a class="navlink" href="#grpc">J. gRPC & virtual threads</a>
+<a class="navlink" href="#projects">K. Project deep-dives</a>
+<a class="navlink" href="#devops">L. DevOps & tooling</a>
+<a class="navlink" href="#scenarios">M. Production scenarios</a>
+<a class="navlink" href="#coding">N. Coding practice</a>
+<a class="navlink" href="#design">O. System design</a>
+<a class="navlink" href="#final">P. Final question bank</a>
+<a class="navlink" href="#mock">Q. Mock interview</a>
+<a class="navlink" href="#gaps">R. Improvement plan</a>
+</div></nav>
+<main>
+<div class="toolbar">
+<input id="search" type="search" placeholder="Search this guide (e.g. HashMap, caveat, Kafka lag)…" aria-label="Search guide">
+<button class="btn secondary" onclick="clearSearch()">Clear search</button>
+<button class="btn" onclick="window.print()">Print / Save as PDF</button>
+</div>
+
+<section id="readme"><h2>How to use this guide</h2>
+<p>This is a study workbook, not a script to memorize. Read the technical explanation, practise the interview-ready answer aloud, then answer the follow-ups without looking.</p>
+<div class="callout"><b>Grounding rule:</b> Your resume supports the listed technologies and contributions. The clarification you provided confirms production Kafka experience, basic Golang knowledge, no AWS experience, a personal ETL project, and that you personally implemented the listed work contributions. Where exact implementation details, versions, measurements, or architecture are not present in the resume, this guide labels them as items to verify rather than inventing them.</div>
+<p><b>Difficulty:</b> Beginner = fundamentals; Intermediate = practical implementation; Advanced = internals and design trade-offs; Expert = production troubleshooting and architecture.</p>
+<p><b>Study method:</b> Aim for a 60–120 second spoken answer for broad questions. For project questions, be ready to draw the architecture, trace one request end-to-end, explain failure handling, and defend design choices.</p>
+</section>
+
+<section id="profile"><h2>Resume profile and evidence map</h2>
+<h3>Professional profile</h3>
+<ul><li>Software Engineer with 3.5+ years building scalable microservices and REST APIs using Java and Spring Boot.</li><li>Member of Technical Staff - 2 at Mobius Networks Pvt Ltd, Hyderabad; resume lists 2023–Present.</li><li>Primary backend areas: Java, Spring Boot, Spring Security, Spring Data JPA, Hibernate, REST, gRPC.</li><li>Data and messaging: PostgreSQL, MySQL, MongoDB, Redis, Kafka, SpiceDB.</li><li>Infrastructure and engineering tools: Docker, Kubernetes, CI/CD, GitHub Actions, Git, GitHub, Maven, JUnit, Sonar, JaCoCo, Mockito, OpenTelemetry, HashiCorp Vault.</li><li>Additional languages: Golang (basic knowledge, per clarification).</li><li>AWS: no hands-on experience, per clarification.</li><li>Personal project: ETL Orchestration Studio using Apache SeaTunnel, Java, Spring Boot, MongoDB, React Flow; 40+ preconfigured connectors.</li></ul>
+<h3>Professional contributions stated in the resume</h3>
+<ol><li>REST-to-gRPC migration: protobuf contracts, virtual-thread-backed request execution, idempotency, REST-gRPC parity testing.</li><li>ABAC implementation using SpiceDB caveats across single and bulk APIs.</li><li>SpiceDB authorization schema redesign from flat permissions to relationship-based model with inherited permissions.</li><li>gRPC Breath Validator integrated with Envoy ext_authz to validate short-lived JWT capability tokens against workload identity, tenant context, route permissions, and policy epochs.</li><li>PostgreSQL-backed Issuer Registry with lifecycle transitions, auditable event ledger, and REST/gRPC APIs for immediate trust revocation.</li><li>Zero-trust identity security: removing trust in caller-controlled identity headers at Envoy mesh layer and defining a verified-identity header contract.</li><li>Reusable idempotency library using SHA-256 request fingerprinting, request validation, and configurable Redis caching.</li></ol>
+<div class="warning"><b>Do not invent:</b> The resume does not state exact Java/Spring versions, Kafka use cases and topic design, Redis key schema/locking strategy, measured performance gains, AWS usage, Kubernetes production ownership, or exact ETL deployment topology. Prepare the real details from your code and experience.</div>
+<h3>Experience level to communicate honestly</h3>
+<table><tr><th>Area</th><th>Confirmed level</th><th>How to present it</th></tr>
+<tr><td>Java / Spring Boot</td><td>Primary professional stack</td><td>Describe implementations and design decisions.</td></tr>
+<tr><td>Kafka</td><td>Production implementation</td><td>Be ready to discuss real topics, producers, consumers, offsets, retries and monitoring.</td></tr>
+<tr><td>Golang</td><td>Basic knowledge</td><td>Do not claim production experience.</td></tr>
+<tr><td>AWS</td><td>No experience</td><td>Say so directly; distinguish conceptual familiarity if applicable.</td></tr>
+<tr><td>ETL Studio</td><td>Personal/side project</td><td>Describe it as a personal project, not a production customer platform.</td></tr>
+<tr><td>Work contributions</td><td>Personally implemented</td><td>Explain individual code ownership while acknowledging broader system/team context.</td></tr></table>
+</section>
+
+<section id="intro"><h2>A. Resume and professional experience</h2>
+<div class="q"><div class="qhead"><h3>1. Tell me about yourself.</h3><span class="level">Beginner</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“I am a Software Engineer with 3.5+ years of experience in backend development, primarily using Java and Spring Boot. I currently work as a Member of Technical Staff - 2 at Mobius Networks. My work has focused on backend services, authorization, identity validation, and distributed systems.</p><p>I have personally implemented features such as exposing existing REST authorization capabilities through gRPC, ABAC using SpiceDB caveats, relationship-based authorization schema changes, a gRPC token validator integrated with Envoy, an Issuer Registry, zero-trust identity improvements, and a reusable idempotency library using SHA-256 and Redis.</p><p>I also have production experience with Kafka and databases including PostgreSQL, MySQL, and MongoDB. Separately, I built a personal ETL Orchestration Studio using Java, Spring Boot, MongoDB, Apache SeaTunnel, and React Flow, with more than 40 preconfigured connectors.</p><p>My strongest area is Java backend engineering, especially APIs, service integration, authorization, and distributed-system concepts. I am now looking for a role where I can take on challenging backend problems and continue growing technically.”</p></div>
+<p><b>Technical explanation:</b> This answer gives the interviewer your experience level, primary stack, strongest contributions, independent initiative, and career direction. Keep it around 90–120 seconds.</p>
+<p><b>Follow-ups:</b></p><ol class="follow"><li><b>What is your strongest skill?</b> Java and Spring Boot backend development, supported by practical API, service-integration, and authorization work.</li><li><b>Are you a Java developer or backend engineer?</b> “I consider myself a backend engineer; Java and Spring Boot are my primary tools.”</li><li><b>Which project can you explain in depth?</b> Choose the authorization work or idempotency framework and be ready to explain your exact implementation.</li></ol>
+<p><b>Avoid:</b> Listing every skill without examples, claiming AWS expertise, or stretching the introduction into a long project walkthrough.</p></div>
+
+<div class="q"><div class="qhead"><h3>2. Explain your current role and responsibilities.</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“My primary responsibility is backend development using Java and Spring Boot. I implement and enhance services, design and expose APIs, integrate service components, and work on authorization and identity-related capabilities. My contributions have included gRPC interfaces, ABAC, authorization schema changes, JWT capability-token validation, issuer trust management, and reusable idempotency. I also validate functionality through tests and debug integration or implementation issues.”</p></div>
+<p><b>Technical explanation:</b> Be prepared to describe the lifecycle of a feature: requirement clarification → design → implementation → tests → integration → review → release support. Mention only the stages you actually own.</p>
+<p><b>Follow-ups:</b> What do you own independently? What is your code-review process? How do you debug an issue? Give one example of a design decision you made.</p>
+<p><b>Avoid:</b> Claiming ownership of the entire platform when your ownership is feature-level.</p></div>
+
+<div class="q"><div class="qhead"><h3>3. What are your major contributions?</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“My major contributions are around authorization, service communication, identity security, and request reliability. I exposed existing REST authorization capabilities through gRPC; implemented ABAC with SpiceDB caveats; redesigned the authorization model to support relationship-based inherited permissions; developed a gRPC Breath Validator integrated with Envoy ext_authz; built a PostgreSQL-backed Issuer Registry; removed trust in caller-controlled identity headers at the Envoy layer; and developed a reusable idempotency library using SHA-256 request fingerprinting and Redis.”</p></div>
+<p><b>Technical explanation:</b> For each bullet, be ready to answer: what problem, why the old approach was insufficient, your code-level contribution, alternatives, failure modes, tests, and measurable result if measured.</p>
+<p><b>Follow-ups:</b> Which was most challenging? Which required cross-service integration? What did you personally design? What would you change?</p>
+<p><b>Avoid:</b> Inventing latency, throughput, or cost improvements not measured.</p></div>
+
+<div class="q"><div class="qhead"><h3>4. Why are you looking for a job change?</h3><span class="level">Beginner</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“I have had a valuable learning experience in my current organization and have worked on backend services, authorization, and distributed-system problems. I now want to take the next step in my career, work on challenging backend systems at a broader scale, and take on more technical ownership. I am particularly interested in Java, microservices, distributed systems, and scalable backend engineering.”</p></div>
+<p><b>Follow-ups:</b> Are you unhappy with your current company? “No. My decision is driven by the next stage of my career.” Is salary the only reason? “Compensation matters, but role scope, engineering challenges, and growth are also important.”</p>
+<p><b>Avoid:</b> Criticizing your manager, team, or employer.</p></div>
+
+<div class="q"><div class="qhead"><h3>5. What are your strengths and weaknesses?</h3><span class="level">Beginner</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“My strengths are Java backend development, Spring Boot, API design, and practical work on authorization and distributed systems. I am comfortable learning a problem deeply and implementing reusable solutions. One area I am still developing is breadth beyond my primary stack: I have basic Golang knowledge and have not yet gained hands-on AWS experience.”</p></div>
+<p><b>Follow-up:</b> How are you addressing the gap? Give a specific learning plan and do not claim progress you have not made.</p></div>
+
+<div class="q"><div class="qhead"><h3>6. Explain your day-to-day activities.</h3><span class="level">Beginner</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“My work generally includes understanding requirements, reviewing the existing service flow, discussing the technical approach, implementing Java/Spring Boot changes, integrating APIs or data stores, writing tests, debugging issues, and participating in code reviews and technical discussions.”</p></div>
+<p><b>Follow-up:</b> What do you check before raising a PR? Correctness, edge cases, exception handling, tests, readability, security, and compatibility with existing behavior.</p></div>
+
+<div class="q"><div class="qhead"><h3>7. How do you explain your team's product without disclosing confidential information?</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“The systems I work on include backend capabilities for authorization and service identity. The authorization layer evaluates whether an identity can perform an action on a resource. We use relationship-based authorization and contextual conditions. Other components validate short-lived identity tokens and manage trusted identity providers. My role is focused on implementing and improving these backend capabilities.”</p></div>
+<p><b>Avoid:</b> Guessing at the company's full business model or disclosing confidential architecture, customer data, secrets, or internal endpoints.</p></div>
+
+<div class="q"><div class="qhead"><h3>8. How do you work in a distributed team?</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“I use clear technical communication and GitHub-based collaboration. I keep pull requests focused, explain the reasoning behind changes, coordinate API contracts, document important decisions, and communicate blockers early. This helps maintain code quality and reduce integration surprises when developers work across components or time zones.”</p></div></div>
+</section>
+
+<section id="java"><h2>B. Core Java</h2>
+<div class="q"><div class="qhead"><h3>1. Explain the four pillars of OOP.</h3><span class="level">Beginner</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“The four pillars are encapsulation, abstraction, inheritance, and polymorphism. Encapsulation protects an object's state behind methods. Abstraction exposes essential behavior while hiding implementation details. Inheritance allows a class to reuse or specialize another class's behavior. Polymorphism allows the same interface or parent type to represent different implementations.”</p></div>
+<p><b>Technical explanation:</b> Encapsulation is commonly implemented with private fields and public methods. Abstraction can be represented by interfaces and abstract classes. Inheritance expresses an “is-a” relationship. Runtime polymorphism occurs through method overriding and dynamic dispatch.</p>
+<pre>interface PaymentProcessor {
+    void pay(BigDecimal amount);
+}
+class CardProcessor implements PaymentProcessor {
+    public void pay(BigDecimal amount) {
+        // card payment implementation
+    }
+}
+class UpiProcessor implements PaymentProcessor {
+    public void pay(BigDecimal amount) {
+        // UPI payment implementation
+    }
+}</pre>
+<p><b>Real-world example:</b> A checkout service depends on PaymentProcessor rather than directly depending on a card or UPI implementation.</p>
+<p><b>Follow-ups:</b> <b>Overloading vs overriding?</b> Overloading changes parameter lists and is resolved at compile time; overriding replaces inherited behavior and uses runtime dispatch. <b>Interface vs abstract class?</b> Interfaces define contracts and support multiple implementation; abstract classes can share state and partial implementation.</p>
+<p><b>Avoid:</b> Saying inheritance is always better than composition.</p></div>
+
+<div class="q"><div class="qhead"><h3>2. How does HashMap work internally?</h3><span class="level advanced">Advanced</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“HashMap stores key-value pairs in an array of buckets. It calculates a hash from the key and maps that hash to a bucket index. If multiple keys map to the same bucket, a collision occurs. Entries in a bucket are handled using a linked structure, and in modern Java implementations a heavily collided bucket can be converted into a balanced tree when implementation thresholds and capacity conditions are met. When the map exceeds its resize threshold, it expands its table and redistributes entries.”</p></div>
+<p><b>Technical explanation:</b> HashMap uses <code>hashCode()</code> to derive a spread hash and computes an index using the table capacity. Equality is checked using <code>equals()</code> after locating candidate entries. Average lookup is approximately O(1) with a good hash distribution; collision-heavy cases can degrade. Tree bins improve worst-case bucket lookup in applicable cases. Exact thresholds are implementation details and should be tied to the Java version used.</p>
+<pre>Map<String, Integer> counts = new HashMap<>();
+counts.put("java", 3);
+Integer value = counts.get("java");</pre>
+<p><b>Follow-ups:</b> <b>What if two keys have the same hash?</b> They can occupy the same bucket; equality distinguishes them. <b>Why override equals and hashCode together?</b> Equal objects must have equal hash codes or hash-based lookup can fail. <b>Is HashMap thread-safe?</b> No; use suitable concurrency control or ConcurrentHashMap.</p>
+<p><b>Avoid:</b> Claiming HashMap always uses a linked list or that collisions are impossible.</p></div>
+
+<div class="q"><div class="qhead"><h3>3. HashMap vs ConcurrentHashMap?</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“HashMap is not designed for concurrent mutation by multiple threads. ConcurrentHashMap supports concurrent access and updates with internal synchronization and atomic operations. It allows multiple readers and concurrent updates with less contention than synchronizing an entire map. It also does not allow null keys or null values.”</p></div>
+<p><b>Technical explanation:</b> Modern ConcurrentHashMap implementations use CAS and synchronized operations on specific bins rather than a single global lock. Reads are designed for high concurrency. Iterators are weakly consistent, not fail-fast in the same way as typical HashMap iterators.</p>
+<p><b>Follow-ups:</b> <b>Can ConcurrentHashMap store null?</b> No. <b>Why not use Collections.synchronizedMap?</b> It synchronizes access through a common mutex and may serialize more operations. <b>Is computeIfAbsent always safe for arbitrary long work?</b> Avoid expensive or blocking mapping functions; understand the map's computation semantics.</p>
+<p><b>Avoid:</b> Saying ConcurrentHashMap locks the whole map for every operation.</p></div>
+
+<div class="q"><div class="qhead"><h3>4. Why is String immutable in Java?</h3><span class="level">Beginner</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“String is immutable, meaning its value cannot be changed after creation. This supports safe sharing, string-pool reuse, predictable hash codes, and security-sensitive use such as class names, file paths, and connection identifiers. Operations that appear to modify a String create a new String object.”</p></div>
+<pre>String s = "hello";
+s.concat(" world");       // result ignored
+s = s.concat(" world");   // new String assigned</pre>
+<p><b>Follow-ups:</b> String vs StringBuilder? StringBuilder is mutable and efficient for repeated concatenation in one thread. StringBuffer is synchronized. What is the string pool? A pool that reuses canonical string instances.</p>
+<p><b>Avoid:</b> Saying <code>concat()</code> changes the original object.</p></div>
+
+<div class="q"><div class="qhead"><h3>5. What is the difference between == and equals()?</h3><span class="level">Beginner</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“For primitives, == compares values. For object references, == checks whether both references point to the same object. equals() checks logical equality according to the class implementation. The default Object.equals() is identity-based unless overridden.”</p></div>
+<p><b>Follow-up:</b> What contract must equals and hashCode follow? Equal objects must return equal hash codes; hash codes need not be unique.</p></div>
+
+<div class="q"><div class="qhead"><h3>6. What are Java 8 Streams and how are they different from collections?</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“A collection stores data; a Stream describes a sequence of operations to process data. Streams support declarative transformations such as filter, map, sorted, and collect. Intermediate operations are generally lazy, while terminal operations trigger execution. A stream is normally consumed once.”</p></div>
+<pre>List<String> names = List.of("Amol", "Asha", "Anil");
+List<String> result = names.stream()
+    .filter(n -> n.startsWith("A"))
+    .map(String::toUpperCase)
+    .toList();</pre>
+<p><b>Follow-ups:</b> map vs flatMap? map transforms each element; flatMap transforms each element into a stream and flattens the results. Intermediate vs terminal? filter/map are intermediate; collect/count/forEach are terminal. When avoid parallel streams? When tasks are blocking, small, order-sensitive, or share mutable state.</p>
+<p><b>Avoid:</b> Using parallel streams automatically for every large collection.</p></div>
+
+<div class="q"><div class="qhead"><h3>7. What is a functional interface?</h3><span class="level">Beginner</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“A functional interface has exactly one abstract method and can be implemented using a lambda expression or method reference. It may still have default and static methods. Common examples are Predicate, Function, Consumer, and Supplier.”</p></div>
+<pre>Predicate<Integer> positive = n -> n > 0;
+Function<String, Integer> length = String::length;
+Consumer<String> printer = System.out::println;
+Supplier<UUID> ids = UUID::randomUUID;</pre>
+<p><b>Follow-up:</b> What does @FunctionalInterface do? It asks the compiler to verify the single-abstract-method contract.</p></div>
+
+<div class="q"><div class="qhead"><h3>8. Checked vs unchecked exceptions?</h3><span class="level">Beginner</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“Checked exceptions are checked by the compiler and must be caught or declared. RuntimeException and its subclasses are unchecked. I use meaningful domain exceptions to represent business failures and centralize API error mapping where appropriate.”</p></div>
+<p><b>Follow-ups:</b> Can you catch Exception? Yes, but broad catches can hide useful distinctions. finally vs try-with-resources? Try-with-resources closes AutoCloseable resources automatically.</p>
+<p><b>Avoid:</b> Catching and silently ignoring exceptions.</p></div>
+
+<div class="q"><div class="qhead"><h3>9. What is the difference between an interface and an abstract class?</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“An interface primarily defines a contract and allows a class to implement multiple interfaces. An abstract class can hold instance state, constructors, and shared implementation. I choose an interface when I want interchangeable implementations, and an abstract class when related classes genuinely share state or common behavior.”</p></div></div>
+
+<div class="q"><div class="qhead"><h3>10. Explain SOLID principles.</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“SOLID stands for Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, and Dependency Inversion. Together they encourage focused classes, extension without unnecessary modification, valid substitutability, small interfaces, and depending on abstractions rather than concrete implementations.”</p></div>
+<p><b>Real-world example:</b> A service depending on a PaymentProcessor interface can accept different payment implementations without changing its core orchestration logic.</p></div>
+</section>
+
+<section id="concurrency"><h2>C. Concurrency, multithreading and JVM</h2>
+<div class="q"><div class="qhead"><h3>1. What is the difference between process and thread?</h3><span class="level">Beginner</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“A process is an independently executing program with its own address space. Threads are execution paths within a process and share process memory, while each thread has its own stack and execution state. Threads are lighter to communicate between, but shared state introduces synchronization concerns.”</p></div></div>
+<div class="q"><div class="qhead"><h3>2. What is the difference between synchronized and volatile?</h3><span class="level advanced">Advanced</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“synchronized provides mutual exclusion and memory-visibility guarantees around a critical section. volatile provides visibility and ordering guarantees for reads and writes of a variable, but does not make compound operations such as increment atomic. I use volatile for simple state flags when its semantics are sufficient, and locks or atomic classes for compound state changes.”</p></div>
+<pre>private volatile boolean running = true;
+
+// volatile makes visibility of the flag reliable;
+// it does not make count++ atomic.
+private int count;</pre>
+<p><b>Follow-ups:</b> Is volatile enough for <code>count++</code>? No, because read-modify-write is compound. What is a happens-before relationship? A guarantee that one action's effects are visible to another action under defined synchronization rules.</p></div>
+<div class="q"><div class="qhead"><h3>3. Explain ExecutorService and thread pools.</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“ExecutorService separates task submission from thread management. A thread pool reuses worker threads instead of creating a new thread for every task. Pool sizing and queue capacity should match the workload; an unbounded queue or uncontrolled task submission can cause memory pressure and latency.”</p></div>
+<pre>ExecutorService pool = Executors.newFixedThreadPool(8);
+try {
+    Future<Integer> result = pool.submit(() -> 42);
+    System.out.println(result.get());
+} finally {
+    pool.shutdown();
+}</pre>
+<p><b>Follow-ups:</b> shutdown vs shutdownNow? shutdown stops accepting new work and lets submitted work finish; shutdownNow attempts interruption. Why bounded queues? To apply backpressure and prevent unlimited task accumulation.</p></div>
+<div class="q"><div class="qhead"><h3>4. What is CompletableFuture?</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“CompletableFuture represents an asynchronous computation that can be composed with other stages. Methods such as thenApply transform a result, thenCompose chain another asynchronous operation, and thenCombine combine independent results. Exceptional completion can be handled with exceptionally or handle.”</p></div>
+<pre>CompletableFuture<User> user =
+    loadUserAsync(id);
+
+CompletableFuture<Account> account =
+    user.thenCompose(u -> loadAccountAsync(u.id()));
+
+account.exceptionally(ex -> fallbackAccount());</pre>
+<p><b>Follow-ups:</b> thenApply vs thenCompose? thenApply maps a value; thenCompose flattens a future returned by the function. Which executor is used? Async methods without an explicit executor generally use the common ForkJoinPool.</p></div>
+<div class="q"><div class="qhead"><h3>5. Explain JVM memory areas.</h3><span class="level advanced">Advanced</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“The JVM has runtime memory areas including heap, Java stacks, method area/metaspace implementation, program counters, and native method stacks. Objects are generally allocated on the heap. Each thread has its own stack containing frames for method calls and local variables. Class metadata is stored in metaspace in modern HotSpot JVMs.”</p></div>
+<p><b>Follow-ups:</b> StackOverflowError? Often caused by excessive recursion or deep call stacks. OutOfMemoryError? Can occur when a JVM memory area cannot satisfy an allocation. Heap dump? A snapshot useful for investigating retained objects and memory leaks.</p></div>
+<div class="q"><div class="qhead"><h3>6. How does garbage collection work?</h3><span class="level advanced">Advanced</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“Garbage collection reclaims heap memory occupied by objects that are no longer reachable from GC roots. Many collectors use generational ideas because many objects have short lifetimes. GC behavior depends on the selected collector, heap size, allocation rate, object graph, and pause-time goals.”</p></div>
+<p><b>Follow-ups:</b> Can Java have memory leaks? Yes. Objects can remain reachable unintentionally, for example through static collections, unbounded caches, listeners, or ThreadLocal values. Does System.gc() guarantee collection? No.</p></div>
+<div class="q"><div class="qhead"><h3>7. What is ThreadLocal and how can it cause a memory leak?</h3><span class="level advanced">Advanced</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“ThreadLocal stores a value associated with the current thread. In pooled-thread environments, a worker thread may live much longer than a request. If request-specific values are not removed, they can remain attached to the worker and may retain large objects or leak data across requests. I use try/finally and call remove() when the value is no longer needed.”</p></div>
+<pre>try {
+    context.set(requestContext);
+    process();
+} finally {
+    context.remove();
+}</pre></div>
+<div class="q"><div class="qhead"><h3>8. Explain deadlock and how to prevent it.</h3><span class="level advanced">Advanced</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“A deadlock occurs when threads wait indefinitely for locks held by each other. Prevention techniques include acquiring locks in a consistent global order, minimizing lock scope, avoiding nested locks where possible, and using timed lock acquisition where appropriate.”</p></div>
+<p><b>Follow-ups:</b> How diagnose? Thread dump and lock ownership. Is sleep a lock? No. Does wait release the monitor? Yes, Object.wait releases the monitor while waiting and reacquires it before returning; Thread.sleep does not release monitors.</p></div>
+<div class="q"><div class="qhead"><h3>9. What are virtual threads?</h3><span class="level advanced">Advanced</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“Virtual threads are lightweight threads managed by the Java runtime. They make thread-per-task programming practical for workloads with many concurrent blocking operations. They are not a way to make CPU-bound work execute faster, and external resource limits such as database connection pools still apply.”</p></div>
+<p><b>Resume connection:</b> Your REST-to-gRPC migration mentions virtual-thread-backed request execution. Be prepared to state the exact JDK version, executor construction, integration point, and why it was selected. Those details are not stated in the resume.</p></div>
+</section>
+
+<section id="spring"><h2>D. Spring Boot and Spring Framework</h2>
+<div class="q"><div class="qhead"><h3>1. What are IoC and Dependency Injection?</h3><span class="level">Beginner</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“Inversion of Control means the framework manages object creation and lifecycle rather than application code constructing every dependency itself. Dependency Injection is a way to provide those dependencies, commonly through constructors in Spring. This reduces coupling and makes components easier to test.”</p></div>
+<pre>@Service
+class OrderService {
+    private final PaymentClient paymentClient;
+
+    OrderService(PaymentClient paymentClient) {
+        this.paymentClient = paymentClient;
+    }
+}</pre>
+<p><b>Follow-up:</b> Why constructor injection? It makes required dependencies explicit, supports immutability, and simplifies unit testing.</p></div>
+<div class="q"><div class="qhead"><h3>2. Explain Spring bean lifecycle.</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“Spring creates the bean, injects dependencies, runs aware callbacks where applicable, invokes bean post-processors, calls initialization callbacks, and later invokes destruction callbacks for managed singleton beans when the context closes. Exact lifecycle hooks depend on configuration and bean type.”</p></div>
+<p><b>Follow-ups:</b> What is BeanPostProcessor? An extension point that can modify beans before and after initialization. What is @PostConstruct? An initialization callback invoked after dependency injection.</p></div>
+<div class="q"><div class="qhead"><h3>3. What is Spring Boot auto-configuration?</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“Spring Boot auto-configuration attempts to configure beans based on classpath contents, existing beans, and configuration properties. It reduces boilerplate, while conditional annotations let an application override or customize defaults.”</p></div>
+<p><b>Follow-up:</b> How debug an unexpected auto-configured bean? Inspect condition evaluation and auto-configuration report, then check classpath and properties.</p></div>
+<div class="q"><div class="qhead"><h3>4. How does @Transactional work?</h3><span class="level advanced">Advanced</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“Spring commonly applies declarative transactions through proxies or interceptors. A method invocation passing through the proxy starts or joins a transaction according to propagation settings. The transaction manager commits on successful completion and rolls back according to rollback rules. Self-invocation can bypass proxy advice in the common proxy-based model.”</p></div>
+<p><b>Follow-ups:</b> Default rollback? By default, Spring rolls back on unchecked exceptions and Errors, not all checked exceptions. What is propagation REQUIRED? Join an existing transaction or create one. What is isolation? It controls how concurrent transactions observe changes.</p>
+<p><b>Avoid:</b> Assuming every method call inside the same bean is intercepted by the transaction proxy.</p></div>
+<div class="q"><div class="qhead"><h3>5. What is Spring AOP?</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“Spring AOP provides cross-cutting behavior around method execution, commonly through proxies. It is useful for concerns such as logging, metrics, and authorization checks. In my resume, I list action logging as a skill area only if actually implemented; the uploaded resume itself does not include a specific Spring AOP work bullet, so I should not claim a particular production implementation unless it is part of my real experience.”</p></div>
+<p><b>Follow-ups:</b> JDK proxy vs CGLIB? JDK proxies implement interfaces; CGLIB creates subclass-based proxies, subject to class/method limitations. What is a pointcut? An expression selecting join points.</p></div>
+<div class="q"><div class="qhead"><h3>6. Filter vs HandlerInterceptor?</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“A servlet Filter operates at the servlet container level and can act before the request reaches Spring MVC. A HandlerInterceptor works within Spring MVC around handler execution, with preHandle, postHandle, and afterCompletion hooks. Filters are useful for broad request/response processing; interceptors are useful when behavior needs handler context.”</p></div></div>
+<div class="q"><div class="qhead"><h3>7. Lazy vs eager loading in JPA?</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“Lazy loading defers fetching an associated entity until it is accessed, while eager loading requests it as part of loading the entity. Neither is automatically best. I choose fetch behavior based on the use case and query shape, and use explicit fetch joins, projections, or entity graphs where appropriate to avoid N+1 queries.”</p></div></div>
+<div class="q"><div class="qhead"><h3>8. What is the N+1 query problem?</h3><span class="level advanced">Advanced</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“The N+1 problem happens when an initial query loads a collection of N records and then an additional query is executed for each record's related data. It can cause many database round trips. I identify it using SQL logs or tracing and address it with fetch joins, batch fetching, entity graphs, or projections depending on the use case.”</p></div></div>
+<div class="q"><div class="qhead"><h3>9. How do you implement global exception handling?</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“In Spring MVC, I can use @RestControllerAdvice with @ExceptionHandler methods to map known exceptions to consistent HTTP status codes and response bodies. I avoid exposing stack traces or internal details to clients, while logging enough context for diagnosis.”</p></div>
+<pre>@RestControllerAdvice
+class ApiExceptionHandler {
+    @ExceptionHandler(EntityNotFoundException.class)
+    ResponseEntity<Map<String, String>> notFound(
+            EntityNotFoundException ex) {
+        return ResponseEntity.status(404)
+            .body(Map.of("error", "Resource not found"));
+    }
+}</pre></div>
+<div class="q"><div class="qhead"><h3>10. How do you secure a Spring Boot API?</h3><span class="level advanced">Advanced</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“I separate authentication from authorization. Authentication establishes the caller identity, for example by validating a token. Authorization checks whether that identity can perform the requested action on the target resource. I also validate inputs, enforce TLS at the appropriate boundary, protect secrets, apply least privilege, and avoid trusting caller-supplied identity headers.”</p></div></div>
+</section>
+
+<section id="microservices"><h2>E. Microservices and distributed systems</h2>
+<div class="q"><div class="qhead"><h3>1. Monolith vs microservices?</h3><span class="level">Beginner</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“A monolith packages functionality in one deployable application, while microservices split capabilities into independently deployable services communicating through defined contracts. Microservices can improve independent scaling and team autonomy, but introduce network failures, distributed tracing, data consistency, deployment, and operational complexity.”</p></div></div>
+<div class="q"><div class="qhead"><h3>2. Synchronous vs asynchronous communication?</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“Synchronous communication such as a REST or unary gRPC call waits for a response, which is useful when the caller needs an immediate result. Asynchronous communication through messaging lets the producer and consumer progress independently, improving decoupling but requiring retries, idempotency, monitoring, and eventual-consistency handling.”</p></div></div>
+<div class="q"><div class="qhead"><h3>3. What is a circuit breaker?</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“A circuit breaker prevents repeated calls to a dependency that is failing. It commonly has closed, open, and half-open states. When failures exceed a threshold it opens and fails fast; after a wait period it allows limited test calls in half-open state.”</p></div></div>
+<div class="q"><div class="qhead"><h3>4. Why are retries dangerous?</h3><span class="level advanced">Advanced</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“Retries can amplify load during an outage and can duplicate side effects if the operation is not idempotent. I use bounded retries, backoff with jitter, timeouts, retryable-error classification, and idempotency where appropriate. I avoid retrying every error indiscriminately.”</p></div></div>
+<div class="q"><div class="qhead"><h3>5. What is eventual consistency?</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“Eventual consistency means replicas or dependent systems may temporarily show different states, but converge if no new updates occur and propagation succeeds. It is common in event-driven systems. Applications must decide how to handle stale reads, retries, duplicate events, and reconciliation.”</p></div></div>
+<div class="q"><div class="qhead"><h3>6. Explain the Saga pattern.</h3><span class="level advanced">Advanced</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“A Saga coordinates a business transaction across multiple services using local transactions and compensating actions. It avoids holding one distributed database transaction open across services. Coordination can be orchestration-based or choreography-based. Compensation is a new business action, not necessarily a perfect rollback.”</p></div></div>
+<div class="q"><div class="qhead"><h3>7. What is the transactional outbox pattern?</h3><span class="level advanced">Advanced</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“The outbox pattern solves the dual-write problem. The service writes its business change and an event record into the same database transaction. A separate publisher reads outbox records and sends them to the broker. The publisher may send duplicates, so consumers still need idempotency.”</p></div></div>
+<div class="q"><div class="qhead"><h3>8. Explain CAP theorem.</h3><span class="level advanced">Advanced</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“During a network partition, a distributed data system must trade off between consistency and availability. CAP is about behavior when partition tolerance is required; it does not mean a system permanently chooses only two of the three in every situation.”</p></div></div>
+</section>
+
+<section id="database"><h2>F. Databases and SQL</h2>
+<div class="q"><div class="qhead"><h3>1. Explain ACID properties.</h3><span class="level">Beginner</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“Atomicity means a transaction succeeds completely or is rolled back. Consistency means it preserves defined data constraints. Isolation controls interference between concurrent transactions. Durability means committed data survives failures according to the database's guarantees.”</p></div></div>
+<div class="q"><div class="qhead"><h3>2. What are database indexes?</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“An index is a data structure that helps the database locate rows without scanning the entire table. It can improve reads but consumes storage and adds work to inserts, updates, and deletes. I choose indexes based on real query predicates, join columns, ordering, selectivity, and query plans.”</p></div>
+<p><b>Follow-up:</b> Why can too many indexes hurt? Every write may need to maintain them, and they consume storage and cache.</p></div>
+<div class="q"><div class="qhead"><h3>3. Explain composite indexes and column order.</h3><span class="level advanced">Advanced</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“A composite index covers multiple columns. Column order matters because the database can efficiently use leading columns according to the index structure and query predicates. I design the order based on common filters, equality/range conditions, sorting, and actual query plans rather than a simplistic rule that the most selective column must always come first.”</p></div></div>
+<div class="q"><div class="qhead"><h3>4. Explain transaction isolation levels.</h3><span class="level advanced">Advanced</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“Isolation levels define which anomalies concurrent transactions may observe. Common levels are Read Uncommitted, Read Committed, Repeatable Read, and Serializable. Exact behavior differs by database engine. I choose the weakest level that safely supports the business invariant and use constraints or explicit locking where needed.”</p></div>
+<p><b>Follow-ups:</b> Dirty read? Reading uncommitted data. Non-repeatable read? Same row read twice gives different committed values. Phantom? A repeated predicate query returns a changed set of rows.</p></div>
+<div class="q"><div class="qhead"><h3>5. How do you investigate a slow SQL query?</h3><span class="level advanced">Advanced</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“I capture the actual query and parameters, inspect execution plans using EXPLAIN or EXPLAIN ANALYZE where safe, check scans, join strategy, row estimates, index usage, sorting, and lock waits. I also check data volume, query frequency, connection-pool saturation, and whether the application is issuing N+1 queries. I change indexes or query shape and compare plans and timings under representative data.”</p></div></div>
+<div class="q"><div class="qhead"><h3>6. What causes database deadlocks?</h3><span class="level advanced">Advanced</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“A deadlock occurs when transactions hold locks the other transactions need, creating a cycle of waiting. I reduce the risk by accessing resources in a consistent order, keeping transactions short, indexing update predicates, and retrying the whole transaction when the database reports a retryable deadlock.”</p></div></div>
+<div class="q"><div class="qhead"><h3>7. PostgreSQL vs MySQL?</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“Both are mature relational databases with transactions, indexes, and SQL support. They differ in implementation, SQL features, indexing options, replication, optimizer behavior, and operational tooling. I choose based on application requirements, team expertise, compatibility, and operational needs rather than claiming one is universally better.”</p></div></div>
+<div class="q"><div class="qhead"><h3>8. When would you use MongoDB?</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“MongoDB is a document database useful when data naturally fits document-shaped records and schema flexibility is valuable. I still design document boundaries, indexes, consistency requirements, and access patterns carefully. Flexible schema does not mean no schema design.”</p></div>
+<p><b>Resume connection:</b> Your ETL project uses MongoDB. Prepare the exact documents you store, query patterns, indexes, and why a document model fit the pipeline configuration.</p></div>
+<div class="q"><div class="qhead"><h3>9. What is connection pooling?</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“A connection pool reuses established database connections instead of creating a new connection for every request. Pool size must be tuned against database capacity and application concurrency. Too many connections can overload the database; too few can create application-side waiting.”</p></div></div>
+</section>
+
+<section id="kafka"><h2>G. Kafka and event-driven architecture</h2>
+<div class="callout"><b>Your experience:</b> You confirmed production Kafka implementation. Replace generic examples below with your actual production use case, topic names only if safe to disclose, partition strategy, consumer behavior, and operational experience.</div>
+<div class="q"><div class="qhead"><h3>1. Explain Kafka architecture.</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“Kafka is a distributed event-streaming platform. Producers publish records to topics. Topics are split into partitions, which provide ordering within a partition and enable parallelism. Brokers store partition replicas. Consumers read records and manage their positions using offsets. Consumer groups allow multiple consumers to divide partition work.”</p></div></div>
+<div class="q"><div class="qhead"><h3>2. What is a consumer group?</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“A consumer group is a set of consumers cooperating to consume a topic. Within a group, each partition is assigned to at most one consumer at a time under the group assignment model. Adding consumers can increase parallelism only up to the number of partitions.”</p></div></div>
+<div class="q"><div class="qhead"><h3>3. What is an offset?</h3><span class="level">Beginner</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“An offset identifies a record's position within a Kafka partition. Consumers use offsets to track progress. Offsets are partition-specific, not one global sequence for an entire topic.”</p></div></div>
+<div class="q"><div class="qhead"><h3>4. Explain acks=0, acks=1 and acks=all.</h3><span class="level advanced">Advanced</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“acks=0 means the producer does not wait for broker acknowledgement. acks=1 waits for the leader's acknowledgement. acks=all waits for the in-sync replica acknowledgement condition. Durability also depends on replication factor, min.insync.replicas, producer retries, and broker configuration.”</p></div></div>
+<div class="q"><div class="qhead"><h3>5. At-most-once vs at-least-once vs exactly-once?</h3><span class="level advanced">Advanced</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“At-most-once may lose a message but avoids reprocessing under the chosen commit strategy. At-least-once avoids losing acknowledged work but can redeliver messages. Exactly-once semantics require carefully scoped transactional or idempotent processing guarantees; they do not automatically make an external database side effect exactly once.”</p></div></div>
+<div class="q"><div class="qhead"><h3>6. How do you handle consumer lag?</h3><span class="level expert">Expert</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“I first confirm whether lag is growing or just temporarily elevated. I inspect producer rate, consumer throughput, partition distribution, processing time, errors, retries, rebalances, downstream database latency, and resource saturation. Then I identify the bottleneck. Possible fixes include optimizing processing, batching, increasing partitions and consumers where appropriate, improving downstream capacity, or isolating poison messages. I would not add consumers blindly if partitions or the database are already the bottleneck.”</p></div></div>
+<div class="q"><div class="qhead"><h3>7. How do you preserve ordering?</h3><span class="level advanced">Advanced</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“Kafka guarantees order within a partition, not across all partitions. If events for one entity must be ordered, I use a stable key such as entity ID so they route to the same partition, and ensure the consumer processes that partition in order.”</p></div></div>
+<div class="q"><div class="qhead"><h3>8. How do you handle poison messages?</h3><span class="level advanced">Advanced</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“I distinguish transient failures from permanent data or validation failures. Transient errors can use bounded retries with backoff. Poison messages should be moved to a dead-letter topic with original metadata and error context so they do not block progress indefinitely. Replay should be controlled and safe.”</p></div></div>
+<div class="q"><div class="qhead"><h3>9. What causes consumer rebalancing?</h3><span class="level advanced">Advanced</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“Rebalances happen when group membership or partition metadata changes, such as consumers joining, leaving, failing heartbeats, or topic partitions changing. Frequent rebalances interrupt processing. I investigate long processing times, poll behavior, heartbeat settings, deployment churn, and consumer errors.”</p></div></div>
+<div class="q"><div class="qhead"><h3>10. How do you make a Kafka consumer idempotent?</h3><span class="level expert">Expert</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“I use a stable event identifier or business key and make the side effect conditional on whether that event has already been applied. A database uniqueness constraint or an inbox/processed-event table can make this atomic with the business update. Offset commit is coordinated carefully because Kafka and an external database do not automatically share one transaction.”</p></div></div>
+</section>
+
+<section id="redis"><h2>H. Redis, caching and idempotency</h2>
+<div class="q"><div class="qhead"><h3>1. What is cache-aside?</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“In cache-aside, the application checks the cache first. On a miss, it reads from the database, puts the result in cache, and returns it. On writes, the application updates the source of truth and invalidates or updates the cache. The main challenge is consistency and invalidation.”</p></div></div>
+<div class="q"><div class="qhead"><h3>2. Explain Redis TTL and eviction.</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“TTL is the time remaining before a key expires. Redis eviction policies determine what happens when memory reaches its configured limit, for example removing least-recently-used or least-frequently-used keys depending on policy. Expiration and eviction are different: TTL is per-key expiry; eviction is memory-pressure policy.”</p></div></div>
+<div class="q"><div class="qhead"><h3>3. Explain your idempotency framework.</h3><span class="level advanced">Advanced</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“I developed a reusable idempotency library to prevent duplicate API processing. The library validates the request, generates a SHA-256 request fingerprint, and supports configurable Redis caching. The intent is to recognize a repeated operation and avoid executing the business action again, while returning the appropriate prior result according to the library's behavior.”</p></div>
+<p><b>Technical explanation:</b> A robust design usually distinguishes an idempotency key from a request fingerprint. The key identifies the client's logical operation; the fingerprint detects whether the same key is being reused with a different payload. A record may have states such as IN_PROGRESS and COMPLETED, but do not claim your implementation uses those exact states unless it does.</p>
+<pre>// Illustrative fingerprinting only
+MessageDigest digest = MessageDigest.getInstance("SHA-256");
+byte[] hash = digest.digest(canonicalRequest.getBytes(UTF_8));
+String fingerprint = HexFormat.of().formatHex(hash);</pre>
+<p><b>Follow-ups:</b> Why SHA-256? It produces a stable fixed-length digest and makes accidental collisions extremely unlikely for this use. Is it encryption? No, it is a cryptographic hash. What if the same key has a different payload? Reject it as an idempotency-key conflict. What if two requests arrive simultaneously? Use an atomic claim/unique constraint/lock strategy; a simple cache lookup followed by write is not enough.</p>
+<p><b>Avoid:</b> Saying hashing alone prevents duplicate processing. Coordination and atomicity are essential.</p></div>
+<div class="q"><div class="qhead"><h3>4. What if Redis goes down?</h3><span class="level expert">Expert</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“The correct behavior depends on the business criticality and the library's configured failure policy. For an operation where duplicate execution could cause financial or irreversible effects, I would not silently bypass idempotency. A durable database-backed fallback or fail-closed behavior may be needed. I would also monitor Redis errors and latency and define recovery behavior for in-progress operations.”</p></div></div>
+<div class="q"><div class="qhead"><h3>5. Cache stampede, penetration and avalanche?</h3><span class="level advanced">Advanced</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“A stampede occurs when many requests recompute the same expired value. Penetration occurs when repeated requests for absent keys bypass the cache. Avalanche occurs when many keys expire or a cache becomes unavailable at once. Techniques include request coalescing, jittered TTLs, negative caching where safe, rate limiting, and controlled fallback.”</p></div></div>
+</section>
+
+<section id="security"><h2>I. Authorization, identity and zero-trust security</h2>
+<div class="callout"><b>Highest resume-specific priority.</b> These are distinctive parts of your experience. Be able to explain your actual schema, request context, protobuf/API contracts, token claims, Envoy configuration boundary, and failure behavior without revealing confidential values.</div>
+<div class="q"><div class="qhead"><h3>1. Authentication vs authorization?</h3><span class="level">Beginner</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“Authentication answers who the caller is. Authorization answers whether that caller can perform a specific action on a particular resource under the relevant context.”</p></div></div>
+<div class="q"><div class="qhead"><h3>2. RBAC vs ABAC vs ReBAC?</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“RBAC grants permissions based on roles. ABAC evaluates attributes of the subject, resource, action, or environment. ReBAC evaluates relationships between identities and resources, often including traversable or inherited relationships. They can be combined: a relationship may establish a candidate permission while a contextual condition further restricts it.”</p></div>
+<p><b>Example:</b> A user may be related to a document as an editor, but a contextual caveat can require that the request comes from an approved tenant or satisfies a time or environment condition. Use only conditions that match your actual implementation.</p></div>
+<div class="q"><div class="qhead"><h3>3. What is SpiceDB?</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“SpiceDB is an authorization database based on relationship-based access control concepts. It stores relationships and evaluates permissions defined by a schema. Rather than implementing all authorization graph traversal and permission evaluation in each application, services can query the authorization system using a consistent model.”</p></div>
+<p><b>Follow-ups:</b> What is a relationship tuple? A stored relationship connecting a subject, relation, and resource. What is a permission? A schema-defined expression describing who has a capability on a resource. Why schema versioning? Changes to permission semantics must be controlled and tested.</p></div>
+<div class="q"><div class="qhead"><h3>4. What are SpiceDB caveats?</h3><span class="level advanced">Advanced</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“Caveats allow authorization decisions to depend on contextual data supplied at check time. This is useful when a relationship alone is not enough to decide access. In my work, I implemented ABAC using SpiceDB caveats across single and bulk authorization APIs.”</p></div>
+<p><b>Follow-ups:</b> What if context is missing? The check may be conditional or fail depending on the expression and API handling; security-sensitive application behavior should not accidentally grant access. How keep single and bulk consistent? Share the same authorization semantics and test equivalent inputs and edge cases.</p></div>
+<div class="q"><div class="qhead"><h3>5. What is permission inheritance?</h3><span class="level advanced">Advanced</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“Permission inheritance means access to a parent or related object can contribute to permissions on a child, according to the schema. The model must explicitly define which relations propagate and which do not. Parent access should not automatically imply unrestricted child access unless that is the intended policy.”</p></div></div>
+<div class="q"><div class="qhead"><h3>6. What is Envoy ext_authz?</h3><span class="level advanced">Advanced</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“Envoy's external authorization filter lets Envoy call an external authorization service before forwarding a request. The service evaluates the request context and returns an allow or deny decision, potentially with response details or headers according to configuration. In my work, the Breath Validator is a gRPC service integrated with Envoy ext_authz.”</p></div>
+<p><b>Follow-ups:</b> What if the auth service times out? Behavior depends on the configured failure mode; for security-sensitive authorization, fail-closed is generally safer. What data can be checked? The request attributes made available through the configured authorization protocol and service implementation.</p></div>
+<div class="q"><div class="qhead"><h3>7. Why is trusting caller-controlled identity headers dangerous?</h3><span class="level advanced">Advanced</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“A caller can forge a header such as X-User-ID and attempt to impersonate another identity if downstream services trust it. The trusted boundary should authenticate the caller, remove or overwrite untrusted identity headers, and propagate identity through a controlled verified-identity contract. Downstream services must only trust that contract when the network and proxy boundary are secured.”</p></div></div>
+<div class="q"><div class="qhead"><h3>8. What is a JWT capability token?</h3><span class="level advanced">Advanced</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“A JWT is a signed token containing claims. A capability token carries claims that represent a limited authority or capability. Validation must go beyond checking that the signature is valid: the service also checks issuer, audience, expiration, relevant identity and tenant claims, route permissions, and current policy constraints according to the design.”</p></div></div>
+<div class="q"><div class="qhead"><h3>9. What is a policy epoch?</h3><span class="level expert">Expert</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“In systems that use a policy epoch or version, it can act as a freshness or revocation signal. A token may carry the epoch under which it was issued, and the validator compares it with the currently accepted policy epoch. If they do not match, the token can be rejected even if its signature and expiration are otherwise valid. I would explain the exact comparison and update mechanism used in our implementation.”</p></div></div>
+<div class="q"><div class="qhead"><h3>10. What is an Issuer Registry?</h3><span class="level advanced">Advanced</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“An Issuer Registry maintains information about identity providers that the system trusts. My implementation used PostgreSQL, lifecycle state transitions, an auditable event ledger, and REST/gRPC APIs. It supports immediate revocation of trust in an identity provider. The key design concerns are valid state transitions, auditability, concurrency, and making revocation effective across validators.”</p></div>
+<p><b>Follow-ups:</b> How immediate is revocation? Explain the actual propagation/cache invalidation mechanism. How prevent invalid transitions? Validate allowed transitions in the service and enforce concurrency control. What is the ledger? An append-oriented record of changes and their context, if that matches your implementation.</p></div>
+</section>
+
+<section id="grpc"><h2>J. gRPC, Protocol Buffers and virtual threads</h2>
+<div class="q"><div class="qhead"><h3>1. REST vs gRPC?</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“REST commonly exposes resource-oriented HTTP APIs and often uses JSON. gRPC uses service and method contracts defined in Protocol Buffers and commonly runs over HTTP/2. gRPC offers compact binary messages, generated clients, streaming modes, and strong contracts. REST can be easier for browser-facing or broadly interoperable APIs. The choice depends on consumers, latency, payload, tooling, and compatibility needs.”</p></div></div>
+<div class="q"><div class="qhead"><h3>2. What are Protocol Buffers?</h3><span class="level">Beginner</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“Protocol Buffers are a language-neutral serialization format and interface-definition system. A .proto file defines messages and services, and code generation creates types and client/server stubs. Field numbers are part of the wire contract and should not be casually reused.”</p></div>
+<pre>syntax = "proto3";
+service AccessControl {
+  rpc CheckPermission(CheckRequest) returns (CheckResponse);
+}
+message CheckRequest {
+  string subject = 1;
+  string resource = 2;
+  string permission = 3;
+}
+message CheckResponse {
+  bool allowed = 1;
+}</pre>
+<p><b>Follow-ups:</b> Why not reuse deleted field numbers? It can create wire-compatibility problems; reserve removed field numbers/names. How evolve a proto? Add optional-compatible fields and preserve old field semantics.</p></div>
+<div class="q"><div class="qhead"><h3>3. What are the four gRPC communication types?</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“Unary is one request and one response. Server streaming is one request followed by multiple responses. Client streaming is multiple requests followed by one response. Bidirectional streaming allows both sides to send message streams independently.”</p></div></div>
+<div class="q"><div class="qhead"><h3>4. What is a gRPC deadline?</h3><span class="level advanced">Advanced</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“A deadline is the latest time by which an RPC should complete. It prevents calls from waiting indefinitely and helps propagate time budgets across services. A downstream call should not be given a timeout longer than the remaining upstream deadline.”</p></div></div>
+<div class="q"><div class="qhead"><h3>5. How did you approach REST-to-gRPC migration?</h3><span class="level expert">Expert</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“The goal was to expose existing REST-based access-control capabilities through gRPC. My work included defining Protocol Buffer contracts, implementing virtual-thread-backed request execution, supporting idempotency, and adding REST-gRPC parity testing. The important design principle was to preserve the existing business behavior while introducing another service interface. I would explain the actual shared service layer, error mapping, rollout, and compatibility strategy from the implementation.”</p></div>
+<p><b>Follow-ups:</b> Did gRPC call the same service layer or duplicate logic? Explain the actual code. How map HTTP errors to gRPC status codes? Describe the mapping table you implemented. How test parity? Run equivalent requests through both interfaces and compare semantic outcomes, including error cases.</p></div>
+</section>
+
+<section id="projects"><h2>K. Project deep-dives</h2>
+<p>For every project, practise this sequence: business problem → architecture → request/data flow → your contribution → alternatives → failure handling → testing → improvements. The diagrams below are conceptual guides, not claims about undocumented deployment details.</p>
+<h3>Project 1 — REST-to-gRPC migration</h3>
+<p><b>Resume evidence:</b> Exposed REST-based access-control capabilities through gRPC; protobuf contracts, virtual-thread-backed request execution, idempotency, REST-gRPC parity tests.</p>
+<div class="callout"><b>60-second answer:</b> “We had existing REST-based access-control capabilities that also needed to be exposed through gRPC. I implemented the protobuf contracts and gRPC-facing functionality, incorporated virtual-thread-backed request execution, addressed idempotency, and added parity tests to check that both interfaces preserve the same behavior. The key concern was adding a new interface without creating divergent business logic.”</div>
+<p><b>Deep-dive questions:</b></p><ol>
+<li>Why gRPC? Discuss internal service communication, generated contracts, HTTP/2, typed messages, and streaming if relevant.</li>
+<li>How did you avoid duplicate business logic? Explain whether both adapters delegate to a shared service layer in your code.</li>
+<li>How did you handle errors? Explain your actual mapping from domain errors to HTTP responses and gRPC status codes.</li>
+<li>How did you ensure parity? Describe test cases for success, denial, invalid input, missing context, and dependency failures where applicable.</li>
+<li>How did you roll out the change? State whether clients migrated gradually, both interfaces remained available, or another strategy was used.</li>
+<li>What did virtual threads improve? Explain measured or observed concurrency behavior, and avoid claiming throughput gains without measurements.</li>
+</ol>
+<p><b>Likely trap:</b> “If REST and gRPC both expose the same capability, how do you guarantee they cannot drift?” Strong answer: share domain/application logic and test both adapters against the same behavioral contract.</p>
+
+<h3>Project 2 — ABAC using SpiceDB caveats</h3>
+<p><b>Resume evidence:</b> Implemented ABAC in a Java Spring Boot authorization service using SpiceDB caveats across single and bulk APIs.</p>
+<div class="callout"><b>60-second answer:</b> “A relationship by itself was not enough for all authorization decisions. I implemented context-aware authorization using SpiceDB caveats. The service supplies the relevant context for evaluation and supports both single and bulk checks. I focused on consistent behavior between those API paths and on handling authorization outcomes safely.”</div>
+<p><b>Deep-dive questions:</b> What attributes are passed? Where are they sourced and validated? What happens if a required attribute is absent? How does a caveat evaluate to true, false, or conditional? How do bulk checks preserve per-item results? How do you test tenant boundaries? How do you prevent clients from supplying trusted attributes?</p>
+<p><b>Likely trap:</b> “A user is related to a resource but the caveat fails. Is access granted?” Answer: no; the contextual condition is part of the decision, and the service must not treat a failed condition as a grant.</p>
+
+<h3>Project 3 — Authorization schema redesign</h3>
+<p><b>Resume evidence:</b> Changed a flat permission model to a relationship-based model supporting inherited permissions and scalable resource-level authorization.</p>
+<div class="callout"><b>60-second answer:</b> “I redesigned the authorization schema from a flat permission model to a relationship-based model. The purpose was to represent resource relationships and support inherited permissions in a structured way. The main design consideration is making inheritance explicit and ensuring it does not accidentally grant broader access than intended.”</div>
+<p><b>Deep-dive questions:</b> What was the old flat model? What entities and relations exist in the new model? How is parent-child inheritance expressed? Can a child override or restrict inherited access? How did you migrate existing relationships? How did you test for privilege escalation? What is the impact of graph depth and relation fan-out?</p>
+<p><b>Likely trap:</b> “Does access to a parent always mean access to every child?” Answer: only if the schema explicitly defines that inheritance behavior.</p>
+
+<h3>Project 4 — Breath Validator microservice</h3>
+<p><b>Resume evidence:</b> gRPC service integrated with Envoy ext_authz; validates short-lived JWT capability tokens against workload identity, tenant context, route permissions, and policy epochs.</p>
+<div class="callout"><b>60-second answer:</b> “I developed a gRPC-based Breath Validator that integrates with Envoy's external authorization filter. Its responsibility is to validate short-lived JWT capability tokens, not merely verify a signature. The checks include workload identity, tenant context, route permissions, and policy epoch. This places a dedicated validation step at the request boundary before traffic reaches the protected service.”</div>
+<p><b>Deep-dive questions:</b> What JWT algorithms are accepted? How is issuer and audience checked? Where are signing keys obtained and rotated? How is workload identity established? How is tenant context bound to the token? How is route permission represented? How does policy epoch revocation work? What is Envoy configured to do on timeout? Is failure closed? What is the latency budget?</p>
+<p><b>Likely trap:</b> “The JWT signature is valid and it has not expired. Why reject it?” Answer: the token can still be wrong for the issuer, audience, tenant, workload, route, or current policy epoch.</p>
+
+<h3>Project 5 — Issuer Registry</h3>
+<p><b>Resume evidence:</b> PostgreSQL-backed registry, lifecycle state transitions, auditable event ledger, REST/gRPC APIs, immediate revocation of trust in identity providers.</p>
+<div class="callout"><b>60-second answer:</b> “I built a PostgreSQL-backed Issuer Registry to manage trusted identity providers. It includes lifecycle state transitions, an auditable event ledger, and REST/gRPC APIs. A key capability is revoking trust in an issuer. The important engineering concerns are state-machine correctness, auditability, concurrent updates, and ensuring validators observe revocation promptly.”</div>
+<p><b>Deep-dive questions:</b> What are the exact lifecycle states? Which transitions are legal? How are concurrent updates controlled? Is the ledger append-only? How are changes audited? How is revocation propagated to token validators? Is there caching, and how is it invalidated? What happens if a validator is temporarily disconnected?</p>
+<p><b>Likely trap:</b> “What does immediate mean if a validator caches issuer metadata?” Explain the actual invalidation/refresh mechanism and its worst-case propagation delay. Do not claim instantaneous global consistency unless demonstrated.</p>
+
+<h3>Project 6 — Zero-trust identity security</h3>
+<p><b>Resume evidence:</b> Removed trust in caller-controlled identity headers at Envoy mesh layer and established a standardized verified-identity header contract.</p>
+<div class="callout"><b>60-second answer:</b> “The security concern was that downstream services could be exposed to forged identity headers if they trusted caller-supplied values. I worked on removing trust in those headers at the Envoy mesh layer and establishing a standard verified-identity header contract. The trusted identity must come from a controlled authentication boundary, not arbitrary caller input.”</div>
+<p><b>Deep-dive questions:</b> Which headers are stripped? Which component sets the verified header? Can a client reach the service directly and bypass Envoy? How is the proxy-to-service channel protected? What happens across multiple proxy hops? How do you prevent header spoofing and confused-deputy behavior?</p>
+
+<h3>Project 7 — Reusable idempotency library</h3>
+<p><b>Resume evidence:</b> SHA-256 request fingerprinting, request validation, configurable Redis caching to prevent duplicate API processing.</p>
+<div class="callout"><b>60-second answer:</b> “I developed a reusable idempotency library so APIs can avoid processing the same logical request more than once. It validates requests, computes a SHA-256 fingerprint, and supports configurable Redis caching. The critical design concerns are concurrent duplicate requests, key reuse with different payloads, TTL, failure recovery, and ensuring a cached response belongs to the correct tenant and operation.”</div>
+<p><b>Deep-dive questions:</b> What is the client-supplied idempotency key? How is the fingerprint canonicalized? Which fields are excluded? Is the HTTP method and route included? How is the first request claimed atomically? What happens if processing crashes after the database commits but before cache completion? What status is returned to a concurrent duplicate? How is a different payload under the same key handled? How do you protect tenant isolation?</p>
+<p><b>Likely trap:</b> “Both requests read a cache miss at the same time. What prevents both from running?” A read-then-write is insufficient. Explain the atomic claim mechanism actually used, such as a conditional insert or atomic Redis operation, and how it coordinates with the business transaction.</p>
+
+<h3>Project 8 — ETL Orchestration Studio (personal project)</h3>
+<p><b>Resume evidence:</b> Apache SeaTunnel, Java, Spring Boot, MongoDB, React Flow; visual pipeline builder; pipeline and connector libraries; 40+ preconfigured source, transformation, and sink connectors; batch and streaming job submission and monitoring.</p>
+<div class="callout"><b>60-second answer:</b> “I built ETL Orchestration Studio as a personal project to explore visual data pipeline creation and orchestration. React Flow provides the visual editor, Spring Boot exposes orchestration APIs, MongoDB stores application and pipeline-related data, and Apache SeaTunnel is the underlying execution engine. Users can compose reusable source, transformation, and sink connectors and submit batch or streaming jobs. I created more than 40 preconfigured connectors and implemented job management and status monitoring.”</div>
+<p><b>Deep-dive questions:</b> What does a saved pipeline JSON look like? How are nodes and edges validated? How are connector types and configuration schemas represented? How do you translate the visual graph into a SeaTunnel job configuration? How do you submit and identify a job? How do you persist job status? How do you recover if the orchestration service restarts? How are credentials protected? How do batch and streaming lifecycles differ? What happens if a source or sink fails?</p>
+<p><b>Likely trap:</b> “The orchestration API times out after the engine accepted a job. How do you avoid submitting it twice?” Discuss a durable submission record, unique job/request identity, idempotent submission, and reconciliation. Clearly state which of these you actually implemented versus what you would add.</p>
+</section>
+
+<section id="devops"><h2>L. Docker, Kubernetes, CI/CD and engineering tools</h2>
+<div class="q"><div class="qhead"><h3>1. Image vs container?</h3><span class="level">Beginner</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“A Docker image is an immutable template containing the application and its runtime dependencies. A container is a running instance of that image with its own process and runtime configuration.”</p></div></div>
+<div class="q"><div class="qhead"><h3>2. What is a multi-stage Docker build?</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“A multi-stage build uses one stage to compile or package the application and a later stage to run it. This can keep build tools out of the final image, reduce image size, and reduce the runtime attack surface.”</p></div></div>
+<div class="q"><div class="qhead"><h3>3. Explain Kubernetes Pod, Deployment and Service.</h3><span class="level">Beginner</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“A Pod is the smallest deployable unit and contains one or more tightly coupled containers. A Deployment manages a desired number of replica Pods and rolling updates. A Service provides a stable network endpoint for a set of Pods.”</p></div></div>
+<div class="q"><div class="qhead"><h3>4. Readiness vs liveness probes?</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“Readiness indicates whether a Pod should receive traffic. Liveness indicates whether the container should be restarted. A failed readiness probe removes the Pod from service endpoints; a failed liveness probe can trigger a restart. Startup probes can protect slow-starting applications from premature liveness failures.”</p></div></div>
+<div class="q"><div class="qhead"><h3>5. What is HPA?</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“Horizontal Pod Autoscaler adjusts the number of Pod replicas based on configured metrics such as CPU, memory, or custom metrics. It needs sensible resource requests and metrics configuration; scaling replicas does not automatically fix a database or downstream bottleneck.”</p></div></div>
+<div class="q"><div class="qhead"><h3>6. Explain a CI/CD pipeline.</h3><span class="level">Beginner</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“A CI/CD pipeline automates steps such as checkout, compilation, tests, static analysis, packaging, image creation, artifact publishing, deployment, and post-deployment checks. The exact stages depend on the project and release process.”</p></div>
+<p><b>Resume connection:</b> You list GitHub Actions, Maven, JUnit, Sonar, and JaCoCo. Prepare one actual workflow you have used; the resume does not specify its stages.</p></div>
+<div class="q"><div class="qhead"><h3>7. What are JUnit and Mockito used for?</h3><span class="level">Beginner</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“JUnit is used to write and run tests. Mockito creates test doubles so I can isolate a unit under test, stub dependency behavior, and verify interactions. I avoid over-mocking implementation details because tests should verify meaningful behavior.”</p></div></div>
+<div class="q"><div class="qhead"><h3>8. What are Sonar and JaCoCo?</h3><span class="level">Beginner</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“Sonar tools help identify code-quality issues, vulnerabilities, and maintainability concerns through static analysis. JaCoCo measures Java code coverage. Coverage is a signal about which code ran during tests, not proof that the tests are effective.”</p></div></div>
+<div class="q"><div class="qhead"><h3>9. What is OpenTelemetry?</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“OpenTelemetry provides APIs, SDKs, and instrumentation conventions to collect traces, metrics, and logs. Distributed tracing is particularly useful in microservices because it helps follow one request across service boundaries. Instrumentation should propagate trace context and avoid putting sensitive data in telemetry.”</p></div></div>
+<div class="q"><div class="qhead"><h3>10. What is HashiCorp Vault used for?</h3><span class="level">Intermediate</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“Vault is used to manage secrets such as credentials, tokens, certificates, and encryption keys. It supports controlled access, auditing, and in some configurations dynamic secrets and rotation. My resume lists Vault as a tool; I should describe the exact integration I personally used rather than assume a particular architecture.”</p></div></div>
+<div class="warning"><b>AWS honesty:</b> You confirmed no AWS experience. Do not present EC2, S3, RDS, Lambda, IAM, SQS, or CloudWatch as hands-on skills. Learn their fundamentals if target job descriptions require them, but state your experience accurately.</div>
+</section>
+
+<section id="scenarios"><h2>M. Production troubleshooting scenarios</h2>
+<div class="q"><div class="qhead"><h3>1. API response time suddenly increases.</h3><span class="level expert">Expert</span></div>
+<div class="answer"><b>Interview-ready approach:</b><p>“I first establish scope: all endpoints or one endpoint, all users or one tenant, and when it began. I compare latency percentiles, traffic, error rate, deployment changes, and dependency health. Then I trace a slow request across application, database, cache, and downstream services. I check thread pools, connection pools, lock waits, GC pauses, and query plans. I mitigate the bottleneck, validate recovery, and then investigate root cause.”</p></div>
+<p><b>Follow-up:</b> Why p95/p99? Averages can hide tail latency affecting a subset of requests.</p></div>
+<div class="q"><div class="qhead"><h3>2. Java application memory usage keeps increasing.</h3><span class="level expert">Expert</span></div>
+<div class="answer"><b>Interview-ready approach:</b><p>“I distinguish heap from process/container memory, inspect GC behavior and allocation rate, and capture heap dumps if appropriate. I compare retained objects and dominator trees, looking for unbounded collections, caches, static references, listeners, ThreadLocal values, or queues. I also check direct buffers and native memory if heap usage does not explain the process footprint.”</p></div></div>
+<div class="q"><div class="qhead"><h3>3. Kafka consumer lag keeps growing.</h3><span class="level expert">Expert</span></div>
+<div class="answer"><b>Interview-ready approach:</b><p>“I compare producer throughput with consumer throughput, then inspect partition skew, processing time, retries, rebalances, downstream latency, and consumer resource usage. I determine whether the bottleneck is CPU, I/O, a poison message, or a downstream service. I only scale consumers if partition count and downstream capacity allow it.”</p></div></div>
+<div class="q"><div class="qhead"><h3>4. Database queries become slow after a release.</h3><span class="level expert">Expert</span></div>
+<div class="answer"><b>Interview-ready approach:</b><p>“I compare the new and previous query plans, check schema/index migrations, changed predicates, data volume, parameter distribution, lock waits, and connection-pool saturation. I identify whether the regression is query-specific or system-wide, then roll back or mitigate if needed and validate any index/query change with representative data.”</p></div></div>
+<div class="q"><div class="qhead"><h3>5. Multiple requests create duplicate records.</h3><span class="level expert">Expert</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“I identify the logical uniqueness condition first. Then I enforce it at the correct boundary, ideally with a database uniqueness constraint or atomic idempotency claim, rather than relying only on a prior read. I define how duplicates are reported and how retries return the original result. I test simultaneous requests, timeout-after-commit, and client retry scenarios.”</p></div></div>
+<div class="q"><div class="qhead"><h3>6. A microservice becomes unavailable.</h3><span class="level expert">Expert</span></div>
+<div class="answer"><b>Interview-ready approach:</b><p>“I check health, recent deployment, resource saturation, dependency failures, and network/DNS/TLS issues. I determine whether callers are retrying and amplifying load. Depending on the operation, I use bounded retries, circuit breaking, timeouts, fallback, or traffic isolation. For authorization services, I would be especially careful not to fail open.”</p></div></div>
+<div class="q"><div class="qhead"><h3>7. Redis goes down.</h3><span class="level expert">Expert</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“I assess which features depend on Redis and whether Redis is a cache or part of a correctness mechanism. For ordinary cached reads, a controlled database fallback may be acceptable. For idempotency or distributed coordination, bypassing Redis could cause duplicate side effects. I follow the defined fail-open/fail-closed policy, protect the database from a cache stampede, and verify recovery and data consistency.”</p></div></div>
+<div class="q"><div class="qhead"><h3>8. A deployment causes failures.</h3><span class="level expert">Expert</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“I assess impact and compare the release with the previous healthy version. If the issue is severe, I use the rollback or traffic-shift procedure. I inspect logs, metrics, traces, configuration and schema compatibility. After recovery, I reproduce the issue, add regression tests, and improve rollout checks.”</p></div></div>
+<div class="q"><div class="qhead"><h3>9. A service must handle 10x traffic.</h3><span class="level expert">Expert</span></div>
+<div class="answer"><b>Interview-ready answer:</b><p>“I first load-test the current system and identify the limiting resource. I check statelessness, horizontal scaling, thread and connection pools, database query/index capacity, cache hit rate, Kafka partitioning, downstream quotas, and rate limits. I add backpressure and graceful degradation, then test realistic traffic mixes and failure conditions. Scaling the application alone is not enough if the database remains the bottleneck.”</p></div></div>
+<div class="q"><div class="qhead"><h3>10. Authorization checks are unexpectedly allowing access.</h3><span class="level expert">Expert</span></div>
+<div class="answer"><b>Interview-ready approach:</b><p>“I treat it as a security incident. I reproduce with a minimal subject-resource-action-context tuple, inspect the schema and relationships, verify trusted context sources, and check whether the request is using stale permissions or an incorrect cache. I preserve audit evidence, mitigate the affected path, and add regression tests for both allow and deny cases. I do not make the system more permissive to restore availability.”</p></div></div>
+</section>
+
+<section id="coding"><h2>N. Java and Spring Boot coding practice</h2>
+<p>Practise writing these without an IDE first, then test edge cases and complexity.</p>
+<table><tr><th>#</th><th>Coding problem</th><th>What it tests</th></tr>
+<tr><td>1</td><td>Two Sum</td><td>HashMap, O(n) time</td></tr><tr><td>2</td><td>Contains Duplicate</td><td>HashSet</td></tr><tr><td>3</td><td>First non-repeating character</td><td>Map, iteration order</td></tr><tr><td>4</td><td>Valid parentheses</td><td>Stack</td></tr><tr><td>5</td><td>Merge overlapping intervals</td><td>Sorting, arrays</td></tr><tr><td>6</td><td>Longest substring without repeats</td><td>Sliding window</td></tr><tr><td>7</td><td>Top K frequent elements</td><td>Map, heap</td></tr><tr><td>8</td><td>Reverse a linked list</td><td>Pointer manipulation</td></tr><tr><td>9</td><td>Implement LRU cache</td><td>LinkedHashMap / doubly linked list</td></tr><tr><td>10</td><td>Group anagrams</td><td>Hashing and strings</td></tr><tr><td>11</td><td>Find duplicate records in a list</td><td>Collections and streams</td></tr><tr><td>12</td><td>Sort employees by salary and name</td><td>Comparator, streams</td></tr><tr><td>13</td><td>Thread-safe counter</td><td>AtomicInteger, synchronization</td></tr><tr><td>14</td><td>Producer-consumer</td><td>BlockingQueue, concurrency</td></tr><tr><td>15</td><td>Retry utility with backoff</td><td>Exceptions, timing, resilience</td></tr><tr><td>16</td><td>Build a REST CRUD API</td><td>Controller/service/repository</td></tr><tr><td>17</td><td>Global exception handler</td><td>ControllerAdvice</td></tr><tr><td>18</td><td>Pagination and sorting endpoint</td><td>Spring Data</td></tr><tr><td>19</td><td>Idempotent POST endpoint</td><td>Atomic claim, persistence</td></tr><tr><td>20</td><td>Concurrent bulk permission check</td><td>Concurrency, batching, error handling</td></tr></table>
+<h3>Example: Two Sum</h3>
+<pre>public int[] twoSum(int[] nums, int target) {
+    Map<Integer, Integer> seen = new HashMap<>();
+
+    for (int i = 0; i < nums.length; i++) {
+        int needed = target - nums[i];
+
+        if (seen.containsKey(needed)) {
+            return new int[] { seen.get(needed), i };
+        }
+        seen.put(nums[i], i);
+    }
+    return new int[0];
+}</pre>
+<p><b>Complexity:</b> O(n) expected time and O(n) space. Explain what happens with duplicate values and why the complement is checked before inserting the current value.</p>
+<h3>Example: Spring Boot idempotency discussion prompt</h3>
+<p>Design a POST endpoint that accepts an Idempotency-Key, validates a request fingerprint, atomically claims the key, executes a business operation, stores the result, and returns the same result for retries. Explain concurrent requests, crash-after-commit, key expiration, tenant scope, and Redis/database failure. Do not rely on a simple cache get followed by set.</p>
+</section>
+
+<section id="design"><h2>O. System design questions for 3.5+ years</h2>
+<ol>
+<li><b>Design a URL shortener.</b> Discuss ID generation, redirects, cache, database schema, hot keys, analytics, and abuse prevention.</li>
+<li><b>Design an idempotency service/library.</b> Discuss keys, fingerprinting, atomic claims, state transitions, TTL, durability, and tenant isolation.</li>
+<li><b>Design a centralized authorization service.</b> Discuss subjects, resources, relations, permissions, caveats, bulk checks, caching, consistency, and fail-closed behavior.</li>
+<li><b>Design a JWT capability-token validator.</b> Discuss issuer, audience, signature keys, expiration, workload identity, tenant, route permission, policy epoch, and revocation.</li>
+<li><b>Design an event-driven order system.</b> Discuss event contracts, Kafka partitions, consumer groups, outbox, retries, DLQ, and idempotency.</li>
+<li><b>Design a notification service.</b> Discuss event ingestion, user preferences, channel adapters, retries, rate limits, and delivery status.</li>
+<li><b>Design a rate limiter.</b> Compare fixed window, sliding window, token bucket, leaky bucket, and distributed coordination.</li>
+<li><b>Design a distributed cache layer.</b> Discuss cache-aside, invalidation, TTL, stampede, eviction, and fallback.</li>
+<li><b>Design a job orchestration service.</b> Discuss job state machine, submission idempotency, workers, retries, status persistence, cancellation, and recovery.</li>
+<li><b>Design a visual ETL pipeline platform.</b> Discuss graph validation, connector schemas, execution config, secrets, job lifecycle, logs, and batch/stream differences.</li>
+<li><b>Design a file upload service.</b> Discuss object storage, metadata, multipart upload, validation, scanning, and access control.</li>
+<li><b>Design an audit logging system.</b> Discuss event schema, asynchronous ingestion, durability, privacy, ordering, retention, and query access.</li>
+<li><b>Design a service-to-service identity system.</b> Discuss workload identity, trust roots, token issuance, rotation, verification, and revocation.</li>
+<li><b>Design a bulk API.</b> Discuss request limits, per-item results, partial failure, concurrency, batching, timeouts, and backpressure.</li>
+<li><b>Design a real-time event streaming service.</b> Discuss fan-out, subscriptions, SSE/WebSocket trade-offs, reconnects, replay, backpressure, and connection limits.</li>
+</ol>
+<h3>System design answer framework</h3>
+<ol><li>Clarify functional and non-functional requirements.</li><li>Estimate scale only after clarifying traffic and data assumptions.</li><li>Define API contracts and data model.</li><li>Draw high-level components and request/event flow.</li><li>Explain partitioning, caching, and scaling.</li><li>Discuss consistency, idempotency, retries, and failure modes.</li><li>Cover security, observability, deployment, and trade-offs.</li></ol>
+</section>
+
+<section id="final"><h2>P. Final revision question banks</h2>
+<h3>Top 50 questions to prioritize from your resume</h3>
+<ol>
+<li>Tell me about yourself.</li><li>Explain your current role and responsibilities.</li><li>What are your most important contributions?</li><li>Explain the REST-to-gRPC migration.</li><li>Why gRPC instead of REST?</li><li>How did you define protobuf contracts?</li><li>How did you test REST-gRPC parity?</li><li>What are Java virtual threads?</li><li>Explain HashMap internals.</li><li>HashMap vs ConcurrentHashMap?</li><li>Explain equals and hashCode contracts.</li><li>How do Java Streams work?</li><li>Explain CompletableFuture.</li><li>What is the Java Memory Model?</li><li>Explain volatile vs synchronized.</li><li>How do thread pools work?</li><li>How do you diagnose a memory leak?</li><li>Explain JVM heap and stack.</li><li>How does garbage collection work?</li><li>Explain Spring IoC and DI.</li><li>How does Spring Boot auto-configuration work?</li><li>How does @Transactional work internally?</li><li>What is the N+1 query problem?</li><li>Filter vs interceptor?</li><li>How does Spring Security process a request?</li><li>Monolith vs microservices?</li><li>REST vs gRPC?</li><li>What is eventual consistency?</li><li>Explain circuit breaker and retry.</li><li>Explain Saga and outbox patterns.</li><li>Explain ACID and isolation levels.</li><li>How do indexes work?</li><li>How do you tune a slow query?</li><li>PostgreSQL vs MongoDB?</li><li>Explain Kafka architecture.</li><li>What is a consumer group?</li><li>What is an offset?</li><li>Explain Kafka delivery semantics.</li><li>How do you troubleshoot consumer lag?</li><li>How do you handle duplicate Kafka events?</li><li>Explain Redis cache-aside.</li><li>What is TTL and eviction?</li><li>Explain your idempotency library.</li><li>How do you handle simultaneous duplicate requests?</li><li>Explain RBAC vs ABAC vs ReBAC.</li><li>What are SpiceDB caveats?</li><li>How does Envoy ext_authz work?</li><li>How do you validate JWT capability tokens?</li><li>How do you prevent identity-header spoofing?</li><li>Explain your ETL Orchestration Studio architecture.</li>
+</ol>
+<h3>Top 30 project deep-dive questions</h3>
+<ol>
+<li>What business problem did the REST-to-gRPC migration solve?</li><li>How did both interfaces share business logic?</li><li>How did you map errors between REST and gRPC?</li><li>How did you validate API parity?</li><li>Why use virtual threads in this request path?</li><li>What exact caveat context did ABAC require?</li><li>How did you handle missing caveat context?</li><li>How did bulk authorization differ from single checks?</li><li>What did the old flat permission schema look like?</li><li>How did the new relationship model express inheritance?</li><li>How did you prevent privilege escalation?</li><li>What does Envoy send to ext_authz?</li><li>What does the Breath Validator check beyond JWT signature?</li><li>How does policy epoch revocation work?</li><li>What happens if the validator times out?</li><li>What lifecycle states exist in the Issuer Registry?</li><li>How are invalid state transitions prevented?</li><li>How is issuer revocation propagated?</li><li>How are audit events stored and queried?</li><li>Which identity headers are untrusted?</li><li>Who creates the verified identity header?</li><li>How is the service protected from direct bypass?</li><li>How is the request fingerprint canonicalized?</li><li>How are concurrent idempotency requests coordinated?</li><li>What happens if the database commits but Redis update fails?</li><li>What does a pipeline definition look like in the ETL project?</li><li>How do you validate pipeline graph connections?</li><li>How is a SeaTunnel job configured and submitted?</li><li>How does job status recover after service restart?</li><li>How are connector credentials and secrets handled?</li>
+</ol>
+<h3>Top 20 tricky authenticity questions</h3>
+<ol>
+<li>Show the exact request path through your gRPC adapter.</li><li>Which class or component owns the authorization business logic?</li><li>What protobuf field compatibility rule did you follow?</li><li>What is the exact behavior for a missing caveat parameter?</li><li>Can an inherited parent permission be restricted at the child?</li><li>How do you prove a bulk check matches repeated single checks?</li><li>What happens if JWT signature is valid but audience is wrong?</li><li>How are issuer signing keys rotated?</li><li>What happens if policy epoch changes while a request is in flight?</li><li>Can a caller forge the verified-identity header?</li><li>Can a service bypass Envoy and reach the backend directly?</li><li>What exact database constraint prevents invalid issuer transitions?</li><li>What happens if two issuer updates race?</li><li>What atomic operation prevents two idempotency requests from both winning?</li><li>What if the same idempotency key is reused with a different payload?</li><li>What if the process crashes after committing business data but before caching the response?</li><li>What exact Redis TTL and failure policy did you configure?</li><li>How many of your 40+ connectors are sources, transforms, and sinks?</li><li>How does your visual graph map to SeaTunnel configuration?</li><li>What feature in your project is incomplete, and what would you improve?</li>
+</ol>
+<h3>Top 20 Java/Spring coding exercises</h3>
+<ol><li>Two Sum using HashMap.</li><li>Contains Duplicate using HashSet.</li><li>First non-repeating character.</li><li>Valid parentheses using Stack.</li><li>Merge intervals.</li><li>Longest substring without repeating characters.</li><li>Top K frequent elements.</li><li>Reverse linked list.</li><li>LRU cache.</li><li>Group anagrams.</li><li>Sort objects using Comparator.</li><li>Group and aggregate records using Streams.</li><li>Thread-safe counter.</li><li>Producer-consumer using BlockingQueue.</li><li>CompletableFuture composition.</li><li>Implement a bounded retry utility.</li><li>Build REST CRUD endpoints with validation.</li><li>Implement global exception handling.</li><li>Implement pagination and sorting.</li><li>Design an idempotent POST API.</li></ol>
+<h3>Top 15 system design questions</h3>
+<ol><li>Centralized authorization service.</li><li>Idempotency library/service.</li><li>JWT capability-token validator.</li><li>Issuer registry and revocation.</li><li>Kafka-based order processing.</li><li>Job orchestration engine.</li><li>Visual ETL platform.</li><li>Audit logging pipeline.</li><li>Rate limiter.</li><li>Distributed cache.</li><li>Notification service.</li><li>Real-time event streaming service.</li><li>File upload service.</li><li>Service-to-service identity system.</li><li>Bulk permission-check API.</li></ol>
+</section>
+
+<section id="mock"><h2>Q. Mock technical interview</h2>
+<p>Use this as a 45–60 minute practice round. Answer aloud before opening the suggested evaluation notes.</p>
+<div class="q"><h3>Round 1 — Introduction (5 minutes)</h3>
+<ol><li>Tell me about yourself.</li><li>Explain your current role.</li><li>Which contribution are you most proud of?</li></ol>
+<p><b>Evaluation:</b> Clear structure, accurate ownership, no unsupported claims, concise explanation.</p></div>
+<div class="q"><h3>Round 2 — Core Java (10 minutes)</h3>
+<ol><li>Explain HashMap internals.</li><li>What happens when two keys have the same hash?</li><li>HashMap vs ConcurrentHashMap?</li><li>volatile vs synchronized?</li><li>How would you investigate increasing heap usage?</li></ol>
+<p><b>Evaluation:</b> Correct internals, concurrency safety, practical debugging steps.</p></div>
+<div class="q"><h3>Round 3 — Spring and microservices (10 minutes)</h3>
+<ol><li>How does dependency injection work?</li><li>How does @Transactional work?</li><li>How do you handle downstream timeouts?</li><li>Explain idempotency.</li><li>How would you prevent duplicate processing?</li></ol>
+<p><b>Evaluation:</b> Understanding of proxies, transactions, failure handling, and atomicity.</p></div>
+<div class="q"><h3>Round 4 — Project deep-dive (15 minutes)</h3>
+<ol><li>Draw your authorization architecture.</li><li>Explain ABAC caveat evaluation.</li><li>Explain REST-to-gRPC migration.</li><li>Explain Envoy ext_authz request flow.</li><li>How does issuer revocation take effect?</li><li>Explain the race condition in idempotency.</li></ol>
+<p><b>Evaluation:</b> Clear request/data flow, exact implementation details, security thinking, honest distinction between implemented and proposed improvements.</p></div>
+<div class="q"><h3>Round 5 — Kafka and database (10 minutes)</h3>
+<ol><li>How do partitions and consumer groups work?</li><li>What causes consumer lag?</li><li>How do you handle duplicate events?</li><li>How would you optimize a slow query?</li></ol>
+<p><b>Evaluation:</b> Operational diagnosis rather than memorized definitions.</p></div>
+<div class="q"><h3>Round 6 — System design (10 minutes)</h3>
+<p>Design a centralized authorization service supporting single and bulk checks, relationship inheritance, contextual conditions, and high availability.</p>
+<p><b>Evaluation:</b> Requirements, API, schema, caching consistency, failure mode, observability, security, scaling, and trade-offs.</p></div>
+<h3>Self-scoring rubric</h3>
+<table><tr><th>Dimension</th><th>1 — Needs work</th><th>3 — Good</th><th>5 — Strong</th></tr>
+<tr><td>Clarity</td><td>Unstructured</td><td>Mostly clear</td><td>Concise and structured</td></tr>
+<tr><td>Technical depth</td><td>Definitions only</td><td>Explains implementation</td><td>Explains internals and trade-offs</td></tr>
+<tr><td>Ownership</td><td>Vague “we did”</td><td>Identifies contribution</td><td>Explains exact personal decisions</td></tr>
+<tr><td>Failure handling</td><td>Happy path only</td><td>Some edge cases</td><td>Concurrency, retries, recovery</td></tr>
+<tr><td>Honesty</td><td>Overclaims</td><td>Mostly accurate</td><td>Clearly separates facts and proposals</td></tr></table>
+</section>
+
+<section id="gaps"><h2>R. Weak areas and preparation plan</h2>
+<h3>Priority gaps to close</h3>
+<ol>
+<li><b>Project implementation detail:</b> The resume names advanced components but does not expose exact schemas, APIs, state machines, failure policies, or rollout decisions. Prepare these from your source code and actual work.</li>
+<li><b>Java internals:</b> Be strong on HashMap, ConcurrentHashMap, concurrency, JVM memory, GC, thread pools, and virtual threads.</li>
+<li><b>Spring internals:</b> Understand transaction proxies, propagation, isolation, bean lifecycle, security filter chain, and JPA fetch behavior.</li>
+<li><b>Kafka operations:</b> Since you have production experience, prepare a concrete example covering topic/partition strategy, producer settings, consumer behavior, offset handling, retries, lag, and monitoring.</li>
+<li><b>Idempotency race conditions:</b> Be able to explain atomic reservation, duplicate-in-progress behavior, key/payload mismatch, and crash recovery.</li>
+<li><b>Authorization correctness:</b> Prepare caveat context, inheritance rules, fail-closed behavior, policy epoch checks, and revocation propagation.</li>
+<li><b>Database performance:</b> Practise EXPLAIN plans, index design, transaction isolation, locking, and connection-pool troubleshooting.</li>
+<li><b>DevOps depth:</b> Your resume lists Docker, Kubernetes, CI/CD and observability. Be ready to distinguish using a platform from operating it.</li>
+<li><b>AWS:</b> No hands-on experience. Learn fundamentals only if target roles require it; be transparent.</li>
+<li><b>Golang:</b> Basic knowledge. Keep Java as your primary positioning unless you build more experience.</li>
+</ol>
+<h3>Suggested 4-week study plan</h3>
+<table><tr><th>Week</th><th>Focus</th><th>Daily practice</th></tr>
+<tr><td>1</td><td>Core Java, collections, concurrency, JVM</td><td>2 concepts + 2 coding problems + verbal revision</td></tr>
+<tr><td>2</td><td>Spring Boot, SQL, JPA, microservices</td><td>1 implementation exercise + 1 scenario question</td></tr>
+<tr><td>3</td><td>Kafka, Redis, gRPC, authorization/security</td><td>Draw one architecture and explain one failure mode daily</td></tr>
+<tr><td>4</td><td>Project deep-dives, coding, system design, mock interviews</td><td>One timed mock round and revision of weak answers</td></tr></table>
+<h3>Final preparation checklist</h3>
+<div class="checklist" id="prepChecklist">
+<label><input type="checkbox"> I can give a 90-second introduction without reading.</label>
+<label><input type="checkbox"> I can draw and explain the REST-to-gRPC flow.</label>
+<label><input type="checkbox"> I can explain ABAC, ReBAC, caveats and inheritance.</label>
+<label><input type="checkbox"> I can explain Envoy ext_authz and token validation.</label>
+<label><input type="checkbox"> I can explain issuer revocation and its propagation.</label>
+<label><input type="checkbox"> I can explain the idempotency concurrency race and recovery.</label>
+<label><input type="checkbox"> I can explain one real production Kafka use case end-to-end.</label>
+<label><input type="checkbox"> I can investigate a slow API, memory issue, lag, and slow query.</label>
+<label><input type="checkbox"> I can explain the ETL project honestly as a personal project.</label>
+<label><input type="checkbox"> I can solve at least 15 of the 20 coding exercises.</label>
+<label><input type="checkbox"> I can complete a system design interview in 30–40 minutes.</label>
+<label><input type="checkbox"> I can distinguish hands-on experience from theoretical knowledge.</label>
+</div>
+</section>
+<footer>Prepared from the uploaded resume and the candidate's clarifications. Use actual implementation details from your code and workplace when answering follow-up questions.</footer>
+</main></div>
+<script>
+const search=document.getElementById('search');
+function clearSearch(){search.value='';filterGuide();}
+function filterGuide(){
+ const q=search.value.trim().toLowerCase();
+ document.querySelectorAll('main section').forEach(sec=>{
+   if(!q){sec.classList.remove('hidden');sec.querySelectorAll('.q').forEach(x=>x.classList.remove('hidden'));return;}
+   let sectionMatch=sec.innerText.toLowerCase().includes(q);
+   sec.classList.toggle('hidden',!sectionMatch);
+   sec.querySelectorAll('.q').forEach(card=>card.classList.toggle('hidden',!card.innerText.toLowerCase().includes(q)));
+ });
+}
+search.addEventListener('input',filterGuide);
+</script>
+</body></html>

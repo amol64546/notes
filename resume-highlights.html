@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Engineering Résumé Highlights</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600&display=swap">
+<style>
+/* Layout: one reading column, a sticky section index on wide screens; each bullet opens into interview notes */
+:root {
+  --bg: #f6f7f8;
+  --surface: #ffffff;
+  --fg: #1a2026;
+  --muted: #5b6670;
+  --line: #dde2e6;
+  --accent: #0f6b5c;
+  --accent-soft: #e3f1ee;
+  --warn: #8a5a00;
+  --warn-soft: #fbf1dc;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12171b; --surface: #192026; --fg: #e4e9ec; --muted: #9aa6ae; --line: #2a333a;
+    --accent: #5cc7b2; --accent-soft: #17302c; --warn: #e8b85a; --warn-soft: #33290f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12171b; --surface: #192026; --fg: #e4e9ec; --muted: #9aa6ae; --line: #2a333a;
+  --accent: #5cc7b2; --accent-soft: #17302c; --warn: #e8b85a; --warn-soft: #33290f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--body); font-size: 15px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 2.5rem 4rem;
+}
+.wrap { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 3rem; }
+@media (max-width: 820px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } nav.index { display: none; } }
+
+header.top { grid-column: 1 / -1; display: grid; gap: 1rem; border-bottom: 1px solid var(--line); padding-bottom: 1.75rem; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0; }
+h1 { font-family: var(--display); font-weight: 600; font-size: clamp(1.9rem, 4vw, 2.6rem); line-height: 1.15; margin: 0; text-wrap: balance; }
+.lede { margin: 0; max-width: 70ch; color: var(--muted); font-size: 1.02rem; }
+.stats { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin: .25rem 0 0; padding: 0; list-style: none; font-variant-numeric: tabular-nums; }
+.stats li { display: flex; align-items: baseline; gap: .45rem; }
+.stats b { font-family: var(--mono); font-weight: 500; font-size: 1.05rem; }
+.stats span { color: var(--muted); font-size: 13px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+.notes { grid-column: 1 / -1; display: grid; gap: .6rem; max-width: 84ch; }
+.note { background: var(--warn-soft); border-radius: 6px; padding: .8rem 1rem; font-size: 14px; margin: 0; }
+.note strong { color: var(--warn); }
+.note.plain { background: var(--surface); border: 1px solid var(--line); }
+.note.plain strong { color: var(--accent); }
+
+nav.index { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 1.5rem); align-self: start; }
+nav.index p { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 .5rem; }
+nav.index ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .15rem; }
+nav.index a { display: block; color: var(--muted); text-decoration: none; font-size: 13.5px; padding: .25rem .5rem; border-left: 2px solid transparent; }
+nav.index a:hover, nav.index a:focus-visible { color: var(--fg); border-left-color: var(--accent); outline: none; }
+
+main { display: grid; gap: 2.5rem; min-width: 0; }
+section { display: grid; gap: .75rem; scroll-margin-top: 1.5rem; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+h2 { font-family: var(--body); font-weight: 600; font-size: 1.15rem; margin: 0; text-wrap: balance; }
+h2 small { font-family: var(--mono); font-weight: 400; font-size: 12px; color: var(--muted); margin-left: .5rem; }
+.src { font-family: var(--mono); font-size: 11px; color: var(--muted); margin: -.35rem 0 0; }
+.src b { font-weight: 500; color: var(--accent); }
+.src b.thin { color: var(--warn); }
+button.btn {
+  font: 500 12px var(--mono); color: var(--accent); background: var(--accent-soft);
+  border: 0; border-radius: 4px; padding: .3rem .65rem; cursor: pointer;
+}
+button.btn:hover { filter: brightness(.97); }
+button.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+ul.pts { margin: 0; padding: 0; list-style: none; display: grid; gap: 1rem; }
+ul.pts > li { position: relative; padding-left: 1.1rem; max-width: 78ch; }
+ul.pts > li::before { content: ""; position: absolute; left: 0; top: .7em; width: 6px; height: 6px; background: var(--accent); border-radius: 1px; }
+ul.sub { margin: .35rem 0 0; padding-left: 1.1rem; display: grid; gap: .2rem; }
+.refs { display: block; margin-top: .2rem; font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+.chk { font-family: var(--mono); font-size: 11px; color: var(--warn); background: var(--warn-soft); padding: .05rem .35rem; border-radius: 3px; white-space: nowrap; }
+
+details.iv { margin-top: .5rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+details.iv > summary {
+  cursor: pointer; list-style: none; padding: .45rem .8rem;
+  font: 500 12.5px var(--mono); color: var(--accent);
+  display: flex; align-items: center; gap: .5rem;
+}
+details.iv > summary::-webkit-details-marker { display: none; }
+details.iv > summary::before { content: "+"; display: inline-block; width: 1em; text-align: center; font-weight: 600; }
+details.iv[open] > summary::before { content: "−"; }
+details.iv > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 6px; }
+.ivb { padding: .2rem 1rem 1rem; display: grid; gap: .75rem; font-size: 14.2px; border-top: 1px solid var(--line); }
+.ivb h4 { margin: .5rem 0 0; font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ivb p { margin: 0; }
+.ivb ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .3rem; }
+.ivb dl { margin: 0; display: grid; gap: .55rem; }
+.ivb dt { font-weight: 600; }
+.ivb dt::before { content: "Q  "; font-family: var(--mono); color: var(--accent); font-weight: 500; }
+.ivb dd { margin: .1rem 0 0 1.6rem; color: var(--fg); }
+.ivb code { font-family: var(--mono); font-size: 12.5px; background: var(--accent-soft); padding: 0 .3rem; border-radius: 3px; overflow-wrap: anywhere; }
+.ivb .prep { background: var(--warn-soft); border-radius: 4px; padding: .5rem .7rem; }
+.ivb .prep b { color: var(--warn); }
+
+.summary { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.15rem; max-width: 78ch; margin: 0; font-size: 1.02rem; }
+.skills { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
+.skills li { font-family: var(--mono); font-size: 12.5px; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: .2rem .55rem; }
+
+footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); padding-top: 1rem; max-width: 78ch; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <p class="eyebrow">Résumé highlights · from Jira</p>
+    <h1>Backend &amp; Platform Engineering, 2023–2026</h1>
+    <p class="lede">Resume points drawn from every Jira ticket assigned to me and marked Done. Each point opens into interview notes: what the work was, how it works, the decisions behind it, and questions an interviewer is likely to ask. The copy button on a section copies only the bullets.</p>
+    <ul class="stats">
+      <li><b>555</b><span>tickets marked Done</span></li>
+      <li><b>~20</b><span>Jira projects</span></li>
+      <li><b>Jul 2023 – Dec 2026</b><span>period covered</span></li>
+    </ul>
+    <div class="toolbar">
+      <button class="btn" type="button" id="expand-all">Open all notes</button>
+      <button class="btn" type="button" id="collapse-all">Close all notes</button>
+    </div>
+  </header>
+
+  <div class="notes">
+    <p class="note plain"><strong>How the notes were built.</strong> The Security Fabric sections (zero-trust, access control, part of payments) come from the repository's design records and my 335 commits, so their details are specific. Older work had little more than a ticket title in Jira. For those sections the notes give the shape of a good answer and mark <b>Prepare</b> where you should add your own numbers and specifics.</p>
+    <p class="note"><strong>Check before using:</strong> points marked <span class="chk">verify</span> carry a figure taken from a ticket, which often states a target rather than a measured result. Be ready to say what you actually measured.</p>
+    <p class="note plain"><strong>Answering in an interview.</strong> For each story: the problem and why it mattered, what you personally built, one decision you made and what you gave up for it, and how you proved it worked. Interviewers probe the decision and the proof hardest.</p>
+  </div>
+
+  <nav class="index" aria-label="Sections">
+    <p>Sections</p>
+    <ol>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#zero-trust">Zero-trust security</a></li>
+      <li><a href="#acl">Access control</a></li>
+      <li><a href="#payments">Payments</a></li>
+      <li><a href="#libs">Platform libraries</a></li>
+      <li><a href="#orchestration">Data orchestration</a></li>
+      <li><a href="#flink">Streaming &amp; CDC</a></li>
+      <li><a href="#perf">Performance</a></li>
+      <li><a href="#devsecops">Security testing</a></li>
+      <li><a href="#graph">Graph &amp; AI</a></li>
+      <li><a href="#earlier">Earlier work</a></li>
+      <li><a href="#skills">Skills</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section id="summary">
+      <div class="sec-head"><h2>Summary line</h2><button class="btn copy" type="button">Copy</button></div>
+      <p class="summary copy-src">Backend and platform engineer (Java/Spring, Quarkus, Go, Python). Built zero-trust authorization infrastructure, multi-tenant access control, payments, large-scale data orchestration and graph-reasoning systems for a multi-agent IAM platform.</p>
+      <details class="iv"><summary>Interview notes: the 60-second introduction</summary><div class="ivb">
+        <p>Use this as your answer to "tell me about yourself". Three beats, in order:</p>
+        <ul>
+          <li><b>Where I started (2023–2024):</b> Java backend services for a workflow platform: Camunda-based workflow engine (BOB), ETL pipelines on SeaTunnel and Flink, and performance work on shared services.</li>
+          <li><b>What I grew into (2025):</b> owning services end to end. The access-control service (ACL) and the payment service, including their load testing, security scanning and refactoring to platform standards.</li>
+          <li><b>What I do now (2026):</b> security engineering on a zero-trust rebuild of the platform's authorization: a Go token-validation service, the SpiceDB permission model, and closing real exposures in the services I already owned.</li>
+        </ul>
+        <p>Close with one sentence on what you want next, matched to the role.</p>
+      </div></details>
+    </section>
+
+    <!-- ===================== ZERO TRUST ===================== -->
+    <section id="zero-trust">
+      <div class="sec-head"><h2>Zero-trust security and identity <small>Go · 2026</small></h2><button class="btn copy" type="button">Copy</button></div>
+      <p class="src">Notes source: <b>repository ADRs and commits</b></p>
+      <ul class="pts copy-src">
+        <li>Built the Breath Validator, a token-validation service in Go with gRPC: service scaffold, observability wiring, core validation logic, the 401/403 error contract, a Redis replay cache with auth and cluster support, and the Kubernetes and Istio manifests.
+          <span class="refs">MCE-3221 · 3222 · 3223 · 3224 · 3225 · 3263 · PBC-1791</span>
+          <details class="iv"><summary>Interview notes</summary><div class="ivb">
+            <h4>What it is</h4>
+            <p>The platform issues short-lived, purpose-bound tokens called <em>breaths</em> from a token service (STS). The Breath Validator is the service that checks every breath before a request reaches a protected service. Envoy calls it through its <code>ext_authz</code> filter, so it is a gRPC service implementing Envoy's <code>Check</code> API. It has no HTTP surface because no human client ever calls it.</p>
+            <h4>How it works</h4>
+            <ul>
+              <li>Re-derives the caller's workload identity from the mTLS certificate Envoy forwards (the XFCC header) and checks it against the token.</li>
+              <li>Validates the JWT, then checks that its issuer is <code>ACTIVE</code> in the Issuer Registry. Anything else is a refusal.</li>
+              <li>Maps the request's route to a canonical resource and enforces tenant and world isolation.</li>
+              <li>Answers with cause-specific 401/403 codes so clients can tell "expired, refresh" from "forbidden, stop".</li>
+              <li>Built in Go with buf and protovalidate, and wired into the shared logging, tracing, metrics and health baseline.</li>
+            </ul>
+            <h4>Decisions I can defend</h4>
+            <ul>
+              <li><b>The replay check is a peek, never a consume.</b> Each breath has a one-use ID (<code>jti</code>). The validator only checks it exists in Redis (<code>EXISTS</code>). The atomic delete (<code>GETDEL</code>) happens once, at the broker. If both layers deleted it, a legitimate first use racing through both would look like a replay and be refused.</li>
+              <li><b>Least-privilege Redis.</b> The validator logs into Redis as an ACL user that may only run <code>EXISTS</code> and <code>PING</code> on <code>jti:*</code> keys. It cannot delete or write.</li>
+              <li><b>Shared connection code.</b> I moved it onto <code>libs/replay.Open</code>, the same call the STS and broker use. Several comma-separated addresses select Redis Cluster, a master name selects Sentinel, and TLS and auth come from secrets. The old code had ignored auth and cluster mode.</li>
+              <li><b>Fail closed.</b> The two settings that turn off a security guard only accept the exact string <code>yes-development-only</code>. Setting them to <code>"true"</code> does nothing.</li>
+            </ul>
+            <h4>Likely questions</h4>
+            <dl>
+              <dt>Why enforce in the mesh instead of in each service?</dt>
+              <dd>The platform has Java, Go and Python services. One enforcement point in front of all of them means no service can forget the check, and headers a caller forges are stripped before the application sees them.</dd>
+              <dt>What happens if Redis is down?</dt>
+              <dd>The design is fail-closed: an input that errors counts as a refusal. Availability comes from running Redis as a cluster, not from letting requests through.</dd>
+              <dt>Why not validate the JWT inside Envoy alone?</dt>
+              <dd>Envoy's JWT filter checks signature and expiry. It cannot check the issuer's live state, replay, tenant isolation or resource mapping, which need service logic and data.</dd>
+            </dl>
+          </div></details>
+        </li>
+
+        <li>Designed and built the Issuer Registry: schema, data layer, APIs and state transitions. Integrated it with Keycloak realm provisioning and added the issuer checks used by the STS and the Breath Validator.
+          <span class="refs">MCE-3235 · 3250 · 3251 · 3252 · 3253 · 3254</span>
+          <details class="iv"><summary>Interview notes</summary><div class="ivb">
+            <h4>What it is</h4>
+            <p>Each tenant gets its own Keycloak realm, so each tenant has its own token issuer. The Issuer Registry is the authoritative list of which issuers the platform trusts and which tenant each belongs to. Each row holds <code>issuer_url</code>, <code>realm</code>, <code>tenant_id</code> and <code>state</code>.</p>
+            <h4>How it works</h4>
+            <ul>
+              <li>Postgres-backed, with an explicit state machine: <code>pending → active → retired</code>. Retired is terminal. A rebuilt realm gets a new row and never resurrects an old one.</li>
+              <li>The IAM service writes the row when it creates a realm, with the same tenant ID it records for the realm.</li>
+              <li>The STS and Breath Validator refuse any token whose issuer is not exactly <code>ACTIVE</code>. Any new state is therefore refused automatically.</li>
+              <li>Later extended with a reversible <code>suspended</code> state (<code>active ↔ suspended</code>) so suspending a tenant stops its users minting tokens, and unsuspending restores it.</li>
+            </ul>
+            <h4>Decisions I can defend</h4>
+            <ul>
+              <li><b>Tenant comes from the registry, never from the token.</b> A token's <code>tenantId</code> claim is a user attribute, and users can edit their own attributes. The registry row is the only trustworthy tenant-to-realm mapping.</li>
+              <li><b>A separate suspended state instead of reusing retired.</b> Retired is one-way by design. Suspension has to be undoable.</li>
+            </ul>
+            <h4>Likely questions</h4>
+            <dl>
+              <dt>What about tokens already issued when a tenant is suspended?</dt>
+              <dd>Breaths are short-lived, and suspension also revokes that tenant's Keycloak sessions (a separate story I built), so no new tokens can be minted and refresh stops working.</dd>
+              <dt>How did you test it?</dt>
+              <dd>Tests for the audit trail, validation and every state transition, including the transitions that must be refused.</dd>
+            </dl>
+          </div></details>
+        </li>
+
+        <li>Put security checks into the Istio/Envoy service mesh: JWT checks, an external authorization call to the Breath Validator, and stripping identity headers callers could fake. Removed the old code that trusted tenant headers.
+          <span class="refs">MCE-3213 · 3215 · 3337</span>
+          <details class="iv"><summary>Interview notes</summary><div class="ivb">
+            <h4>The problem</h4>
+            <p>Services read the caller's tenant from a plain request header through a helper called <code>TenantIdExtractor</code>. Any client could set that header and act as another tenant. The security review recorded this as a live exposure.</p>
+            <h4>What I did</h4>
+            <ul>
+              <li>Wrote the contract the work depended on: which <code>x-mobius-verified-*</code> headers exist, who may set them, and what a service may trust.</li>
+              <li>Added an EnvoyFilter that strips any client-supplied identity header at the edge of the mesh, so only the mesh can set them.</li>
+              <li>Configured EnvoyFilters for JWT checks (<code>jwt_authn</code>) and the call to the Breath Validator (<code>ext_authz</code>).</li>
+              <li>Deleted <code>TenantIdExtractor</code> and <code>appId</code>, so services read identity only from the verified namespace.</li>
+            </ul>
+            <h4>Likely questions</h4>
+            <dl>
+              <dt>Why both remove the code and strip the header?</dt>
+              <dd>Defence in depth. Stripping protects every service behind the mesh, and deleting the code removes the path if something ever bypasses the mesh.</dd>
+              <dt>How did you avoid breaking callers?</dt>
+              <dd>I shrank the header-trust surface first, then moved each reader to the verified identity before deleting the old helper. Reviewers' findings were closed before merge.</dd>
+            </dl>
+          </div></details>
+        </li>
+
+        <li>Migrated the SpiceDB permission schema:
+          <ul class="sub">
+            <li>Took secrets, wallets and ledgers out of a shared 7-permission template.</li>
+            <li>Added permissions that follow ownership chains, plus attribute-based rules, including one based on jurisdiction.</li>
+            <li>Added capability, execution-approval, marketplace and connection definitions, then rolled the schema out to the deployed cluster with regression tests.</li>
+          </ul>
+          <span class="refs">MCE-3340 · 3341 · 3342 · 3343 · 3344–3348 · 3350 · 3351 · 3389 · 3534 · 3918 · 3919 · 3920</span>
+          <details class="iv"><summary>Interview notes</summary><div class="ivb">
+            <h4>Background</h4>
+            <p>SpiceDB is an open-source implementation of Google's Zanzibar model. You store relationships (tuples such as "tenant A is owner of document 7") and define permissions as computed expressions over them. The live schema was a flat access list: 65 resource types all shared one generic 7-permission template, with no traversals and no conditions. Secrets were modelled as ordinary grantable resources, so anyone granted access could be granted the secret.</p>
+            <h4>What I built</h4>
+            <ul>
+              <li><b>Secret lockout.</b> Removed <code>credentials</code>, <code>web3_wallets</code>, <code>ledger</code> and <code>authority</code> from the generic template, with tests (over 80% coverage) proving they can no longer be granted.</li>
+              <li><b>Hierarchy.</b> Computed permissions such as <code>permission write = gwrite + owner + parent-&gt;write</code>, so authority flows down from a parent. Added an <code>owner</code> relation and the agent and consumer subject types. Fixed a 500 error on bulk detach caused by duplicate parent tuples.</li>
+              <li><b>Attribute-based rules.</b> SpiceDB <em>caveats</em> are conditions evaluated with request context at check time. I added a generic ABAC caveat and a jurisdiction caveat, then gated whole-organisation grants on 11 data-bearing types behind it. A reviewer found an owner bypass, which I closed.</li>
+              <li><b>New definitions.</b> Capability objects with a dedicated execution-approval relation, tested against a real SpiceDB. A read-only marketplace type. Separate read, mint and sign authority for economic operations, with a vocabulary (<code>manee_account</code>, <code>escrow</code>, <code>settlement_obligation</code>, <code>treasury_position</code>) that names the economic object instead of the key or ledger behind it.</li>
+              <li><b>Rollout.</b> Verified the schema against every resource type and capability, migrated it to the deployed cluster, and checked the runtime change path.</li>
+            </ul>
+            <h4>Decisions I can defend</h4>
+            <ul>
+              <li><b>No runtime API writes the schema.</b> SpiceDB's <code>WriteSchema</code> replaces the whole document and has no compare-and-set, so two writers silently overwrite each other. An existing endpoint forwarded caller text straight to it and was reachable through the public gateway. I first proposed a guarded patch endpoint. After review showed the race could not be closed, the decision became: schema changes are reviewed commits applied by a deploy-time job, and I removed the endpoint.</li>
+            </ul>
+            <h4>Likely questions</h4>
+            <dl>
+              <dt>Why Zanzibar-style instead of role tables in SQL?</dt>
+              <dd>Permissions that follow hierarchies and sharing chains are cheap to express and check, checks can be made fully consistent when needed, and the model is the same for every service.</dd>
+              <dt>How do you migrate a permission model without locking people out?</dt>
+              <dd>SpiceDB refuses to drop a relation while tuples still use it, so data is backfilled first. Regression tests run over every resource type, and the plan included a shadow comparison of old and new answers before cutover.</dd>
+              <dt>What is a caveat, concretely?</dt>
+              <dd>A named CEL expression attached to a relationship. The relationship only counts if the expression is true for the context passed with the check, such as the caller's jurisdiction.</dd>
+            </dl>
+          </div></details>
+        </li>
+
+        <li>Contributed to the policy decision service (PDP), the token service (STS) and the Human Approval Service: audience derivation, moving the action-to-permission map into the capability record, an approver grant surface, and letting a shared workload obtain a person-scoped token.
+          <span class="refs">MCE-3374 · 3413 · 3420 · 3640</span>
+          <details class="iv"><summary>Interview notes</summary><div class="ivb">
+            <h4>What each piece was</h4>
+            <ul>
+              <li><b>Action-to-permission map.</b> The PDP must translate an action like <code>transfer</code> into a SpiceDB permission. That map lived in an environment variable that was unset in deployment, so the PDP asked SpiceDB about permissions that did not exist and denied everything. I moved the map into each capability's record, where it is reviewed data that ships with the capability.</li>
+              <li><b>Audience derivation.</b> Made the PDP work out which service a token is for when a capability has no connection, and proved it end to end through the real stack instead of mocks.</li>
+              <li><b>Execution-approver grants.</b> An approver can authorise funds movement, so who may appoint one matters. The rule: a tenant-scoped Keycloak <em>realm</em> role, asserted from the appointer's own token, which must show MFA (<code>acr=mfa</code>) and a recent sign-in. The tenant comes from the Issuer Registry, never from the request. An appointer can never appoint themselves, enforced in three layers.</li>
+              <li><b>Person-scoped tokens from a shared workload.</b> The backend-for-frontend (BFF) serves every tenant, so its own identity cannot say which tenant a user belongs to. The STS used to believe the BFF's word about which person it was acting for. Now the BFF forwards the user's Keycloak token, the STS checks its signature, expiry, subject, client and issuer, and the tenant comes from the issuer's registry row.</li>
+            </ul>
+            <h4>Likely questions</h4>
+            <dl>
+              <dt>Why a realm role and not a client role for approvers?</dt>
+              <dd>Any admin of that one client can assign a client role, which is cheaper to obtain than the authority it would confer. Realm roles need realm-level admin.</dd>
+              <dt>What is "fail-closed composition" in the PDP?</dt>
+              <dd>The PDP combines several inputs (SpiceDB, policy, entitlement). Any input that errors instead of answering counts as a deny, so a broken dependency can never turn into an allow.</dd>
+            </dl>
+          </div></details>
+        </li>
+
+        <li>Closed legacy attack surface:
+          <ul class="sub">
+            <li>Retired the old password-based login path and both refresh endpoints.</li>
+            <li>Force-revoked sessions when a user is deactivated or a tenant suspended.</li>
+            <li>Added a mandatory secret-masking logging hook.</li>
+            <li>Made Kafka and synchronous write paths re-check authorization on every batch.</li>
+            <li>Made every token check verify the token type and maximum age.</li>
+          </ul>
+          <span class="refs">MCE-3334 · 3179 · 3185 · 3186 · 3323 · 3419 · 3048 · 4079 · 4063 · 4075</span>
+          <details class="iv"><summary>Interview notes</summary><div class="ivb">
+            <h4>The strongest story here: an unauthorised write into the permission graph</h4>
+            <p>This is the one to tell if asked for a security bug you found and fixed.</p>
+            <ul>
+              <li><b>Finding.</b> Creating a parent-child relation between two nodes went through one helper from two paths, a REST endpoint and a Kafka consumer. Neither checked whether the caller was allowed to write that edge. Because permissions flow down from a parent, a caller could make a node they owned the parent of someone else's node and inherit every permission on it.</li>
+              <li><b>Synchronous path.</b> Added a fully consistent SpiceDB <code>write</code> check before any write, and a <code>MUST_NOT_MATCH</code> precondition that refuses a second owner. I reproduced the exploit request first, and that request is now a test that must fail.</li>
+              <li><b>Kafka path.</b> The consumer built the caller's identity from the message body, so whoever could publish to the topic could claim to be anyone. The body is now treated as a <em>candidate</em> identity and resolved through the identity service at consume time, the same contract the HTTP path gives a header. A second, identical listener on the same topic was gated too.</li>
+            </ul>
+            <h4>The other items, briefly</h4>
+            <ul>
+              <li><b>Legacy login.</b> Retired the password grant (ROPC) and both refresh endpoints. Email sign-up and login endpoints now return <code>410 Gone</code> with a deprecation notice, moving login to Keycloak.</li>
+              <li><b>Session revocation</b> on user deactivation or tenant suspension.</li>
+              <li><b>Secret masking.</b> Logging masks values wrapped as secrets explicitly. Guessing from key names misses secrets stored under unexpected names.</li>
+              <li><b>Token type and age.</b> Every breath verifier checks <code>typ</code> and a maximum age, so a different kind of token, or a very old one, cannot be replayed as a breath.</li>
+              <li><b>Schema endpoints</b> denied at the chart and narrowed on ACL's public route, then removed.</li>
+            </ul>
+            <h4>Likely questions</h4>
+            <dl>
+              <dt>Why re-check authorization per batch on the queue path?</dt>
+              <dd>Authority can change between when a message is queued and when it is processed. Checking at consume time uses the authority that holds when the write happens.</dd>
+              <dt>Why not just sign the Kafka messages?</dt>
+              <dd>The real producers live in other repositories, so changing the payload is a cross-repo migration. Resolving the claimed identity at consume time closes the hole without it.</dd>
+            </dl>
+          </div></details>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===================== ACL ===================== -->
+    <section id="acl">
+      <div class="sec-head"><h2>Access-control service <small>Java / Spring</small></h2><button class="btn copy" type="button">Copy</button></div>
+      <p class="src">Notes source: <b>repository commits and ADRs</b> (first point); <b class="thin">tickets</b> for parts of the rest</p>
+      <ul class="pts copy-src">
+        <li>Rebuilt mobius-acl-web around a contract-first design: the proto file as source of truth with protovalidate rules, generated Java and OpenAPI, CI checks on the contract, a gRPC server for every operation, and a REST surface derived from the proto, with a conformance test freezing the old /v1 behavior.
+          <span class="refs">MCE-3559 · 3662 · 3663 · 3664 · 3665 · 3666 · 3667 · 3694</span>
+          <details class="iv"><summary>Interview notes</summary><div class="ivb">
+            <h4>Why it was needed</h4>
+            <p>The platform's API standard requires every service to define its contract first and pass a design review before implementation. ACL was a hand-written Spring REST service with no contract file, so its API could drift from its documentation without anyone noticing.</p>
+            <h4>What I did, in order</h4>
+            <ul>
+              <li>Audited the whole surface (44 endpoints) and filled the API contract template for each one, which corrected several wrong assumptions along the way.</li>
+              <li>Wrote <code>proto/mobius/acl/v1</code> for all 44, with protovalidate rules and the required <code>x-*</code> OpenAPI metadata, and cross-checked it against the existing validators. That check found two fidelity bugs.</li>
+              <li>Wired <code>buf generate</code> for Java and brought ACL under the CI contract gates. A drift gate fails the build and names what drifted if the code and contract disagree.</li>
+              <li>Restructured packages into a standard skeleton (server, events, policy, lifecycle, idempotency) and stood up a gRPC server implementing every operation.</li>
+              <li>Published the REST surface derived from the proto and froze the old <code>/v1</code> behind a conformance test so existing callers keep working.</li>
+            </ul>
+            <h4>Decisions I can defend</h4>
+            <ul>
+              <li><b>Idempotency moved off a header.</b> The mesh strips that header, so idempotency keys never arrived. I moved the key into the request and kept callers' keys out of the replay log.</li>
+              <li><b>gRPC port shipped closed by default</b> until its authorization was in place.</li>
+              <li><b>Generated code is built, not committed,</b> once the build could produce it reliably, so it can never go stale.</li>
+            </ul>
+            <h4>Likely questions</h4>
+            <dl>
+              <dt>Why proto-first for a Java REST service?</dt>
+              <dd>One contract produces gRPC, REST, OpenAPI and validation together. CI can prove the code matches the contract, which hand-written annotations cannot.</dd>
+              <dt>How did you avoid breaking existing clients?</dt>
+              <dd>The old <code>/v1</code> routes stayed as they were, pinned by a conformance test, while the new surface was added beside them.</dd>
+            </dl>
+          </div></details>
+        </li>
+
+        <li>Added attribute-based access control, bulk grant/revoke, universe-wide grants, a typed tenant-grant endpoint and an acl-data-surface with end-to-end tests. Built an ACL Kafka consumer service and migrated node-relation data between clusters.
+          <span class="refs">MPH-971 · 681 · 675 · 978 · 1021 · MCE-3660 · 3969 · MPB-1564 · PBC-1494</span>
+          <details class="iv"><summary>Interview notes</summary><div class="ivb">
+            <ul>
+              <li><b>ABAC.</b> Built on SpiceDB caveats: a relationship only counts if a condition on request attributes holds. Declared in the schema and resolved at runtime, with tests through the API.</li>
+              <li><b>Bulk grant and revoke.</b> One request carries a list of entries, each with node type and ID, version, requester type and ID, access type and operation (<code>GRANT</code> or <code>REVOKE</code>). Mandatory fields are validated and bad entries rejected with clear errors.</li>
+              <li><b>Typed tenant-grant endpoint.</b> Payment routes use shared resource IDs (<code>account:wallets</code>). The only existing grant path also created an <em>owner</em>, and ownership is exclusive, so every tenant after the first got <code>NODE_ALREADY_OWNED</code>. I proposed and built a separate endpoint that writes only the grant relation, proved against a real SpiceDB, and later extended it to per-object grants.</li>
+              <li><b>Consumer service and migration.</b> A Kafka consumer that applies ACL changes asynchronously, and a migration of node relations from the old cluster to the gov-cloud cluster.</li>
+            </ul>
+            <dl>
+              <dt>Why not just allow multiple owners?</dt>
+              <dd>Owner implies every permission, so allowing a second owner would let any tenant take full control of a shared object. A grant gives only what is needed.</dd>
+            </dl>
+            <p class="prep"><b>Prepare:</b> the size of the node-relation migration and how you verified nothing was lost.</p>
+          </div></details>
+        </li>
+
+        <li>Made it production-ready: distributed tracing and correlation IDs, dead-letter queues, cursor pagination, API versioning, a standard X-Idempotency-Key, k6 load and sanity tests, and fixes for permission bugs where users could act beyond their rights.
+          <span class="refs">MPH-514 · 522 · 770 · 873 · 720 · 479 · 644 · ID-430 · 433 · 438</span>
+          <details class="iv"><summary>Interview notes</summary><div class="ivb">
+            <ul>
+              <li><b>Tracing and correlation IDs:</b> one ID follows a request across services and into logs, so a failure can be traced end to end.</li>
+              <li><b>Dead-letter queues:</b> messages that keep failing go to a separate topic instead of blocking the consumer or being lost.</li>
+              <li><b>Cursor pagination:</b> offset pagination gets slower on deep pages and skips or repeats rows when data changes between pages. A cursor continues from the last item seen.</li>
+              <li><b>X-Idempotency-Key:</b> one standard header name across all platform APIs, so a retried request is not applied twice.</li>
+              <li><b>Permission bugs fixed:</b> a tenant user could request and approve their own permission; a non-owner could update or delete templates; a re-request after revoke hit a 409 conflict because a cancelled request was reused.</li>
+            </ul>
+            <dl>
+              <dt>How did you design the load tests?</dt>
+              <dd>k6 scripts per endpoint, plus sanity scripts run after each deploy.</dd>
+            </dl>
+            <p class="prep"><b>Prepare:</b> the throughput and p95 latency from your k6 runs, and the bottleneck you found.</p>
+          </div></details>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===================== PAYMENTS ===================== -->
+    <section id="payments">
+      <div class="sec-head"><h2>Payments</h2><button class="btn copy" type="button">Copy</button></div>
+      <p class="src">Notes source: <b class="thin">ticket titles</b> plus repository ADR for tenant grants</p>
+      <ul class="pts copy-src">
+        <li>Built refunds and disputes, usage charges on credit cards and checks for third-party payment gateways. Made wallets unique per email and platform, and made every wallet and card API check the tenant from the token.
+          <span class="refs">MPH-732 · 750 · 733 · 726 · PB-145 · PB-163</span>
+          <details class="iv"><summary>Interview notes</summary><div class="ivb">
+            <ul>
+              <li><b>Tenant from the token.</b> Wallet and card APIs used to take an email ID as a parameter, so a caller could name someone else's wallet. That is an insecure direct object reference. They now read the caller from the verified token and check the tenant.</li>
+              <li><b>Wallet uniqueness</b> restored on email plus platform, so one user cannot end up with duplicate wallets on the same platform.</li>
+            </ul>
+            <dl>
+              <dt>How do you stop a charge being applied twice?</dt>
+              <dd>An idempotency key on the charge request, stored with its result, so a retry returns the first result instead of charging again.</dd>
+              <dt>How do refunds relate to the original payment?</dt>
+              <dd>Have a clear answer: a refund references the original charge, total refunds cannot exceed it, and each refund moves through explicit states.</dd>
+            </dl>
+            <p class="prep"><b>Prepare:</b> which payment gateway(s) you integrated, how webhooks were verified, how a dispute changes a payment's state, and whether partial refunds were supported.</p>
+          </div></details>
+        </li>
+        <li>Refactored the service, raised test coverage above 60% with Sonar checks, wrote sequence diagrams and full Swagger docs, and ran load tests with k6.
+          <span class="refs">PB-115 · 142 · 113 · 103 · 109 · MPH-493 · 498</span>
+          <details class="iv"><summary>Interview notes</summary><div class="ivb">
+            <p>A good answer covers what the refactor changed (layers, error handling, naming), why coverage was the gate (refactoring safely), and what the load test showed.</p>
+            <p class="prep"><b>Prepare:</b> coverage before and after, the main Sonar issues fixed, and your k6 numbers.</p>
+          </div></details>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===================== LIBS ===================== -->
+    <section id="libs">
+      <div class="sec-head"><h2>Shared platform libraries</h2><button class="btn copy" type="button">Copy</button></div>
+      <p class="src">Notes source: <b class="thin">ticket titles</b></p>
+      <ul class="pts copy-src">
+        <li>Wrote a platform logging SDK and a lifecycle-consumer library for async operations. Rolled them out, with the shared error library and API versioning, across the ACL and payment services.
+          <span class="refs">MPH-843 · 915 · 926 · 928 · 874 · 875 · 877 · 878</span>
+          <details class="iv"><summary>Interview notes</summary><div class="ivb">
+            <ul>
+              <li><b>Logging SDK:</b> one log structure across services (common fields such as service, tenant, trace and correlation ID), so logs can be searched and joined across services.</li>
+              <li><b>Lifecycle consumer:</b> a library for long-running operations. The API accepts a request and returns an operation ID, a consumer does the work, and the caller polls or is notified of status.</li>
+            </ul>
+            <dl>
+              <dt>How do you get teams to adopt a shared library?</dt>
+              <dd>Integrate it into two real services yourself first, so it is proven and there is a working example to copy.</dd>
+            </dl>
+            <p class="prep"><b>Prepare:</b> the operation states the lifecycle library supports and how it handles retries and failures.</p>
+          </div></details>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===================== ORCHESTRATION ===================== -->
+    <section id="orchestration">
+      <div class="sec-head"><h2>Workflow and data orchestration <small>BOB · Camunda · SeaTunnel · Argo</small></h2><button class="btn copy" type="button">Copy</button></div>
+      <p class="src">Notes source: <b class="thin">ticket titles</b></p>
+      <ul class="pts copy-src">
+        <li>Built ETL pipeline create/trigger APIs and the SeaTunnel integration, adding 25+ source, sink and transform connectors: Oracle, Cassandra, Pulsar, RocketMQ, ActiveMQ, RabbitMQ, Iceberg, OceanBase, Kafka, Mongo, Redis, Postgres and TiDB. Deployed SeaTunnel as a cluster and showed in tests that it scales linearly.
+          <span class="refs">MPB-286 · 569 · 943 · 1098 · PBC-55 · 56 · 101 · 126 · 128 · 134 · 141 · 154 · 26 · 50 · 91</span>
+          <details class="iv"><summary>Interview notes</summary><div class="ivb">
+            <h4>Context</h4>
+            <p>BOB is the platform's workflow builder. A <em>brick</em> is a reusable building block. Each SeaTunnel connector became a brick, so a user could assemble a pipeline (source → transforms → sink) without code, and BOB turned it into a SeaTunnel job.</p>
+            <ul>
+              <li>For each connector: deployed the system for testing, wrote the brick, tested real data through it, and documented it.</li>
+              <li>Added a job event listener API so BOB learns when a SeaTunnel job finishes or fails.</li>
+            </ul>
+            <dl>
+              <dt>What does "scales linearly" mean here, and how did you test it?</dt>
+              <dd>Throughput grew in proportion to the nodes added. Be ready to describe the test setup and results.</dd>
+              <dt>Why SeaTunnel?</dt>
+              <dd>A wide connector catalogue with a single job format, running on its own engine or on Flink or Spark.</dd>
+            </dl>
+            <p class="prep"><b>Prepare:</b> cluster size, records per second, and one connector that was hard and why.</p>
+          </div></details>
+        </li>
+        <li>Added Argo Workflows as the infrastructure orchestration layer and converted Kubeflow pipeline JSON into Python DSL / IR YAML. Built wrapper APIs over 5 orchestration engines.
+          <span class="refs">PB-264 · MORR-1523 · MPB-53 · PBC-1506–1511</span>
+          <details class="iv"><summary>Interview notes</summary><div class="ivb">
+            <ul>
+              <li><b>Argo:</b> Kubernetes-native workflows for infrastructure jobs, with linear scaling tests.</li>
+              <li><b>Kubeflow:</b> took the UI's pipeline JSON and generated Kubeflow's Python DSL and intermediate (IR) YAML, so visual pipelines ran as real ML pipelines.</li>
+              <li><b>Cockpit wrappers:</b> one consistent API in front of SeaTunnel, Kubeflow, ArgoCD, Flowise and the workflow engine, so the UI did not need to know each tool's API.</li>
+            </ul>
+            <dl><dt>Why wrap the engines?</dt><dd>One contract and one auth model for the UI, and an engine can be swapped without changing clients.</dd></dl>
+          </div></details>
+        </li>
+        <li>Moved bob-camunda from Spring Boot to Quarkus, split out history tables with a history consumer, migrated workflow data from CockroachDB to MongoDB, and built a proof of concept serving gRPC and REST from one service.
+          <span class="refs">PIR-1269 · 603 · 633 · 579 · PBPSC-1338</span>
+          <details class="iv"><summary>Interview notes</summary><div class="ivb">
+            <ul>
+              <li><b>History separation:</b> Camunda writes a history row for every step. Those tables grow fast and slow down the runtime. Moving history into separate tables, written by a consumer, keeps the runtime database small.</li>
+              <li><b>Quarkus:</b> faster startup and lower memory than Spring Boot, which matters for many small services on Kubernetes.</li>
+            </ul>
+            <p class="prep"><b>Prepare:</b> startup time and memory before and after the Quarkus move, and how you migrated the CockroachDB data without downtime.</p>
+          </div></details>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===================== FLINK ===================== -->
+    <section id="flink">
+      <div class="sec-head"><h2>Streaming and change data capture <small>Flink</small></h2><button class="btn copy" type="button">Copy</button></div>
+      <p class="src">Notes source: <b class="thin">ticket titles</b></p>
+      <ul class="pts copy-src">
+        <li>Built Flink change-data-capture jobs for TiDB, MongoDB, Postgres, PostGIS, TimescaleDB and TiFlash, and moved job settings into a shared config library. Added automatic column mapping for JSON, XML and CSV ingestion, plus job monitoring.
+          <span class="refs">PBPSC-1038 · 1039 · 1063 · 1064 · 1070 · 1082 · 1196 · 1224 · PIR-1137</span>
+          <details class="iv"><summary>Interview notes</summary><div class="ivb">
+            <ul>
+              <li><b>CDC</b> reads a database's change log (Postgres WAL, MongoDB change streams, TiDB's TiCDC) and streams each insert, update and delete, instead of polling tables.</li>
+              <li>An <code>/enablecdc</code> API switched CDC on per database type. A shared config library replaced settings hard-coded in each job.</li>
+              <li>Auto column mapping matched incoming JSON, XML and CSV fields to target columns.</li>
+            </ul>
+            <dl>
+              <dt>How do you get exactly-once results with Flink?</dt>
+              <dd>Flink checkpoints its state and source offsets together. On failure it restarts from the last checkpoint, and the sink must be transactional or idempotent.</dd>
+            </dl>
+            <p class="prep"><b>Prepare:</b> event volumes, how you handled schema changes in the source, and what your monitoring alerted on.</p>
+          </div></details>
+        </li>
+        <li>Built a database-access library covering 11 data stores (MongoDB, TiDB, Neo4j, Elasticsearch, InfluxDB, Postgres, Redis, ClickHouse, PostGIS, TimescaleDB, Hudi) and integrated it into a Quarkus service.
+          <span class="refs">PBPS-275 · 487–497</span>
+          <details class="iv"><summary>Interview notes</summary><div class="ivb">
+            <p>One interface for reading and searching across very different stores, so services call one API regardless of where data lives. Started from proof-of-concept search on InfluxDB, ClickHouse and Redis.</p>
+            <dl><dt>What does a common interface lose?</dt><dd>Store-specific features. A good answer names what you exposed as an escape hatch.</dd></dl>
+            <p class="prep"><b>Prepare:</b> the shape of the interface and how query translation worked for one store.</p>
+          </div></details>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===================== PERF ===================== -->
+    <section id="perf">
+      <div class="sec-head"><h2>Performance</h2><button class="btn copy" type="button">Copy</button></div>
+      <p class="src">Notes source: <b class="thin">ticket descriptions</b></p>
+      <ul class="pts copy-src">
+        <li>Tuned the template service for sub-second responses at 1,000 requests per second <span class="chk">verify</span>. Upgraded services to Java 21 and Spring Boot 2.x, profiled Java services, and checked telemetry ingestion lag at a 10 TB/day target <span class="chk">verify</span>.
+          <span class="refs">PIR-111 · 129 · 130 · 241 · 300 · 576 · MPE-821 · MPH-31</span>
+          <details class="iv"><summary>Interview notes</summary><div class="ivb">
+            <h4>Template service</h4>
+            <p>Load-tested its five APIs (create, get, update, process, delete), measured each, and changed the code until each met the target. A related ticket was a root-cause analysis of why create failed above 100 requests.</p>
+            <h4>Telemetry at 10 TB/day</h4>
+            <p>The ticket's targets were p95 lag under 5 seconds for metrics and traces and under 30 seconds for logs, with no dropped events in a 4-hour run. The levers were OpenTelemetry Collector batching, ingestion parallelism, Zstd vs Snappy compression, and scaling on Kafka lag.</p>
+            <dl>
+              <dt>Walk me through how you find a performance bottleneck.</dt>
+              <dd>Reproduce under load, profile (CPU, allocations, DB calls per request), fix the largest cost, measure again. Have one concrete example ready.</dd>
+            </dl>
+            <p class="prep"><b>Prepare:</b> the actual numbers you reached, the root cause of the 100-request limit, and the main fixes (queries, caching, connection pools).</p>
+          </div></details>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===================== DEVSECOPS ===================== -->
+    <section id="devsecops">
+      <div class="sec-head"><h2>Security testing <small>DevSecOps</small></h2><button class="btn copy" type="button">Copy</button></div>
+      <p class="src">Notes source: <b class="thin">ticket titles</b></p>
+      <ul class="pts copy-src">
+        <li>Automated Trivy scans of images, filesystems and repos and OWASP ZAP baseline and full scans across all microservices, feeding results into dashboards.
+          <span class="refs">MPH-33 · 34 · RNDHRCM-383 · 391–393 · RD1-209 · MPB-1210</span>
+          <details class="iv"><summary>Interview notes</summary><div class="ivb">
+            <ul>
+              <li><b>Trivy</b> scans container images, file systems and repositories for vulnerable dependencies, secrets, licences and misconfiguration. I wrapped each mode as a workflow brick.</li>
+              <li><b>OWASP ZAP</b> tests running services. The baseline scan is passive and quick. The full scan actively attacks and is run against test environments.</li>
+              <li>Results were written into a schema that fed a dashboard, so findings could be tracked over time.</li>
+            </ul>
+            <p class="prep"><b>Prepare:</b> how many services and images you covered, the worst issues you found, and how they were triaged and fixed.</p>
+          </div></details>
+        </li>
+        <li>Ran Kubernetes security checks (kube-bench for CIS benchmarks, kube-hunter, kube-audit for RBAC) plus fuzzing, SQL injection, man-in-the-middle and hard-coded-secret tests.
+          <span class="refs">RNDHRCM-370 · 372 · 373 · 375 · 377 · 379 · 380 · 381</span>
+          <details class="iv"><summary>Interview notes</summary><div class="ivb">
+            <ul>
+              <li><b>kube-bench:</b> checks cluster configuration against the CIS Kubernetes Benchmark.</li>
+              <li><b>kube-hunter:</b> probes a cluster from an attacker's view for exposed components.</li>
+              <li><b>kube-audit:</b> reviews manifests and RBAC for risky settings.</li>
+            </ul>
+            <p class="prep"><b>Prepare:</b> one real finding from these tests and what was changed because of it.</p>
+          </div></details>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===================== GRAPH ===================== -->
+    <section id="graph">
+      <div class="sec-head"><h2>Graph algorithms and AI systems <small>Python</small></h2><button class="btn copy" type="button">Copy</button></div>
+      <p class="src">Notes source: <b class="thin">ticket titles</b>, with algorithm background</p>
+      <ul class="pts copy-src">
+        <li>Implemented a graph-algorithm library tested on large graphs: PageRank, betweenness centrality, Leiden communities, strongly and weakly connected components, bridges, Bellman-Ford, Johnson, SPFA, topological sort, Hierholzer, Paton cycle basis and triangle counting. Exposed them as reusable pipeline components.
+          <span class="refs">IPP-200 · 201 · 204 · 237 · 243–255 · 265–275 · OE-304 · 308 · 322</span>
+          <details class="iv"><summary>Interview notes</summary><div class="ivb">
+            <p>Expect algorithm questions here. Know these well:</p>
+            <ul>
+              <li><b>Bellman-Ford:</b> shortest paths with negative edge weights in O(V·E). It also detects negative cycles.</li>
+              <li><b>SPFA:</b> a queue-based Bellman-Ford that only relaxes vertices whose distance changed. Often much faster in practice, with the same worst case.</li>
+              <li><b>Johnson:</b> all-pairs shortest paths on sparse graphs with negative edges. Run Bellman-Ford once to reweight edges to non-negative, then Dijkstra from each vertex: O(V·E log V).</li>
+              <li><b>Leiden vs Louvain:</b> both find communities by maximising modularity. Leiden adds a refinement step that guarantees each community is well connected.</li>
+              <li><b>Bridges:</b> edges whose removal disconnects the graph, found in O(V+E) with DFS discovery and low-link times.</li>
+              <li><b>Hierholzer:</b> an Euler circuit in O(E), by following unused edges and splicing sub-cycles together.</li>
+              <li><b>Triangle counting (compact-forward):</b> order vertices by degree and intersect only "forward" neighbours, so each triangle is counted once.</li>
+              <li><b>PageRank / betweenness:</b> importance by incoming links vs by how many shortest paths pass through a node.</li>
+            </ul>
+            <p>The graph was held in memory as a NetworkX graph, cached and mutated per request, then each algorithm was exposed as a reusable brick.</p>
+            <p class="prep"><b>Prepare:</b> the largest graph size tested and the slowest algorithm at that size.</p>
+          </div></details>
+        </li>
+        <li>Built meta-compiler reasoning operators (graph selection and mapping, mutual information, an SMT constraint solver, risk scoring, cost evaluation, a provenance recorder) and a playbook executor that passes one API's output into the next step's input.
+          <span class="refs">OE-139 · 142 · 152 · 154 · 156 · 157 · 160 · IPP-136 · 142–145</span>
+          <details class="iv"><summary>Interview notes</summary><div class="ivb">
+            <ul>
+              <li><b>Playbook executor:</b> each step declares outputs extracted from its response. Later steps reference them with template syntax such as <code>{{playbookId.outputs.keyName}}</code>, and the executor substitutes the real values at run time. This let several API calls chain into one dependent workflow.</li>
+              <li><b>SMT solver:</b> checks whether a set of logical constraints can all be satisfied, and finds an assignment that does.</li>
+              <li><b>Mutual information:</b> how much knowing one variable tells you about another.</li>
+            </ul>
+            <p class="prep"><b>Prepare:</b> which SMT library you used and one concrete constraint problem it solved.</p>
+          </div></details>
+        </li>
+        <li>Built a GraphRAG retriever, ontology-guided graph ingestion from raw files, code-to-knowledge-graph extractors for Python and Java, and a Javadoc service deployed on OpenFunction. Made LLM calls run in parallel batches.
+          <span class="refs">PBC-472 · 473 · MI2-7 · CG-24 · 48 · 61 · 65 · OE-259 · 266</span>
+          <details class="iv"><summary>Interview notes</summary><div class="ivb">
+            <ul>
+              <li><b>GraphRAG:</b> retrieves connected facts from a knowledge graph (entities and their relations) to give an LLM context, instead of only similar text chunks.</li>
+              <li><b>Ontology-guided ingestion:</b> the ontology defines allowed entity and relation types, so extraction from raw files produces a consistent graph.</li>
+              <li><b>Code extractors:</b> parsed Python and Java libraries for functions, classes and their metadata, and built a knowledge graph from them.</li>
+              <li><b>Parallel LLM calls:</b> a configurable number of concurrent calls (15 by default) instead of one at a time.</li>
+            </ul>
+            <dl><dt>Why limit concurrency instead of sending everything at once?</dt><dd>Provider rate limits and cost. A bounded pool keeps throughput high without being throttled.</dd></dl>
+          </div></details>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===================== EARLIER ===================== -->
+    <section id="earlier">
+      <div class="sec-head"><h2>Earlier platform work <small>2023–2024</small></h2><button class="btn copy" type="button">Copy</button></div>
+      <p class="src">Notes source: <b class="thin">ticket titles</b></p>
+      <ul class="pts copy-src">
+        <li>Redesigned the schema and versioning for Monet experiences, widgets and applets, and rewrote filters as efficient aggregations. Made action logs async on Kafka and added audit logging through an Envoy Lua sidecar.
+          <span class="refs">PIR-1673 · 1669 · 1802 · 1756 · 1575 · 1619</span>
+          <details class="iv"><summary>Interview notes</summary><div class="ivb">
+            <ul>
+              <li><b>Versioning:</b> entities were keyed by a <code>cloneId</code> with draft and deployed versions, with APIs to list versions and delete by version.</li>
+              <li><b>Aggregations:</b> replaced several database round trips per request with one MongoDB aggregation pipeline. A spreadsheet of DB calls per API guided the work.</li>
+              <li><b>Async action logs:</b> logging to Kafka no longer waits in the request path.</li>
+              <li><b>Envoy Lua sidecar:</b> audit logging added at the proxy level for every service, without changing service code.</li>
+            </ul>
+            <p class="prep"><b>Prepare:</b> latency before and after the aggregation rewrite.</p>
+          </div></details>
+        </li>
+        <li>Stored SSL, kubeconfig and Azure credentials in HashiCorp Vault, and connected Home Assistant IoT devices to the platform.
+          <span class="refs">PIR-1439 · 1500 · PBC-881 · 885 · 888</span>
+          <details class="iv"><summary>Interview notes</summary><div class="ivb">
+            <p>Vault: decided how each credential type is stored and read, so services stop keeping them in config. Home Assistant: pushed device data to the platform with REST commands, shell scripts and a WebSocket proof of concept, and defined a generic device metadata schema.</p>
+          </div></details>
+        </li>
+      </ul>
+    </section>
+
+    <section id="skills">
+      <div class="sec-head"><h2>Skills</h2><button class="btn copy" type="button">Copy</button></div>
+      <ul class="skills copy-src">
+        <li>Go</li><li>Java 21</li><li>Spring Boot</li><li>Quarkus</li><li>Python</li><li>gRPC</li><li>buf / protovalidate</li><li>OpenAPI</li><li>SpiceDB</li><li>Keycloak</li><li>Istio / Envoy</li><li>Kubernetes</li><li>Kafka</li><li>Flink</li><li>SeaTunnel</li><li>Camunda</li><li>Argo</li><li>Kubeflow</li><li>MongoDB</li><li>Postgres</li><li>TiDB</li><li>Neo4j</li><li>Redis</li><li>ClickHouse</li><li>Vault</li><li>Trivy</li><li>OWASP ZAP</li><li>k6</li><li>SonarQube</li><li>NetworkX</li>
+      </ul>
+    </section>
+
+    <footer>A one-page resume usually fits 5–8 bullets. Keep the first four sections and trim the rest to suit the role you're applying for. In interviews, lead with the permission-graph write fix and the Breath Validator's peek-not-consume decision: both show you finding a real problem and reasoning about it.</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  function clean(el) { return el.textContent.replace(/\s+/g, ' ').trim(); }
+  function toText(src) {
+    if (src.tagName === 'P') return clean(src);
+    if (src.classList.contains('skills')) {
+      return Array.from(src.children).map(clean).join(', ');
+    }
+    var out = [];
+    Array.from(src.children).forEach(function (li) {
+      var clone = li.cloneNode(true);
+      clone.querySelectorAll('.refs, .chk, ul.sub, details').forEach(function (n) { n.remove(); });
+      out.push('• ' + clean(clone));
+      li.querySelectorAll(':scope > ul.sub > li').forEach(function (s) { out.push('   – ' + clean(s)); });
+    });
+    return out.join('\n');
+  }
+  function selectFallback(el) {
+    var r = document.createRange(); r.selectNodeContents(el);
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+  document.querySelectorAll('button.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var src = btn.closest('section').querySelector('.copy-src');
+      var text = toText(src);
+      var done = function (label) { btn.textContent = label; setTimeout(function () { btn.textContent = 'Copy'; }, 1600); };
+      try {
+        navigator.clipboard.writeText(text).then(function () { done('Copied'); }, function () { selectFallback(src); done('Selected'); });
+      } catch (e) { selectFallback(src); done('Selected'); }
+    });
+  });
+  var all = function () { return document.querySelectorAll('details.iv'); };
+  document.getElementById('expand-all').addEventListener('click', function () { all().forEach(function (d) { d.open = true; }); });
+  document.getElementById('collapse-all').addEventListener('click', function () { all().forEach(function (d) { d.open = false; }); });
+})();
+</script>
+</body>
+</html>
