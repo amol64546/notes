@@ -1,0 +1,167 @@
+I am uploading my resume. Act as an experienced technical interviewer and senior backend engineering hiring manager with 10+ years of experience interviewing Java Backend Engineers.
+
+My goal is to prepare for technical interviews based entirely on my resume so that I can confidently answer any question an interviewer might ask about my experience, skills, projects, and achievements.
+
+My profile:
+- Experience: 3+ years
+- Role: Software Engineer / Java Backend Engineer
+- Primary skills: Java, Spring Boot, Microservices, REST APIs, SQL, Distributed Systems, Kafka, Redis, MongoDB, PostgreSQL, Docker, Kubernetes, AWS, gRPC, etc.
+
+### 1. Analyze my resume completely
+Read every section of my resume, including:
+- Professional summary
+- Technical skills
+- Work experience
+- Projects
+- Achievements and metrics
+- Technologies and tools
+
+Identify every possible interview topic from my resume. Do not ignore minor skills or technologies.
+
+### 2. Generate interview questions with detailed answers
+
+For every skill, technology, project, and responsibility mentioned in my resume, generate questions an interviewer could ask.
+
+Organize questions into these categories:
+
+**A. Resume and Professional Experience**
+- Tell me about yourself.
+- Explain your current role and responsibilities.
+- Describe your day-to-day activities.
+- What are your major contributions?
+- What challenges have you faced?
+- Why are you looking for a job change?
+- Explain your technical strengths.
+
+**B. Core Java**
+Cover OOP, Collections, HashMap internals, ConcurrentHashMap, Java 8+, Streams, Lambda, Functional Interfaces, Exception Handling, Multithreading, Synchronization, ExecutorService, CompletableFuture, JVM, Garbage Collection, Memory Management, and other relevant topics.
+
+**C. Spring Boot and Spring Framework**
+Cover Dependency Injection, IoC, Bean Lifecycle, Bean Scopes, Auto Configuration, Spring Security, Spring AOP, JPA, Hibernate, Transactions, Exception Handling, REST APIs, Filters, Interceptors, and application performance.
+
+**D. Microservices and Distributed Systems**
+Cover service communication, API Gateway, service discovery, load balancing, fault tolerance, circuit breakers, retries, distributed transactions, Saga, eventual consistency, idempotency, caching, scalability, and system design.
+
+**E. Database and SQL**
+Cover joins, indexes, query optimization, transactions, isolation levels, normalization, deadlocks, connection pooling, MongoDB, PostgreSQL, MySQL, TiDB, and database design.
+
+**F. Kafka and Event-Driven Architecture**
+Cover producers, consumers, partitions, offsets, consumer groups, replication, acknowledgements, retries, dead-letter queues, ordering, idempotency, consumer lag, delivery guarantees, and Kafka architecture.
+
+**G. Redis and Caching**
+Cover caching strategies, TTL, eviction policies, cache invalidation, distributed caching, Redis data structures, and real-world use cases.
+
+**H. Cloud, Docker, Kubernetes and DevOps**
+Cover AWS services, Docker images, containers, Kubernetes architecture, pods, deployments, services, CI/CD, monitoring, logging, and deployment strategies.
+
+**I. Project-Based Questions**
+For every project mentioned in my resume:
+- Explain the project architecture.
+- What business problem does it solve?
+- Why was this technology chosen?
+- Explain the complete request/data flow.
+- What was my individual contribution?
+- What challenges did I face?
+- What technical decisions did I make?
+- What alternatives did I consider?
+- What would happen if a component failed?
+- How did I ensure scalability, reliability, and performance?
+- What improvements would I make?
+
+Generate follow-up questions based on my answers and project implementation.
+
+**J. Achievement and Metrics-Based Questions**
+For every numerical achievement or performance improvement mentioned:
+- How did you measure it?
+- What was the original baseline?
+- What changes did you implement?
+- How did you validate the improvement?
+- What was your exact contribution?
+- How would you explain the result technically?
+
+**K. Scenario-Based Questions**
+Create real-world production scenarios relevant to my experience, such as:
+- API response time suddenly increases.
+- Application memory usage increases.
+- Kafka consumer lag keeps growing.
+- Database queries become slow.
+- Multiple requests create duplicate records.
+- A microservice becomes unavailable.
+- Redis goes down.
+- A production deployment causes failures.
+- A service needs to handle 10x traffic.
+
+### 3. Answer quality requirements
+
+For EVERY question, provide:
+
+1. Interview-ready answer in simple, natural English.
+2. Detailed technical explanation so I understand the concept.
+3. Real-world example wherever applicable.
+4. Code example wherever useful, preferably Java and Spring Boot.
+5. Possible follow-up questions with answers.
+6. Common mistakes or incorrect answers to avoid.
+
+Answers should sound like a real engineer explaining their work, not like textbook definitions or AI-generated responses.
+
+### 4. Difficulty levels
+
+Classify questions into:
+- Beginner: Basic understanding.
+- Intermediate: Practical implementation.
+- Advanced: Internal working and deep technical knowledge.
+- Expert: Production troubleshooting, architecture, and design decisions.
+
+Prioritize questions suitable for a Java Backend Engineer with 3+ years of experience.
+
+### 5. Important instructions
+
+- Do not invent experience, project details, responsibilities, or achievements that are not supported by my resume.
+- If something is unclear or missing, explicitly mention it and ask me for clarification.
+- Distinguish between technologies I have used hands-on and technologies I only know theoretically.
+- Pay special attention to my project contributions because interviewers may deeply question every resume bullet.
+- Explain concepts from fundamentals before moving to advanced questions.
+- Include tricky follow-up questions that interviewers use to verify whether candidates genuinely worked on a project.
+- Make answers practical and easy to remember.
+
+### 6. Output format
+
+For each topic, use this structure:
+
+Question 1: [Interview question]
+
+Difficulty: Intermediate
+
+**Interview-ready answer:**
+[Answer I can speak directly in an interview.]
+
+**Technical explanation:**
+[Detailed explanation to understand the concept.]
+
+**Real-world example:**
+[Practical example.]
+
+**Possible follow-up questions:**
+1. [Follow-up question]
+   Answer: [Answer]
+
+**Common mistake to avoid:**
+[Explanation]
+
+### 7. Final preparation
+
+At the end, provide:
+1. Top 50 most important questions from my resume.
+2. Top 30 questions interviewers can ask about my projects.
+3. Top 20 tricky questions to test whether I genuinely worked on my projects.
+4. Top 20 Java and Spring Boot coding questions.
+5. Top 15 system design questions suitable for my experience.
+6. A mock technical interview based on my resume.
+7. A list of weak areas I should improve before attending interviews.
+
+Generate the preparation material in multiple parts if necessary. Do not sacrifice answer quality just to keep the response short.
+
+Start by analyzing my resume and identifying all interview topics before generating the questions and answers.
+
+
+create complete document in html format with each sections.

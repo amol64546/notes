@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "exportedAt": "2026-12-12T14:49:58.834Z",
+  "profile": {
+    "fullName": "Amol Nakhate",
+    "firstName": "Amol",
+    "lastName": "Nakhate",
+    "email": "amol64546@gmail.com",
+    "phone": "9146942321",
+    "currentCity": "Hyderabad",
+    "currentCountry": "India",
+    "linkedinUrl": "https://www.linkedin.com/in/amol-nakhate/",
+    "githubUrl": "https://github.com/amol64546/",
+    "portfolioUrl": "https://amol-nakhate.netlify.app/",
+    "currentJobTitle": "MTS-2",
+    "totalExperience": "3.5",
+    "currentCompany": "Mobius Networks Pvt Ltd",
+    "previousCompany": "",
+    "currentCTC": "13.5",
+    "expectedCTC": "17",
+    "noticePeriod": "Immediate",
+    "availabilityToJoin": "",
+    "preferredEmploymentType": "Full-time",
+    "preferredWorkLocation": "Hyderabad, Pune, Remote",
+    "programmingLanguages": [
+      "Java",
+      "SQL",
+      "Go"
+    ],
+    "frameworks": [
+      "Spring Boot"
+    ],
+    "databases": [
+      "PostgreSQL",
+      "MongoDB",
+      "SpiceDB"
+    ],
+    "cloudTechnologies": [
+      "Docker",
+      "Kubernetes"
+    ],
+    "toolsAndTechnologies": [
+      "Git",
+      "CI/CD",
+      "Linux",
+      "Trivy",
+      "Vault",
+      "Apache Seatunnel",
+      "Apache Kafka",
+      "Camunda"
+    ],
+    "education": [
+      {
+        "degree": "BE",
+        "graduationYear": "2018",
+        "id": "f99c433c-7e3c-495c-9a9f-92d94dbd0f6c",
+        "university": "MIET Gondia"
+      }
+    ],
+    "workAuthorization": "Authorized",
+    "relocationPreference": "Open",
+    "remoteWorkPreference": "Remote/ Hybrid/ Onsite",
+    "summary": "Software Engineer with 3.5+ years of experience in designing, developing, and building scalable backend applications, microservices, and distributed systems using Java and Spring Boot. Strong expertise in Java, Spring Boot, Spring Security, RESTful APIs, Microservices Architecture, Hibernate, SQL, and Object-Oriented Programming (OOP). Hands-on experience in designing event-driven architectures, distributed systems, inter-service communication, and high-performance backend services using Apache Kafka, gRPC, and Protocol Buffers. Experienced in implementing secure authorization systems, including Attribute-Based Access Control (ABAC), Role-Based Access Control (RBAC), and Relationship-Based Access Control (ReBAC) using SpiceDB. Knowledge of JWT authentication, Zero-Trust Security, Envoy Service Mesh, and service-to-service identity validation. Proficient in working with PostgreSQL, MySQL, MongoDB, Redis, Docker, Kubernetes, and AWS services including EC2, RDS, S3, SQS, IAM, and Cloud",
+    "additionalInfo": {},
+    "updatedAt": "2026-12-12T14:49:33.002Z"
+  },
+  "resumes": [
+    {
+      "category": "Software Engineering",
+      "createdAt": "2026-12-12T14:44:48.884Z",
+      "extractedProfile": {
+        "cloudTechnologies": [
+          "Kubernetes",
+          "Docker"
+        ],
+        "databases": [
+          "PostgreSQL",
+          "MySQL",
+          "MongoDB",
+          "Redis"
+        ],
+        "email": "amol64546@gmail.com",
+        "frameworks": [
+          "React",
+          "Spring Boot"
+        ],
+        "phone": "9146942321",
+        "programmingLanguages": [
+          "Java",
+          "Golang",
+          "SQL"
+        ],
+        "toolsAndTechnologies": [
+          "Git",
+          "GitHub Actions",
+          "CI/CD",
+          "Kafka"
+        ],
+        "totalExperience": "3.5"
+      },
+      "fileName": "Resume_Amol_Nakhate.pdf",
+      "fileType": "pdf",
+      "id": "c8d5dc64-e8a5-41df-aa29-b40a69651653",
+      "name": "Resume_Amol_Nakhate",
+      "rawText": "Amol Nakhate Hyderabad, India | 9146942321 | amol64546@gmail.com |   LinkedIn   |   GitHub   |   Portfolio SUMMARY Software Engineer with 3.5+ years of experience designing and implementing scalable, high-throughput microservices, security protocols, and event-driven architectures using Java and Spring Boot. Skilled in gRPC migrations, access control systems (ReBAC & ABAC), and distributed data pipelines. SKILLS Programming Languages:   Java, Golang, SQL Frameworks & Libraries:   Spring Boot, Spring Security, Spring Data JPA, Hibernate, gRPC Databases & Caching:   PostgreSQL, MySQL, MongoDB, Redis, SpiceDB Messaging & Distributed Systems:   Kafka, Microservices Architecture, Event-Driven Architecture, REST APIs DevOps & Infrastructure:   Docker, Kubernetes, CI/CD, GitHub Actions, Envoy, Vault Tools & Testing:   Git, Maven, JUnit, Mockito, Sonar, JaCoCo, OpenTelemetry EXPERIENCE MOBIUS NETWORKS PVT LTD   Hyderabad, India Member of Technical Staff - 2   2023-Present ●   REST-to-gRPC Migration:   Exposed existing REST-based access control capabilities through gRPC, implementing Protocol Buffer contracts, virtual-thread-backed request execution, idempotency, and REST-gRPC parity testing. ●   ABAC Implementation:   Implemented Attribute-Based Access Control (ABAC) in a Java Spring Boot authorization service using SpiceDB caveats, enabling fine-grained, context-aware authorization across single and bulk APIs. ●   Authorization Schema Redesign:   Redesigned the SpiceDB authorization schema from a flat permission model to a relationship-based access control model, supporting inherited permissions and scalable resource-level authorization. ●   Identity Token Validation:   Developed a gRPC-based Breath Validator microservice integrated with Envoy ext_authz to validate short-lived JWT capability tokens against workload identity, tenant context, route permissions, and policy epochs. ●   Issuer Registry:   Built a PostgreSQL-backed Issuer Registry with lifecycle state transitions, an auditable event ledger, and REST/gRPC APIs, enabling immediate revocation of trust in identity providers. ●   Zero-Trust Identity Security:   Strengthened service-to-service identity security by removing trust in caller-controlled identity headers at the Envoy mesh layer and establishing a standardized verified-identity header contract. ●   Idempotency Framework : Developed a reusable idempotency library with SHA-256 request fingerprinting, request validation, and configurable Redis caching to prevent duplicate API processing. PROJECT ETL Orchestration Studio -   Live Demo ●   Tech Stack : Apache Sea-Tunnel, Java, Spring Boot, MongoDB, React Flow ●   Created an interactive visual pipeline builder using React Flow, along with Pipeline and Connector Libraries, including 40+ pre-configured source, transformation, and sink connectors, enabling rapid creation and reuse of ETL workflows. ●   Designed and implemented REST APIs using Spring Boot for pipeline orchestration, job submission, and execution management in batch and streaming modes, job monitoring and status updates, improving observability. TRAINING ACCIOJOB INSTITUTE Java Full stack Developer   2022-2023 EDUCATION MIET GONDIA Bachelor of Engineering   2014-2018",
+      "updatedAt": "2026-12-12T14:44:48.884Z"
+    }
+  ],
+  "activeResumeId": "c8d5dc64-e8a5-41df-aa29-b40a69651653",
+  "settings": {
+    "geminiApiKey": "",
+    "model": "gemini-2.5-flash",
+    "aiConsentGranted": true,
+    "overwriteExistingFields": true,
+    "autoFillHighConfidenceThreshold": 0.85
+  },
+  "history": [],
+  "learnedQAs": []
+}
