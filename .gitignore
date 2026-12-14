@@ -1,0 +1,58 @@
+# Operating systems and editors
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+*~
+
+# Local configuration and credentials
+.aws/
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.key
+*.p12
+*.pfx
+*.jks
+
+# Runtime files
+*.log
+*.pid
+*.tmp
+*.temp
+logs/
+
+# Java, Maven and Gradle
+*.class
+.gradle/
+target/
+build/
+out/
+hs_err_pid*
+
+# JavaScript and TypeScript
+node_modules/
+dist/
+.next/
+.vite/
+.parcel-cache/
+*.tsbuildinfo
+coverage/
+.nyc_output/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
