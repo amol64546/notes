@@ -1,0 +1,25 @@
+sequenceDiagram
+    participant P as External Provider
+    participant BRK as Broker (webhook endpoint)
+    participant RD as Redis (dedup)
+    participant R as Resolve
+    participant PDP as PDP
+    participant STS as STS
+
+    P->>BRK: POST /execution/v1/webhooks/{provider} (signed payload)
+    BRK->>BRK: verify provider signature BEFORE parsing
+    alt signature invalid
+        BRK-->>P: reject (no parsing occurs)
+    else signature valid
+        BRK->>RD: check event_id (dedup)
+        alt already seen
+            BRK-->>P: reject (replay)
+        else new event
+            BRK->>R: resolve context from verified event
+            R->>PDP: (via STS) normal breath-authority request
+            PDP-->>STS: decision
+            STS-->>BRK: breath JWT
+            BRK->>BRK: proceed as a normal authorized action
+        end
+    end
+    Note over BRK: An inbound event gets NO more trust than any outbound-triggered request.

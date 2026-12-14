@@ -1,0 +1,2117 @@
+
+--- PAGE 1 ---
+MOBIUS  /  SECURITY ARCHITECTURE
+Mobius Security Fabric
+Normative Architecture and Implementation Specification for Workload Identity, Breath 
+Authority, External APIs, Secrets, Agents, and Non-API Assets
+STATUS
+DRAFT FOR IMPLEMENTATION
+DOCUMENT
+Normative architecture and design specification
+ISSUE
+Version 1.0  •  27 July 2026
+Implementation thesis. Mobius must not treat a JWT, an OAuth token, an API key, a SPIFFE identity, 
+and a registered capability as interchangeable forms of “access.” Each answers a different security 
+question. The security fabric authenticates the executing workload with SPIFFE/SPIRE, authorizes a 
+narrowly bounded metabolic breath with a short-lived Mobius authority token, and lets a controlled 
+broker apply the provider-native credential only at the final execution boundary.
+
+--- PAGE 2 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 2
+1. Executive Summary
+Mobius is an organism of agents, capabilities, execution surfaces, third-party receptors, and evidence-
+producing metabolic breaths. Its security model must be equally compositional. A capability may be 
+semantically registered in Mobius, but registration alone does not prove which workload is executing it. 
+A workload may possess a valid SPIFFE identity, but identity alone does not authorize a particular action. 
+A per-breath JWT may authorize an action inside Mobius, but it does not cause an external provider to 
+recognize Mobius. An external OAuth token or API key may authenticate to a provider, but it must not 
+be exposed to the requesting agent or allowed to become Mobius-wide authority.
+The target design therefore uses five separate but coupled mechanisms:
+1. SPIFFE and SPIRE establish workload identity. Each independently attestable runtime workload 
+receives a short-lived SPIFFE Verifiable Identity Document, normally an X.509-SVID used for mutual 
+TLS. SPIRE Servers operate as highly available trust-domain authorities; a SPIRE Agent runs on each 
+eligible node and attests workloads through selectors and registration entries.
+2. The Mobius capability registry establishes semantic identity. It records what an agent or execution 
+surface claims to do, its version, owner, risk class, approved workload selectors, allowable actions, 
+and evidence requirements. A capability record is governance metadata. It is not a credential and 
+does not replace workload attestation.
+3. A Mobius Security Token Service issues per-breath authority. After SPIFFE authentication and 
+policy evaluation, the STS issues a short-lived, audience-restricted, action- and resource-bound JWT. 
+The token proves that a particular authenticated workload has authority to perform a defined 
+operation for a defined tenant and world during one metabolic breath. High-risk breaths are one-
+use.
+4. A credential and execution broker controls external access. The agent submits the authorized 
+execution request to a Policy Enforcement Point. The broker resolves an opaque connection or 
+credential reference, retrieves or derives the provider-native credential from the secrets plane, 
+injects it only into an allowlisted outbound request, and returns a sanitized result. Raw provider 
+credentials never enter the JWT, K-object, graph, prompt, agent memory, log, audit event, or ledger.
+5. Chitra records security evidence without recording secrets. Every material transition—from 
+workload attestation and policy decision to provider call and result—is correlated by breath, 
+decision, capability, connection, and evidence identifiers. Tamper-evident hashes may be anchored 
+to a ledger, but private material and full sensitive payloads remain off-chain.
+This design supports four receptorization paths:
+• An external provider supporting delegated OAuth follows Authorization Code with PKCE and 
+provider-native consent.
+• An external provider supporting machine OAuth uses the provider’s supported machine grant and 
+strongest available client authentication.
+
+--- PAGE 3 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 3
+• A provider whose API can create and rotate API keys is managed by a credential provisioning 
+controller and a zero-downtime rotation state machine.
+• A provider requiring CAPTCHA, MFA, or another interactive ceremony is enrolled by an authorized 
+human through a protected one-time ingress into the secrets plane; Mobius never tries to bypass 
+the provider’s human control.
+Non-API assets use the same control model. Databases, queues, object stores, repositories, models, 
+local functions, devices, and blockchain signing services each have a native authentication mechanism. 
+Mobius authority permits a broker or adapter to use that mechanism; it does not replace it.
+The result is a zero-trust security fabric with uniform policy and evidence, not an attempt to impose one 
+universal credential format on every trust domain.
+Figure 1. The Mobius security fabric separates semantic registration, workload identity, breath authority, execution 
+brokerage, provider-native credentials, and evidence.
+
+--- PAGE 4 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 4
+2. Purpose, Scope, and Normative Language
+2.1 Purpose
+This specification defines how Mobius authenticates principals, authorizes metabolic breaths, protects 
+credentials, invokes internal and external execution surfaces, and records evidence. It is intended to be 
+sufficiently precise for implementation planning, security review, interoperability testing, and 
+production acceptance.
+2.2 In scope
+This specification covers:
+• human access from browser, native UI, and CLI clients;
+• service-to-service and agent-to-agent communication;
+• capability registration and binding to runtime workloads;
+• SPIFFE trust domains, SPIRE topology, SVID issuance, and federation;
+• per-breath authorization and JWT validation;
+• OAuth and OpenID Connect for Mobius and third-party providers;
+• external API keys, including programmatic and human-mediated provisioning;
+• credential storage, retrieval, derivation, injection, and rotation;
+• execution against API and non-API assets;
+• tenant, world, capability, action, and resource authorization;
+• audit, provenance, revocation, incident response, high availability, and disaster recovery;
+• migration from the currently depicted Mobius IAM flow.
+2.3 Out of scope
+This document does not define:
+• Mobius’s semantic ontology or K-object content model except where it intersects security;
+• a provider-independent way to create credentials when the provider exposes no such facility;
+• a replacement for provider-native consent, MFA, CAPTCHA, contract, or account-governance 
+controls;
+• a universal policy for data classification or retention beyond security requirements;
+• a requirement to use a particular commercial vault, policy engine, HSM, service mesh, or OAuth 
+server.
+
+--- PAGE 5 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 5
+2.4 Normative language
+The terms MUST, MUST NOT, REQUIRED, SHALL, SHALL NOT, SHOULD, SHOULD NOT, RECOMMENDED, 
+NOT RECOMMENDED, MAY, and OPTIONAL are to be interpreted as described by BCP 14 when, and 
+only when, they appear in bold uppercase.
+“Mobius policy decision” identifies a product security choice rather than a limit imposed by an external 
+standard. These choices remain normative for Mobius unless approved through the security exception 
+process.
+
+--- PAGE 6 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 6
+3. Security Objectives and Invariants
+3.1 Objectives
+The security fabric is designed to achieve:
+• positive, cryptographically verifiable identity for every executing workload;
+• explicit authorization for every consequential breath;
+• least privilege across tenant, world, capability, action, resource, time, and provider;
+• containment of provider credentials to the smallest possible trusted computing base;
+• immediate or bounded-time revocation;
+• safe key and certificate rotation without avoidable downtime;
+• prevention of cross-tenant, cross-world, cross-audience, and confused-deputy access;
+• complete, correlated, privacy-aware evidence for security-relevant execution;
+• portability across environments and external providers without flattening their security models;
+• failure closed when identity, policy, credential, or evidence dependencies are unavailable.
+3.2 Non-negotiable invariants
+The implementation MUST preserve all of the following:
+1. A registered capability is not, by itself, an authenticated principal.
+2. A valid SPIFFE identity is not, by itself, authorization to execute an action.
+3. A Mobius JWT is not, by itself, a credential recognized by an external provider.
+4. An external OAuth token or API key is not Mobius-wide authority.
+5. A raw secret MUST NOT appear in a JWT, K-object, semantic graph, prompt, agent memory 
+available outside the broker, application log, audit event, tracing span, error message, URL, queue 
+message, or blockchain transaction.
+6. A caller-supplied tenant, world, product, role, capability, or resource identifier MUST NOT become 
+authority without server-side resolution and policy verification.
+7. Internal bearer tokens MUST be short-lived, audience restricted, and rejected outside their 
+intended enforcement point.
+8. Provider credentials MUST be applied only by an authorized broker or narrowly scoped adapter at 
+an allowlisted execution boundary.
+9. An execution that cannot produce required security evidence MUST fail closed unless an approved 
+availability policy explicitly permits deferred evidence.
+10. Production trust roots, signing keys, and credential-encryption keys MUST NOT be shared with 
+development or test environments.
+
+--- PAGE 7 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 7
+4. System and Trust Model
+4.1 Security questions answered by each layer
+The architecture deliberately assigns one question to each mechanism:
+Layer
+Security question
+Authoritative mechanism
+Human identity
+Which human authenticated, 
+and with what assurance?
+OpenID Connect identity provider and MFA
+Workload identity
+Which attested runtime 
+workload is making the call?
+SPIFFE ID and SVID issued through SPIRE
+Capability semantics
+What is this agent or execution 
+surface registered to do?
+Mobius Capability Registry
+Breath authority
+May this workload perform this 
+action, now, on this resource 
+and world?
+PDP decision plus Mobius STS JWT
+Provider authentication
+What credential does the 
+destination recognize?
+Provider-native OAuth token, API key, certificate, database 
+credential, or signer protocol
+Evidence
+What was authorized, 
+executed, and observed?
+Chitra evidence event and tamper-evident audit
+Conflating these layers creates authorization ambiguity. Keeping them separate allows one layer to 
+rotate, revoke, or evolve without invalidating the semantics of the others.
+4.2 Trust boundaries
+Mobius contains at least the following trust boundaries:
+• the human device and browser or CLI;
+• the human identity provider;
+• each SPIFFE trust domain;
+• each orchestration or agent runtime workload;
+• the capability and policy control plane;
+• the credential and execution broker;
+• the secrets system and cryptographic key-management system;
+• the controlled egress boundary;
+• each external provider account or organization;
+• each non-API execution asset;
+
+--- PAGE 8 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 8
+• the audit, evidence, and ledger systems.
+Communication across a boundary MUST have an explicit authentication, authorization, confidentiality, 
+integrity, and evidence design. Network location alone MUST NOT confer trust.
+4.3 Trust-domain model
+Mobius SHOULD operate separate SPIFFE trust domains for materially independent administrative or 
+failure domains. At minimum:
+• production and non-production MUST use different trust domains and trust roots;
+• sovereign, regulated, or customer-isolated deployments SHOULD use separate trust domains;
+• a shared multi-tenant production environment MAY use one trust domain only if workload selectors, 
+registration governance, policy, and tenant isolation are demonstrably strong;
+• federation between trust domains MUST be explicit, narrow, documented, and revocable.
+Illustrative names are:
+spiffe://prod.mobius.example
+spiffe://nonprod.mobius.example
+spiffe://customer-a.mobius.example
+Names are examples, not a required DNS structure. The trust-domain name and SPIFFE ID path MUST 
+remain stable enough to serve as policy inputs, while workload instances and certificates rotate.
+Figure 2. SPIFFE trust domains isolate administrative and failure domains; federation is explicit and limited to named 
+identities and services.
+
+--- PAGE 9 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 9
+5. Identity and Authority Taxonomy
+5.1 Human principal
+A human principal is a person authenticated by a Mobius-approved identity provider. Its durable 
+identifier is the issuer-qualified subject:
+(iss, sub)
+Email address, user name, display name, or caller-supplied tenant identifier MUST NOT be used as the 
+durable security identifier. Human group, role, tenant, and world membership are attributes resolved 
+from authoritative sources and evaluated by policy.
+5.2 Runtime workload principal
+A runtime workload principal is a process, pod, task, virtual machine, or similarly isolatable execution 
+unit attested by SPIRE. It is identified by a SPIFFE ID and proves that identity with an SVID obtained 
+through the SPIFFE Workload API.
+Example:
+spiffe://prod.mobius.example/ns/marketplace/sa/receptor-runtime
+The identity represents the attested workload, not a semantic promise about every logical agent hosted 
+inside it.
+5.3 Logical agent and registered capability
+A logical agent is a Mobius entity that plans, reasons, transforms, or executes. A capability is a versioned 
+semantic contract describing an operation the agent or surface can perform.
+The Capability Registry MUST record at least:
+• globally unique capability identifier and version;
+• owner and operational service;
+• human-readable and machine-readable semantics;
+• allowed actions, resource types, and side-effect class;
+• required input and output schemas;
+• approved SPIFFE IDs or workload-selector policy;
+• tenant and world constraints;
+• external connection classes it may request;
+• data sensitivity and egress class;
+• policy package and required obligations;
+• required evidence and retention profile;
+
+--- PAGE 10 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 10
+• deployment state, approval state, and revocation state;
+• software artifact identity or provenance constraints where supported.
+A capability “registering itself” is a request, not an authoritative write. Self-registration MUST enter an 
+approval workflow or be validated against signed deployment metadata. A compromised workload 
+MUST NOT be able to grant itself new selectors, actions, tenants, worlds, or credential classes.
+5.4 Capability-to-workload binding
+At runtime, the security fabric binds four facts:
+attested SPIFFE workload
+    + deployed software/artifact
+    + approved capability version
+    + current policy
+The binding is accepted only if the requesting SPIFFE identity satisfies the capability’s approved 
+workload policy and the deployment is active. When artifact attestation is available, the registry 
+SHOULD also constrain acceptable image digest, binary measurement, build provenance, or deployment 
+identity.
+5.5 Shared-process limitation
+SPIRE attests an operating-system or orchestrator-visible workload. It cannot independently attest 
+arbitrary logical agents that share one process, one container identity, and one Workload API channel.
+Therefore:
+• security-distinct or mutually untrusted agents SHOULD run in separately attestable workloads;
+• if multiple logical agents intentionally share one workload, the SPIFFE ID authenticates the host 
+process, while Mobius MUST issue delegated logical breath identities inside that process;
+• policy MUST NOT claim that those logical agents have independent SPIFFE attestation;
+• the shared host becomes part of every hosted agent’s trusted computing base and MUST enforce 
+isolation of state, prompts, tools, credential references, and breath tokens.
+5.6 External provider principal
+An external provider principal is the account, OAuth client, service account, application installation, user 
+grant, API key identity, certificate, or other identity recognized by the provider. It belongs to the 
+provider’s trust domain.
+Mobius maps this principal to an opaque connection_id and provider metadata. It does not rename 
+the provider principal into a SPIFFE identity or claim that the provider trusts Mobius’s internal JWT.
+
+--- PAGE 11 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 11
+5.7 Resource and object identity
+Resources MUST have canonical server-resolved identifiers. A K-object may carry semantic intent and 
+references, but the PDP and PEP MUST resolve those references against authoritative catalogs before 
+authorization and execution.
+5.8 Breath identity
+Each metabolic breath receives a unique, unpredictable breath_id. Every policy decision, authority 
+token, execution attempt, provider request, response classification, and evidence record MUST be 
+correlated to it.
+breath_id is a correlation identifier, not a credential.
+
+--- PAGE 12 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 12
+6. SPIFFE and SPIRE Workload Identity
+6.1 Required topology
+Each SPIFFE trust domain MUST contain:
+• a highly available SPIRE Server tier;
+• a protected datastore appropriate to the availability and consistency requirements;
+• a SPIRE Agent on each eligible compute node or equivalent execution host;
+• approved node-attestation mechanisms;
+• approved workload-attestation selectors;
+• controlled registration-entry management;
+• a managed trust-bundle distribution and rotation process.
+The SPIRE Server cluster is a root-of-trust service and MUST be isolated from general agent workloads. 
+Administrative access MUST use strong human authentication, least privilege, and auditable change 
+control.
+6.2 Node and workload attestation
+Node attestation proves that a SPIRE Agent is running on an approved node. Workload attestation uses 
+selectors supplied by the platform—for example namespace, service account, container image, Unix 
+identity, cloud workload metadata, or signed workload attributes—to determine which SPIFFE ID the 
+workload may receive.
+Registration entries MUST be generated from approved deployment or capability metadata, reviewed as 
+security policy, and reconciled continuously. Broad wildcard selectors are NOT RECOMMENDED. A 
+selector collision that can issue the same privileged identity to an unintended workload is a critical 
+security defect.
+6.3 SVID forms
+X.509-SVIDs used with mutual TLS are the default Mobius workload credential because they provide 
+workload authentication, channel protection, and practical sender binding.
+JWT-SVIDs MAY be used when an application-layer verifier cannot use mTLS, but they:
+• are bearer artifacts unless separately bound;
+• require an explicit audience;
+• are more replayable than a private-key-bound X.509-SVID;
+• do not carry Mobius action authorization by themselves.
+
+--- PAGE 13 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 13
+The security fabric SHOULD prefer X.509-SVID/mTLS for internal service communication and use Mobius 
+breath JWTs for L7 action authority. A JWT-SVID MUST NOT be accepted as a generic Mobius access 
+token.
+6.4 Workload API protection
+The SPIFFE Workload API endpoint MUST be available only to local eligible workloads through a 
+protected socket or equivalent mechanism. Socket permissions and workload selectors MUST prevent 
+one workload from obtaining another workload’s SVID. SVID private keys SHOULD remain process-local 
+and non-exportable where the implementation supports it.
+Workloads MUST handle SVID and trust-bundle rotation without restart. They MUST fail closed when 
+the SVID is expired or the peer identity is not authorized.
+6.5 Federation
+SPIFFE federation distributes trust bundles; it does not grant application authorization. A federated 
+identity MUST still pass Mobius policy.
+Federation relationships MUST specify:
+• participating trust domains;
+• allowed SPIFFE ID patterns;
+• permitted services and directions;
+• bundle endpoints and authentication;
+• revocation and incident procedures;
+• expiration and review date.
+Transitive federation MUST NOT be assumed. Trust of Domain A and Domain B does not imply that A 
+accepts every identity or policy from B.
+6.6 SPIRE key and trust-root management
+SPIRE signing keys SHOULD be protected by an HSM, cloud KMS, or equivalent protected key facility in 
+production. Upstream authority design, root and intermediate lifetime, rotation, and recovery 
+ceremonies MUST be documented and tested.
+Trust-bundle rotation MUST support overlap so that workloads can accept the new bundle before old 
+issuers are retired. Emergency compromise procedures MUST prioritize revocation and re-issuance over 
+uninterrupted availability.
+
+--- PAGE 14 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 14
+6.7 Keycloak and SPIFFE
+Keycloak may participate in workload client authentication when a tested, supported integration is 
+available. As of this specification, Keycloak’s product-specific SPIFFE identity-provider capability must be 
+evaluated for production maturity; a preview feature MUST NOT become a hard production 
+dependency without a documented risk acceptance and rollback path.
+Mobius MAY instead authenticate service clients to its STS through mTLS and SPIFFE-aware gateway 
+enforcement while Keycloak remains the human identity provider. The architectural requirement is 
+workload-bound client authentication, not a particular Keycloak extension.
+
+--- PAGE 15 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 15
+7. Security Fabric Components
+7.1 Component map
+The logical architecture contains the following components. Deployments may combine low-risk 
+components only when the resulting trust boundary remains explicit and independently testable.
+7.1.1 Capability Registry
+The registry governs capability semantics, versions, owners, approved workloads, allowed connection 
+classes, and security requirements. It MUST expose signed or integrity-protected records to the PDP and 
+deployment controller.
+7.1.2 Human Identity Provider
+The IdP authenticates people and issues OpenID Connect tokens. If Keycloak is used, Mobius production 
+clients MUST reside in dedicated production realm(s), not the administrative master realm. 
+Administrative and application identities MUST be separated.
+7.1.3 SPIRE control and node planes
+SPIRE authenticates node and workload principals and supplies rotating SVIDs and trust bundles.
+7.1.4 Mobius Security Token Service
+The STS authenticates the requesting workload, requires a policy decision, and issues Mobius breath 
+authority tokens. Its signing keys MUST be asymmetric, protected, rotated, and published through 
+authenticated metadata or JWKS.
+7.1.5 Policy Decision Point
+The PDP evaluates identity, capability, tenant, world, action, resource, risk, data, delegation, 
+environment, and policy state. Janus may supply admissibility and semantic context; Maat may govern 
+policy and risk obligations. The final authorization decision MUST be deterministic, versioned, and 
+independently auditable.
+7.1.6 Policy Enforcement Points
+PEPs protect internal services, brokers, asset adapters, and consequential operations. A PEP validates 
+both the authenticated channel identity and the breath token, compares them, enforces obligations, 
+and emits evidence.
+
+--- PAGE 16 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 16
+7.1.7 Credential Provisioning Controller
+The controller manages provider connection metadata, programmatic credential creation, rotation 
+workflows, and human enrollment states. It does not expose secrets to agent runtimes.
+7.1.8 Secrets and cryptographic key plane
+A secrets manager such as Vault or an equivalent system stores static provider credentials, refresh 
+tokens, enrollment material, signing-key references, and metadata. A KMS or HSM protects high-value 
+cryptographic keys. Dynamic credentials SHOULD be used when the destination and secrets engine 
+genuinely support them.
+Storing a static API key in a generic key-value secret engine does not make that key dynamic and does 
+not rotate it at the provider.
+7.1.9 Credential and Execution Broker
+The broker validates breath authority, retrieves or derives provider-native credentials, applies them to 
+an approved outbound operation, and sanitizes the response. It is the primary credential containment 
+boundary.
+7.1.10 Controlled Egress Gateway
+The gateway enforces DNS, destination, protocol, method, path, certificate, network, and data-loss 
+policy. Agent workloads SHOULD NOT have unrestricted direct internet egress.
+7.1.11 Remote Signing Service
+An HSM- or KMS-backed remote signer executes cryptographic signatures for blockchain and other 
+signing workloads. Private keys never enter Besu, an agent, a JWT, or a K-object.
+7.1.12 Chitra evidence plane
+Chitra receives structured security evidence, enforces redaction and integrity, and supports 
+investigation, attestation, and policy feedback.
+
+--- PAGE 17 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 17
+8. Per-Breath Authority
+8.1 Breath security lifecycle
+Every consequential metabolic breath follows these security states:
+1. Perceive. The organism receives an event or intent and assigns a breath_id.
+2. Resolve. Mobius resolves tenant, world, human actor, workload, capability version, resource, and 
+connection references from authoritative systems.
+3. Plan. The agent creates a bounded proposed action. Security-sensitive plan elements are 
+canonicalized and hashed.
+4. Decide. The PDP evaluates policy and returns deny, allow, or allow-with-obligations.
+5. Issue. The STS issues a short-lived authority token only for an allowed decision.
+6. Execute. A PEP and broker verify authority, apply the destination-native credential, and perform the 
+operation.
+7. Witness. Chitra records decision, execution, result class, and evidence integrity.
+8. Expire. Breath authority ends automatically and cannot silently become a standing session.
+Figure 3. A metabolic breath moves from authenticated intent through policy, narrowly bounded authority, brokered 
+execution, and witnessed evidence.
+
+--- PAGE 18 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 18
+8.2 Breath authority is not login state
+A breath token is an execution authorization artifact. It is not a human login session, a refresh token, a 
+general service identity, a provider API key, or a permanent agent credential.
+Long-standing Mobius bearer tokens lasting days or months are prohibited. Long-lived relationships are 
+represented by durable policy, registered capability, and securely stored provider connections; authority 
+to use them is re-evaluated and minted for each breath.
+8.3 Token profile
+Mobius breath authority tokens MUST be signed JWTs with a distinct media type or typ value. A 
+recommended type is:
+typ: mobius-breath+jwt
+The token MUST contain only authorization metadata and opaque references. It MUST NOT contain raw 
+provider credentials, secrets, full prompts, full K-objects, sensitive response data, or private keys.
+Required claims are:
+Claim
+Requirement
+iss
+Exact Mobius STS issuer
+sub
+Authenticated workload SPIFFE ID or qualified delegated runtime identity
+aud
+Exact PEP or execution broker audience
+iat, nbf, exp
+Issuance, not-before, and expiration
+jti
+Unique token identifier
+breath_id
+Unique metabolic-breath correlation ID
+tenant_id
+Server-resolved tenant
+world_id
+Server-resolved world
+capability_id, 
+capability_version
+Approved capability
+action
+Canonical allowed operation
+resource
+Canonical resource identifier or bounded pattern
+decision_id
+PDP decision record
+policy_epoch
+Policy/revocation generation
+intent_hash or 
+plan_hash
+Hash of canonical approved intent when applicable
+
+--- PAGE 19 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 19
+Claim
+Requirement
+scope or permissions
+Narrow permission set
+cnf or equivalent
+Sender/holder binding when supported
+Optional claims include human actor reference, delegation chain, risk tier, data class, connection 
+reference, required evidence profile, one-use flag, and structured obligations.
+An illustrative protected header is:
+{
+  "alg": "ES256",
+  "kid": "mobius-sts-2026-07-a",
+  "typ": "mobius-breath+jwt"
+}
+The algorithm is illustrative and must come from the approved asymmetric set. An illustrative payload is:
+{
+  "iss": "https://security.mobius.example/sts",
+  "sub": "spiffe://prod.mobius.example/ns/marketplace/sa/receptor-runtime",
+  "aud": "mobius:execution-broker",
+  "iat": 1785182400,
+  "nbf": 1785182395,
+  "exp": 1785182520,
+  "jti": "01JZ7M4F7V6V0A2BY1Z9Y3F3YH",
+  "breath_id": "br_01JZ7M4CB0T0T2M6J9Q9H8WJQ7",
+  "tenant_id": "tn_7c89",
+  "world_id": "wd_42af",
+  "capability_id": "cap.external.openai.responses.create",
+  "capability_version": "3.1.0",
+  "action": "responses.create",
+  "resource": "connection/cn_8b22/model/gpt-approved",
+  "permissions": ["provider.invoke"],
+  "connection_id": "cn_8b22",
+  "decision_id": "dec_01JZ7M4E56M4P15EBYXM7R76HE",
+  "policy_epoch": 912,
+  "intent_hash": "sha256:9ae6…",
+  "one_use": true,
+  "cnf": {
+    "x5t#S256": "base64url-certificate-thumbprint"
+  }
+}
+connection_id is an opaque catalog reference. It is not a vault path and never resolves to a secret 
+outside the broker.
+8.4 Mobius token lifetime policy
+The following are Mobius policy decisions, not universal OAuth or JWT limits:
+• default breath-token lifetime: 2 minutes;
+• maximum ordinary breath-token lifetime: 10 minutes;
+
+--- PAGE 20 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 20
+• high-risk operation lifetime: 30 to 60 seconds;
+• high-risk tokens: one-use with atomic jti replay prevention;
+• allowed clock skew: no more than 30 seconds unless an exception is documented.
+The STS SHOULD select the shortest lifetime that supports expected queueing and execution. A token 
+MUST NOT be renewed by silently extending its expiration. A delayed operation requires fresh policy 
+evaluation and a new token.
+8.5 Sender constraint
+Internal PEPs SHOULD require mTLS with the caller’s X.509-SVID and verify that the channel identity 
+corresponds to the token subject or approved delegation. The cnf claim SHOULD bind high-risk 
+authority to a key or certificate.
+If a bearer token is accepted without sender constraint, the operation MUST be classified accordingly, 
+have a shorter lifetime, and apply replay and anomaly controls.
+8.6 Token signing and validation
+The STS MUST use approved asymmetric signing algorithms. PEPs MUST pin an allowlist of algorithms 
+and MUST NOT derive algorithm choice solely from untrusted token headers.
+PEPs MUST validate:
+• signature, algorithm, key identifier, issuer, and token type;
+• audience and, where relevant, authorized party;
+• exp, nbf, iat, and maximum age;
+• workload subject and mTLS/SVID binding;
+• tenant and world;
+• capability identifier and active version;
+• action, resource, permissions, and connection;
+• decision identifier and policy epoch;
+• intent or plan hash;
+• required proof-of-possession binding;
+• one-use and replay state;
+• delegation depth and actor constraints;
+• current revocation or emergency-deny state.
+“Signature valid” and “claims readable” are not sufficient authorization checks.
+
+--- PAGE 21 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 21
+8.7 Delegation
+Agent delegation MUST be explicit and bounded. A child token may never exceed the parent token’s 
+tenant, world, audience, capability, actions, resources, data class, lifetime, or risk permissions.
+The delegation chain MUST be depth limited and recorded. A delegated token MUST name both the 
+executing workload and, when different, the initiating human or workload actor.
+
+--- PAGE 22 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 22
+9. Canonical Internal Agent and Service Flow
+9.1 Service startup
+1. The orchestrator schedules a signed and approved workload.
+2. The local SPIRE Agent attests the workload selectors.
+3. SPIRE issues the approved SPIFFE ID and rotating X.509-SVID through the Workload API.
+4. The workload establishes mTLS to Mobius control-plane and execution services.
+5. The Capability Registry verifies that the workload identity and deployment are approved for the 
+capability version.
+No long-lived API key, shared client secret, or reusable Mobius access token is required for routine 
+internal authentication.
+9.2 Breath authorization
+1. The workload submits a canonical authority request over mTLS.
+2. The authorization gateway derives the SPIFFE identity from the authenticated channel.
+3. Tenant, world, resource, capability, and actor are resolved server-side.
+4. The PDP evaluates policy and returns a decision plus obligations.
+5. The STS mints an audience-specific breath token.
+6. The workload presents the token over mTLS to the PEP named by aud.
+7. The PEP validates the complete token profile and executes or forwards the request.
+8. Chitra correlates the decision and result.
+9.3 Agent-to-agent communication
+For an internal call without side effects, direct mTLS plus service policy MAY be sufficient if the data and 
+operation are low risk and no breath authority is required by policy.
+For any action that changes state, crosses tenant or world boundaries, uses a credential, invokes a 
+model or tool with consequential effects, signs data, or reaches an external surface, the receiving PEP 
+MUST require breath authority.
+9.4 Queue and asynchronous execution
+A breath token SHOULD NOT be placed on a long-lived queue where it may expire or be replayed. 
+Instead:
+• the queue message carries an immutable job reference, intent hash, breath lineage, and non-secret 
+context;
+
+--- PAGE 23 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 23
+• the worker authenticates with its own SVID;
+• the worker requests fresh authority at execution time;
+• policy confirms that the job remains valid and has not been cancelled or superseded.
+
+--- PAGE 24 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 24
+10. Human UI and CLI Authentication
+10.1 Browser and native UI
+Interactive human login MUST use OpenID Connect Authorization Code flow with PKCE. The browser or 
+client MUST NOT send the human password to a custom Mobius login API for forwarding to the IdP.
+A browser-facing application SHOULD use a Backend-for-Frontend design when practical so that refresh 
+tokens and high-value access tokens remain in secure, HTTP-only server-side session storage rather than 
+browser JavaScript.
+Security requirements include:
+• exact redirect URI registration;
+• state, nonce, and PKCE validation;
+• secure, HTTP-only, same-site cookies where cookies are used;
+• CSRF and login-CSRF protection;
+• MFA and step-up authentication based on risk;
+• issuer, audience, token type, and authorized-party validation;
+• short access-token lifetimes;
+• refresh-token rotation and reuse detection;
+• logout, session revocation, and device/session visibility.
+The OAuth Resource Owner Password Credentials grant and equivalent password-forwarding designs 
+MUST NOT be used.
+10.2 CLI clients
+A CLI capable of opening a browser SHOULD use Authorization Code with PKCE and a loopback redirect 
+URI consistent with native-application guidance.
+When a constrained CLI cannot receive a browser redirect, it MAY use the OAuth Device Authorization 
+Grant if the IdP supports it. The CLI MUST display the verification URI and user code safely, respect 
+polling intervals, and resist phishing.
+Persistent CLI refresh tokens MUST be stored in an operating-system credential store or equivalent 
+protected facility, rotated, revocable, and scoped to the minimum audience. Printing tokens to a 
+terminal or saving them in shell history is prohibited.
+
+--- PAGE 25 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 25
+10.3 Human authority versus workload authority
+Human authentication creates a human session and may establish delegated intent. The executing 
+server workload still authenticates with SPIFFE. A breath token binds the acting workload to the 
+initiating human when the action is human-delegated.
+This prevents the system from treating a user JWT as a universal service-to-service credential.
+10.4 Machine OAuth for Mobius clients
+Where a non-SPIFFE machine client must use the Mobius authorization server, it SHOULD use the Client 
+Credentials grant with the strongest supported client authentication:
+1. mTLS or certificate-bound access tokens;
+2. private_key_jwt;
+3. another asymmetric mechanism;
+4. a client secret only when stronger methods are unavailable.
+The Client Credentials grant is an OAuth grant. mTLS and private_key_jwt are client-authentication 
+methods; they are not separate grants.
+
+--- PAGE 26 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 26
+11. External OAuth Provider Receptorization
+11.1 Principle
+An external OAuth provider recognizes tokens issued by its own authorization server or an explicitly 
+trusted federation. Mobius MUST NOT assume that its internal breath JWT is accepted by the provider.
+The internal token authorizes Mobius’s broker to use a provider-native connection. The broker then 
+obtains or applies the credential the provider recognizes.
+11.2 Provider connection descriptor
+Each OAuth connection MUST have a versioned descriptor containing:
+• provider and tenant or organization;
+• issuer and authorization-server metadata;
+• supported grants and client-authentication methods;
+• token endpoint, authorization endpoint, device endpoint, revocation endpoint, and introspection 
+endpoint when applicable;
+• scopes and provider resource or audience parameters;
+• OAuth client identifier and protected credential reference, if any;
+• redirect URIs;
+• consent owner and delegated user, if applicable;
+• token format and validation method;
+• sender-constraint support such as mTLS or DPoP;
+• refresh-token behavior and rotation support;
+• revocation and deprovisioning procedure;
+• rate, quota, data-residency, and egress constraints;
+• test evidence and last conformance date.
+The descriptor MUST NOT contain the client secret, refresh token, private key, or access token.
+11.3 Machine-to-machine OAuth
+For service access, Mobius SHOULD prefer:
+1. workload identity federation or provider-supported asymmetric federation;
+2. Client Credentials with mTLS;
+3. Client Credentials with private_key_jwt;
+4. Client Credentials with a stored client secret.
+
+--- PAGE 27 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 27
+The credential broker obtains the provider access token, caches it only within its protected boundary for 
+less than its valid lifetime, and scopes it to the required provider resource.
+If the provider supports token exchange, RFC 8693 MAY be used after an explicit trust relationship and 
+validation design are established. Token exchange is optional and does not make an arbitrary Mobius 
+JWT valid at every provider.
+11.4 Delegated-user OAuth
+When Mobius acts on behalf of a human:
+1. the authorized user initiates connection from a protected Mobius UI;
+2. Mobius creates state, PKCE verifier, nonce, and an enrollment transaction;
+3. the user is redirected to the provider;
+4. the provider performs authentication, MFA, and consent;
+5. Mobius validates the callback and exchanges the code;
+6. provider refresh and access tokens are written directly to the secrets plane;
+7. the catalog stores only the opaque connection_id, grant metadata, scopes, owner, and status;
+8. later breaths authorize the broker to use that connection.
+Refresh tokens MUST NOT be returned to agents or embedded in K-objects. Incremental consent 
+SHOULD be used when supported.
+11.5 Dynamic client registration
+OAuth Dynamic Client Registration MAY automate client onboarding when the provider supports it and 
+the provider’s initial-access requirements are satisfied. The standard does not guarantee a universal way 
+to obtain the initial access token or administrative authority.
+Provider registration capability MUST be discovered and tested rather than assumed.
+11.6 Token storage and refresh
+Provider refresh tokens and client secrets are secrets. They MUST be:
+• stored under a provider- and connection-specific policy;
+• readable only by the authorized connector or broker identity;
+• encrypted at rest and in transit;
+• excluded from logs, traces, and error payloads;
+• rotated or renewed according to provider behavior;
+• revoked when the connection, user, tenant, or capability is disabled.
+A provider invalid_grant response MUST transition the connection to a controlled reauthorization 
+state, not trigger an unbounded retry loop.
+
+--- PAGE 28 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 28
+11.7 Sender-constrained provider tokens
+When supported, Mobius SHOULD use mTLS certificate-bound access tokens or DPoP to reduce bearer-
+token replay. DPoP nonces, key rotation, proof validation, and clock handling MUST follow the 
+provider’s profile.
+11.8 Provider-specific reality
+OAuth metadata, scopes, resource indicators, token formats, consent, and service-account models vary. 
+“Supports OAuth” is not a complete receptorization statement. Each connector MUST have a tested 
+provider profile and negative tests.
+
+--- PAGE 29 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 29
+12. API-Key Provider Receptorization
+12.1 Principle
+Some significant providers and products expose only API keys, offer API keys for certain surfaces even 
+when OAuth exists elsewhere, or do not provide programmatic key creation. Mobius must support these 
+realities without representing an API key as a JWT.
+A Mobius “wrapper JWT” is an internal authorization ticket to the credential broker. It may reference 
+the approved connection and operation, but it MUST NOT contain the key. The broker applies the real 
+API key only to the outbound provider request.
+Figure 4. Provider-native OAuth, programmatically managed API keys, and human-enrolled keys converge at the credential 
+broker while retaining distinct provisioning paths.
+
+--- PAGE 30 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 30
+12.2 API-key connection descriptor
+Every API-key connector MUST declare:
+provider: example-provider
+connection_id: cn_example
+auth_scheme: api_key
+presentation:
+  location: header
+  name: X-API-Key
+provisioning:
+  mode: programmatic | interactive | externally_managed
+  endpoint_available: true | false | unknown
+  bootstrap_method: oauth_admin | existing_admin_key | human_session | 
+provider_console
+rotation:
+  mode: overlapping | replace_in_place | manual | unsupported
+  maximum_active_keys: 2
+  provider_revoke_supported: true
+evidence:
+  created_at_available: true
+  key_id_available: true
+  last_used_available: false
+This is a logical schema. The descriptor stores no secret value.
+The connector MUST document:
+• key scope and privilege model;
+• ownership and account boundary;
+• allowed presentation location;
+• whether creation is programmatic;
+• required bootstrap authority;
+• whether secret material is shown only once;
+• number of simultaneously active keys;
+• rotation and revocation behavior;
+• propagation delay;
+• provider-side usage/audit visibility;
+• rate and quota limits;
+• incident revocation procedure;
+• evidence confidence for each assertion.
+12.3 Programmatic initial key provisioning
+When the provider exposes an authenticated management API for key creation:
+1. An authorized human or provisioning workload creates a connection enrollment request.
+2. The PDP verifies provider account, owner, requested scope, environment, and separation-of-duties 
+policy.
+
+--- PAGE 31 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 31
+3. The controller authenticates to the provider management plane using a protected bootstrap 
+mechanism.
+4. The controller requests the narrowest supported key and captures one-time secret material directly 
+into protected memory.
+5. The secret is written immediately to the secrets manager under the destination connection policy.
+6. The plaintext buffer is zeroized where the runtime permits and never emitted in logs or responses.
+7. The catalog records provider key ID, secret version reference, scope, owner, creation time, rotation 
+state, and evidence.
+8. A canary call verifies the new key against a harmless approved endpoint.
+9. The connection becomes active only after canary success and policy confirmation.
+10. Chitra records non-secret creation and validation evidence.
+The bootstrap mechanism is itself privileged and MUST have a separate lifecycle. Programmatic key 
+creation is not “credential-free.”
+12.4 Provider-generated versus Mobius-generated material
+If the provider generates the secret, Mobius captures it once and writes it directly to the secret plane.
+If the provider permits client-generated key material, Mobius SHOULD generate it with an approved 
+cryptographic random generator inside the broker, HSM, or protected provisioning controller, then 
+transmit it through the provider’s protected management API.
+Mobius MUST NOT fabricate its own API key format unless the provider explicitly supports client-
+generated keys.
+12.5 Zero-downtime rotation
+Where the provider supports overlapping keys, rotation follows:
+1. Prepare: authorize rotation, verify provider limits, and create a new secret version.
+2. Create: create the new provider key without revoking the old key.
+3. Store: write the new secret and metadata atomically.
+4. Canary: invoke a safe operation using only the new key.
+5. Promote: change the active version used by the broker.
+6. Observe: monitor failures, provider propagation, and usage during a bounded overlap.
+7. Revoke: revoke or delete the old provider key.
+8. Negative test: verify that the old key no longer succeeds.
+9. Close: mark the rotation complete and emit evidence.
+
+--- PAGE 32 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 32
+Figure 5. Safe API-key rotation creates and validates a new version before cutover, then revokes and negatively tests the old 
+key.
+If the provider supports only replace-in-place rotation, the connector MUST define an atomic cutover 
+and rollback plan and disclose the availability risk. If rotation is unsupported, the connection requires an 
+approved risk exception, additional compensating controls, and a provider-exit plan.
+12.6 Mobius API-key rotation policy
+The following are Mobius policy decisions, not universal provider or standards requirements:
+• static production API keys SHOULD rotate at least every 90 days where the provider supports safe 
+rotation;
+• privileged or high-impact keys SHOULD rotate at least every 30 days;
+• suspected compromise triggers immediate replacement or revocation regardless of age;
+• rotation MUST begin early enough to complete before any provider expiration;
+• each connection MUST have a tested emergency-rotation procedure.
+Provider limitations may require an approved exception. Merely changing the value stored in Vault 
+without changing it at the provider is not rotation.
+12.7 Human-mediated CAPTCHA or MFA enrollment
+When key creation requires an interactive provider console, CAPTCHA, WebAuthn, MFA, or another 
+human ceremony:
+1. An authorized human opens a Mobius enrollment transaction.
+
+--- PAGE 33 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 33
+2. Mobius displays the exact provider account, environment, required scope, and connection owner.
+3. The human authenticates directly to the provider and completes its controls.
+4. The human creates the narrowest supported key.
+5. The key is transferred through a protected one-time secret-ingress surface that writes directly into 
+the secrets plane.
+6. The UI displays only success, fingerprint, provider key ID if available, and metadata; it MUST NOT 
+redisplay the secret.
+7. The controller performs a canary operation through the broker.
+8. A second approver SHOULD be required for high-privilege or production-wide keys.
+9. Chitra records who enrolled and approved the connection, without recording the key.
+The secret MUST NOT be pasted into chat, email, tickets, source code, CI variables visible to broad users, 
+or general application forms. Clipboard exposure SHOULD be minimized. The ingress should use 
+envelope encryption or a vault response-wrapping mechanism so the application tier cannot later 
+retrieve the submitted plaintext.
+Mobius MUST NOT automate around CAPTCHA, defeat MFA, reuse a human session without 
+authorization, or scrape a provider console contrary to policy or terms. Interactive controls are evidence 
+that the provider requires human participation.
+12.8 Externally managed keys
+An enterprise may provision a key outside Mobius through its own PAM or secrets process. Mobius MAY 
+register an opaque external-secret reference if:
+• ownership and access policy are verified;
+• the broker can retrieve or consume it without exposing plaintext to the agent;
+• rotation and revocation responsibilities are explicit;
+• evidence and incident contacts are known.
+12.9 Detecting programmatic support
+Mobius cannot infer from an API key itself whether the key could have been created programmatically. 
+The connector’s conclusion MUST be based on one or more of:
+• provider documentation;
+• machine-readable API or OpenAPI description;
+• authorization-server or management-plane metadata;
+• an authenticated capability probe;
+• provider contract or support confirmation;
+• observed, tested management endpoints.
+
+--- PAGE 34 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 34
+“Not found” is not equivalent to “not supported.” The descriptor MUST distinguish false from unknown 
+and record the evidence date.
+13. Credential and Execution Broker
+13.1 Security boundary
+The broker is a high-value security service. It is the only general Mobius component permitted to resolve 
+a connection reference into provider credential material. Provider-specific adapters MAY form separate 
+broker workloads to reduce blast radius.
+Agent workloads, planners, K-object processors, and semantic graph services MUST NOT receive a raw 
+provider credential.
+13.2 Broker request
+A broker request contains:
+• the breath token;
+• canonical action and resource;
+• opaque connection_id;
+• request template or structured operation;
+• data-classification and egress metadata;
+• idempotency key where supported;
+• intent or plan hash;
+• requested evidence profile.
+The broker derives tenant, world, workload identity, permissions, and policy decision from validated 
+security context. It MUST NOT trust duplicate caller fields when they conflict with the token or catalog.
+13.3 Broker validation
+Before resolving a credential, the broker MUST:
+• authenticate the workload with mTLS/SVID;
+• validate the complete breath-token profile;
+• confirm the token audience names this broker;
+• compare token subject and channel identity;
+• confirm capability and connection compatibility;
+• enforce tenant, world, provider account, method, path, and resource policy;
+• enforce required approvals and obligations;
+• check revocation, connection status, rotation state, and policy epoch;
+
+--- PAGE 35 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 35
+• validate request size, schema, content type, and destination;
+• consume one-use authority atomically when required.
+13.4 Secret resolution
+The broker requests the exact secret version or dynamic credential through its own SPIFFE-
+authenticated vault identity. Vault policy MUST bind broker identity, environment, connection class, and 
+path.
+The broker:
+• MUST NOT accept an arbitrary vault path from a caller;
+• MUST NOT return secret material to the caller;
+• MUST NOT write plaintext to disk;
+• SHOULD keep plaintext only in short-lived protected memory;
+• SHOULD use dynamic credentials or signing operations without key export where available;
+• MUST redact secrets before telemetry and error handling;
+• MUST destroy transient material after use as far as the runtime permits.
+13.5 Outbound request construction
+The broker or adapter constructs the provider request from an allowlisted connector definition. API-key 
+placement in query strings is prohibited unless the provider has no safer mechanism and an exception 
+addresses URL logging and referrer leakage.
+Required controls include:
+• destination and DNS allowlisting;
+• TLS certificate and hostname validation;
+• redirect restrictions;
+• method and path templates;
+• header allowlists;
+• request-body schema and size limits;
+• response size and content-type limits;
+• timeout, retry, and circuit-breaker policies;
+• provider rate and quota controls;
+• SSRF and DNS-rebinding protection;
+• data-loss and prompt-injection-aware egress checks;
+• idempotency controls for state-changing operations.
+
+--- PAGE 36 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 36
+13.6 Response handling
+The broker returns a normalized result or typed provider error. It MUST remove provider credential 
+echoes, set-cookie values, authorization headers, sensitive diagnostic data, and unapproved content 
+before returning to the agent.
+A provider 401 is not a universal instruction to refresh. The connector distinguishes expired token, 
+revoked grant, invalid credential, wrong audience, insufficient scope, account suspension, and 
+malformed request. Retries and refreshes MUST be bounded and cause-specific.
+13.7 Credential caching
+Provider access tokens or dynamic credentials MAY be cached only inside the broker’s protected 
+boundary. Cache entries MUST be keyed by provider, account, connection, scope, resource, tenant 
+context where applicable, and proof-of-possession key. They MUST expire before the provider 
+credential and be purged on revocation or policy change.
+Static API-key plaintext SHOULD NOT be retained beyond the immediate request unless a documented 
+performance requirement and protected-memory design justify a short cache.
+
+--- PAGE 37 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 37
+14. Secrets and Cryptographic Key Plane
+14.1 Secret classes
+The security fabric distinguishes:
+• static provider secrets;
+• OAuth refresh tokens;
+• short-lived provider access tokens;
+• dynamic database or cloud credentials;
+• private signing keys;
+• enrollment bootstrap credentials;
+• recovery and break-glass material;
+• public trust bundles and certificates.
+Public certificates and trust bundles require integrity but are not secrets. Private keys and tokens require 
+confidentiality, integrity, access control, and lifecycle management.
+14.2 Vault policy
+Secret paths MUST be partitioned by environment, tenant or provider account where required, 
+connection, and secret version. Policies MUST name workload identities or narrowly scoped broker 
+roles, not broad human groups or shared service accounts.
+Production secret write, read, rotate, and policy-admin permissions SHOULD be separated. High-impact 
+changes SHOULD require dual control.
+14.3 Encryption and key custody
+Secrets MUST be encrypted in transit and at rest. Vault root, unseal, recovery, and KMS material MUST 
+have documented custody, quorum, backup, and incident procedures.
+High-value signing keys SHOULD be non-exportable and used through HSM/KMS signing APIs. Key-
+export capability, where unavoidable, requires a specific risk acceptance.
+14.4 Dynamic secrets
+Dynamic credentials SHOULD be preferred when a secrets engine can create a destination credential 
+with a lease and revoke it at the destination.
+A lease attached only to a locally stored static key does not revoke the key at the provider. Connector 
+documentation MUST distinguish local cache expiration, vault lease expiration, provider token 
+expiration, and actual provider-side revocation.
+
+--- PAGE 38 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 38
+14.5 Secret-zero and bootstrap
+Every connector and control-plane component MUST document how its first credential is established. 
+Acceptable patterns include platform workload identity, HSM-backed key, cloud workload federation, an 
+approved human ceremony, or a one-time wrapped secret.
+An undocumented permanent “bootstrap admin key” is prohibited.
+
+--- PAGE 39 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 39
+15. Authorization Model
+15.1 Authentication is not authorization
+SPIFFE authenticates a workload. OpenID Connect authenticates a human. OAuth grants provider-
+scoped access. None of these alone answers whether a Mobius breath may invoke a particular capability 
+against a particular resource.
+Mobius MUST perform explicit application authorization through a PDP and PEPs.
+15.2 Policy inputs
+The PDP MUST be able to evaluate:
+• authenticated workload SPIFFE ID and trust domain;
+• software artifact or deployment identity, where available;
+• initiating human issuer/subject and authentication assurance;
+• delegation chain;
+• tenant and world resolved from authoritative mappings;
+• capability identifier, version, owner, and status;
+• action, resource, and side-effect class;
+• provider connection, account, scopes, and credential class;
+• data classification, residency, and egress destination;
+• risk score and requested model or tool;
+• current time, environment, incident state, and policy epoch;
+• approvals, purpose, contractual constraints, and rate budgets;
+• prior breath lineage and idempotency state.
+15.3 Policy styles
+Mobius MAY combine:
+• RBAC for broad administrative job functions;
+• ABAC for tenant, world, environment, data, risk, and context;
+• ReBAC for ownership, delegation, and resource relationships;
+• capability-based constraints for action-specific authority.
+Roles MUST NOT be the sole control for consequential execution. A broad role such as KYA_ADMIN or a 
+wildcard resource-access claim is insufficient without action, resource, tenant, world, and audience 
+constraints.
+
+--- PAGE 40 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 40
+15.4 Authoritative context
+The server resolves tenant_id and world_id from trusted membership, deployment, and resource 
+catalogs. A caller MAY submit a desired context, but the PDP treats it as a request.
+Mappings such as platformId -> world_id MUST be explicit, versioned, and tested for cross-tenant 
+collision and tampering. productId, if retained, MUST have defined authorization semantics; otherwise 
+it should be removed from security requests.
+15.5 Decision response
+The PDP response contains:
+{
+  "decision_id": "dec_01JZ7M4E56M4P15EBYXM7R76HE",
+  "effect": "allow",
+  "policy_epoch": 912,
+  "matched_policy": ["maat/external-provider/high-risk/v7"],
+  "permissions": ["provider.invoke"],
+  "obligations": {
+    "one_use": true,
+    "max_token_seconds": 60,
+    "require_human_approval": false,
+    "redaction_profile": "restricted-v3",
+    "evidence_profile": "external-write-v2"
+  },
+  "resolved": {
+    "tenant_id": "tn_7c89",
+    "world_id": "wd_42af",
+    "resource": "connection/cn_8b22/model/gpt-approved"
+  }
+}
+Deny is the default. A policy error, timeout, stale policy bundle, unknown capability, unknown 
+connection, or unresolved context MUST deny consequential execution.
+15.6 Obligations
+PEPs MUST enforce obligations, not merely log them. Examples include:
+• require one-use token;
+• require step-up or second approval;
+• redact named fields;
+• restrict model or provider;
+• force a read-only operation;
+• apply transaction limit;
+• require remote signing;
+• require particular evidence;
+• restrict execution region;
+
+--- PAGE 41 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 41
+• prevent response persistence;
+• use a specific credential version during rotation.
+15.7 Policy distribution and epoch
+Policy bundles MUST be signed or integrity protected. Each decision and token carries a policy_epoch. 
+Emergency policy changes MAY increment a minimum accepted epoch so PEPs reject older authority 
+immediately.
+The availability design must balance short token lifetimes, locally verifiable tokens, revocation state, and 
+policy freshness. The selected behavior MUST be explicit for each risk tier.
+
+--- PAGE 42 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 42
+16. K-Objects, Semantic Conversion, and Security
+16.1 Separation of concerns
+Semantic conversion into a K-object should let reasoning components operate on canonical intent 
+without carrying secret-management logic. It does not remove the need for authorization.
+A K-object MAY contain:
+• canonical capability and action;
+• intended resource reference;
+• tenant and world request context;
+• opaque connection reference;
+• data and risk labels;
+• intent hash inputs;
+• evidence requirements.
+A K-object MUST NOT contain:
+• raw API keys;
+• OAuth access or refresh tokens;
+• passwords;
+• private keys;
+• vault paths that can be chosen by the caller;
+• session cookies;
+• complete sensitive credentials encoded or encrypted for later agent use.
+16.2 Semantic and security canonicalization
+Before hashing or authorizing intent, Mobius MUST canonicalize relevant fields deterministically. Policy 
+evaluation uses resolved security identifiers, not free-form labels.
+Changing action, resource, provider connection, high-impact parameters, or destination after token 
+issuance invalidates the intent_hash or plan_hash and requires a new decision.
+16.3 Prompt and model boundaries
+Secrets MUST NOT be placed in model prompts or tool descriptions. Tool schemas expose opaque 
+connection identifiers and constrained operations. A model may select an approved connection; it may 
+not retrieve or transform its credential.
+Untrusted provider or model output MUST NOT be interpreted as authority to invoke another tool. 
+Every subsequent action requires policy and breath authority.
+
+--- PAGE 43 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 43
+17. Non-API Assets and Agent Security
+17.1 General rule
+An execution surface need not be an HTTP API. Every asset adapter follows the same sequence:
+attested workload
+  -> resolved capability and resource
+  -> PDP decision
+  -> per-breath authority
+  -> asset-specific PEP or broker
+  -> native credential or identity
+  -> evidence
+17.2 Databases
+Database access SHOULD use:
+• short-lived dynamic database credentials;
+• database-native workload or cloud IAM authentication;
+• connection pooling inside a brokered data service;
+• query templates, stored procedures, or policy-aware query gateways.
+Agents MUST NOT receive standing database administrator passwords. The PEP SHOULD constrain 
+schema, operation, row or tenant context, query cost, and result size. Write operations require 
+idempotency and evidence.
+17.3 Message buses and queues
+Producers and consumers authenticate with SVID/mTLS or the bus’s workload identity integration. 
+Topics, subjects, consumer groups, and operation are authorized separately.
+Messages carry non-secret job context and integrity identifiers. Long-lived bearer tokens and provider 
+credentials MUST NOT be serialized into messages.
+17.4 Object and file stores
+Mobius SHOULD use short-lived scoped URLs, cloud workload federation, or brokered object access. 
+Policy constrains bucket, prefix, object, operation, size, classification, and retention.
+File paths from agents MUST be normalized and checked against allowed roots. Archive extraction and 
+content processing require traversal, decompression-bomb, malware, and type validation.
+
+--- PAGE 44 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 44
+17.5 Source repositories and package registries
+Repository access SHOULD use provider installations, workload federation, deploy keys scoped to one 
+repository, or short-lived tokens. Policy differentiates read, branch write, tag, release, secret access, and 
+administrative operations.
+Commit signing, protected branches, review requirements, and build provenance remain destination 
+controls; Mobius must not bypass them.
+17.6 Models, GPU jobs, and inference surfaces
+Model invocation is an execution surface. Policy constrains provider, model, version, tenant, data class, 
+tools, region, budget, and retention settings.
+GPU or batch jobs SHOULD receive a separate SVID and short-lived access to approved inputs and 
+outputs. Model containers MUST NOT inherit general broker or vault access.
+17.7 Local functions, processes, sockets, and devices
+Local execution MUST be mediated by a sandbox or execution supervisor that validates breath authority 
+and applies:
+• executable and artifact allowlists;
+• filesystem and network isolation;
+• CPU, memory, time, and syscall constraints;
+• argument and environment validation;
+• output capture and redaction;
+• device and socket permissions;
+• evidence correlation.
+Environment variables MUST NOT be used to spray high-value provider credentials across general agent 
+processes.
+17.8 Human tasks
+A human approval or manual action is a non-API execution surface. The task system authenticates the 
+approver, presents exact intent and consequences, records the decision, prevents approval of modified 
+intent, and expires stale approvals.
+17.9 Blockchain and Besu
+Besu is a blockchain client, not the general custodian of signing keys. Private transaction or account keys 
+SHOULD be held by a remote signing service such as Web3Signer or an equivalent HSM/KMS-backed 
+signer.
+
+--- PAGE 45 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 45
+The blockchain path is:
+1. an attested workload submits an unsigned transaction intent;
+2. policy resolves chain, network, contract, method, value, gas, nonce, tenant, and world;
+3. the STS issues high-risk, one-use breath authority;
+4. the transaction builder produces deterministic signing bytes;
+5. the remote signer verifies authority and signing policy;
+6. the HSM/KMS signs without exporting the private key;
+7. the broadcaster submits the signed transaction;
+8. Chitra records transaction hash, decision, signer key identifier, and receipt status.
+The breath token MUST NOT carry a private key or authorize arbitrary signing bytes. Contract allowlists, 
+function selectors, value limits, nonce controls, chain ID, simulation, and human approval thresholds 
+MUST be enforced.
+
+--- PAGE 46 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 46
+18. Credential Lifecycle and Revocation
+18.1 Lifecycle states
+Connections use an explicit state machine:
+requested
+  -> pending_approval
+  -> provisioning
+  -> validating
+  -> active
+  -> rotating
+  -> degraded | reauthorization_required
+  -> suspended
+  -> revoking
+  -> revoked
+  -> destroyed
+Only active and explicitly controlled rotating states permit ordinary execution.
+18.2 Revocation triggers
+Revocation or suspension MUST occur when:
+• a provider credential or signing key is suspected compromised;
+• a human grant, employee relationship, customer relationship, or contract ends;
+• a capability or deployment is disabled;
+• a workload identity or node is compromised;
+• a connection is moved to another tenant or world;
+• provider scope is no longer justified;
+• policy determines an incident condition;
+• credential age or verification exceeds policy;
+• an external provider reports revocation or anomaly.
+18.3 Revocation propagation
+The control plane MUST:
+• disable the connection catalog entry;
+• increment relevant policy or revocation epoch;
+• reject new breath issuance;
+• invalidate broker caches;
+• revoke provider tokens, keys, leases, or sessions where supported;
+• terminate or quarantine active workloads when necessary;
+• record and alert on incomplete provider revocation;
+
+--- PAGE 47 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 47
+• perform a negative test when safe.
+Short token lifetime bounds residual authority, but it is not a substitute for revocation.
+18.4 Rotation evidence
+Every rotation records:
+• initiating policy or person;
+• old and new provider key IDs or non-secret fingerprints;
+• secret version identifiers;
+• canary result;
+• promotion time;
+• observed overlap;
+• old-key revocation result;
+• negative-test result;
+• rollback or exception;
+• correlated evidence hashes.
+
+--- PAGE 48 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 48
+19. Audit, Evidence, and Provenance
+19.1 Evidence event
+Every security-relevant operation emits a structured event:
+{
+  "event_id": "evt_01JZ7M4K7XPN2J6SS7M1S0TM6F",
+  "event_type": "execution.completed",
+  "observed_at": "2026-07-27T19:22:13.492Z",
+  "breath_id": "br_01JZ7M4CB0T0T2M6J9Q9H8WJQ7",
+  "decision_id": "dec_01JZ7M4E56M4P15EBYXM7R76HE",
+  "token_jti": "01JZ7M4F7V6V0A2BY1Z9Y3F3YH",
+  "workload_id": "spiffe://prod.mobius.example/ns/marketplace/sa/receptor-runtime",
+  "actor": {
+    "iss": "https://id.mobius.example/realms/production",
+    "sub": "248289761001"
+  },
+  "tenant_id": "tn_7c89",
+  "world_id": "wd_42af",
+  "capability_id": "cap.external.openai.responses.create",
+  "capability_version": "3.1.0",
+  "connection_id": "cn_8b22",
+  "action": "responses.create",
+  "resource_hash": "sha256:3b42…",
+  "provider_request_id": "req_provider_opaque",
+  "result_class": "success",
+  "policy_epoch": 912,
+  "evidence_profile": "external-write-v2",
+  "previous_event_hash": "sha256:61a1…",
+  "event_hash": "sha256:ebc7…"
+}
+19.2 Evidence content
+Events MUST include identifiers and hashes sufficient to reconstruct authority and sequence. They 
+MUST NOT include:
+• authorization headers;
+• API keys or token values;
+• passwords, session cookies, private keys, or vault wrapping tokens;
+• full sensitive prompts or provider payloads unless separately approved and protected;
+• raw personal data unnecessary for audit.
+Token values are not required for evidence; jti, issuer, subject, audience, decision, and a protected 
+token hash are sufficient when needed.
+
+--- PAGE 49 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 49
+19.3 Integrity
+Evidence SHOULD be written to append-oriented storage with restricted deletion, retention policy, and 
+integrity checks. Hash chaining and signed checkpoints MAY provide tamper evidence.
+If a blockchain is used, Mobius SHOULD anchor only a checkpoint or Merkle root. Sensitive event 
+content and secrets MUST NOT be written on-chain.
+19.4 Correlation and trace safety
+breath_id, decision_id, event_id, and provider request ID SHOULD be trace correlation fields. 
+Distributed tracing systems MUST apply field allowlists and redaction before export.
+19.5 Audit access and privacy
+Audit access is itself a privileged capability. Policy MUST enforce tenant separation, purpose, retention, 
+legal hold, and redaction. Audit administrators SHOULD NOT automatically gain secret or provider 
+access.
+
+--- PAGE 50 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 50
+20. Threat Model and Required Controls
+20.1 Stolen bearer token
+Threat: An attacker replays a copied JWT. Controls: short lifetime, exact audience, mTLS or proof-of-
+possession binding, one-use jti, replay cache, no token logging, TLS, anomaly detection.
+20.2 Token substitution and confusion
+Threat: An ID token, refresh token, JWT-SVID, external provider token, or token for another service is 
+accepted as Mobius authority. Controls: distinct issuers, audiences, types, endpoints, validation 
+libraries, algorithm allowlists, and negative tests for every token class.
+20.3 Confused deputy
+Threat: A valid workload causes the broker to use a more privileged connection or resource than 
+authorized. Controls: token-bound connection and resource, server-side resolution, capability-to-
+connection policy, exact audience, intent hash, destination allowlists.
+20.4 Cross-tenant or cross-world access
+Threat: Caller-supplied identifiers select another tenant or world. Controls: authoritative membership 
+and resource mapping, policy evaluation, database/asset enforcement, explicit token claims, negative 
+isolation tests.
+20.5 Capability spoofing
+Threat: A workload registers or asserts a privileged capability. Controls: approved registration entries, 
+signed deployment metadata, owner approval, workload selectors, artifact provenance, registry state, 
+policy.
+20.6 Credential exfiltration
+Threat: An agent, model, log, error, or compromised connector obtains a provider credential. Controls: 
+broker-only retrieval, no raw-secret return, protected memory, output redaction, egress restrictions, 
+secret scanning, narrow vault policy, per-provider isolation.
+
+--- PAGE 51 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 51
+20.7 SSRF and arbitrary egress
+Threat: A tool request causes the broker to send credentials to an attacker-controlled host. Controls: 
+provider-specific destination allowlists, DNS pinning/revalidation, redirect limits, TLS hostname checks, 
+method/path templates, network segmentation.
+20.8 Prompt injection and tool manipulation
+Threat: Untrusted content directs an agent to invoke a tool or reveal security context. Controls: treat 
+output as data, separate planning and authorization, schema validation, human approval for high risk, 
+per-breath authority, no model-visible secrets.
+20.9 Stale or over-broad authority
+Threat: Months-long tokens or wildcard roles preserve access after policy changes. Controls: short 
+breath tokens, narrow claims, policy epoch, capability version pinning, revocation, no wildcard 
+production grants.
+20.10 SPIRE compromise
+Threat: A compromised SPIRE Server, Agent, node, or selector issues false workload identity. Controls: 
+HA and hardened server tier, HSM/KMS key protection, node attestation, selector review, node 
+isolation, short SVIDs, telemetry, emergency bundle/key rotation.
+20.11 Secrets-plane compromise
+Threat: An attacker retrieves many provider credentials. Controls: workload-bound policies, namespace 
+segmentation, dynamic secrets, encryption, HSM/KMS, broker isolation, audit, rate limits, provider-side 
+restrictions, rapid revocation plans.
+20.12 Supply-chain compromise
+Threat: An approved identity runs malicious software. Controls: signed artifacts, admission policy, 
+provenance, vulnerability policy, immutable deployment, selector plus artifact binding, runtime 
+sandboxing.
+20.13 Human enrollment error or insider abuse
+Threat: A human enrolls the wrong provider account, excessive key, or malicious connection. Controls: 
+exact account and scope display, dual control for high risk, canary, owner verification, usage monitoring, 
+audit, periodic recertification.
+
+--- PAGE 52 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 52
+20.14 Rotation failure
+Threat: A new key is invalid, an old key remains active, or both are revoked. Controls: explicit state 
+machine, overlap, canary, atomic promotion, bounded observation, negative test, rollback and 
+emergency procedure.
+20.15 Denial of service
+Threat: Identity, STS, policy, vault, or provider outage blocks breaths. Controls: HA, caching of non-
+secret signed metadata, circuit breakers, quotas, degraded-mode policy by risk, recovery testing. 
+Consequential operations fail closed.
+21. Availability, Operations, and Recovery
+21.1 High availability
+Production MUST deploy:
+• a multi-instance SPIRE Server tier with supported datastore HA;
+• SPIRE Agents managed as node infrastructure;
+• redundant STS and PDP instances;
+• a highly available IdP;
+• highly available secrets and KMS/HSM services;
+• multiple execution broker instances segmented by risk or provider class;
+• redundant egress and audit ingestion;
+• health checks that test cryptographic and policy function, not only process liveness.
+21.2 Failure behavior
+The security fabric defines risk-tiered failure behavior:
+• identity validation failure: deny;
+• expired SVID or breath token: deny;
+• PDP unavailable: deny consequential actions; low-risk cached policy MAY be allowed only by explicit 
+policy;
+• secrets manager unavailable: no new credential retrieval; an already valid in-memory provider token 
+MAY be used until its bounded expiration if policy permits;
+• audit unavailable: deny actions requiring synchronous evidence; otherwise buffer encrypted, 
+bounded events according to approved policy;
+• provider unavailable: fail without exposing credentials; bounded idempotent retry only.
+
+--- PAGE 53 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 53
+21.3 Time synchronization
+All control-plane and execution nodes MUST use authenticated, monitored time synchronization. Clock 
+drift exceeding the token policy threshold MUST alert and may quarantine the node.
+21.4 Key rotation
+The following rotations MUST have automated or rehearsed procedures:
+• SPIFFE trust roots and intermediates;
+• SVIDs and bundles;
+• Mobius STS signing keys and JWKS;
+• IdP keys;
+• vault transit and storage keys;
+• broker TLS keys;
+• provider OAuth client credentials;
+• provider API keys;
+• remote signer keys according to chain policy.
+Verifiers MUST support planned overlap and reject retired keys after the declared period.
+21.5 Backups and disaster recovery
+Backups MUST include required configuration, registration entries, policy versions, capability records, 
+connection metadata, encrypted secrets data, audit indices, and recovery material. Backups MUST be 
+encrypted, access controlled, integrity checked, and restoration tested.
+Recovery tests MUST prove:
+• control-plane recovery without issuing unintended identities;
+• vault recovery without exposing plaintext;
+• STS key and JWKS consistency;
+• policy and capability version integrity;
+• provider connection state reconciliation;
+• audit continuity and explicit gap reporting.
+21.6 Break glass
+Break-glass access is a separate, time-limited, heavily audited capability. It MUST require strong MFA, 
+named approval, reason, short expiry, and post-use review.
+Break glass MUST NOT create a universal bearer token or reveal all secrets. Wherever possible it 
+authorizes a narrow corrective operation through the same broker and evidence plane.
+
+--- PAGE 54 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 54
+21.7 Observability and service levels
+Security metrics include:
+• SVID issuance and rotation failures;
+• token issuance, deny, validation, replay, and audience failures;
+• policy latency and stale-bundle age;
+• vault retrieval and permission failures;
+• connection state and credential age;
+• rotation success, overlap, and unreconciled old keys;
+• provider authentication and scope failures;
+• cross-tenant negative-test results;
+• audit ingestion lag and dropped-event count;
+• anomalous capability, connection, provider, and egress usage.
+Alert thresholds and service-level objectives MUST be defined by risk tier.
+22. Logical Interfaces and Data Schemas
+The following interfaces are logical contracts. They may be implemented with REST, gRPC, message 
+protocols, or another transport, but their security semantics are required.
+22.1 Capability registration
+POST /security/v1/capabilities
+Content-Type: application/json
+{
+  "capability_id": "cap.external.openai.responses.create",
+  "version": "3.1.0",
+  "owner": "team:marketplace",
+  "semantics_ref": "mobius://ontology/capabilities/responses-create/v3",
+  "actions": ["responses.create"],
+  "resource_types": ["external-model-connection"],
+  "side_effect": "external_compute",
+  "approved_workloads": [
+    {
+      "spiffe_id": "spiffe://prod.mobius.example/ns/marketplace/sa/receptor-runtime",
+      "artifact_policy": "signed-release"
+    }
+  ],
+  "connection_classes": ["oauth2-client-credentials", "api-key-brokered"],
+  "data_classes": ["internal", "confidential"],
+  "policy_package": "maat/external-model/v7",
+  "evidence_profile": "external-write-v2"
+}
+Registration requires administrative authorization and approval. A workload MAY submit a draft but 
+cannot activate it.
+
+--- PAGE 55 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 55
+22.2 Breath authority request
+POST /security/v1/breath-authority
+Mutual-TLS: required
+Content-Type: application/json
+{
+  "breath_id": "br_01JZ7M4CB0T0T2M6J9Q9H8WJQ7",
+  "capability_id": "cap.external.openai.responses.create",
+  "capability_version": "3.1.0",
+  "action": "responses.create",
+  "resource_request": {
+    "connection_id": "cn_8b22",
+    "model_class": "approved-general"
+  },
+  "requested_context": {
+    "tenant_id": "tn_7c89",
+    "world_id": "wd_42af"
+  },
+  "intent_hash": "sha256:9ae6…",
+  "actor_session_ref": "act_6ff2",
+  "idempotency_key": "idem_5b77"
+}
+The server ignores or denies unverified context and returns either a typed denial or:
+{
+  "decision_id": "dec_01JZ7M4E56M4P15EBYXM7R76HE",
+  "authority_token": "<short-lived Mobius JWT>",
+  "expires_in": 120,
+  "obligations": {
+    "one_use": true,
+    "evidence_profile": "external-write-v2"
+  }
+}
+The response token is sensitive but contains no provider secret.
+
+--- PAGE 56 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 56
+22.3 Connection descriptor
+{
+  "connection_id": "cn_8b22",
+  "tenant_id": "tn_7c89",
+  "world_constraints": ["wd_42af"],
+  "provider": "provider-name",
+  "provider_account_id": "acct_provider_opaque",
+  "environment": "production",
+  "auth_profile": {
+    "scheme": "oauth2",
+    "grant": "client_credentials",
+    "client_auth": "private_key_jwt",
+    "scopes": ["approved.scope"],
+    "resource": "https://api.provider.example"
+  },
+  "credential_ref": "secretref_opaque_7ba1",
+  "allowed_capabilities": [
+    "cap.external.provider.operation"
+  ],
+  "status": "active",
+  "rotation_policy": "provider-oauth-client-v2",
+  "owner": "team:marketplace",
+  "evidence": {
+    "last_verified_at": "2026-07-27T18:00:00Z",
+    "profile_version": 4
+  }
+}
+credential_ref is a catalog-internal opaque handle. It is never a caller-selectable vault path.
+22.4 Interactive secret enrollment
+POST /security/v1/enrollments
+Authorization: human session with step-up
+The server returns an enrollment ID, provider instructions, public envelope-encryption key or one-time 
+protected ingress, expiry, and approval requirements.
+The secret submission endpoint:
+• accepts one use;
+• expires within minutes;
+• binds provider, tenant, account, connection, and enrollment;
+• writes directly to the secrets plane;
+• returns no secret;
+• logs only fingerprint and metadata;
+• rejects replay.
+
+--- PAGE 57 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 57
+22.5 Broker execution
+POST /execution/v1/operations
+Authorization: Bearer <mobius-breath-jwt>
+Mutual-TLS: required
+Content-Type: application/json
+Idempotency-Key: idem_5b77
+{
+  "breath_id": "br_01JZ7M4CB0T0T2M6J9Q9H8WJQ7",
+  "connection_id": "cn_8b22",
+  "operation": "responses.create",
+  "parameters": {
+    "model_class": "approved-general",
+    "input_ref": "objectref_1f25"
+  },
+  "intent_hash": "sha256:9ae6…"
+}
+The broker returns normalized output and evidence references:
+{
+  "status": "succeeded",
+  "result_ref": "objectref_09a4",
+  "provider_request_id": "req_provider_opaque",
+  "evidence_id": "evt_01JZ7M4K7XPN2J6SS7M1S0TM6F"
+}
+
+--- PAGE 58 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 58
+22.6 Error model
+Errors MUST be typed and non-secret:
+Code
+Meaning
+IDENTITY_INVALID
+SVID, mTLS peer, or human identity failed
+AUTHORITY_INVALID
+Breath token failed validation
+POLICY_DENIED
+PDP denied the requested operation
+CONTEXT_UNRESOLVED
+Tenant, world, capability, or resource could not be resolved
+CONNECTION_INACTIVE
+Connection is suspended, rotating unsafely, or revoked
+CREDENTIAL_UNAVAILABL
+E
+Secret or dynamic credential cannot be obtained
+PROVIDER_REAUTH_REQUI
+RED
+Provider grant requires human reauthorization
+PROVIDER_AUTH_FAILED
+Provider rejected native credential
+PROVIDER_SCOPE_INSUFF
+ICIENT
+Native provider authority lacks required scope
+REPLAY_DETECTED
+One-use token or idempotency key was replayed
+EVIDENCE_UNAVAILABLE
+Required evidence could not be committed
+Error responses MUST NOT reveal tokens, keys, vault paths, provider secrets, internal stack traces, or 
+cross-tenant metadata.
+23. Migration from the Current Mobius Flow
+23.1 Migration objective
+The currently depicted flow places a custom Mobius IAM login endpoint in front of Keycloak, accepts 
+username and password, exposes long-lived access and refresh tokens to the caller, uses the Keycloak 
+master realm, and shows downstream services reading JWT claims before accessing a “Vault key” and 
+sending a Besu transaction.
+The target state removes password handling from Mobius application APIs, separates human identity 
+from workload identity, shortens and narrows execution authority, contains provider and signing 
+credentials in brokers, and makes policy and evidence explicit.
+
+--- PAGE 59 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 59
+Figure 6. Migration replaces custom password login and broad bearer authority with standards-based human login, SPIFFE 
+workload identity, per-breath authorization, brokered credentials, and remote signing.
+23.2 Immediate containment
+Before the full fabric is available, the existing implementation MUST:
+• stop adding new clients to the administrative master realm;
+• inventory the exact Keycloak grant used by the IAM service;
+• disable any Resource Owner Password Credentials or Direct Access Grant use;
+• prevent application services from handling human passwords;
+• validate issuer, audience, token type, algorithm, time, tenant, world, action, resource, and 
+authorized party;
+• eliminate wildcard production roles where practical;
+• reduce access-token lifetime and evaluate refresh-token rotation;
+• remove raw signing or provider keys from ordinary service responses and memory;
+• document whether “Vault key” means a reference, dynamic credential, or raw secret;
+• move blockchain private keys to a remote signing design;
+• add audit correlation and secret redaction;
+• create negative tests for cross-tenant and cross-world access.
+23.3 Coexistence
+Migration SHOULD use controlled coexistence:
+• legacy user tokens terminate at a compatibility gateway;
+
+--- PAGE 60 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 60
+• new services authenticate with SPIFFE from inception;
+• the gateway resolves legacy claims and requests new breath authority;
+• legacy tokens are never forwarded as universal internal credentials;
+• provider credentials are progressively moved behind the broker;
+• every compatibility path has an owner, telemetry, deadline, and removal test.
+23.4 Retirement
+The legacy login facade can be retired when:
+• every interactive client uses Authorization Code with PKCE or Device Authorization as applicable;
+• no Mobius service receives human passwords;
+• all internal production workloads have approved workload identity;
+• consequential execution surfaces require breath authority;
+• provider credentials are brokered;
+• signing keys are remote and non-exported;
+• refresh and revocation behavior passes conformance tests;
+• legacy token acceptance metrics remain zero for the approved observation period.
+
+--- PAGE 61 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 61
+24. Phased Implementation Plan
+Phase 0 — Evidence, inventory, and ownership
+Deliverables:
+• complete identity, token, client, realm, service, provider, secret, and signing-key inventory;
+• data flow and trust-boundary diagrams;
+• decoded token profiles and actual OAuth grant traces;
+• capability and execution-surface inventory;
+• provider credential lifecycle evidence;
+• named owners and risk classes;
+• migration backlog and critical containment actions.
+Exit criteria:
+• no unknown production issuer, client, wildcard role, provider credential, vault path owner, or signing 
+key;
+• each current flow has an evidence-backed classification.
+Phase 1 — Human IAM and token hygiene
+Deliverables:
+• dedicated production application realm(s);
+• Authorization Code with PKCE for UI and CLI;
+• Device Authorization where justified;
+• MFA and step-up policy;
+• short access tokens, refresh rotation, reuse detection, revocation;
+• resource-server validation profile and shared conformance tests;
+• removal of password-forwarding and Direct Access Grant.
+Exit criteria:
+• no application endpoint accepts an IdP password;
+• negative tests reject wrong issuer, audience, type, algorithm, tenant, world, expiry, and token class.
+Phase 2 — SPIFFE/SPIRE foundation
+Deliverables:
+• trust-domain design;
+• HA SPIRE Server tier and node Agents;
+
+--- PAGE 62 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 62
+• node/workload attestation policy;
+• registration reconciler;
+• X.509-SVID/mTLS for pilot services;
+• bundle and key rotation;
+• federation policy and DR test.
+Exit criteria:
+• pilot workloads rotate SVIDs without restart;
+• unintended workloads cannot obtain privileged identities;
+• peer authorization and trust-domain isolation tests pass.
+Phase 3 — Capability registry, PDP, and breath STS
+Deliverables:
+• versioned capability schema and approval workflow;
+• authoritative tenant/world/resource resolution;
+• PDP policy model and signed distribution;
+• STS token profile, JWKS, rotation, and replay controls;
+• PEP libraries or sidecars;
+• Chitra decision evidence.
+Exit criteria:
+• high-risk pilot breath is authenticated, authorized, one-use, audience-bound, witnessed, and denied 
+after expiry, replay, policy epoch change, or intent modification.
+Phase 4 — Credential and execution broker
+Deliverables:
+• broker trust boundary and provider adapter SDK;
+• opaque connection catalog;
+• vault identity and path policy;
+• controlled egress;
+• response redaction;
+• connector conformance suite;
+• provider OAuth pilot.
+Exit criteria:
+• an agent cannot retrieve provider credentials through any supported API;
+• destination substitution and redirect exfiltration tests fail safely;
+• provider revocation propagates.
+
+--- PAGE 63 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 63
+Phase 5 — API-key lifecycle
+Deliverables:
+• programmatic provisioning controller;
+• protected interactive enrollment;
+• rotation state machine;
+• canary, cutover, rollback, revoke, and negative-test evidence;
+• credential-age and exception dashboards.
+Exit criteria:
+• at least one programmatic and one human-enrolled connector complete safe rotation;
+• old key rejection is proven;
+• no plaintext key appears in logs, K-objects, traces, or agent memory.
+Phase 6 — Non-API execution surfaces
+Deliverables:
+• database, queue, object store, repository, model, local execution, and human-task adapters;
+• remote blockchain signer;
+• asset-specific policy and evidence profiles;
+• sandbox and data-egress controls.
+Exit criteria:
+• each critical asset class passes identity, authorization, isolation, secret containment, revocation, and 
+evidence tests.
+Phase 7 — Legacy retirement and optimization
+Deliverables:
+• removal of legacy login and token acceptance;
+• removal of direct provider and vault access from agents;
+• removal of exported blockchain keys;
+• performance, availability, and cost tuning;
+• recurring control attestation.
+Exit criteria:
+• all retirement conditions in Section 23.4 are met;
+• exceptions are time-bounded, approved, monitored, and have exit plans.
+
+--- PAGE 64 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 64
+25. Acceptance and Conformance Tests
+Production acceptance requires automated evidence for the following.
+25.1 Workload identity
+1. An approved workload receives only its registered SPIFFE ID.
+2. An unapproved namespace, service account, Unix user, node, or image cannot receive that identity.
+3. SVID rotation occurs without process restart or traffic interruption.
+4. An expired or wrong-trust-domain SVID is rejected.
+5. A federated identity is denied unless application policy explicitly allows it.
+6. Two logical agents in one workload are not represented as independently SPIFFE-attested.
+25.2 Human and OAuth identity
+7. The UI and CLI never send a human password to Mobius application services.
+8. Authorization responses with wrong state, nonce, redirect URI, or PKCE verifier are rejected.
+9. ID tokens are rejected at access-token and breath-token endpoints.
+10. Refresh-token reuse is detected and the affected session family is revoked according to policy.
+11. Wrong issuer, audience, authorized party, type, algorithm, or expired tokens are rejected.
+12. The application realm is operationally separate from the Keycloak administrative realm.
+25.3 Breath authority
+13. A valid token for Broker A is rejected by Broker B.
+14. A token for Tenant A or World A cannot access Tenant B or World B.
+15. A token for one capability, action, resource, or connection cannot be substituted for another.
+16. A changed plan or intent hash requires fresh authorization.
+17. A one-use token is rejected on a second attempt, including concurrent replay.
+18. Authority is rejected after its maximum age, policy-epoch revocation, capability disablement, or 
+connection suspension.
+19. Delegated authority cannot exceed its parent and cannot exceed maximum delegation depth.
+20. “Signature valid” without complete claim and context validation does not pass conformance.
+25.4 Credential containment
+21. No supported endpoint returns a raw provider secret to an agent.
+22. A caller-supplied vault path or secret reference is ignored or denied.
+23. API keys, OAuth tokens, passwords, cookies, and private keys are absent from logs, traces, K-
+objects, graph records, queue messages, error bodies, and ledger data.
+
+--- PAGE 65 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 65
+24. A credential cannot be sent to an unapproved hostname, IP, redirect target, method, or path.
+25. Broker memory and crash artifacts do not retain credential plaintext beyond the approved 
+boundary.
+26. Vault policy denies an unrelated workload and an unrelated provider adapter.
+25.5 Provider OAuth
+27. Provider access tokens are scoped to the correct resource and are not accepted as Mobius 
+authority.
+28. Revoked or invalid grants transition the connection to a controlled state without infinite refresh.
+29. Token exchange is used only with an explicitly configured provider trust relationship.
+30. Sender-constrained provider tokens fail when the proof key or certificate is wrong.
+25.6 API keys
+31. Programmatic provisioning captures a one-time key directly into protected storage.
+32. Human enrollment expires, is one-use, rejects replay, and never redisplays the secret.
+33. Rotation validates the new key before promotion.
+34. Promotion is atomic from the broker’s perspective.
+35. Old-key provider revocation and a negative test are recorded.
+36. A provider without safe rotation is blocked or has an approved, visible exception.
+37. Changing only a vault value without provider-side change does not count as completed rotation.
+25.7 Non-API assets
+38. A database breath cannot exceed approved schema, operation, tenant, row, or result limits.
+39. Queue jobs obtain fresh authority at execution rather than replaying expired tokens.
+40. File and object operations resist traversal, oversized input, and cross-prefix access.
+41. Local execution enforces resource, syscall, filesystem, network, and time limits.
+42. A blockchain signer rejects wrong chain, contract, function, value, nonce policy, intent hash, or 
+reused authority.
+43. Private signing keys cannot be exported through the agent, Besu, broker, or audit interfaces.
+25.8 Evidence and operations
+44. Every consequential execution correlates workload, actor, tenant, world, capability, decision, 
+token, connection, provider request, and result.
+45. Evidence contains no raw secret and passes tamper-integrity checks.
+46. Audit failure follows the declared risk-tier behavior.
+47. SPIRE, STS, IdP, vault, broker, and audit failover tests meet approved objectives.
+48. Trust-root, STS-key, provider-key, and remote-signer rotation exercises succeed.
+
+--- PAGE 66 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 66
+49. Backup restoration preserves security state and reports any evidence gap.
+50. Break-glass access expires, is narrow, and produces mandatory post-use review evidence.
+26. Governance, Exceptions, and Design Decisions
+26.1 Security ownership
+Each capability, connection, connector, policy package, trust domain, signing key, and execution surface 
+MUST have:
+• accountable owner;
+• technical operator;
+• risk class;
+• support and incident contact;
+• review date;
+• retirement procedure.
+26.2 Exception process
+An exception MUST document:
+• violated requirement;
+• business and technical reason;
+• affected tenants, worlds, assets, and environments;
+• threat and blast radius;
+• compensating controls;
+• monitoring and incident procedure;
+• expiration date;
+• accountable approver;
+• concrete exit plan.
+Permanent undocumented exceptions are prohibited.
+26.3 Product policy decisions
+The following values are Mobius policy decisions and SHOULD be maintained in versioned policy rather 
+than scattered through code:
+Decision
+Default
+Ordinary breath-token lifetime
+2 minutes
+
+--- PAGE 67 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 67
+Decision
+Default
+Maximum ordinary breath-
+token lifetime
+10 minutes
+High-risk authority lifetime
+30–60 seconds
+High-risk replay policy
+One-use jti
+Human UI access-token target
+5–15 minutes
+Ordinary static API-key rotation 
+target
+At most 90 days where supported
+Privileged API-key rotation 
+target
+At most 30 days where supported
+Clock-skew allowance
+At most 30 seconds
+Production/non-production 
+trust
+Separate trust domains and roots
+These defaults are not claims about standards-mandated maxima. Policy may become stricter. A 
+relaxation requires an approved exception.
+26.4 Open implementation choices
+The following choices remain implementation decisions, subject to proof against this specification:
+• exact trust-domain granularity;
+• SPIRE datastore and upstream authority;
+• authorization engine and policy language;
+• IdP topology and Keycloak deployment model;
+• vault, KMS, and HSM products;
+• gateway, mesh, and PEP form;
+• JWT signing algorithm from the approved asymmetric set;
+• token replay store implementation;
+• event store and ledger anchoring mechanism;
+• provider adapter isolation granularity.
+No product choice may collapse the required distinction among identity, authority, provider credential, 
+and evidence.
+
+--- PAGE 68 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 68
+27. Standards Caveats
+1. JWT is a token format, not an authorization protocol. A signed JWT can carry claims without 
+implementing OAuth.
+2. OIDC is built on OAuth 2.0. A diagram showing an internal “OIDC exchange” suggests OAuth/OIDC 
+somewhere in the implementation, but does not prove that the caller-facing custom password 
+endpoint is a modern Authorization Code flow.
+3. Password grant is prohibited. If the custom login uses grant_type=password or Keycloak Direct 
+Access Grants, it violates current OAuth security guidance and this specification.
+4. Refresh tokens are not inherently unsafe. Their acceptability depends on client type, secure 
+storage, rotation or sender constraint, reuse detection, scope, and revocation. Returning one to an 
+unsuitable public client is high risk.
+5. There is no universal standards maximum for access-token lifetime. Mobius’s short lifetimes are a 
+deliberate risk policy.
+6. RS256 versus HS512 does not by itself prove a vulnerability. Access and refresh tokens may use 
+different designs, but key custody, verifier population, algorithm pinning, token type, and rotation 
+must be documented.
+7. SPIFFE provides workload identity, not application authorization. Mobius still needs PDP and PEP 
+enforcement.
+8. JWT-SVID is not the Mobius breath token. It establishes workload identity for an audience; breath 
+authority binds action, resource, tenant, world, and policy decision.
+9. An external provider does not automatically trust a Mobius SVID or JWT. It receives the provider-
+native credential unless formal federation or token exchange is configured.
+10. OAuth token exchange is optional. RFC 8693 does not create universal inter-provider trust.
+11. Dynamic client registration is optional. RFC 7591 does not standardize how every provider gives 
+Mobius its initial administrative authority.
+12. API-key creation and rotation have no universal cross-provider protocol. OpenAPI describes how 
+a key is presented, not how the provider creates or rotates it.
+13. A vault lease is not automatically provider revocation. Rotation and revocation must occur at the 
+destination.
+14. A capability is not independently SPIFFE-attested if it shares a process and selectors with other 
+logical agents. Isolation or delegated logical authority is required.
+15. A “wrapper JWT” does not transform an API key. It authorizes Mobius’s broker to use a stored 
+provider key; it never replaces the key at the provider.
+
+--- PAGE 69 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 69
+28. Primary References
+The implementation and security review should use the current version of each primary source:
+• IETF BCP 14, “Key words for use in RFCs to Indicate Requirement Levels”: official source and rfc-
+editor.org
+• IETF RFC 6749, “The OAuth 2.0 Authorization Framework”: official source
+• IETF RFC 6750, “OAuth 2.0 Bearer Token Usage”: official source
+• IETF RFC 7009, “OAuth 2.0 Token Revocation”: official source
+• IETF RFC 7519, “JSON Web Token (JWT)”: official source
+• IETF RFC 7523, “JWT Profile for OAuth 2.0 Client Authentication and Authorization Grants”: official 
+source
+• IETF RFC 7591, “OAuth 2.0 Dynamic Client Registration Protocol”: official source
+• IETF RFC 8252, “OAuth 2.0 for Native Apps”: official source
+• IETF RFC 8414, “OAuth 2.0 Authorization Server Metadata”: official source
+• IETF RFC 8628, “OAuth 2.0 Device Authorization Grant”: official source
+• IETF RFC 8693, “OAuth 2.0 Token Exchange”: official source
+• IETF RFC 8705, “OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens”: 
+official source
+• IETF RFC 8725, “JSON Web Token Best Current Practices”: official source
+• IETF RFC 9068, “JWT Profile for OAuth 2.0 Access Tokens”: official source
+• IETF RFC 9396, “OAuth 2.0 Rich Authorization Requests”: official source
+• IETF RFC 9449, “OAuth 2.0 Demonstrating Proof of Possession”: official source
+• IETF RFC 9700, “Best Current Practice for OAuth 2.0 Security”: official source
+• OpenID Foundation, “OpenID Connect Core 1.0”: official source
+• SPIFFE, “SPIFFE Standards and Specifications”: official source
+• SPIFFE, “SPIRE Concepts”: official source
+• SPIFFE, “SPIFFE Workload API”: official source
+• SPIFFE, “SPIFFE Trust Domain and Bundle Federation”: official source
+• SPIFFE, “Working with SVIDs”: official source
+• SPIFFE, “Envoy, JWT-SVID, and OPA authorization example”: official source
+• Keycloak, “Server Administration Guide”: official source
+• Keycloak, “Configuring trusted SPIFFE workloads” product documentation: official source
+• NIST Special Publication 800-207, “Zero Trust Architecture”: official source
+• NIST Special Publication 800-207A, “A Zero Trust Architecture Model for Access Control in Cloud-
+Native Applications”: official source
+• OpenAPI Initiative, “Security” in the OpenAPI specification guide: official source
+• HashiCorp Vault, product documentation: official source
+
+--- PAGE 70 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 70
+• HashiCorp Vault, “Leases”: official source
+• HashiCorp Vault, “Static secrets”: official source
+• Hyperledger Besu documentation: official source
+• Consensys Web3Signer documentation: official source
+
+--- PAGE 71 ---
+MOBIUS SECURITY FABRIC — DESIGN SPECIFICATION
+MOBIUS  •  27 JULY 2026  •  PAGE 71
+29. Final Architecture Position
+Mobius should standardize the decision and evidence model, not pretend that every destination uses 
+the same credential.
+The universal Mobius path is:
+capability registered and governed
+  + workload attested by SPIFFE/SPIRE
+  + human or workload actor resolved
+  + tenant, world, action, and resource authorized
+  + short-lived per-breath authority issued
+  + provider or asset credential applied by a broker
+  + execution constrained and witnessed
+This gives Mobius one canonical security grammar while preserving the native trust contract of each 
+external or internal execution surface. It supports OAuth providers, API-key providers, interactive 
+enrollment, databases, queues, models, devices, and blockchain signing without placing durable secrets 
+or standing authority in the organism’s semantic bloodstream.

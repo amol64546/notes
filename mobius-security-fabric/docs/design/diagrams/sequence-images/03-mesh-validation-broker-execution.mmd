@@ -1,0 +1,32 @@
+sequenceDiagram
+    participant W as Workload
+    participant JWT as Envoy jwt_authn
+    participant BV as Breath Validator (ext_authz)
+    participant RD as Redis
+    participant BRK as Broker
+    participant VLT as Vault
+    participant P as External Provider
+
+    W->>JWT: request + breath JWT (mTLS)
+    JWT->>JWT: verify signature, alg, iss, aud, exp
+    JWT->>BV: forward verified claims + XFCC identity
+    BV->>BV: compare sub to mTLS peer identity
+    BV->>RD: EXISTS jti (PEEK ONLY — never deletes)
+    RD-->>BV: exists
+    BV-->>W: ALLOW (mesh-layer checks passed)
+    W->>BRK: POST /execution/v1/operations (breath JWT)
+    BRK->>BRK: re-validate full JWT independently
+    BRK->>RD: GETDEL jti (SOLE atomic consumption)
+    RD-->>BRK: value (was present — success)
+    BRK->>VLT: resolve connection_id -> credential (broker's own SPIFFE identity)
+    VLT-->>BRK: credential (in broker memory only)
+    BRK->>P: outbound request, credential injected
+    P-->>BRK: response
+    BRK-->>W: normalized result (credential never returned)
+    Note over BV,RD: Mesh layer PEEKS. Broker CONSUMES. Never both delete.
+
+    Note over W,BRK: --- Same token replayed ---
+    W->>BRK: POST /execution/v1/operations (SAME breath JWT)
+    BRK->>RD: GETDEL jti
+    RD-->>BRK: nil (already consumed)
+    BRK-->>W: 409 REPLAY_DETECTED

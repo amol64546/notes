@@ -1,0 +1,248 @@
+
+--- PAGE 1 ---
+Node Relation between
+Tenant V/S TenantUser
+Tenant V/S Consumer
+AgentTenant V/S AgentUser
+Node Relation Created in Spice 
+DB
+if node relation fails in Acl 
+service
+Node relation
+Topic : Construct-data
+tenant.* · product_listing.* · 
+sub_alliance.*
+consumed with inbox 
+idempotency
+iam.realm.* · iam.alliance.* · 
+audit
+IAM features
+Nothing but keycloak client
+Sending otp to user for
+verification with smtp server
+User otp metaData storage 
+with encryption
+triggers
+triggers
+Password Hash
+If MFA enable
+Normal flow
+Keycloak the resource server
+JWKS fetch per iss
+issuer allow-list read
+brokered federation — Diagram 
+1c
+Mobius-iam-service
++ mobius-iam-lib
+Acl Service
+Spice DB
+KAFKA
+Acl Consumer
+Spice DB
+PI Consumer
+topic: Construct-data
+Action Log +
+Construct Metadata
+Holacracy
+SoT: tenants, product
+listings, sub-alliances
+Security gate
+verify signature · iss allow-list
+aud · typ · azp · alg
+then resolve realm from verified 
+iss
+with security filter
+Realm
+provisioning
+Email
+verification
+User
+Roles
+login
+OAuth
+grants
+Admin
+portal
+Sub-alliance
+Products
+Async provisioning job
+realm → admin client → roles 
+→
+policy → flows → 2FA SPI → 
+IdPs
+issuer_registry
+issuer published ONLY when 
+ACTIVE.
+A realm not in the allow-list
+cannot mint an accepted token.
+realm: master
+realm lifecycle only
+SMTP
+OTP channels
+EMAIL · TWILIO · 
+AMAZON_SNS
+PLIVO · TEXTLOCAL
+MongoDB
+tenant_realm · 
+user_realm_directory
+alliance_grant · event_inbox
+issuer_registry
+Types of User
+One endpoint, discriminator = 
+requestType.
+User details are stored in the 
+TENANT'S OWN REALM,
+not in master
+Tenant
+TenantUser
+AgentTenant
+AgentUser
+Consumer
+The tenant is created under 
+Holacracy.
+CREATING IT CREATES A 
+REALM t-tenantId.
+Tenant users are created by 
+the invitation
+of the tenant — inside the 
+tenant's realm.
+AgentTenant is created under 
+Holacracy.
+CREATING IT CREATES A 
+REALM t-agentTenantId.
+AgentUser is created by the 
+invitation of the
+AgentTenant — inside the 
+AgentTenant's realm.
+Consumer is created by the 
+invitation of the tenant,
+inside that tenant's realm.
+Persist in to db Keycloak
+Products are created as 
+CLIENTS INSIDE THE 
+TENANT'S REALM.
+Users log in against them with 
+details provided. Product
+accessibility remains: users 
+request access, the owner 
+approves.
+redirect_uri allow-list is now 
+mandatory per client
+Roles are created under the 
+product, scoped by the realm.
+Create roles, assign roles to 
+users, create custom roles.
+Roles come from role mappers 
+at token issuance —
+the login-time user mutation is 
+retired
+Login moves to Keycloak-
+hosted
+Authorization Code + PKCE. 
+Mobius no longer
+receives the password
+Realm discovery step
+email → user_realm_directory 
+→ realm,
+or explicit tenant hint. 
+Ambiguous email
+returns a tenant chooser.
+Password
+SocialLogin
+Email-OTP
+login
+Device code
+Normal
+authentication
+MFA
+Brokered IdPs: Google, 
+Facebook, Azure/Entra, Okta 
+configured.
+LinkedIn, GitHub have handlers 
+but NO config.
+Keycloak creates a 
+federatedIdentity LINK
+OTP becomes a Keycloak 
+authenticator
+OIDC discovery FIRST —
+GET issuer + /.well-
+known/openid-configuration
+resolves token · authorize · 
+device · logout · jwks endpoints
+replaces string surgery on the 
+configured token URL
+issuer asserted against config 
+at startup
+A · Client
+Credentials
+B · Authorization
+Code + PKCE
+C · Device
+Code
+D · Refresh
+Token
+E · Logout +
+Revocation
+POST /v1/oauth/token/client-
+credentials
+POST /v1/oauth/authorize-url 
+then 
+/v1/oauth/token/authorization-
+code
+POST 
+/v1/oauth/device/authorize then 
+/v1/oauth/device/token
+WHO headless CLI · input-
+constrained devices
+RFC 8628 ·
+RETURNS device_code · 
+user_code · verification_uri · 
+interval
+POLL honours 
+authorization_pending and 
+slow_down
+CONTROL user_code entropy 
++ rate limit on the poll endpoint
+POST /v1/login/refresh-token
+REALM from the VERIFIED iss 
+of the refresh token —
+azp validated against the realm 
+client allow-list
+POST /v1/logout · Keycloak 
+session logout in the token 
+realm
+OIDC BACK-CHANNEL 
+LOGOUT to every product client
+Refresh-token revocation 
+endpoint
+ACCESS TOKENS ARE NOT 
+REVOCABLE — 5 min TTL is 
+the control
+Emergency global cut = realm 
+key rotation — AD-6
+Realm mgmt · tenant↔realm 
+map · users · roles · clients ·
+policies · auth flows · MFA · 
+sessions · revocation ·
+secret + key rotation · audit · 
+quotas.
+Every write needs acr=mfa and 
+emits an audit event
+On sub-allience cretion with 
+write access the productListing
+client will be created as as 
+seller client with all the roles
+and permissions
+Keycloak cluster — HA
+realm: platform
+service clients · platform
+admin · break-glass
+realm: t-tenantId
+one per TENANT and
+per AGENT_TENANT
+Redis
+caches now REALM-
+PREFIXED
++ JWKS cache keyed by iss
+Vault
+client secrets only.

@@ -1,0 +1,707 @@
+<title>Mobius Security Fabric — Architecture Map</title>
+<style>
+  :root {
+    --paper: #ECEEE7;
+    --paper-raised: #FFFFFF;
+    --ink: #121E1A;
+    --ink-soft: #47564D;
+    --ink-faint: #7C8A80;
+    --accent: #1B6F5A;
+    --accent-soft: #D7E8E1;
+    --pulse: #B96A34;
+    --pulse-soft: #F2E1D3;
+    --line: #C6CEC7;
+    --line-strong: #9FAC9F;
+    --sem-existing: #3E5D82;
+    --sem-existing-bg: #E3E9F1;
+    --sem-new: #8C6B1F;
+    --sem-new-bg: #F0E8D1;
+    --sem-external: #5E655F;
+    --sem-external-bg: #E6E8E3;
+    --sem-verify: #99392A;
+    --sem-verify-bg: #F3DCD5;
+    --sem-fastfollow: #6A4C92;
+    --sem-fastfollow-bg: #E9E1F1;
+    --shadow: 0 1px 2px rgba(14,20,17,0.08), 0 12px 28px -16px rgba(14,20,17,0.22);
+
+    --font-display: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --font-body: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+    --fs-1: 0.6875rem;
+    --fs-2: 0.8125rem;
+    --fs-3: 0.9375rem;
+    --fs-4: 1.0625rem;
+    --fs-5: 1.4375rem;
+    --fs-6: 2.6rem;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0D1412;
+      --paper-raised: #151E1A;
+      --ink: #E7EDE8;
+      --ink-soft: #9DB0A5;
+      --ink-faint: #6C7D73;
+      --accent: #62C0A4;
+      --accent-soft: #1B332B;
+      --pulse: #E3945C;
+      --pulse-soft: #3A2A1C;
+      --line: #263330;
+      --line-strong: #394A43;
+      --sem-existing: #8FB0DA;
+      --sem-existing-bg: #1F2B3A;
+      --sem-new: #D9B15C;
+      --sem-new-bg: #392D18;
+      --sem-external: #A7ADA8;
+      --sem-external-bg: #232823;
+      --sem-verify: #E19080;
+      --sem-verify-bg: #3A231E;
+      --sem-fastfollow: #B79EDB;
+      --sem-fastfollow-bg: #2A2437;
+      --shadow: 0 1px 2px rgba(0,0,0,0.5), 0 12px 28px -16px rgba(0,0,0,0.6);
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0D1412; --paper-raised: #151E1A; --ink: #E7EDE8; --ink-soft: #9DB0A5; --ink-faint: #6C7D73;
+    --accent: #62C0A4; --accent-soft: #1B332B; --pulse: #E3945C; --pulse-soft: #3A2A1C;
+    --line: #263330; --line-strong: #394A43;
+    --sem-existing: #8FB0DA; --sem-existing-bg: #1F2B3A; --sem-new: #D9B15C; --sem-new-bg: #392D18;
+    --sem-external: #A7ADA8; --sem-external-bg: #232823; --sem-verify: #E19080; --sem-verify-bg: #3A231E;
+    --sem-fastfollow: #B79EDB; --sem-fastfollow-bg: #2A2437;
+    --shadow: 0 1px 2px rgba(0,0,0,0.5), 0 12px 28px -16px rgba(0,0,0,0.6);
+  }
+  :root[data-theme="light"] {
+    --paper: #ECEEE7; --paper-raised: #FFFFFF; --ink: #121E1A; --ink-soft: #47564D; --ink-faint: #7C8A80;
+    --accent: #1B6F5A; --accent-soft: #D7E8E1; --pulse: #B96A34; --pulse-soft: #F2E1D3;
+    --line: #C6CEC7; --line-strong: #9FAC9F;
+    --sem-existing: #3E5D82; --sem-existing-bg: #E3E9F1; --sem-new: #8C6B1F; --sem-new-bg: #F0E8D1;
+    --sem-external: #5E655F; --sem-external-bg: #E6E8E3; --sem-verify: #99392A; --sem-verify-bg: #F3DCD5;
+    --sem-fastfollow: #6A4C92; --sem-fastfollow-bg: #E9E1F1;
+    --shadow: 0 1px 2px rgba(14,20,17,0.08), 0 12px 28px -16px rgba(14,20,17,0.22);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    margin: 0;
+    padding: 3rem 1.25rem 4.5rem;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible { outline: 2px solid var(--pulse); outline-offset: 2px; }
+
+  .sheet {
+    max-width: 1240px;
+    margin: 0 auto;
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    box-shadow: var(--shadow);
+    padding: 2.5rem 2.75rem 3rem;
+  }
+
+  /* ---------- Masthead ---------- */
+  .masthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .masthead-title .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: var(--fs-1);
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .eyebrow .breathe {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--pulse);
+    animation: breathe 3.4s ease-in-out infinite;
+    flex: none;
+  }
+  @media (prefers-reduced-motion: reduce) { .breathe { animation: none; } }
+  @keyframes breathe {
+    0%, 100% { opacity: 0.35; transform: scale(0.85); }
+    50% { opacity: 1; transform: scale(1.15); }
+  }
+  .masthead-title h1 {
+    font-family: var(--font-display);
+    font-size: var(--fs-6);
+    font-weight: 800;
+    letter-spacing: -0.015em;
+    margin: 0.4rem 0 0.3rem;
+    text-wrap: balance;
+  }
+  .masthead-title p {
+    font-size: var(--fs-3);
+    color: var(--ink-soft);
+    margin: 0;
+    max-width: 48ch;
+    line-height: 1.5;
+  }
+  .titleblock {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    column-gap: 1rem;
+    row-gap: 0.5rem;
+    font-size: var(--fs-2);
+    align-content: start;
+  }
+  .titleblock dt {
+    font-family: var(--font-mono);
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: var(--fs-1);
+    padding-top: 0.15rem;
+  }
+  .titleblock dd { margin: 0; color: var(--ink); }
+
+  /* ---------- Legend ---------- */
+  .legend {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 1.25rem;
+  }
+  .legend-item { display: flex; align-items: center; gap: 0.5rem; font-size: var(--fs-2); color: var(--ink-soft); }
+  .swatch { width: 0.7rem; height: 0.7rem; border-radius: 2px; flex: none; }
+  .sw-existing { background: var(--sem-existing); }
+  .sw-new { background: var(--sem-new); }
+  .sw-external { background: var(--sem-external); }
+  .sw-verify { background: var(--sem-verify); border: 1px dashed var(--sem-verify); background-clip: content-box; }
+  .sw-fastfollow { background: var(--sem-fastfollow); border: 1px dashed var(--sem-fastfollow); background-clip: content-box; }
+
+  .intro {
+    font-size: var(--fs-3);
+    color: var(--ink-soft);
+    max-width: 76ch;
+    line-height: 1.6;
+    margin: 0 0 2.25rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .intro strong { color: var(--ink); font-weight: 600; }
+
+  /* ---------- Lifecycle spine ---------- */
+  .lifecycle { position: relative; }
+  .lifecycle::before {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 14px;
+    bottom: 14px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--line-strong), var(--line-strong) 92%, transparent);
+  }
+
+  .band {
+    position: relative;
+    display: grid;
+    grid-template-columns: 176px 1fr;
+    gap: 1.35rem;
+    padding: 1.5rem 0;
+  }
+  .band + .band { border-top: 1px dashed var(--line); }
+
+  .band-label { display: flex; flex-direction: column; gap: 0.4rem; padding-top: 0.1rem; }
+  .node {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: var(--fs-2);
+    color: var(--accent);
+    letter-spacing: 0.04em;
+  }
+  .node::before {
+    content: '';
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--paper-raised);
+    border: 2.5px solid var(--pulse);
+    flex: none;
+    z-index: 1;
+  }
+  .band-name { font-family: var(--font-display); font-weight: 800; font-size: var(--fs-4); line-height: 1.25; letter-spacing: -0.01em; }
+  .band-sub { font-size: var(--fs-1); color: var(--ink-faint); line-height: 1.45; max-width: 26ch; }
+  .transition {
+    margin-top: 0.35rem;
+    padding-left: 1.55rem;
+    font-family: var(--font-mono);
+    font-size: var(--fs-1);
+    color: var(--ink-soft);
+    line-height: 1.5;
+    border-left: 1px dotted var(--line-strong);
+  }
+
+  .band-cards { display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: stretch; }
+
+  .card {
+    flex: 1 1 230px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 0.9rem 1rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .card:hover { border-color: var(--pulse); transform: translateY(-1px); }
+  .card.client {
+    background: transparent;
+    border-style: dashed;
+    flex: 0 1 200px;
+  }
+  .card.client:hover { transform: none; border-color: var(--line-strong); }
+  .card.fastfollow { border-style: dashed; border-color: var(--sem-fastfollow-bg); }
+  .tag {
+    display: inline-flex;
+    align-self: flex-start;
+    font-family: var(--font-mono);
+    font-size: var(--fs-1);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.45rem;
+    border-radius: 2px;
+    font-weight: 700;
+  }
+  .tag-existing { color: var(--sem-existing); background: var(--sem-existing-bg); }
+  .tag-new { color: var(--sem-new); background: var(--sem-new-bg); }
+  .tag-external { color: var(--sem-external); background: var(--sem-external-bg); }
+  .tag-verify { color: var(--sem-verify); background: var(--sem-verify-bg); }
+  .tag-fastfollow { color: var(--sem-fastfollow); background: var(--sem-fastfollow-bg); }
+
+  .card h3 { font-family: var(--font-display); font-size: var(--fs-3); font-weight: 700; margin: 0; }
+  .card p { font-size: var(--fs-2); color: var(--ink-soft); line-height: 1.5; margin: 0; }
+
+  .sub-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.15rem; }
+  .sub-chip {
+    font-family: var(--font-mono);
+    font-size: var(--fs-1);
+    background: var(--paper-raised);
+    border: 1px solid var(--line);
+    padding: 0.16rem 0.48rem;
+    border-radius: 2px;
+    color: var(--ink-soft);
+  }
+  .sub-chip b { color: inherit; font-weight: 700; }
+  .sub-chip.existing { color: var(--sem-existing); border-color: var(--sem-existing-bg); }
+  .sub-chip.new { color: var(--sem-new); border-color: var(--sem-new-bg); }
+  .sub-chip.fastfollow { color: var(--sem-fastfollow); border-color: var(--sem-fastfollow-bg); }
+
+  .footer-note {
+    font-size: var(--fs-1);
+    color: var(--ink-faint);
+    border-top: 1px dashed var(--line);
+    padding-top: 0.45rem;
+    margin-top: 0.15rem;
+    line-height: 1.45;
+  }
+
+  /* ---------- Witness convergence ---------- */
+  .witness-collectors {
+    grid-column: 2 / -1;
+    display: flex;
+    justify-content: space-evenly;
+    margin-bottom: 0.2rem;
+  }
+  .witness-collectors span {
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--sem-verify);
+    opacity: 0.75;
+    animation: breathe 3.4s ease-in-out infinite;
+  }
+  .witness-collectors span:nth-child(2) { animation-delay: 0.4s; }
+  .witness-collectors span:nth-child(3) { animation-delay: 0.8s; }
+  .witness-collectors span:nth-child(4) { animation-delay: 1.2s; }
+  .witness-collectors span:nth-child(5) { animation-delay: 1.6s; }
+  .witness-collectors span:nth-child(6) { animation-delay: 2.0s; }
+  .witness-collectors span:nth-child(7) { animation-delay: 2.4s; }
+  @media (prefers-reduced-motion: reduce) { .witness-collectors span { animation: none; opacity: 0.6; } }
+  .band-witness .band-cards { flex: 1 1 100%; }
+  .card.witness {
+    flex: 1 1 100%;
+    border: 1px dashed var(--sem-verify);
+    background: var(--sem-verify-bg);
+  }
+  .card.witness h3 { display: flex; align-items: center; gap: 0.5rem; }
+
+  /* ---------- Decisions panel ---------- */
+  .decisions { margin-top: 2.5rem; padding-top: 1.75rem; border-top: 2px solid var(--ink); }
+  .decisions > h2 {
+    font-family: var(--font-display);
+    font-size: var(--fs-5);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin: 0 0 0.4rem;
+  }
+  .decisions > .sub { font-size: var(--fs-2); color: var(--ink-faint); margin: 0 0 1.25rem; max-width: 68ch; line-height: 1.5; }
+  .decision-row {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 1.75rem;
+    padding: 1.05rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .decision-row:first-of-type { border-top: none; }
+  .decision-row.reversed { background: linear-gradient(to right, var(--pulse-soft), transparent 60%); margin: 0 -0.75rem; padding: 1.05rem 0.75rem; border-radius: 3px; border-top: none; }
+  .decision-row dt {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--fs-3);
+    color: var(--ink);
+  }
+  .decision-row dt .tag { margin-bottom: 0.45rem; }
+  .decision-row dd { margin: 0; font-size: var(--fs-3); color: var(--ink-soft); line-height: 1.6; }
+  .decision-row dd em { color: var(--pulse); font-style: normal; font-weight: 600; }
+
+  .colophon {
+    margin-top: 2.25rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: var(--fs-1);
+    color: var(--ink-faint);
+    line-height: 1.7;
+  }
+
+  @media (max-width: 760px) {
+    .sheet { padding: 1.5rem 1.25rem 2rem; }
+    .lifecycle::before { display: none; }
+    .band { grid-template-columns: 1fr; }
+    .transition { border-left: none; padding-left: 0; }
+    .decision-row { grid-template-columns: 1fr; gap: 0.5rem; }
+    .decision-row.reversed { margin: 0; }
+    .titleblock { grid-template-columns: max-content 1fr; }
+    .masthead { flex-direction: column; }
+    .fs-6-mobile { font-size: 2rem; }
+  }
+</style>
+
+<div style="background:#B91C1C;color:#FFFFFF;padding:14px 20px;font:bold 15px/1.5 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;text-align:center;border-bottom:4px solid #7F1D1D;">
+  ⚠ STALE — this diagram predates the SPIRE-parallel-build and launch-scope-trim decisions (see <code>docs/adr/0002-spire-parallel-build.md</code> and the JIRA plan's "Launch scope vs. fast-follow" section). Do not implement against this without checking <code>AGENTS.md</code> and <code>docs/adr/</code> first. Current sequence diagrams: <code>docs/design/diagrams/sequence-diagrams.md</code>.
+</div>
+
+<div class="sheet">
+
+  <header class="masthead">
+    <div class="masthead-title">
+      <div class="eyebrow"><span class="breathe"></span>Architecture Map · For Review</div>
+      <h1>Mobius Security Fabric</h1>
+      <p>Component map for the target IAM/security architecture, updated after the 8&nbsp;Aug architecture review and the 11&nbsp;Aug completeness audit. Workload identity now shows Istio's CA and the parallel SPIRE build together — that decision was reversed from the original proposal below.</p>
+    </div>
+    <dl class="titleblock">
+      <dt>Basis</dt><dd>Security Fabric Design Spec v1.0 (27&nbsp;Jul) + Architecture Map Review (8&nbsp;Aug)</dd>
+      <dt>Cross-checked</dt><dd>Security Scenario Catalogue — all 26 confirmed exposures traced to a story</dd>
+      <dt>Prepared for</dt><dd>Chief Architect review</dd>
+      <dt>Status</dt><dd>Reflects the 11&nbsp;Aug completeness audit — placement + launch-scope split</dd>
+      <dt>Date</dt><dd>11&nbsp;Aug&nbsp;2026</dd>
+    </dl>
+  </header>
+
+  <div class="legend">
+    <span class="legend-item"><span class="swatch sw-existing"></span>Reused infrastructure, reconfigured</span>
+    <span class="legend-item"><span class="swatch sw-new"></span>Net-new build, launch scope</span>
+    <span class="legend-item"><span class="swatch sw-fastfollow"></span>Fast-follow — deferred past the 4-month launch</span>
+    <span class="legend-item"><span class="swatch sw-external"></span>External / third-party</span>
+    <span class="legend-item"><span class="swatch sw-verify"></span>Existence unconfirmed — verify first</span>
+  </div>
+
+  <p class="intro">
+    The spine at left traces the spec's own <strong>breath lifecycle</strong> (§8.1: perceive → resolve → decide → issue → execute → witness) — read top to bottom as the path one consequential action takes, one breath at a time.
+    Cards tagged <strong>reused</strong> already exist somewhere in the current stack (Istio, SpiceDB, Redis, Vault, the ACL accessibility-request API) and only need reconfiguration or extension.
+    Target is <strong>4 months to launch</strong>, given the product is pre-production with a small user base — cards tagged <strong>fast-follow</strong> are deferred on stated reasoning, not dropped; see the companion JIRA plan's "Launch scope vs. fast-follow" section for the itemized list.
+  </p>
+
+  <div class="lifecycle">
+
+  <!-- L1 -->
+  <section class="band">
+    <div class="band-label">
+      <span class="node">L1 · AUTHENTICATE</span>
+      <span class="band-name">Human identity</span>
+      <span class="band-sub">Who is the person, and how sure are we?</span>
+    </div>
+    <div class="band-cards">
+      <div class="card client">
+        <h3>Browser / CLI</h3>
+        <p>Sends credentials only to the IdP directly — never to a Mobius application endpoint.</p>
+      </div>
+      <div class="card">
+        <span class="tag tag-existing">Reused</span>
+        <h3>Keycloak</h3>
+        <p>Three realm types: <code>t-&lt;tenantId&gt;</code> (each tenant's own product clients), <code>platform</code> (cross-tenant machine/admin/break-glass — no products, no inter-realm federation), <code>master</code> (Keycloak admin + exactly one narrowly-scoped provisioning service account, a structural Keycloak requirement, CI-enforced as the only exception).</p>
+        <div class="footer-note">↳ replaces the custom <code>/v2.0/login</code> and <code>/v3.0/login</code> endpoints and the Resource Owner Password Credentials grant</div>
+      </div>
+      <div class="card">
+        <span class="tag tag-new">New build</span>
+        <h3>Session &amp; realm hygiene</h3>
+        <p>Deactivating a user or suspending a tenant now synchronously revokes live sessions (previously they survived to natural expiry). Realm configuration is versioned with scheduled drift detection against console changes and backup restores.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- L2 -->
+  <section class="band">
+    <div class="band-label">
+      <span class="node">L2 · ATTEST &amp; ENFORCE</span>
+      <span class="band-name">Istio mesh + SPIRE</span>
+      <span class="band-sub">Istio's CA issues identity today; SPIRE is a concurrent Phase&nbsp;1 build, not a later swap-in</span>
+    </div>
+    <div class="transition">↳ authenticated mTLS request — SPIFFE ID read from the certificate, never a request field</div>
+    <div class="band-cards" style="margin-top: 0.9rem;">
+      <div class="card">
+        <span class="tag tag-existing">Reused — interim issuer</span>
+        <h3>Istio CA (istiod) + mesh mTLS</h3>
+        <p>Already issues SPIFFE-shaped X.509 identity to every sidecar; mTLS STRICT confirmed mesh-wide. Used as the interim issuer so every other component's build proceeds now.</p>
+      </div>
+      <div class="card">
+        <span class="tag tag-new">New build — parallel</span>
+        <h3>SPIRE Server / Agent</h3>
+        <p>HA server tier (Postgres-backed) + per-node agents, built alongside everything else in Phase&nbsp;1 — not gated behind or gating the rest of the fabric. Workload-attestation selectors are locked to reproduce Istio's exact SPIFFE ID string, so cutover changes zero downstream policy.</p>
+      </div>
+      <div class="card">
+        <span class="tag tag-existing">Reused</span>
+        <h3>EnvoyFilter PEPs</h3>
+        <p><code>jwt_authn</code> (signature/issuer/audience) + <code>ext_authz</code> Breath Validator (tenant/world/capability/one-use). The one-use check here is a <strong>peek only</strong> — the broker is the sole component that ever deletes the replay key.</p>
+      </div>
+      <div class="card">
+        <span class="tag tag-new">New build</span>
+        <h3>Identity-header sanitization</h3>
+        <p>Strips all six caller-settable identity headers at every inbound listener mesh-wide, not just at the gateway — closes a tracked Istio/Envoy CVE class as well as the application-level bug it was masking.</p>
+      </div>
+      <div class="card">
+        <span class="tag tag-existing">Reused</span>
+        <h3>Istio egress gateway</h3>
+        <p>DNS/destination allowlisting, TLS hostname pinning, redirect limits for all outbound provider traffic.</p>
+        <div class="footer-note">↳ paired with a default-deny <code>NetworkPolicy</code> per namespace — authenticated and allowed-to-connect are enforced as two separate controls</div>
+      </div>
+      <div class="card">
+        <span class="tag tag-new">New build</span>
+        <h3>Non-mesh enforcement SDK</h3>
+        <p>For workloads with no sidecar — Kafka consumers, Kubernetes Jobs, cron, CI runners — calls the same Breath Validator check directly.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- L3 -->
+  <section class="band">
+    <div class="band-label">
+      <span class="node">L3 · RESOLVE</span>
+      <span class="band-name">Authoritative context</span>
+      <span class="band-sub">The one place a caller-supplied identifier is turned into a fact, or rejected</span>
+    </div>
+    <div class="transition">↳ resolved tenant / world / jurisdiction — the PDP and STS evaluate only this, never raw context</div>
+    <div class="band-cards" style="margin-top: 0.9rem;">
+      <div class="card">
+        <span class="tag tag-new">New build</span>
+        <h3>Resolve Service</h3>
+        <p>Only component permitted to produce an authoritative <code>tenant_id</code>/<code>world_id</code>/<code>jurisdiction</code>. Reads <code>mobius-iam-service</code>'s tenant/realm directory via API — never a direct DB read — cached and invalidated over Kafka. Closes the exact defect the current system has today: a caller-supplied platform ID becoming a trusted claim.</p>
+      </div>
+      <div class="card">
+        <span class="tag tag-new">New build</span>
+        <h3>Issuer Registry</h3>
+        <p>Tracks every per-tenant Keycloak realm issuer through <code>pending → active → retired</code>, so "no unknown production issuer" is actually checkable rather than asserted.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- L4 -->
+  <section class="band">
+    <div class="band-label">
+      <span class="node">L4 · DECIDE</span>
+      <span class="band-name">Security control plane</span>
+      <span class="band-sub">Net-new — this is what's missing today</span>
+    </div>
+    <div class="transition">↳ breath JWT — action + resource + tenant/world + intent hash, bound to exactly one broker</div>
+    <div class="band-cards" style="margin-top: 0.9rem;">
+      <div class="card">
+        <span class="tag tag-new">New build</span>
+        <h3>Capability Registry</h3>
+        <p>What each agent/service is approved to do. Self-registration reaches <code>draft</code> only — activation needs a distinct approver identity, blocking self-escalation.</p>
+      </div>
+      <div class="card">
+        <span class="tag tag-new">New build</span>
+        <h3>Policy Decision Point</h3>
+        <p>Deny is the default on timeout, unknown capability, or unresolved tenant/world.</p>
+        <div class="sub-chips">
+          <span class="sub-chip existing"><b>SpiceDB</b> — reused, schema migration mandated (§6)</span>
+          <span class="sub-chip new"><b>OPA</b> — new (tenant/world/risk rules)</span>
+          <span class="sub-chip fastfollow"><b>Entitlement</b> — no-op stub at launch, fast-follow</span>
+        </div>
+      </div>
+      <div class="card">
+        <span class="tag tag-new">New build</span>
+        <h3>Mobius STS</h3>
+        <p>Mints breath JWTs: 2&nbsp;min default, 10&nbsp;min cap, 30–60s + one-use for high-risk. <code>cnf</code> sender-binding required for the one-use tier. Nested <code>act</code> claim carries the initiating human and any agent→agent delegation chain.</p>
+        <div class="sub-chips">
+          <span class="sub-chip existing"><b>Redis</b> — reused (jti replay store, register + peek only here)</span>
+        </div>
+      </div>
+      <div class="card">
+        <span class="tag tag-new">New build</span>
+        <h3>Human Approval Service</h3>
+        <p>Extends the existing ACL accessibility-request API with an <code>EXECUTION_APPROVAL</code> type, bound to the same intent hash the STS carries — reuse, not a parallel approval system.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- L5 -->
+  <section class="band">
+    <div class="band-label">
+      <span class="node">L5 · CONTAIN</span>
+      <span class="band-name">Secrets &amp; crypto plane</span>
+      <span class="band-sub">Where credentials live, never where they're used</span>
+    </div>
+    <div class="transition">↳ broker resolves connection_id → credential via its own scoped Vault identity only</div>
+    <div class="band-cards" style="margin-top: 0.9rem;">
+      <div class="card">
+        <span class="tag tag-existing">Reused</span>
+        <h3>Vault</h3>
+        <p>Reconfigured: policies bound to workload SPIFFE identity only. This binding holds regardless of what SpiceDB says about any relation on a credential-typed object — a second, independent control against the same containment bypass the schema migration also closes.</p>
+      </div>
+      <div class="card">
+        <span class="tag tag-new">New build</span>
+        <h3>KMS / HSM</h3>
+        <p>Non-exportable for STS signing and Eth1-style blockchain signing (PKCS#11/HSM). Eth2/BLS signing loads keys into process memory instead — which scheme Mobius actually needs is a standing open item pending a code read.</p>
+      </div>
+      <div class="card">
+        <span class="tag tag-new">New build</span>
+        <h3>Credential Provisioning Controller</h3>
+        <p>Programmatic, human-mediated (one-time protected ingress), or externally-managed key provisioning. Owns the zero-downtime rotation state machine.</p>
+      </div>
+      <div class="card">
+        <span class="tag tag-new">New build</span>
+        <h3>Mandatory redaction hook</h3>
+        <p>Logging middleware routes every log line, span, and error body through the masking service before it leaves the process — replaces the previous opt-in-per-call-site pattern that let a live token reach the log aggregator.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- L6 -->
+  <section class="band">
+    <div class="band-label">
+      <span class="node">L6 · EXECUTE</span>
+      <span class="band-name">Credential &amp; execution broker</span>
+      <span class="band-sub">Sharded by risk class — and the only place a one-use token is ever consumed</span>
+    </div>
+    <div class="transition">↳ provider-native credential injected only at the outbound boundary; response sanitized before it reaches the agent</div>
+    <div class="band-cards" style="margin-top: 0.9rem;">
+      <div class="card">
+        <span class="tag tag-new">New build</span>
+        <h3>Broker · external LLM / API providers</h3>
+        <p>Only component permitted to touch a real provider credential for this class.</p>
+      </div>
+      <div class="card">
+        <span class="tag tag-new">New build</span>
+        <h3>Broker · financial / payment providers</h3>
+        <p>Isolated from the LLM broker's connections and blast radius.</p>
+      </div>
+      <div class="card">
+        <span class="tag tag-new">New build</span>
+        <h3>Broker · blockchain signing path</h3>
+        <p>Hands off unsigned intent to the remote signer — never holds a private key itself.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- L7 -->
+  <section class="band">
+    <div class="band-label">
+      <span class="node">L7 · REACH</span>
+      <span class="band-name">External &amp; non-API surfaces</span>
+      <span class="band-sub">Each keeps its own native trust contract</span>
+    </div>
+    <div class="band-cards">
+      <div class="card">
+        <span class="tag tag-external">External</span>
+        <h3>External providers</h3>
+        <p>OAuth (Auth Code, Client Credentials) and API-key providers, each with a tested connector profile and negative tests.</p>
+      </div>
+      <div class="card">
+        <span class="tag tag-external">External</span>
+        <h3>Non-API assets</h3>
+        <p>Databases (dynamic creds), object stores, repositories, models/GPU — same attest → authorize → broker → evidence sequence. Kafka consumers request fresh authority per batch at execution time, never trusting whatever was attached at enqueue time.</p>
+      </div>
+      <div class="card">
+        <span class="tag tag-new">New build</span>
+        <h3>Remote signer → Besu</h3>
+        <p>Web3Signer/HSM signs deterministically rebuilt transaction bytes against all six required controls (allowlist, selector, ceilings, chain-ID, nonce, simulation); <span class="tag tag-external" style="vertical-align:1px;">external</span> Besu only ever broadcasts an already-signed tx.</p>
+      </div>
+      <div class="card fastfollow">
+        <span class="tag tag-fastfollow">Fast-follow</span>
+        <h3>Inbound webhook validation</h3>
+        <p>Deferred on the assumption no live inbound webhook integrations exist yet — a dedicated spike now confirms that before the deferral is trusted.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- L8 witness -->
+  <div class="witness-collectors">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <section class="band band-witness">
+    <div class="band-label">
+      <span class="node">L8 · WITNESS</span>
+      <span class="band-name">Chitra evidence plane</span>
+      <span class="band-sub">Collects from every layer above</span>
+    </div>
+    <div class="band-cards">
+      <div class="card witness">
+        <h3><span class="tag tag-verify">Verify existence first</span></h3>
+        <p>Hash-chained evidence event per decision, token, execution, and rotation — from L2 through L7, plus the BFF/Keycloak authentication layer as a seventh emitter (login, MFA step-up, session revocation, logout). Allowlisted-schema ingestion, distinct from L5's general-purpose logging hook. Existence as a running service is still unconfirmed as of the 11&nbsp;Aug audit — treat as a build-vs-extend open question before scoping engineering time against it.</p>
+      </div>
+    </div>
+  </section>
+
+  </div><!-- /.lifecycle -->
+
+  <!-- Decisions panel -->
+  <div class="decisions">
+    <h2>Decisions carried since the last chief-architect review</h2>
+    <p class="sub">The first decision below reverses this diagram's original 6&nbsp;Aug proposal — worth flagging explicitly rather than letting the correction pass silently.</p>
+
+    <div class="decision-row reversed">
+      <dt><span class="tag tag-new" style="display:block; width:max-content; margin-bottom:.5rem;">Mesh identity — reversed</span>Build SPIRE in Phase&nbsp;1, in parallel, with Istio's CA as the interim issuer</dt>
+      <dd>The original proposal here was to reuse Istio's CA <em>instead of</em> standing up SPIRE. That undersold a real gap: Istio's identity is bound to a deployment slot (the ServiceAccount), not to the binary actually running in it, and it doesn't cover non-Kubernetes workloads or multi-trust-domain federation the way SPIRE can. The resolution isn't "SPIRE later" either — everything downstream (STS, PDP, Broker, Vault, Capability Registry) consumes "a verified SPIFFE ID over mTLS" as an abstraction, not a specific issuer, so SPIRE can be built alongside all of it in parallel, with a locked ID-format constraint making the eventual cutover a non-event rather than a rename exercise.</dd>
+    </div>
+    <div class="decision-row">
+      <dt><span class="tag tag-existing" style="display:block; width:max-content; margin-bottom:.5rem;">Enforcement</span>PEPs as EnvoyFilter policy, not a per-service library</dt>
+      <dd>A shared library only works if every team remembers to call it correctly on every code path. An EnvoyFilter enforced at the mesh sidecar validates the breath token in front of the service regardless of what the service's own code does. The one-use check at this layer is a peek only, by design — deleting the replay key happens exactly once, at the broker, never here.</dd>
+    </div>
+    <div class="decision-row">
+      <dt><span class="tag tag-existing" style="display:block; width:max-content; margin-bottom:.5rem;">Policy</span>Keep SpiceDB for ReBAC, but migrate its schema — don't just reuse it as-is</dt>
+      <dd>A direct read of the deployed schema (8&nbsp;Aug review) found it flat — a 65-type access list with zero real traversals or caveats, letting a plain ACL grant reach credential-typed objects directly. The migration that strips secret-adjacent types out of the generic template ships at launch; Vault's SPIFFE-only binding (L5) is a second, independent control against the exact same gap, so neither has to wait on the other.</dd>
+    </div>
+    <div class="decision-row">
+      <dt><span class="tag tag-new" style="display:block; width:max-content; margin-bottom:.5rem;">Blast radius</span>Shard the broker by provider risk class from day one</dt>
+      <dd>Given the number of external connectors implied by the existing agent catalogue, retrofitting broker sharding after a monolith is live in production is a much larger, riskier change than building it sharded from the start. The blockchain-signing track is resequenced to depend only on the broker's shared core landing, not on every other shard, so it isn't stuck waiting behind LLM/API and financial work.</dd>
+    </div>
+    <div class="decision-row">
+      <dt><span class="tag tag-fastfollow" style="display:block; width:max-content; margin-bottom:.5rem;">Scope</span>4-month launch target — ~521 of 589 total points, the rest fast-follow</dt>
+      <dd>The product is pre-production with a small user base, which removes the need for a live-traffic coexistence period during retirement. That trim deferred items like artifact attestation, the Entitlement Service, inbound-webhook validation (pending confirmation none exist yet), and SpiceDB's richer relationship modeling beyond the launch-critical schema fix — each on stated, specific reasoning, not silently dropped. A completeness audit against the Scenario Catalogue's confirmed-exposed list then added scope back in for four live gaps the original trim had missed (mandatory log redaction, session revocation on deactivation, realm-config drift detection, active security scanning).</dd>
+    </div>
+  </div>
+
+  <div class="colophon">
+    Sources: Mobius Security Fabric Design Specification v1.0 (27 Jul 2026) · Mobius Security Scenario Catalogue, code-validated against mobius-iam-service@e1b92a7 (31 Jul 2026) · Uma IAM interim design (30 Jul 2026) · Mobius IAM/JWT Implementation Quality Review (27 Jul 2026) · Architecture Map Review Findings, 35 findings + 10 failure traces (8 Aug 2026) · ACL design README + live IAM/ACL Swagger inventories · 11 Aug 2026 completeness audit against the companion implementation spec and JIRA plan.
+  </div>
+
+</div>
