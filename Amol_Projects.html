@@ -1,0 +1,580 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Project interviews · Amol Nakhate</title>
+<style>
+*{box-sizing:border-box}body{--bg:#f2f5f7;--ink:#182b40;--paper:white;--line:#d2dfe5;--accent:#006d63;margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui}body.dark{color-scheme:dark;--bg:#101925;--ink:#dae9f4;--paper:#19293a;--line:#3a5065;--accent:#6adcc6}
+header{background:#112e43;color:white;padding:25px 5%}h1{margin:0;font-size:clamp(26px,4vw,40px)}header b,label,small{color:var(--accent);font:bold 12px system-ui;letter-spacing:.07em;text-transform:uppercase}header b{color:#78dfcb}header p{margin:4px 0;font-size:14px}
+nav{position:sticky;top:0;background:var(--paper);padding:10px 4%;border-bottom:1px solid var(--line);display:flex;gap:7px;flex-wrap:wrap;align-items:center;z-index:2}
+button,input,select{background:var(--paper);color:inherit;border:1px solid var(--line);border-radius:7px;font:inherit;font-size:14px;padding:8px;max-width:100%}input{flex:1;min-width:155px}button,summary,select{cursor:pointer}button:hover,summary:hover{color:var(--accent)}button[aria-pressed=true]{background:#00746b;color:white}output{font-size:13px}
+main{max-width:1020px;margin:auto;padding:0 14px 50px}section{scroll-margin-top:150px;margin:24px 0;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,3vw,32px);overflow-wrap:anywhere;overflow-x:auto}h2{line-height:1.25;margin:8px 0 20px}.kicker{display:none}details{border-top:1px solid var(--line);padding:0 5px}summary{font-weight:650;padding:15px 0}small{margin-left:12px}details[open]>summary{color:var(--accent)}details[open]{padding-bottom:14px}pre{background:#102538;color:#e0f4fa;border-radius:8px;overflow:auto;padding:16px;font:14px/1.55 monospace}table{border-collapse:collapse;font-size:14px;display:block;overflow:auto}td,th{border:1px solid var(--line);padding:9px;text-align:left;vertical-align:top;min-width:105px}th,.note,.callout,.good,.warning{background:var(--bg);padding:14px}li{margin-bottom:6px}a{color:var(--accent)}
+@media(max-width:720px){nav{position:static}section{scroll-margin-top:10px}input{flex-basis:65%}}
+@media print{nav{display:none}body.dark,body{--paper:white;--bg:white;--ink:black;--accent:black;font-size:11pt}section,pre,table{overflow:visible;border:none;padding:0}pre{white-space:pre-wrap;color:black;background:white}table{display:table;font-size:9pt}td,th{min-width:0}summary,h2,h3{break-after:avoid}}
+@media screen {
+.practice-mode .practice-answer{filter:blur(6px);transition:filter .15s;cursor:pointer}
+.practice-mode .practice-answer.revealed{filter:none}
+}
+#menuButton,#closeMenu,aside{display:none}
+@media screen{
+body{margin-left:290px}
+aside{display:block;position:fixed;inset:0 auto 0 0;width:min(290px,90vw);overflow:auto;overscroll-behavior:contain;background:var(--paper);border-right:1px solid var(--line);padding:18px 14px;z-index:5}
+aside strong{font-size:20px}
+aside h3{color:var(--accent);font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:22px 8px 6px}
+aside strong{display:block;margin-bottom:14px}aside a{display:block;font-weight:600;text-decoration:none;color:var(--ink);padding:7px 9px;border-radius:6px;font-size:14px;line-height:1.4}
+aside a:hover,aside a[aria-current]{background:var(--bg);color:var(--accent)}
+aside a[aria-current]{box-shadow:inset 3px 0 var(--accent);font-weight:600}
+section{scroll-margin-top:var(--offset,150px)}
+}
+@media screen and (max-width:900px){
+body{margin:0}aside{display:none}aside.visible{display:block;box-shadow:0 0 0 100vw #081d3455}
+#menuButton,#closeMenu{display:block}#closeMenu{float:right}
+#menuButton{position:fixed;bottom:14px;left:12px;z-index:4;background:#006d63;color:white}
+main{padding-bottom:80px}
+}
+summary small{display:inline-block;padding:3px 8px;border-radius:6px;background:var(--chip);color:var(--tone);vertical-align:middle}
+[data-level=Beginner]{--chip:#dcfce7;--tone:#166534}
+[data-level=Intermediate]{--chip:#dbeafe;--tone:#1e40af}
+[data-level=Advanced]{--chip:#fef3c7;--tone:#92400e}
+[data-level=Expert]{--chip:#f3e8ff;--tone:#6b21a8}
+</style>
+<button id="menuButton" aria-controls="sidebar" aria-expanded="false">☰ Sections</button>
+<aside id="sidebar" aria-label="Section navigation"><button id="closeMenu">Close</button><strong>Contents</strong></aside>
+<header><b>Amol Nakhate &nbsp; / &nbsp; Interview workbook</b><h1>Project interviews</h1><p>Practice mode blurs answers. Click an answer to reveal or blur it again. Check ownership and figures against your latest resume before using sample answers.</p></header>
+<nav><input id=findText type=search placeholder="Search questions and answers" aria-label=Search><select id=level aria-label=Difficulty><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>Expert</option></select>
+<button id=clearAll>Clear</button><button id=practice aria-pressed=false>Practice mode</button><button id=expand>Expand all</button><button id=collapse>Collapse all</button><button id=theme>Dark mode</button><button onclick="window.print()">Print / PDF</button><output id=count></output></nav>
+<main><section data-group="Projects" id="C12"><label>Projects  /  Resume workbook</label><h2>Project deep-dives</h2>
+<p>For every project, practise this sequence: business problem → architecture → request/data flow → your contribution → alternatives → failure handling → testing → improvements. The diagrams below are conceptual guides, not claims about undocumented deployment details.</p>
+<details data-level="Intermediate" open=""><summary>Project 1 — REST-to-gRPC migration<small>Intermediate</small></summary>
+<p><b>Resume evidence:</b> Exposed REST-based access-control capabilities through gRPC; protobuf contracts, virtual-thread-backed request execution, idempotency, REST-gRPC parity tests.</p>
+<div class="callout"><b>60-second answer:</b> “We had existing REST-based access-control capabilities that also needed to be exposed through gRPC. I implemented the protobuf contracts and gRPC-facing functionality, incorporated virtual-thread-backed request execution, addressed idempotency, and added parity tests to check that both interfaces preserve the same behavior. The key concern was adding a new interface without creating divergent business logic.”</div>
+<p><b>Deep-dive questions:</b></p><ol>
+<li>Why gRPC? Discuss internal service communication, generated contracts, HTTP/2, typed messages, and streaming if relevant.</li>
+<li>How did you avoid duplicate business logic? Explain whether both adapters delegate to a shared service layer in your code.</li>
+<li>How did you handle errors? Explain your actual mapping from domain errors to HTTP responses and gRPC status codes.</li>
+<li>How did you ensure parity? Describe test cases for success, denial, invalid input, missing context, and dependency failures where applicable.</li>
+<li>How did you roll out the change? State whether clients migrated gradually, both interfaces remained available, or another strategy was used.</li>
+<li>What did virtual threads improve? Explain measured or observed concurrency behavior, and avoid claiming throughput gains without measurements.</li>
+</ol>
+<p><b>Likely trap:</b> “If REST and gRPC both expose the same capability, how do you guarantee they cannot drift?” Strong answer: share domain/application logic and test both adapters against the same behavioral contract.</p>
+</details><details data-level="Advanced" open=""><summary>Project 2 — ABAC using SpiceDB caveats<small>Advanced</small></summary>
+<p><b>Resume evidence:</b> Implemented ABAC in a Java Spring Boot authorization service using SpiceDB caveats across single and bulk APIs.</p>
+<div class="callout"><b>60-second answer:</b> “A relationship by itself was not enough for all authorization decisions. I implemented context-aware authorization using SpiceDB caveats. The service supplies the relevant context for evaluation and supports both single and bulk checks. I focused on consistent behavior between those API paths and on handling authorization outcomes safely.”</div>
+<p><b>Deep-dive questions:</b> What attributes are passed? Where are they sourced and validated? What happens if a required attribute is absent? How does a caveat evaluate to true, false, or conditional? How do bulk checks preserve per-item results? How do you test tenant boundaries? How do you prevent clients from supplying trusted attributes?</p>
+<p><b>Likely trap:</b> “A user is related to a resource but the caveat fails. Is access granted?” Answer: no; the contextual condition is part of the decision, and the service must not treat a failed condition as a grant.</p>
+</details><details data-level="Advanced" open=""><summary>Project 3 — Authorization schema redesign<small>Advanced</small></summary>
+<p><b>Resume evidence:</b> Changed a flat permission model to a relationship-based model supporting inherited permissions and scalable resource-level authorization.</p>
+<div class="callout"><b>60-second answer:</b> “I redesigned the authorization schema from a flat permission model to a relationship-based model. The purpose was to represent resource relationships and support inherited permissions in a structured way. The main design consideration is making inheritance explicit and ensuring it does not accidentally grant broader access than intended.”</div>
+<p><b>Deep-dive questions:</b> What was the old flat model? What entities and relations exist in the new model? How is parent-child inheritance expressed? Can a child override or restrict inherited access? How did you migrate existing relationships? How did you test for privilege escalation? What is the impact of graph depth and relation fan-out?</p>
+<p><b>Likely trap:</b> “Does access to a parent always mean access to every child?” Answer: only if the schema explicitly defines that inheritance behavior.</p>
+</details><details data-level="Advanced" open=""><summary>Project 4 — Breath Validator microservice<small>Advanced</small></summary>
+<p><b>Resume evidence:</b> gRPC service integrated with Envoy ext_authz; validates short-lived JWT capability tokens against workload identity, tenant context, route permissions, and policy epochs.</p>
+<div class="callout"><b>60-second answer:</b> “I developed a gRPC-based Breath Validator that integrates with Envoy's external authorization filter. Its responsibility is to validate short-lived JWT capability tokens, not merely verify a signature. The checks include workload identity, tenant context, route permissions, and policy epoch. This places a dedicated validation step at the request boundary before traffic reaches the protected service.”</div>
+<p><b>Deep-dive questions:</b> What JWT algorithms are accepted? How is issuer and audience checked? Where are signing keys obtained and rotated? How is workload identity established? How is tenant context bound to the token? How is route permission represented? How does policy epoch revocation work? What is Envoy configured to do on timeout? Is failure closed? What is the latency budget?</p>
+<p><b>Likely trap:</b> “The JWT signature is valid and it has not expired. Why reject it?” Answer: the token can still be wrong for the issuer, audience, tenant, workload, route, or current policy epoch.</p>
+</details><details data-level="Advanced" open=""><summary>Project 5 — Issuer Registry<small>Advanced</small></summary>
+<p><b>Resume evidence:</b> PostgreSQL-backed registry, lifecycle state transitions, auditable event ledger, REST/gRPC APIs, immediate revocation of trust in identity providers.</p>
+<div class="callout"><b>60-second answer:</b> “I built a PostgreSQL-backed Issuer Registry to manage trusted identity providers. It includes lifecycle state transitions, an auditable event ledger, and REST/gRPC APIs. A key capability is revoking trust in an issuer. The important engineering concerns are state-machine correctness, auditability, concurrent updates, and ensuring validators observe revocation promptly.”</div>
+<p><b>Deep-dive questions:</b> What are the exact lifecycle states? Which transitions are legal? How are concurrent updates controlled? Is the ledger append-only? How are changes audited? How is revocation propagated to token validators? Is there caching, and how is it invalidated? What happens if a validator is temporarily disconnected?</p>
+<p><b>Likely trap:</b> “What does immediate mean if a validator caches issuer metadata?” Explain the actual invalidation/refresh mechanism and its worst-case propagation delay. Do not claim instantaneous global consistency unless demonstrated.</p>
+</details><details data-level="Advanced" open=""><summary>Project 6 — Zero-trust identity security<small>Advanced</small></summary>
+<p><b>Resume evidence:</b> Removed trust in caller-controlled identity headers at Envoy mesh layer and established a standardized verified-identity header contract.</p>
+<div class="callout"><b>60-second answer:</b> “The security concern was that downstream services could be exposed to forged identity headers if they trusted caller-supplied values. I worked on removing trust in those headers at the Envoy mesh layer and establishing a standard verified-identity header contract. The trusted identity must come from a controlled authentication boundary, not arbitrary caller input.”</div>
+<p><b>Deep-dive questions:</b> Which headers are stripped? Which component sets the verified header? Can a client reach the service directly and bypass Envoy? How is the proxy-to-service channel protected? What happens across multiple proxy hops? How do you prevent header spoofing and confused-deputy behavior?</p>
+</details><details data-level="Advanced" open=""><summary>Project 7 — Reusable idempotency library<small>Advanced</small></summary>
+<p><b>Resume evidence:</b> SHA-256 request fingerprinting, request validation, configurable Redis caching to prevent duplicate API processing.</p>
+<div class="callout"><b>60-second answer:</b> “I developed a reusable idempotency library so APIs can avoid processing the same logical request more than once. It validates requests, computes a SHA-256 fingerprint, and supports configurable Redis caching. The critical design concerns are concurrent duplicate requests, key reuse with different payloads, TTL, failure recovery, and ensuring a cached response belongs to the correct tenant and operation.”</div>
+<p><b>Deep-dive questions:</b> What is the client-supplied idempotency key? How is the fingerprint canonicalized? Which fields are excluded? Is the HTTP method and route included? How is the first request claimed atomically? What happens if processing crashes after the database commits but before cache completion? What status is returned to a concurrent duplicate? How is a different payload under the same key handled? How do you protect tenant isolation?</p>
+<p><b>Likely trap:</b> “Both requests read a cache miss at the same time. What prevents both from running?” A read-then-write is insufficient. Explain the atomic claim mechanism actually used, such as a conditional insert or atomic Redis operation, and how it coordinates with the business transaction.</p>
+</details><details data-level="Intermediate" open=""><summary>Project 8 — ETL Orchestration Studio (personal project)<small>Intermediate</small></summary>
+<p><b>Resume evidence:</b> Apache SeaTunnel, Java, Spring Boot, MongoDB, React Flow; visual pipeline builder; pipeline and connector libraries; 40+ preconfigured source, transformation, and sink connectors; batch and streaming job submission and monitoring.</p>
+<div class="callout"><b>60-second answer:</b> “I built ETL Orchestration Studio as a personal project to explore visual data pipeline creation and orchestration. React Flow provides the visual editor, Spring Boot exposes orchestration APIs, MongoDB stores application and pipeline-related data, and Apache SeaTunnel is the underlying execution engine. Users can compose reusable source, transformation, and sink connectors and submit batch or streaming jobs. I created more than 40 preconfigured connectors and implemented job management and status monitoring.”</div>
+<p><b>Deep-dive questions:</b> What does a saved pipeline JSON look like? How are nodes and edges validated? How are connector types and configuration schemas represented? How do you translate the visual graph into a SeaTunnel job configuration? How do you submit and identify a job? How do you persist job status? How do you recover if the orchestration service restarts? How are credentials protected? How do batch and streaming lifecycles differ? What happens if a source or sink fails?</p>
+<p><b>Likely trap:</b> “The orchestration API times out after the engine accepted a job. How do you avoid submitting it twice?” Discuss a durable submission record, unique job/request identity, idempotent submission, and reconciliation. Clearly state which of these you actually implemented versus what you would add.</p>
+</details></section><section data-group="Projects" id="A9"><label>Projects  /  Interview prep</label><h2>Project-Based Deep-Dive Questions</h2>
+<details data-level="Expert" open=""><summary>Question 42: Deep-Dive into Project 1 — Zero-Trust Security Fabric (Envoy <code>ext_authz</code>, Breath Validator, Issuer Registry).<small>Expert</small></summary><div class="q-body">
+<div class="q-meta"></div>
+<p><strong>Interview-ready answer:</strong></p>
+<ul>
+<li><strong>Business Problem:</strong> Internal microservices previously trusted caller-supplied identity headers (<code>X-User-Id</code>, <code>X-Tenant-Id</code>), creating a spoofing risk, and we had no instant way to revoke a compromised identity provider or stale authorization policy.</li>
+<li><strong>Architecture &amp; Complete Request Flow:</strong>
+<ol>
+<li>Caller sends a request with a short-lived JWT capability token.</li>
+<li><strong>Envoy Proxy</strong> intercepts the request, strips any untrusted caller-controlled identity headers, and invokes <strong>Breath Validator</strong> over gRPC (<code>ext_authz</code>).</li>
+<li><strong>Breath Validator</strong> verifies the JWT signature (via Vault/JWKS), checks that the issuer is <code>ACTIVE</code> in <strong>Issuer Registry</strong> (PostgreSQL + cache), and validates workload identity, tenant context, route permissions, and <strong>policy epoch</strong>.</li>
+<li>On <code>OK</code>, Envoy injects a standardized <strong>verified-identity header contract</strong> and forwards to the upstream Spring Boot service. On failure, Envoy rejects immediately (<code>401</code>/<code>403</code>).</li>
+</ol>
+</li>
+<li><strong>My Individual Contribution:</strong> I built the gRPC Breath Validator service, built the PostgreSQL-backed Issuer Registry (state transitions, auditable event ledger, REST/gRPC APIs), and enforced the Envoy verified-identity header contract.</li>
+<li><strong>Failure Modes &amp; Alternatives:</strong> We chose Envoy <code>ext_authz</code> over putting a Spring Security JAR in every service because our mesh is polyglot and header stripping must happen <em>before</em> application code runs. If Breath Validator is down, Envoy fails closed (<code>failure_mode_allow: false</code>) across multiple K8s replicas.</li>
+<li><strong>Improvements I'd make:</strong> Add local in-memory JWKS/epoch caching with Kafka/Redis push invalidation and circuit-breaker fallback metrics for faster revocation propagation.</li>
+</ul>
+<p><strong>Technical explanation:</strong>
+Key interview proof points:</p>
+<ul>
+<li><strong>Issuer Registry State Machine:</strong> <code>PENDING → ACTIVE → SUSPENDED → REVOKED</code> (terminal), with every transition recorded in an immutable <code>issuer_audit_ledger</code> table in the same <code>@Transactional</code> DB commit.</li>
+<li><strong>Policy Epoch:</strong> Integer/monotonic version in the JWT (<code>epoch</code>) compared against the current active epoch—allowing O(1) mass invalidation of tokens on policy changes.</li>
+</ul>
+<p><strong>Real-world example:</strong>
+When an external IdP key is compromised, an operator calls <code>POST /issuers/{id}/revoke</code>. Postgres updates <code>status = REVOKED</code> + inserts an audit ledger row; Breath Validator immediately rejects any subsequent JWT from that issuer—even if <code>exp</code> hasn't expired yet.</p>
+<p><strong>Possible follow-up questions:</strong></p>
+<ol>
+<li>What if an attacker crafts a request directly to the Spring Boot pod's IP, bypassing Envoy?
+Answer: Kubernetes NetworkPolicies / mTLS (strict peer authentication in the mesh) ensure pods only accept traffic from Envoy sidecars/gateways, never direct external pod-to-pod plaintext.</li>
+<li>How did you handle clock skew in short-lived JWTs?
+Answer: Allow a small, configurable leeway (e.g., 15–30 seconds) on <code>exp</code>/<code>nbf</code> validation in Breath Validator.</li>
+</ol>
+<p><strong>Common mistake to avoid:</strong>
+Forgetting to explain <em>how</em> Envoy strips spoofed headers before injecting verified ones—that's the heart of the zero-trust contract.</p>
+<hr/>
+</div></details><details data-level="Expert" open=""><summary>Question 43: Deep-Dive into Project 2 — SpiceDB ReBAC/ABAC Redesign, REST-to-gRPC Migration &amp; Async ACL Processing.<small>Expert</small></summary><div class="q-body">
+<div class="q-meta"></div>
+<p><strong>Interview-ready answer:</strong></p>
+<ul>
+<li><strong>Business Problem:</strong> Our legacy authorization used a flat permission model over REST, which couldn't express inherited permissions across multi-tenant hierarchies (<code>Org → Workspace → Resource</code>) or context-aware rules (ABAC), and REST/JSON added latency for internal callers.</li>
+<li><strong>Architecture &amp; Data Flow:</strong>
+<ol>
+<li><strong>Schema Redesign:</strong> Migrated SpiceDB from flat tuples to a hierarchical <strong>ReBAC</strong> schema with permission inheritance and <strong>SpiceDB Caveats</strong> for ABAC attributes across single and bulk APIs.</li>
+<li><strong>REST-to-gRPC Migration:</strong> Exposed access control APIs via <code>.proto</code> contracts backed by <strong>Java Virtual Threads</strong> (<code>Executors.newVirtualThreadPerTaskExecutor()</code>) and our <strong>Idempotency Framework</strong>, verified with automated <strong>REST-gRPC parity tests</strong>.</li>
+<li><strong>Async Bulk ACL Processing:</strong> Built a <strong>Kafka consumer</strong> for bulk relationship creation that shares the <em>exact same</em> centralized identity validation and authorization checks as the REST/gRPC APIs.</li>
+</ol>
+</li>
+<li><strong>Technical Decisions &amp; Alternatives:</strong> We chose SpiceDB (Zanzibar) over a custom PostgreSQL recursive-CTE permission table because graph traversals at scale in SQL degrade badly, whereas SpiceDB is purpose-built for tuple graph evaluation and <code>ZedToken</code> consistency.</li>
+<li><strong>Failure Modes:</strong> If SpiceDB is unreachable, <code>ext_authz</code>/authz checks fail closed; for bulk Kafka ACL creation, failed records retry with <code>DefaultErrorHandler</code> and route to a DLQ without losing authorization checks.</li>
+</ul>
+<p><strong>Technical explanation:</strong>
+Sharing authorization logic between REST, gRPC, and Kafka works because the validation/authz checks live in a domain <code>@Service</code> layer, not inside HTTP Controllers or Servlet Filters.</p>
+<p><strong>Real-world example:</strong>
+Bulk relationship creation via Kafka validates each tuple's caller identity and parent-resource permissions through <code>AuthorizationDomainService.authorizeBulkWrite(...)</code> before calling SpiceDB <code>WriteRelationships</code>.</p>
+<p><strong>Possible follow-up questions:</strong></p>
+<ol>
+<li>How did you migrate existing flat permissions to the new ReBAC schema without downtime?
+Answer: Dual-write / backfill tuples into the new schema relations, shadow-test permission checks comparing old vs. new decisions, then cut over reads.</li>
+<li>Why did you need idempotency on gRPC access control endpoints?
+Answer: gRPC clients/Envoy automatically retry transient <code>UNAVAILABLE</code> errors; without idempotency, bulk relationship creation could duplicate or conflict.</li>
+</ol>
+<p><strong>Common mistake to avoid:</strong>
+Saying "We put authorization checks in a Spring MVC Interceptor so Kafka and REST share them"—Kafka listeners don't use Spring MVC!</p>
+<hr/>
+</div></details><details data-level="Advanced" open=""><summary>Question 44: Deep-Dive into Project 3 — Camunda History Pipeline &amp; Real-Time Event Streaming (SSE).<small>Advanced</small></summary><div class="q-body">
+<div class="q-meta"></div>
+<p><strong>Interview-ready answer:</strong></p>
+<ul>
+<li><strong>Camunda History Data Pipeline:</strong> Camunda's default relational history tables (<code>ACT_HI_*</code>) grow massive and contend with runtime workflow execution (<code>ACT_RU_*</code>) on the same database. I designed an event-driven pipeline that publishes Camunda history events to <strong>Apache Kafka</strong> and persists them via a dedicated consumer into a separate history database—decoupling analytical/audit queries from live workflow execution, reducing query time and improving service latency.</li>
+<li><strong>Real-Time Event Streaming Service:</strong> Built a Spring WebFlux microservice consuming from <strong>Kafka</strong> and broadcasting via <strong>Reactor <code>Sinks.Many</code> multicast sinks</strong> over <strong>Server-Sent Events (SSE)</strong>—supporting <strong>1,000+ concurrent clients</strong> and <strong>8,000+ events/sec</strong>.</li>
+<li><strong>Failure &amp; Scalability:</strong> For Camunda history, consumer lag is monitored and DB writes are batched; if the history DB goes down, Kafka buffers events safely until recovery. For SSE, bounded per-client buffers + keepalive heartbeats prevent slow clients from stalling healthy subscribers.</li>
+</ul>
+<p><strong>Technical explanation:</strong></p>
+<ul>
+<li><strong>Camunda Custom HistoryEventHandler:</strong> Hooks into Camunda's engine plugin API (<code>HistoryEventHandler</code>) to emit <code>HistoryEvent</code>s to Kafka instead of (or asynchronously from) writing <code>ACT_HI_*</code> synchronously in the process transaction.</li>
+<li><strong>Trade-off:</strong> History becomes <strong>eventually consistent</strong> (milliseconds to seconds lag) instead of strictly synchronous with the runtime DB—acceptable for audit/monitoring UIs.</li>
+</ul>
+<p><strong>Real-world example:</strong>
+Partitioning the Camunda history Kafka topic by <code>processInstanceId</code> ensures <code>ProcessStart</code>, <code>TaskComplete</code>, and <code>ProcessEnd</code> arrive in order for each workflow instance.</p>
+<p><strong>Possible follow-up questions:</strong></p>
+<ol>
+<li>What happens if a client's browser disconnects briefly during an SSE stream?
+Answer: The browser's <code>EventSource</code> automatically reconnects and sends the <code>Last-Event-ID</code> header; we can replay missed events from a short-window buffer/cache or Kafka offset if needed.</li>
+</ol>
+<p><strong>Common mistake to avoid:</strong>
+Forgetting to mention the <strong>eventual consistency</strong> trade-off when moving Camunda history out of the synchronous transaction.</p>
+<hr/>
+</div></details><details data-level="Intermediate" open=""><summary>Question 45: Deep-Dive into Project 4 — ETL Orchestration Studio (Apache SeaTunnel, Java, Spring Boot, MongoDB, React Flow).<small>Intermediate</small></summary><div class="q-body">
+<div class="q-meta"></div>
+<p><strong>Interview-ready answer:</strong></p>
+<ul>
+<li><strong>Business Problem:</strong> Writing and maintaining Apache SeaTunnel HOCON/JSON configs manually for batch and streaming ETL jobs is error-prone and slow for data engineers.</li>
+<li><strong>Architecture &amp; Data Flow:</strong>
+<ol>
+<li><strong>Visual Pipeline Builder (React Flow):</strong> Users drag-and-drop from <strong>40+ pre-configured source, transformation, and sink connectors</strong> to build a DAG, which serializes into a structured pipeline JSON.</li>
+<li><strong>Orchestration &amp; Execution APIs (Java / Spring Boot):</strong> Exposes REST APIs to validate the DAG, persist pipeline definitions and job metadata in <strong>MongoDB</strong>, translate the visual DAG into <strong>Apache SeaTunnel</strong> job configs, submit jobs in <strong>batch or streaming mode</strong>, and poll/stream execution status and logs for observability.</li>
+</ol>
+</li>
+<li><strong>Technical Decisions &amp; Alternatives:</strong> We chose <strong>Apache SeaTunnel</strong> over building custom Spark/Flink jobs for every connector because SeaTunnel provides unified batch+streaming connectors out of the box. We chose <strong>MongoDB</strong> over PostgreSQL because 40+ connectors have heterogeneous, nested configuration schemas.</li>
+<li><strong>Failure Modes &amp; Improvements:</strong> If SeaTunnel job submission fails or a worker crashes, Spring Boot updates job state (<code>FAILED</code>) with error diagnostics in MongoDB. Next improvements I'd add: role-based access control on pipelines, scheduled cron triggers, and dead-letter sink configuration in the UI.</li>
+</ul>
+<p><strong>Technical explanation:</strong></p>
+<ul>
+<li><strong>DAG Validation:</strong> Before submitting to SeaTunnel, Spring Boot runs a topological sort (Kahn's algorithm / DFS) to ensure there are no cycles and that every transform/sink has valid upstream inputs.</li>
+</ul>
+<p><strong>Real-world example:</strong>
+A user connects <code>Kafka Source → SQL Transform → PostgreSQL Sink</code> in React Flow; Spring Boot validates the DAG, saves it to MongoDB, generates the SeaTunnel config, submits it via SeaTunnel REST/CLI, and tracks <code>SUBMITTED → RUNNING → FINISHED/FAILED</code>.</p>
+<p><strong>Possible follow-up questions:</strong></p>
+<ol>
+<li>How did you handle monitoring for long-running <strong>streaming</strong> jobs vs <strong>batch</strong> jobs?
+Answer: Batch jobs transition to <code>FINISHED</code>/<code>FAILED</code>; streaming jobs stay <code>RUNNING</code> continuously, so a scheduled Spring Boot status poller (or SeaTunnel metrics endpoint) updates throughput/checkpoint health in MongoDB.</li>
+</ol>
+<p><strong>Common mistake to avoid:</strong>
+Saying you wrote 40+ connectors from scratch in Java if they were pre-configured SeaTunnel connector templates—be crystal clear about what you built (the visual library + config schemas + orchestration APIs) vs. what SeaTunnel provided.</p>
+</div></details></section><section data-group="Projects" id="B3"><label>Projects  /  Backend guide</label>
+<div class="kicker">Part 2 · Project deep dive</div><h2>ACL service: REST-to-gRPC migration</h2>
+<p>Your resume says you exposed existing REST-based access-control capabilities through gRPC, using Protocol Buffers, virtual-thread-backed request execution, idempotency and REST-gRPC parity testing.</p>
+<details data-level="Intermediate" open=""><summary>Q1. Explain the REST-to-gRPC migration you implemented.<small>Intermediate</small></summary>
+<div class="answer">We had access-control capabilities available through REST, and the requirement was to make those capabilities available through gRPC as well. I defined protobuf service and message contracts, implemented the gRPC-facing endpoints, and connected them to the existing authorization logic so that both interfaces produced consistent results. I also addressed duplicate-request handling through idempotency and added parity tests to compare the behavior of REST and gRPC for equivalent inputs. The goal was to add an efficient service-to-service interface without changing the underlying authorization semantics.</div>
+<p><strong>Technical explanation:</strong> REST commonly uses HTTP resource-oriented endpoints and JSON. gRPC uses HTTP/2 and generated client/server code from protobuf contracts. A migration or dual-interface design must preserve validation, error semantics, authorization behavior and response meaning—not merely translate JSON fields into protobuf fields.</p>
+</details>
+<details data-level="Intermediate" open=""><summary>Q2. Why use gRPC instead of REST for internal service communication?<small>Intermediate</small></summary>
+<div class="answer">gRPC is useful for internal service-to-service communication because it provides strongly typed contracts, generated client code, efficient Protocol Buffers serialization and HTTP/2 transport. It also supports streaming patterns. REST remains useful for browser-facing APIs, public integrations and environments where simple HTTP/JSON interoperability is important. The choice depends on consumers, compatibility requirements, operational support and performance needs.</div>
+<p><strong>Follow-ups:</strong> gRPC is not automatically faster in every workload. Payload size, network latency, serialization cost, connection reuse, concurrency and implementation all matter.</p>
+</details>
+<details data-level="Beginner" open=""><summary>Q3. What are Protocol Buffers?<small>Beginner</small></summary>
+<div class="answer">Protocol Buffers are a language-neutral, platform-neutral serialization format and interface-definition language. I define messages and services in a <code>.proto</code> file, then generate strongly typed client and server code. Fields have numeric tags, which are part of the wire contract. When evolving a schema, I avoid reusing deleted field numbers and use backward-compatible changes such as adding optional fields with new tag numbers.</div>
+<pre>syntax = "proto3";
+service PermissionService {
+  rpc CheckPermission(CheckRequest) returns (CheckResponse);
+}
+message CheckRequest {
+  string subject = 1;
+  string resource = 2;
+  string action = 3;
+}
+message CheckResponse {
+  bool allowed = 1;
+}</pre>
+</details>
+<details data-level="Advanced" open=""><summary>Q4. How did you ensure REST and gRPC parity?<small>Advanced</small></summary>
+<div class="answer">I treated the existing REST behavior as the reference and tested equivalent requests through both interfaces. The comparison should cover successful responses, denied authorization, invalid input, missing resources, validation failures and error mapping. The aim is that changing the transport does not change the authorization decision or business meaning. I would also include boundary cases and regression tests for every behavior that consumers rely on.</div>
+<p class="note">Be ready to name the exact parity test framework, test fixtures and edge cases you personally implemented. Do not invent a test framework if you used a different one.</p>
+</details>
+<details data-level="Intermediate" open=""><summary>Q5. What are gRPC status codes and how do you map errors?<small>Intermediate</small></summary>
+<div class="answer">gRPC communicates failures through standard status codes such as <code>INVALID_ARGUMENT</code>, <code>NOT_FOUND</code>, <code>PERMISSION_DENIED</code>, <code>UNAUTHENTICATED</code>, <code>ALREADY_EXISTS</code>, <code>FAILED_PRECONDITION</code>, <code>UNAVAILABLE</code> and <code>INTERNAL</code>. I map application errors to the most accurate status rather than returning every failure as INTERNAL. Error details should be useful to clients without leaking sensitive implementation information.</div>
+</details>
+<details data-level="Intermediate" open=""><summary>Q6. Why use Java virtual threads?<small>Intermediate</small></summary>
+<div class="answer">Virtual threads are lightweight threads managed by the JVM. They make thread-per-request style code more scalable for workloads that spend significant time waiting on I/O, because the JVM can support many more concurrent virtual threads than platform threads. They do not make CPU-bound work faster and they do not remove database connection limits, downstream capacity limits or the need for backpressure. I would validate the benefit with load tests and monitor thread pinning, connection pools and downstream latency.</div>
+</details>
+<details data-level="Intermediate" open=""><summary>Q7. How does idempotency help an API?<small>Intermediate</small></summary>
+<div class="answer">Idempotency ensures that repeating the same logical request does not create repeated side effects. A client may retry after a timeout without knowing whether the first request succeeded. The server can associate an idempotency key with a request fingerprint and stored outcome. If the same key and same request arrive again, the server can return the previous result; if the same key is reused with a different payload, it should reject the conflict. The key must be scoped appropriately, for example by tenant or caller.</div>
+</details>
+<details data-level="Advanced" open=""><summary>Q8. What would you monitor after moving an API to gRPC?<small>Advanced</small></summary>
+<div class="answer">I would compare request rate, latency percentiles, error rate and resource use between REST and gRPC. I would break metrics down by method and status code, monitor connection behavior and downstream dependency latency, and check client retry rates. I would also verify contract compatibility and inspect traces for time spent in the gRPC handler versus the authorization engine or database.</div>
+</details>
+</section><section data-group="Projects" id="B4"><label>Projects  /  Backend guide</label>
+<div class="kicker">Project deep dive</div><h2>ABAC, SpiceDB and authorization schema</h2>
+<details data-level="Intermediate" open=""><summary>Q1. What is the difference between RBAC and ABAC?<small>Intermediate</small></summary>
+<div class="answer">RBAC grants permissions based primarily on roles. For example, a user with the Editor role can update a document. ABAC evaluates attributes of the subject, resource, action and sometimes environment. For example, a user may update a document only if their department matches the document’s department and the resource is in an editable state. RBAC is easier to reason about for broad role-based access; ABAC provides more contextual and fine-grained decisions. Systems can combine both.</div>
+</details>
+<details data-level="Intermediate" open=""><summary>Q2. What are SpiceDB caveats?<small>Intermediate</small></summary>
+<div class="answer">SpiceDB is a permissions database based on relationship-based access control concepts. Caveats allow a relationship or permission evaluation to depend on contextual data supplied at check time. They are useful for expressing conditions such as a matching department, a time window or a request context. The application supplies the required context, and the authorization evaluation determines whether the caveat is satisfied. The application must handle missing or invalid context safely.</div>
+<p>For your example, explain the exact caveat expression, context fields, how the caller supplies them, and what happens when a required attribute is absent.</p>
+</details>
+<details data-level="Intermediate" open=""><summary>Q3. Explain subject, resource, relation and permission.<small>Intermediate</small></summary>
+<div class="answer">The subject is the entity requesting access, such as a user or service account. The resource is the object being accessed, such as a document or project. A relation describes how the subject is connected to the resource, such as owner, editor or viewer. A permission is the capability being checked, such as view or edit, and can be computed from one or more relations and rules.</div>
+</details>
+<details data-level="Intermediate" open=""><summary>Q4. What is relationship-based inherited permission?<small>Intermediate</small></summary>
+<div class="answer">Instead of storing every effective permission directly on every child resource, a relationship-based model can represent hierarchy and derive access through parent-child relationships. For example, a user may be an editor of a project, and documents inside that project may inherit selected permissions from the project. This reduces duplicated grants and makes hierarchy explicit. The model must define which permissions inherit and whether a child can restrict or extend them.</div>
+</details>
+<details data-level="Advanced" open=""><summary>Q5. Why redesign a flat permission model?<small>Advanced</small></summary>
+<div class="answer">A flat model can become difficult to maintain when resources have hierarchy, inheritance or many repeated grants. A relationship-based model makes ownership, membership and parent-child relationships explicit. It can reduce duplicated permission data and centralize policy evaluation. The trade-off is that schema design and permission queries become more important, and inherited checks must be tested carefully for correctness and performance.</div>
+</details>
+<details data-level="Advanced" open=""><summary>Q6. How should an authorization check fail when context is missing?<small>Advanced</small></summary>
+<div class="answer">It should fail safely. If a required attribute is unavailable, malformed or cannot be trusted, the system should not silently treat the condition as satisfied. Depending on the policy and API contract, the decision may be deny or an explicit indeterminate/error result. The important point is to distinguish “not allowed” from “could not evaluate reliably,” log the reason safely, and avoid leaking sensitive policy details.</div>
+</details>
+<details data-level="Advanced" open=""><summary>Q7. How do you test authorization logic?<small>Advanced</small></summary>
+<div class="answer">I would create a permission matrix covering allowed and denied combinations of subject, resource, relation and context. Tests should include direct grants, inherited grants, missing relations, revoked access, tenant boundaries, malformed context and bulk requests containing mixed outcomes. I would also add regression tests for policy changes and integration tests against the authorization service rather than relying only on mocked decisions.</div>
+</details>
+</section><section data-group="Projects" id="B5"><label>Projects  /  Backend guide</label>
+<div class="kicker">Project deep dive</div><h2>Breath Validator, JWT capability tokens and Envoy ext_authz</h2>
+<details data-level="Advanced" open=""><summary>Q1. Explain the Breath Validator service.<small>Advanced</small></summary>
+<div class="answer">The Breath Validator is a gRPC-based validation service integrated with Envoy’s external authorization filter. Its responsibility is to validate a short-lived JWT capability token before a request is allowed to reach a protected service. The validation considers the token and request context, including workload identity, tenant, route permission and policy epoch. Envoy delegates the authorization decision to the validator and then applies the result to the request. This creates a centralized enforcement point rather than requiring every downstream service to implement the same token checks.</div>
+<p class="note">The resume uses the name “Breath Validator.” If this is an internal product term, be ready to explain what “breath” means in your system and avoid assuming interviewers know the name.</p>
+</details>
+<details data-level="Intermediate" open=""><summary>Q2. What is Envoy ext_authz?<small>Intermediate</small></summary>
+<div class="answer">Envoy’s external authorization filter lets Envoy call an external authorization service before forwarding a request. The service returns an allow or deny decision and can provide additional response information according to the configured protocol. This separates policy decision logic from the proxy that enforces the decision. The integration must define timeout behavior, failure behavior, metadata propagation and which headers are trusted.</div>
+</details>
+<details data-level="Beginner" open=""><summary>Q3. What is a JWT?<small>Beginner</small></summary>
+<div class="answer">A JSON Web Token is a compact token format containing claims. A signed JWT commonly has a header, payload and signature. The signature allows the receiver to verify that the token was issued by a trusted signer and was not modified. A validator should check signature and allowed algorithm, issuer, audience, expiry and not-before claims, and application-specific claims. A JWT is usually signed, not encrypted, so its payload should not contain secrets.</div>
+</details>
+<details data-level="Intermediate" open=""><summary>Q4. What is a capability token?<small>Intermediate</small></summary>
+<div class="answer">A capability token represents a bounded authority to perform certain actions on certain resources or routes. It should follow least privilege: only the required operations, scope and lifetime are granted. A short lifetime limits the damage if a token is exposed. The validator still needs to verify the token’s authenticity, expiry, audience and binding to the expected workload or tenant context.</div>
+</details>
+<details data-level="Advanced" open=""><summary>Q5. What is a policy epoch and why might it be checked?<small>Advanced</small></summary>
+<div class="answer">A policy epoch is a version or generation marker associated with authorization policy state. A token can carry the epoch under which it was issued, and the validator can compare it with the current epoch. If the policy has changed and the token refers to an obsolete epoch, the validator can reject it. This is one approach to making revocation or policy changes take effect without waiting for every token to expire. Explain the exact comparison and update mechanism used in your implementation.</div>
+</details>
+<details data-level="Advanced" open=""><summary>Q6. What should happen if the authorization service is unavailable?<small>Advanced</small></summary>
+<div class="answer">For a security-sensitive authorization check, the default should generally be fail-closed: do not forward a request when the decision cannot be obtained. The system should use bounded timeouts, sensible retries only where safe, circuit breaking and clear observability. Any fail-open exception must be an explicit risk decision for a narrowly defined use case, not an accidental default.</div>
+</details>
+</section><section data-group="Projects" id="B6"><label>Projects  /  Backend guide</label>
+<div class="kicker">Project deep dive</div><h2>PostgreSQL Issuer Registry</h2>
+<details data-level="Intermediate" open=""><summary>Q1. What problem does an Issuer Registry solve?<small>Intermediate</small></summary>
+<div class="answer">An Issuer Registry maintains the trust status and lifecycle of identity-token issuers. Instead of embedding issuer trust decisions independently in multiple services, a registry provides a managed source of issuer metadata and status. My resume describes a PostgreSQL-backed implementation with lifecycle state transitions, an auditable event ledger and REST/gRPC APIs, enabling trust in an identity provider to be revoked immediately.</div>
+</details>
+<details data-level="Advanced" open=""><summary>Q2. How would you model issuer lifecycle states?<small>Advanced</small></summary>
+<div class="answer">I would define explicit states such as pending, active, suspended and revoked only if those states match the product’s lifecycle. I would define allowed transitions, who can perform them, and what validation is required. A transition should be atomic, audited and protected against invalid state changes. The exact state names and transition rules should match the actual implementation.</div>
+</details>
+<details data-level="Intermediate" open=""><summary>Q3. Why store an audit ledger?<small>Intermediate</small></summary>
+<div class="answer">An audit ledger records what changed, when it changed, and which actor or process initiated the change. It helps with incident investigation, compliance and understanding why an issuer is currently trusted or revoked. A robust design records the state transition and its audit event consistently, for example within one database transaction or through a carefully designed outbox pattern.</div>
+</details>
+<details data-level="Expert" open=""><summary>Q4. How can issuer revocation take effect immediately?<small>Expert</small></summary>
+<div class="answer">The validator must consult current trust state or a mechanism that reliably propagates trust changes. If trust status is cached, the design needs invalidation or a bounded freshness guarantee. A revocation event can be propagated to validators, or validators can check the registry during token validation. The correct choice depends on latency, availability and consistency requirements. Be ready to describe the exact cache or lookup strategy you implemented.</div>
+</details>
+</section><section data-group="Projects" id="B7"><label>Projects  /  Backend guide</label>
+<div class="kicker">Project deep dive</div><h2>Zero-trust identity and trusted headers</h2>
+<details data-level="Beginner" open=""><summary>Q1. What is zero-trust security?<small>Beginner</small></summary>
+<div class="answer">Zero trust means a request is not trusted simply because it originates inside a network. Each request should be authenticated and authorized using verified identity and policy. Network location alone is not sufficient. In a service mesh, identity can be established through workload credentials and enforced at the proxy or service boundary.</div>
+</details>
+<details data-level="Intermediate" open=""><summary>Q2. Why remove caller-controlled identity headers?<small>Intermediate</small></summary>
+<div class="answer">If a service trusts an identity header supplied directly by an untrusted caller, the caller may forge that header and impersonate another user or workload. The mesh should remove or overwrite untrusted identity headers at a trusted boundary, then propagate identity in a controlled format after verification. Downstream services must only trust the header when the network path guarantees that it came from the trusted proxy.</div>
+</details>
+<details data-level="Beginner" open=""><summary>Q3. What is the difference between authentication and authorization?<small>Beginner</small></summary>
+<div class="answer">Authentication answers “who are you?” Authorization answers “what are you allowed to do?” A valid identity does not automatically imply permission to access every resource. A request typically needs both a trusted identity and a policy decision for the requested action and resource.</div>
+</details>
+<details data-level="Advanced" open=""><summary>Q4. What security risks exist in service-to-service identity propagation?<small>Advanced</small></summary>
+<div class="answer">Risks include forged headers, token replay, confused-deputy behavior, excessive token scope, long token lifetime, incorrect audience validation, weak key rotation and trusting network location alone. Mitigations include authenticated workload identity, short-lived credentials, strict issuer and audience validation, least privilege, trusted proxy boundaries, replay controls where appropriate, and audit logging.</div>
+</details>
+</section><section data-group="Projects" id="B8"><label>Projects  /  Backend guide</label>
+<div class="kicker">Part 3 · Personal project</div><h2>ETL Orchestration Studio</h2>
+<p>Your resume identifies this as a full-stack project using Apache SeaTunnel, Java, Spring Boot, MongoDB and React Flow. You clarified that this is a personal side project.</p>
+<details data-level="Intermediate" open=""><summary>Q1. Explain your ETL Orchestration Studio.<small>Intermediate</small></summary>
+<div class="answer">ETL Orchestration Studio is a personal platform for designing and managing data pipelines. It uses React Flow to provide a visual pipeline builder, while the backend is built with Java and Spring Boot. The platform models pipelines and connectors, with MongoDB used to persist configuration. Apache SeaTunnel is used as the execution engine. I created reusable connector and pipeline libraries with more than 40 preconfigured source, transformation and sink connectors, and implemented APIs for pipeline orchestration, job submission, execution management in batch and streaming modes, and job monitoring.</div>
+</details>
+<details data-level="Beginner" open=""><summary>Q2. What is ETL?<small>Beginner</small></summary>
+<div class="answer">ETL stands for Extract, Transform and Load. Extract reads data from a source, transform applies required changes such as filtering, mapping or validation, and load writes the result to a destination. A pipeline connects these steps. ETL platforms help configure, execute, monitor and recover data movement jobs.</div>
+</details>
+<details data-level="Intermediate" open=""><summary>Q3. What is Apache SeaTunnel and why did you choose it?<small>Intermediate</small></summary>
+<div class="answer">Apache SeaTunnel is a data integration and synchronization engine that supports connectors for reading from sources, applying transformations and writing to sinks. It provides an execution engine and connector ecosystem, so my platform can focus on pipeline design, configuration, job lifecycle and user experience rather than implementing every data connector from scratch. I would still evaluate connector compatibility, configuration requirements, deployment model and operational behavior for each use case.</div>
+</details>
+<details data-level="Beginner" open=""><summary>Q4. What does React Flow do in this project?<small>Beginner</small></summary>
+<div class="answer">React Flow provides the visual graph editor. Users can create nodes representing sources, transformations and sinks, connect them with edges, and arrange the workflow visually. The frontend should validate graph structure before sending it to the backend. The backend should independently validate the submitted graph because client-side validation is not a security or correctness boundary.</div>
+</details>
+<details data-level="Intermediate" open=""><summary>Q5. How would you represent a pipeline?<small>Intermediate</small></summary>
+<div class="answer">A pipeline can be represented as a graph containing nodes and edges. Each node has an identifier, node type, connector type and configuration. Edges describe data flow or dependencies. The backend should validate that node identifiers are unique, connector configurations are valid, required fields are present, and the graph is executable. If only directed acyclic graphs are supported, cycles should be rejected before job submission.</div>
+</details>
+<details data-level="Advanced" open=""><summary>Q6. How does job submission and lifecycle management work?<small>Advanced</small></summary>
+<div class="answer">A typical flow is: accept a pipeline definition, validate it, persist the configuration, generate the engine-specific job configuration, submit it to SeaTunnel, store the returned job identifier, and update job status as execution progresses. The platform should distinguish its own orchestration status from the engine’s runtime status. It should also handle submission timeouts carefully so that a retry does not unintentionally create duplicate jobs.</div>
+</details>
+<details data-level="Advanced" open=""><summary>Q7. How would you handle secrets in connector configuration?<small>Advanced</small></summary>
+<div class="answer">Secrets should not be stored as plain text in pipeline definitions or logs. A safer design stores a reference to a secret in a secrets manager and resolves it only at execution time using a narrowly scoped identity. Access should be audited, secret values should be redacted from logs and API responses, and rotation should not require exposing credentials to the UI.</div>
+</details>
+<details data-level="Intermediate" open=""><summary>Q8. What is the difference between batch and streaming?<small>Intermediate</small></summary>
+<div class="answer">Batch processing handles a bounded set of data, often on a schedule or as a one-time job. Streaming processes records continuously or in small increments as they arrive. Batch systems commonly optimize throughput and completion time; streaming systems must also consider event-time semantics, ordering, state, checkpointing, backpressure and recovery.</div>
+</details>
+<details data-level="Advanced" open=""><summary>Q9. How would you make pipeline execution reliable?<small>Advanced</small></summary>
+<div class="answer">I would validate configuration before submission, assign a stable job identifier, persist state transitions, make submission retries idempotent where possible, capture engine status, and define timeout and failure handling. For long-running jobs, I would track checkpoints or engine recovery state if supported. I would expose logs and metrics, and ensure users can distinguish validation failures, submission failures and runtime failures.</div>
+</details>
+<details data-level="Intermediate" open=""><summary>Q10. What are the limitations of your side project?<small>Intermediate</small></summary>
+<div class="answer">I would answer honestly based on the current implementation. A good structure is: “The current version supports [implemented capabilities]. The areas I would improve next are stronger credential management, richer graph validation, retry and recovery behavior, execution observability, multi-tenant isolation and deployment automation.” Only mention an item as a limitation if it is genuinely not implemented yet.</div>
+</details>
+<div class="note"><strong>Prepare these exact details before interview:</strong> how the backend launches SeaTunnel jobs; whether it uses a CLI, REST interface or another submission mechanism; how job IDs and statuses are stored; how connectors are configured; which transformations are supported; how credentials are handled; and how batch/streaming modes differ in your implementation.</div>
+</section><section data-group="Projects" id="A10"><label>Projects  /  Interview prep</label><h2>Achievement and Metrics-Based Questions</h2>
+<details data-level="Expert" open=""><summary>Question 46: How did you achieve and validate "1,000+ concurrent clients and 8,000+ events/sec" in the Real-Time Event Streaming Service?<small>Expert</small></summary><div class="q-body">
+<div class="q-meta"></div>
+<p><strong>Interview-ready answer:</strong></p>
+<ul>
+<li><strong>Original Baseline / Problem:</strong> Polling-based status updates or blocking servlet threads (Tomcat thread-per-request) couldn't hold 1,000+ open connections without exhausting threads and hammering the backend.</li>
+<li><strong>Changes Implemented:</strong> We built a reactive <strong>Spring WebFlux</strong> service using <strong>Server-Sent Events (SSE)</strong>, non-blocking Netty event loops, <strong>Project Reactor <code>Sinks.Many</code> multicast sinks</strong>, and a high-throughput <strong>Apache Kafka</strong> consumer with tuned <code>max.poll.records</code> and <code>fetch.min.bytes</code>. We also added bounded per-subscriber buffers and keepalive heartbeats so slow clients wouldn't backpressure the sink.</li>
+<li><strong>How We Measured &amp; Validated:</strong> We load-tested using a load generator (e.g., <strong>k6 / Gatling / JMeter</strong> opening 1,000+ concurrent SSE <code>EventSource</code> connections while a Kafka producer pushed &gt;8,000 events/sec) and monitored throughput, p95/p99 end-to-end delivery latency, JVM heap/GC, and Kafka consumer lag in <strong>Prometheus / OpenTelemetry</strong> dashboards.</li>
+<li><strong>My Contribution:</strong> Designed and implemented the Kafka consumer, multicast sink fan-out, tenant filtering, SSE endpoint, and load-test validation.</li>
+</ul>
+<p><strong>Technical explanation:</strong>
+Because SSE on WebFlux/Netty is non-blocking, holding 1,000+ open TCP sockets requires almost zero thread overhead (a handful of Netty event-loop threads), whereas Tomcat's default 200-thread pool would saturate at ~200 concurrent long-lived connections!</p>
+<p><strong>Real-world example:</strong>
+Make sure you can state the approximate <strong>hardware/pod size</strong> (e.g., 2 vCPU / 2 GB RAM per pod) and <strong>p95 latency</strong> during that 8,000 events/sec test—interviewers love concrete test conditions.</p>
+<p><strong>Possible follow-up questions:</strong></p>
+<ol>
+<li>At 8,000 events/sec to 1,000 clients, if every client got every event that's 8M deliveries/sec—was it filtered per tenant/topic?
+Answer: Yes! Events are filtered per tenant/subscription (<code>filter(e -&gt; e.tenantId().equals(...))</code>), so each client only receives its authorized subset over the wire.</li>
+</ol>
+<p><strong>Common mistake to avoid:</strong>
+Quoting "8,000 events/sec" without knowing whether that's <em>ingestion rate from Kafka</em> or <em>total fan-out to clients</em>, and without knowing what tool measured it.</p>
+<hr/>
+</div></details><details data-level="Advanced" open=""><summary>Question 47: How did you measure "reducing query time and improving service latency" in the Camunda History Data Pipeline?<small>Advanced</small></summary><div class="q-body">
+<div class="q-meta"></div>
+<p><strong>Interview-ready answer:</strong>
+<em>(Note: Your CV doesn't list exact ms/% numbers here—prepare your real baseline &amp; after numbers before the interview!)</em></p>
+<ul>
+<li><strong>Original Baseline / Problem:</strong> Camunda writes runtime state (<code>ACT_RU_*</code>) and historical audit rows (<code>ACT_HI_*</code>) to the same database. As <code>ACT_HI_*</code> grew to millions of rows, history queries and index maintenance caused lock contention and I/O spikes that slowed down live workflow execution APIs.</li>
+<li><strong>Changes Implemented:</strong> Designed an event-driven pipeline using a custom Camunda history handler that streams history events to <strong>Apache Kafka</strong>, where a dedicated consumer batches and persists them into a separate <strong>dedicated history database</strong> indexed for read/audit queries.</li>
+<li><strong>Validation:</strong> Compared p95 workflow execution latency and history query response time in <strong>OpenTelemetry / APM</strong> and DB slow-query logs before vs. after decoupling, and verified zero history loss by comparing event counts between Kafka and the history DB.</li>
+</ul>
+<p><strong>Technical explanation:</strong>
+Moving <code>ACT_HI_*</code> writes out of the Camunda runtime transaction both shrinks the runtime DB working set (keeping <code>ACT_RU_*</code> indexes hot in PostgreSQL shared buffers) and lets the history DB use read-optimized indexes without hurting workflow write throughput.</p>
+<p><strong>Real-world example:</strong>
+Before: 10M+ rows in <code>ACT_HI_ACTINST</code> slowed down dashboard queries to seconds and contended with runtime commits. After: runtime DB stayed lean and history queries hit a dedicated indexed DB.</p>
+<p><strong>Possible follow-up questions:</strong></p>
+<ol>
+<li>Can you give me the exact numbers—what was the query time before and after?
+Answer: <em>[Fill in your real numbers from Mobius, e.g., "History queries dropped from ~2–3s to ~150ms, and runtime workflow p95 improved by ~30%."]</em></li>
+</ol>
+<p><strong>Common mistake to avoid:</strong>
+Making up fake percentages on the spot—if you don't remember the exact ms number, explain <em>what</em> you measured (p95 runtime latency, DB IOPS, history query time) and give an honest range.</p>
+<hr/>
+</div></details><details data-level="Beginner" open=""><summary>Question 48: Explain the "40+ pre-configured connectors" in ETL Orchestration Studio &amp; "300+ LeetCode problems" achievement.<small>Beginner</small></summary><div class="q-body">
+<div class="q-meta"></div>
+<p><strong>Interview-ready answer:</strong></p>
+<ul>
+<li><strong>40+ Connectors (ETL Studio):</strong> Rather than writing 40 database drivers from scratch, I built a reusable <strong>Connector Library</strong> metadata layer (JSON/MongoDB templates + validation schemas + React Flow node definitions) wrapping <strong>Apache SeaTunnel's</strong> source, transformation, and sink connectors (Kafka, PostgreSQL, MySQL, MongoDB, S3, HTTP, SQL transforms, etc.). That allowed users to configure and reuse pipelines visually in minutes instead of hand-writing SeaTunnel HOCON configs.</li>
+<li><strong>300+ LeetCode Problems:</strong> Solving 300+ problems sharpened my ability to pick the right data structures and spot complexity bottlenecks in production—like avoiding $O(N^2)$ loops in bulk ACL validation, using topological sort (DAG cycle detection) in ETL Studio, and reasoning about hash collisions and sliding-window algorithms.</li>
+</ul>
+<p><strong>Technical explanation:</strong>
+Interviewers ask about "40+ connectors" to test for exaggeration. Being crisp that it's a <strong>standardized connector template &amp; config-generation library</strong> over Apache SeaTunnel immediately builds credibility.</p>
+<p><strong>Real-world example:</strong>
+DAG cycle detection in ETL Studio's Spring Boot validator is literally LeetCode's <em>Course Schedule (Topological Sort / Kahn's Algorithm)</em> applied to a real product!</p>
+<p><strong>Possible follow-up questions:</strong></p>
+<ol>
+<li>Which DSA topics helped you most in backend engineering?
+Answer: Hash maps &amp; sets ($O(1)$ lookups/deduplication), Graphs/BFS/DFS (DAG validation, ReBAC permission trees), Sliding Window / Heaps (rate limiting, top-K metrics), and Concurrency primitives.</li>
+</ol>
+<p><strong>Common mistake to avoid:</strong>
+Claiming you implemented 40+ full data-engine connectors from scratch in a personal/side project.</p>
+</div></details></section><section data-group="Projects" id="B23"><label>Projects  /  Backend guide</label>
+<div class="kicker">Interview pressure test</div><h2>Tricky questions interviewers may use to verify ownership</h2>
+
+<details data-level="Intermediate" open=""><summary>Which exact protobuf RPCs did you add?<small>Intermediate</small></summary> Be ready to name service methods, request/response fields and validation rules.</details>
+<details data-level="Advanced" open=""><summary>How did you preserve REST behavior?<small>Advanced</small></summary> Explain actual parity tests and at least three edge cases.</details>
+<details data-level="Advanced" open=""><summary>What happens if a gRPC client retries after a timeout?<small>Advanced</small></summary> Explain your idempotency key, fingerprint, storage and conflict behavior.</details>
+<details data-level="Advanced" open=""><summary>Where are virtual threads created and managed?<small>Advanced</small></summary> Explain the actual server/executor configuration and limits.</details>
+<details data-level="Advanced" open=""><summary>How do SpiceDB caveats receive context?<small>Advanced</small></summary> Name the attributes, where they originate and how missing values behave.</details>
+<details data-level="Intermediate" open=""><summary>Show an example of an inherited permission.<small>Intermediate</small></summary> Explain the actual relationship graph and permission expression.</details>
+<details data-level="Expert" open=""><summary>How do you prevent cross-tenant authorization?<small>Expert</small></summary> Explain tenant scoping and tests that prove isolation.</details>
+<details data-level="Advanced" open=""><summary>What happens when the authorization evaluator is unavailable?<small>Advanced</small></summary> Explain timeout and fail-open/fail-closed behavior.</details>
+<details data-level="Intermediate" open=""><summary>How does Envoy call the validator?<small>Intermediate</small></summary> Explain ext_authz protocol, timeout, request metadata and response behavior used.</details>
+<details data-level="Intermediate" open=""><summary>Which JWT claims are validated?<small>Intermediate</small></summary> Be prepared to discuss issuer, audience, expiry, signature, tenant and route scope.</details>
+<details data-level="Advanced" open=""><summary>How does policy epoch revocation work?<small>Advanced</small></summary> Explain where epoch state is stored, updated and checked.</details>
+<details data-level="Advanced" open=""><summary>How does the Issuer Registry guarantee auditability?<small>Advanced</small></summary> Explain transaction boundaries and whether state and audit event are persisted atomically.</details>
+<details data-level="Expert" open=""><summary>How quickly does issuer revocation take effect?<small>Expert</small></summary> Give measured or designed behavior; do not call it immediate if caches can remain stale.</details>
+<details data-level="Intermediate" open=""><summary>What identity headers are removed by Envoy?<small>Intermediate</small></summary> Name the actual headers and explain which trusted component sets the replacement.</details>
+<details data-level="Advanced" open=""><summary>How does your ETL platform submit a SeaTunnel job?<small>Advanced</small></summary> Describe the exact integration path and job identifier handling.</details>
+<details data-level="Expert" open=""><summary>What happens if job submission times out but SeaTunnel accepted the job?<small>Expert</small></summary> Explain how you avoid duplicate submissions or reconcile state.</details>
+<details data-level="Intermediate" open=""><summary>How are the 40+ connectors configured?<small>Intermediate</small></summary> Describe the schema, validation and connector-specific properties.</details>
+<details data-level="Intermediate" open=""><summary>How do you store credentials?<small>Intermediate</small></summary> Explain the actual approach; never claim secrets management that is not implemented.</details>
+<details data-level="Advanced" open=""><summary>How did you test batch and streaming modes?<small>Advanced</small></summary> Describe source, sink, sample data, failure cases and status verification.</details>
+<details data-level="Intermediate" open=""><summary>Which part did you personally implement?<small>Intermediate</small></summary> Separate your code from framework behavior, team decisions and pre-existing components.</details>
+
+<div class="note"><strong>Important:</strong> These questions are intentionally specific. Write down your real implementation details before memorizing any polished answer. A technically modest but precise answer is much stronger than an impressive answer you cannot defend.</div>
+</section><section data-group="Projects" id="C9"><label>Projects  /  Resume workbook</label><h2>Idempotency library</h2><details data-level="Advanced" open=""><summary>3. Explain your idempotency framework.<small>Advanced</small></summary>
+<div class="answer"><b>Interview-ready answer:</b><p>“I developed a reusable idempotency library to prevent duplicate API processing. The library validates the request, generates a SHA-256 request fingerprint, and supports configurable Redis caching. The intent is to recognize a repeated operation and avoid executing the business action again, while returning the appropriate prior result according to the library's behavior.”</p></div>
+<p><b>Technical explanation:</b> A robust design usually distinguishes an idempotency key from a request fingerprint. The key identifies the client's logical operation; the fingerprint detects whether the same key is being reused with a different payload. A record may have states such as IN_PROGRESS and COMPLETED, but do not claim your implementation uses those exact states unless it does.</p>
+<pre>// Illustrative fingerprinting only
+MessageDigest digest = MessageDigest.getInstance("SHA-256");
+byte[] hash = digest.digest(canonicalRequest.getBytes(UTF_8));
+String fingerprint = HexFormat.of().formatHex(hash);</pre>
+<p><b>Follow-ups:</b> Why SHA-256? It produces a stable fixed-length digest and makes accidental collisions extremely unlikely for this use. Is it encryption? No, it is a cryptographic hash. What if the same key has a different payload? Reject it as an idempotency-key conflict. What if two requests arrive simultaneously? Use an atomic claim/unique constraint/lock strategy; a simple cache lookup followed by write is not enough.</p>
+<p><b>Avoid:</b> Saying hashing alone prevents duplicate processing. Coordination and atomicity are essential.</p></details></section><section data-group="Projects" id="A12"><label>Projects  /  Interview prep</label><h2>30 project questions</h2>
+<p><strong>Zero-Trust &amp; Authorization (Breath Validator, Envoy, Issuer Registry, SpiceDB):</strong></p>
+<ol>
+<li>Draw the end-to-end request flow from client → Envoy → Breath Validator → Upstream service.</li>
+<li>What exact claims are inside your short-lived JWT capability token?</li>
+<li>How does Envoy know which headers to strip vs which to trust?</li>
+<li>What happens if an upstream pod is called directly without Envoy?</li>
+<li>How did you model the <code>issuers</code> and <code>issuer_audit_ledger</code> tables in PostgreSQL?</li>
+<li>How do you prevent illegal state transitions (e.g., <code>REVOKED → ACTIVE</code>) under concurrency?</li>
+<li>What does your SpiceDB schema look like for inherited permissions?</li>
+<li>Give a concrete example of a SpiceDB Caveat you wrote in production.</li>
+<li>How did you migrate existing flat permissions to ReBAC without breaking live traffic?</li>
+<li>Why <code>CheckBulkPermissions</code> instead of calling <code>CheckPermission</code> in a loop?</li>
+</ol>
+<p><strong>REST-to-gRPC, Idempotency &amp; Async ACL:</strong>
+11. How did you structure your <code>.proto</code> packages, versioning, and error mapping?
+12. Why did you choose Virtual Threads for the gRPC server, and did you hit any pinning?
+13. How did you verify REST-gRPC parity—data, status codes, headers, and side effects?
+14. How do you hash a request body in SHA-256 without consuming the <code>InputStream</code> before <code>@RequestBody</code>?
+15. What happens if two identical requests with the same <code>Idempotency-Key</code> arrive 2ms apart?
+16. How do you clean up <code>IN_PROGRESS</code> keys if a pod crashes mid-request?
+17. How does the Kafka bulk ACL consumer enforce the exact same auth checks as REST?
+18. What happens if 5 out of 100 relationships in a bulk Kafka message are invalid?</p>
+<p><strong>Camunda Pipeline &amp; SSE Streaming:</strong>
+19. How does Camunda emit history events to Kafka without slowing down the runtime transaction?
+20. How do you guarantee ordering of Camunda lifecycle events per process instance?
+21. How did you handle schema evolution of Camunda history events?
+22. Why SSE instead of WebSockets or gRPC streaming for the real-time service?
+23. How do you handle <code>Sinks.EmitResult.FAIL_NON_SERIALIZED</code> in Reactor?
+24. How did you load-test 1,000+ concurrent SSE clients and 8,000+ events/sec?</p>
+<p><strong>ETL Orchestration Studio:</strong>
+25. Walk through what happens when a user clicks "Run Pipeline" in React Flow.
+26. How do you translate a React Flow nodes/edges JSON into an Apache SeaTunnel config?
+27. How do you detect cycles or disconnected nodes in the pipeline DAG?
+28. How do batch and streaming job executions differ in SeaTunnel and in your monitoring APIs?
+29. How did you design the MongoDB collections (<code>pipelines</code>, <code>connectors</code>, <code>executions</code>)?
+30. If a SeaTunnel job fails mid-run, how is the status updated and surfaced in the UI?</p>
+<hr/>
+</section></main>
+<script>
+const sections=[...document.querySelectorAll('section')],cards=[...document.querySelectorAll('details')],texts=new Map([...sections,...cards].map(x=>[x,x.textContent.toLowerCase()]))
+const sidebar=document.getElementById('sidebar'), toolbar=document.querySelector('nav')
+function showMenu(open){
+ sidebar.classList.toggle('visible',open)
+ menuButton.setAttribute('aria-expanded',open)
+ if(open)closeMenu.focus()
+}
+menuButton.onclick=()=>showMenu(true)
+closeMenu.onclick=()=>showMenu(false)
+document.addEventListener('keydown',e=>{if(e.key==='Escape')showMenu(false)})
+document.addEventListener('click',e=>{
+ if(!sidebar.contains(e.target)&&e.target!==menuButton)showMenu(false)
+})
+function offset(){return getComputedStyle(toolbar).position==='sticky'?toolbar.offsetHeight+12:10}
+function updateOffset(){document.body.style.setProperty('--offset',offset()+'px')}
+updateOffset()
+new ResizeObserver(updateOffset).observe(toolbar)
+let current
+const links=sections.map(s=>{
+ const link=document.createElement('a')
+ link.href='#'+s.id
+ link.textContent=s.querySelector('h2').textContent
+ link.onclick=()=>{
+  if(s.hidden)resetFilters()
+  showMenu(false)
+  updateOffset()
+ }
+ sidebar.append(link)
+ return link
+})
+function markSection(){
+ const top=offset()+2
+ let index=-1
+ for(let i=0;i<sections.length;i++){
+  if(sections[i].hidden)continue
+  if(index>=0&&sections[i].getBoundingClientRect().top>top)break
+  index=i
+ }
+ if(current===links[index])return
+ current?.removeAttribute('aria-current')
+ current=links[index]
+ current?.setAttribute('aria-current','location')
+ if(current&&sidebar.clientHeight){
+  const rect=current.getBoundingClientRect()
+  if(rect.bottom>sidebar.clientHeight||rect.top<0)sidebar.scrollTop+=rect.top-sidebar.clientHeight/3
+ }
+}
+window.addEventListener('scroll',markSection,{passive:true})
+window.addEventListener('hashchange',markSection)
+function filter(){
+ requestAnimationFrame(markSection)
+ const q=findText.value.trim().toLowerCase()
+ let n=0
+ for(const s of sections){
+ const all=s.querySelector('h2').textContent.toLowerCase().includes(q)
+ let hits=0
+ for(const d of s.querySelectorAll('details')){
+ d.hidden=!!((level.value&&level.value!==d.dataset.level)||(!all&&!texts.get(d).includes(q)))
+ if(!d.hidden)hits++
+ }
+ n+=hits
+ s.hidden=!hits&&(!!level.value||!texts.get(s).includes(q))
+ }
+ count.textContent=n+' / '+cards.length+' cards · '+sections.filter(s=>!s.hidden).length+' sections'
+}
+function resetFilters(){findText.value=level.value='';filter()}
+findText.oninput=level.onchange=filter
+clearAll.onclick=()=>{resetFilters();scrollTo(0,0)}
+const answers=cards.map(card=>{
+ const summary=card.querySelector('summary')
+ const answer=document.createElement('div')
+ answer.className='practice-answer'
+ while(summary.nextSibling)answer.append(summary.nextSibling)
+ card.append(answer)
+ answer.onclick=()=>{
+  if(document.body.classList.contains('practice-mode'))answer.classList.toggle('revealed')
+ }
+ return answer
+})
+function setOpen(value){cards.forEach(d=>d.open=value)}
+practice.onclick=()=>{
+ const active=document.body.classList.toggle('practice-mode')
+ practice.setAttribute('aria-pressed',active)
+ answers.forEach(answer=>answer.classList.remove('revealed'))
+}
+expand.onclick=()=>setOpen(true)
+collapse.onclick=()=>setOpen(false)
+theme.onclick=()=>theme.textContent=document.body.classList.toggle('dark')?'Light mode':'Dark mode'
+let printed
+onbeforeprint=()=>{printed=cards.map(d=>d.open);setOpen(true)}
+onafterprint=()=>cards.forEach((d,i)=>d.open=printed[i])
+filter()
+</script></html>
