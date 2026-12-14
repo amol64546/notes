@@ -1,0 +1,9 @@
+MongoDB is running
+Starting Apache SeaTunnel 2.3.13 in background...
+Apache SeaTunnel started (Port: 5801/8081).
+Starting ETL Orchestration Service in background...
+ETL Orchestration Service started (Port: 8082).
+Starting ETL Orchestration UI in background...
+ETL Orchestration UI started (Port: 3000).
+All services have been started in the background!
+Run ./stop.sh to stop all services.
