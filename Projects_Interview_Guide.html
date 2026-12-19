@@ -174,7 +174,7 @@ article{scroll-margin-top:92px}.prose{border:0;padding:0}
         <h3>2. Explain the architecture of this centralized ACL service. <small>Must Know</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
-          <p class="mask">Microservices talk to the ACL service over <b>gRPC</b> (primary contract) or <b>REST</b> (legacy) for synchronous checks and mutations, while bulk relationship creation arrives asynchronously via <b>Kafka</b>. Both transports and the Kafka consumer share the exact same service layer, identity validation, and centralized authorization gates before reading or writing relationship tuples in <b>SpiceDB</b>.</p>
+          <p class="mask">Microservices talk to the ACL service over <b>gRPC</b> (primary contract) or <b>REST</b> (legacy) for synchronous checks and mutations. When a synchronous <b>write</b> fails, an asynchronous <b>Kafka fallback flow</b> ensures the write is not lost (reads/permission checks never fall back to Kafka). Both sync transports and the Kafka fallback consumer share the exact same service layer, identity validation, and centralized authorization gates before reading or writing relationship tuples in <b>SpiceDB</b>.</p>
           <details open="">
             <summary>Architecture diagram &amp; layers</summary>
             <pre class="mask">                          ┌────────────────────────────────────────────────────────┐
@@ -182,12 +182,12 @@ article{scroll-margin-top:92px}.prose{border:0;padding:0}
   Calling Services        │                                                        │
   ─────────────────┐      │  ┌──────────────────────┐    ┌──────────────────────┐  │
    gRPC Clients    ├─────▶│  │   gRPC Server        │    │   Legacy REST API    │  │
-   (Primary, HTTP/2│      │  │   (Protobuf +        │    │   (Spring MVC,       │  │
-    Virtual Threads│      │  │    Virtual Threads)  │    │    being migrated)   │  │
+   (Primary, HTTP/2)      │  │   (Protobuf)         │    │   (Spring MVC,       │  │
+                   │      │  │                      │    │    being migrated)   │  │
                           │  └──────────┬───────────┘    └──────────┬───────────┘  │
                           │             │   same DTOs &amp; validation  │              │
-   Kafka Producer  │      │             └─────────────┬─────────────┘              │
-   (Bulk Relations)├─────▶│  ┌────────────────────┐   ▼                            │
+   Kafka Fallback  │      │             └─────────────┬─────────────┘              │
+   (On Sync Error) ├─────▶│  ┌────────────────────┐   ▼                            │
   ─────────────────┘      │  │ Kafka Consumer     │┌────────────────────────────┐  │
                           │  │ (Identity Check +  ├▶   Shared Service Layer     │  │
                           │  │  Retry / DLT)      ││  • AuthZ Gate &amp; Validation │  │
@@ -205,17 +205,28 @@ article{scroll-margin-top:92px}.prose{border:0;padding:0}
                                                    └─────────────────────────────┘</pre>
             <table class="mask">
               <tr><th>Layer</th><th>What it does in simple words</th></tr>
-              <tr><td><b>1. gRPC Server (Primary)</b></td><td>Receives strongly-typed Protobuf requests over HTTP/2, runs on Java 21 virtual threads, and maps DTOs.</td></tr>
+              <tr><td><b>1. gRPC Server (Primary)</b></td><td>Receives strongly-typed Protobuf requests over HTTP/2 and maps DTOs.</td></tr>
               <tr><td><b>2. REST API (Legacy)</b></td><td>Older HTTP/JSON endpoints kept temporarily for backward compatibility during migration; calls the same service layer.</td></tr>
-              <tr><td><b>3. Kafka Consumer (Async)</b></td><td>Consumes bulk relationship-creation events, verifies caller identity, runs the same pre-write authorization checks, and retries transient failures.</td></tr>
+              <tr><td><b>3. Kafka Consumer (Fallback)</b></td><td>Fallback mechanism <b>only for failed synchronous writes</b> — verifies caller identity, runs the same pre-write authorization checks, and retries transient failures.</td></tr>
               <tr><td><b>4. Shared Service Layer</b></td><td>Single place for validation, authorization write gates, ABAC caveat context building, and SpiceDB operations — zero duplicated business logic.</td></tr>
               <tr><td><b>5. SpiceDB (Database)</b></td><td>Stores the authorization schema (<code>.zed</code>) and relationship tuples, and evaluates single/bulk permission checks with caveats.</td></tr>
             </table>
             <div class="walk mask">
+              <h4>Simple trace of a permission write (with Kafka fallback)</h4>
+              <ol>
+                <li>Caller sends a mutation such as <code>GrantPermission(user=alice, permission=gread, resource=entity:E1)</code> (with optional ABAC caveat attributes) over gRPC (or legacy REST).</li>
+                <li>The handler validates the request and passes caller identity metadata to the shared service layer.</li>
+                <li>The centralized <b>pre-write authorization gate</b> confirms the caller actually has permission to grant or modify access on <code>entity:E1</code> (if unauthorized, it rejects immediately with <code>PERMISSION_DENIED</code> — never sent to Kafka).</li>
+                <li>If ABAC attributes are attached, the caveat builder constructs the caveat context (e.g., <code>generic_abac</code> expected values).</li>
+                <li>The service writes the relationship tuple to <b>SpiceDB</b> (e.g., <code>entity:E1#gread@tenant_user:alice</code>).</li>
+                <li><b>Success:</b> ACL returns confirmation to the caller. <b>Transient write failure:</b> the failed write falls back to <b>Kafka</b>, where the fallback consumer re-validates identity, re-runs the same pre-write authorization gate, and retries transient SpiceDB outages with exponential backoff to a DLT.</li>
+              </ol>
+            </div>
+            <div class="walk mask">
               <h4>Simple trace of a permission check</h4>
               <ol>
                 <li>Caller sends <code>CheckPermission(user=alice, permission=read, resource=entity:E1)</code> over gRPC (with optional runtime context for ABAC caveats).</li>
-                <li>The gRPC handler validates the request and delegates to the shared service layer on a virtual thread.</li>
+                <li>The gRPC handler validates the request and delegates to the shared service layer.</li>
                 <li>The service forwards the check to SpiceDB along with the caveat context.</li>
                 <li>SpiceDB walks the graph (e.g., <code>entity:E1 → parent → dataverse:D1</code>), evaluates any attached caveats, and returns <code>HAS_PERMISSION</code>, <code>NO_PERMISSION</code>, or <code>CONDITIONAL</code>.</li>
                 <li>ACL treats <code>CONDITIONAL</code> as <b>DENY</b> (fail-closed) and returns the final decision to the caller.</li>
@@ -337,7 +348,7 @@ definition entity {
               <li><b>Hot-path latency matters:</b> Every user action can trigger an ACL check. Avoiding repeated JSON parsing and TCP connection overhead shaves critical milliseconds off every downstream call.</li>
               <li><b>Single source of truth (<code>.proto</code>):</b> REST/JSON payloads drifted easily between teams. Protobuf contracts enforce field types, enums, and backward compatibility at compile time.</li>
               <li><b>Auto-generated type-safe clients:</b> Consuming services generate ready-to-use stubs directly from the <code>.proto</code> files instead of maintaining custom HTTP clients and DTO copies.</li>
-              <li><b>Better concurrency &amp; bulk performance:</b> HTTP/2 multiplexes many parallel checks over a single persistent connection, which pairs cleanly with Java 21 virtual threads on the server.</li>
+              <li><b>Better concurrency &amp; bulk performance:</b> HTTP/2 multiplexes many parallel checks over a single persistent connection.</li>
               <li><b>No unnecessary risk:</b> Existing REST endpoints stayed available during migration while both transports called the exact same shared service layer.</li>
             </ul>
           </details>
@@ -348,21 +359,20 @@ definition entity {
         <h3>7. How did you implement the REST-to-gRPC migration? <small>Advanced</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
-          <p class="mask">I exposed the existing REST access-control capabilities over gRPC without duplicating business logic. I authored Protocol Buffer contracts, built gRPC handlers backed by Java 21 virtual threads over the shared service layer, and added REST–gRPC parity tests to guarantee identical behavior on both transports.</p>
+          <p class="mask">I exposed the existing REST access-control capabilities over gRPC without duplicating business logic. I authored Protocol Buffer contracts, built gRPC handlers over the shared service layer, and added REST–gRPC parity tests to guarantee identical behavior on both transports.</p>
           <details open="">
             <summary>Detailed explanation</summary>
             <div class="walk mask">
-              <h4>Three pillars of the migration</h4>
+              <h4>Core pillars of the migration</h4>
               <ol>
                 <li><b>Protocol Buffer contracts:</b> Defined strongly-typed <code>.proto</code> services and messages as the single source of truth (covering permission grants/revokes, single/bulk permission checks, node relation CRUD, and accessibility requests), along with server reflection and <code>grpc.health.v1.Health</code>.</li>
-                <li><b>Virtual-thread-backed execution:</b> Because ACL handlers make blocking calls to SpiceDB, running gRPC request execution on <b>Java 21 virtual threads</b> lets the server handle high concurrency cleanly without exhausting a small pool of heavy OS platform threads.</li>
                 <li><b>REST–gRPC parity testing:</b> Wrote automated parity tests verifying that for the same inputs and identity metadata, gRPC and REST return matching outcomes, validation errors, and authorization denials.</li>
               </ol>
             </div>
             <pre class="mask">// Shared-brain design (zero duplicated business logic):
 REST Controller ──┐
                   ├──▶ Mapped DTO + Bean Validation ──▶ Shared I*Service ──▶ SpiceDB
-gRPC Handler ─────┘    (Virtual Thread execution)</pre>
+gRPC Handler ─────┘</pre>
             <h4>Interview talking points</h4>
             <ul class="mask">
               <li><b>Zero logic drift:</b> Adapted gRPC metadata to reuse the same identity verification and DTO validation pipeline as REST.</li>
@@ -534,13 +544,13 @@ definition entity {
       <div class="subhead" id="sub-work-kafka">8. My Work · Secured Asynchronous ACL Processing (Kafka)</div>
 
       <article data-level="Advanced" id="q10">
-        <h3>12. How did you build secured asynchronous bulk relationship processing with Kafka? <small>Advanced</small></h3>
+        <h3>12. How did you build secured asynchronous Kafka fallback processing? <small>Advanced</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
-          <p class="mask">I built a Kafka consumer for bulk relationship creation that treats every message payload as <b>untrusted input</b>: it validates the caller's identity before any write, enforces the exact same centralized pre-write authorization gate shared with REST/gRPC APIs, and classifies failures so permanent auth denials are dropped immediately while transient SpiceDB outages retry with exponential backoff to a DLT.</p>
+          <p class="mask">I built an asynchronous <b>Kafka consumer as a fallback mechanism only for failed synchronous writes</b> (never for reads/permission checks). It treats every fallback message as <b>untrusted input</b>: it validates the caller's identity before any write, enforces the exact same centralized pre-write authorization gate shared with REST/gRPC APIs, and classifies failures so permanent auth denials are dropped immediately while transient SpiceDB outages retry with exponential backoff to a DLT.</p>
           <details open="">
             <summary>Detailed explanation</summary>
-            <pre class="mask">Bulk Relation Event (Kafka topic)
+            <pre class="mask">Failed Sync Write ──▶ Fallback Event (Kafka topic)
    │
    ▼
 1. Parse &amp; validate JSON payload  ──(invalid JSON)──▶ DROP (do not retry)
@@ -582,7 +592,7 @@ definition entity {
         <h3>13. How do you explain this entire project clearly in 60 seconds? <small>Must Know</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
-          <p class="mask">"I worked on a standalone <b>centralized authorization (ACL) service</b> built with Java 21, Spring Boot, gRPC, SpiceDB, and Kafka. It solves the problem of duplicated, inconsistent permission logic across microservices by serving as a single source of truth for resource relationships, ownership, and access checks using SpiceDB. My four main contributions were: (1) migrating the REST APIs to <b>gRPC</b> with Protobuf contracts, Java 21 virtual threads, and REST–gRPC parity tests; (2) implementing <b>ABAC using SpiceDB caveats</b> across both single and bulk APIs with fail-closed evaluation; (3) redesigning the <b>SpiceDB schema</b> from a flat model into a hierarchical ReBAC model with permission inheritance; and (4) building a <b>secured Kafka consumer</b> for bulk relationship creation that validates identities, reuses the same centralized authorization checks as sync APIs, and separates deterministic drops from transient retries."</p>
+          <p class="mask">"I worked on a standalone <b>centralized authorization (ACL) service</b> built with Java 21, Spring Boot, gRPC, SpiceDB, and Kafka. It solves the problem of duplicated, inconsistent permission logic across microservices by serving as a single source of truth for resource relationships, ownership, and access checks using SpiceDB. My four main contributions were: (1) migrating the REST APIs to <b>gRPC</b> with Protobuf contracts and REST–gRPC parity tests; (2) implementing <b>ABAC using SpiceDB caveats</b> across both single and bulk APIs with fail-closed evaluation; (3) redesigning the <b>SpiceDB schema</b> from a flat model into a hierarchical ReBAC model with permission inheritance; and (4) building a <b>secured Kafka fallback consumer</b> (for failed synchronous writes only) that validates identities, reuses the same centralized authorization checks as sync APIs, and separates deterministic drops from transient retries."</p>
           <details open="">
             <summary>Quick cheat sheet for follow-up questions</summary>
             <table>
