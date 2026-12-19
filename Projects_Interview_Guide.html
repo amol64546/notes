@@ -775,8 +775,32 @@ return state.getReadySignal().asMono()
         </div>
       </article>
 
+      <article data-level="Intermediate" id="es-multi-topic">
+        <h3>5. Does one Kafka receiver consume multiple topics, or are separate receivers and sinks created? <small>Intermediate</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">No — a single <code>KafkaReceiver</code> never consumes multiple topics. Each stream uses <code>Collections.singleton(topicName)</code> and creates its own dedicated <b><code>KafkaReceiver</code> + <code>Sinks.Many</code> multicast sink</b>, which is then shared across all SSE clients subscribed to that stream via <code>.asFlux()</code>.</p>
+          <details open="">
+            <summary>Exact receiver &amp; sink breakdown across all streaming services</summary>
+            <table class="mask">
+              <tr><th>Service</th><th>When Created</th><th>Receivers &amp; Sinks Created</th><th>Topic(s) Consumed</th></tr>
+              <tr><td><b><code>StreamingService</code></b></td><td><code>@PostConstruct</code> (startup)</td><td><b>1 receiver + 1 sink per <code>NodeType</code></b> (stored in <code>topicSinks</code> map)</td><td>All subscribe to <code>construct-data-1</code>, each with unique <code>streaming-group-{nodeType}-{timestamp}</code></td></tr>
+              <tr><td><b><code>DataStreamingService</code></b></td><td><code>@PostConstruct</code> (startup)</td><td><b>1 receiver + 1 sink</b> (for <code>TF_DB_NAME</code>)</td><td>Single topic <code>mongo-cdc-dlq</code> with <code>streaming-group-{dbName}-{timestamp}</code></td></tr>
+              <tr><td><b><code>GenericStreamingService</code></b> (<code>@PostConstruct</code>)</td><td><code>@PostConstruct</code> (startup)</td><td><b>1 receiver + 1 sink per entry</b> in <code>generic-stream-node-topic-map</code></td><td>Each entry's configured topic (e.g., <code>ingestion-failed-records</code>, <code>lineage-events</code>) with <code>streaming-group-{nodeId}-{timestamp}</code></td></tr>
+              <tr><td><b><code>GenericStreamingService</code></b> (runtime)</td><td>On-demand (first client)</td><td><b>1 receiver + 1 sink per topic</b> (cached in <code>topicStreams</code> as <code>TopicStreamState</code>)</td><td>Requested runtime topic with <code>streaming-group-{topicName}</code></td></tr>
+            </table>
+            <h4>Key points to remember</h4>
+            <ul class="mask">
+              <li><b>1 topic per <code>KafkaReceiver</code></b> — Every receiver subscribes with <code>Collections.singleton(topicName)</code>.</li>
+              <li><b>1 <code>Sinks.Many</code> per receiver</b> — Clients share the sink via <code>.asFlux()</code> instead of creating a consumer per browser tab.</li>
+              <li><b><code>StreamingService</code> nuance</b> — Even though every <code>NodeType</code> reads <code>construct-data-1</code>, it creates a separate receiver and sink per <code>NodeType</code> enum value at startup.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
       <article data-level="Advanced" id="es-q3">
-        <h3>5. What happens when an SSE subscriber falls behind? <small>Advanced</small></h3>
+        <h3>6. What happens when an SSE subscriber falls behind? <small>Advanced</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
           <p class="mask">I used <code>Sinks.many().multicast().directBestEffort()</code> paired with <code>.onBackpressureDrop()</code> per subscriber so a lagging browser never blocks fast subscribers or blows up heap. Missed events are dropped only for that slow client, it resumes automatically when caught up, and guaranteed catch-up would require event IDs plus a replay store.</p>
@@ -810,7 +834,7 @@ return state.getReadySignal().asMono()
       </article>
 
       <article data-level="Advanced" id="es-q4">
-        <h3>6. How would you deliver updates across multiple service instances? <small>Advanced</small></h3>
+        <h3>7. How would you deliver updates across multiple service instances? <small>Advanced</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
           <p class="mask">Because an in-memory Reactor sink only reaches clients connected to that single pod, I first check how Kafka consumer groups divide partitions across instances. To broadcast across pods, either each instance uses a unique consumer group ID to read all partitions, or instances share one group and forward matched events via Redis Pub/Sub or connection routing.</p>
@@ -854,7 +878,7 @@ SOLUTION B (Shared Group + Redis Pub/Sub / Routing — scales Kafka reads):
       </article>
 
       <article data-level="Expert" id="es-q5">
-        <h3>7. What do 1,000+ concurrent clients and 8,000+ events per second measure? <small>Expert</small></h3>
+        <h3>8. What do 1,000+ concurrent clients and 8,000+ events per second measure? <small>Expert</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
           <p class="mask">1,000+ concurrent clients measures how many open SSE connections the service holds at once, while 8,000+ events per second measures inbound Kafka processing throughput. Because one event can match zero or hundreds of subscribers, I pair those two figures with outbound send rates, drop counts, and delivery latency.</p>
@@ -892,7 +916,7 @@ Fan-out Factor:
       <div class="subhead" id="es-reactive">3. WebFlux, Reactor Kafka &amp; Sinks.Many</div>
 
       <article data-level="Must Know" id="eq4">
-        <h3>8. Why use Spring WebFlux, Reactor Kafka, and <code>Sinks.Many.multicast().directBestEffort()</code>? <small>Must Know</small></h3>
+        <h3>9. Why use Spring WebFlux, Reactor Kafka, and <code>Sinks.Many.multicast().directBestEffort()</code>? <small>Must Know</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
           <p class="mask">SSE connections stay open for minutes or hours. Classic blocking Servlet threads would get tied up one-per-client, while <b>WebFlux</b> serves thousands of concurrent SSE connections on a small event-loop thread pool. <b>Reactor Kafka</b> integrates natively with <code>Flux</code>, and <b><code>directBestEffort()</code></b> delivers live messages to fast subscribers without letting one slow client stall everyone else.</p>
@@ -918,7 +942,7 @@ Fan-out Factor:
       <div class="subhead" id="es-pitch">4. 60-Second Interview Pitch</div>
 
       <article data-level="Must Know" id="eq7">
-        <h3>9. How do you explain the Event Streaming Service clearly in 60 seconds? <small>Must Know</small></h3>
+        <h3>10. How do you explain the Event Streaming Service clearly in 60 seconds? <small>Must Know</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
           <p class="mask">"I worked on a reactive <b>Event Streaming Service</b> built with Java 21, Spring Boot 3.5, Spring WebFlux, Project Reactor Kafka, and Reactive MongoDB. It solves the problem of clients polling APIs or connecting directly to Kafka by acting as a real-time <b>Kafka-to-SSE (Server-Sent Events)</b> bridge. Instead of spawning one Kafka consumer per user, each service instance maintains shared <code>KafkaReceiver</code> streams feeding multicast <code>Sinks.Many</code> broadcast hubs. When a client subscribes over HTTP <code>text/event-stream</code>, we validate access against MongoDB event metadata, attach dynamic JSON filters via <code>ReactiveJsonParser</code>, and push only matching records with <code>onBackpressureDrop</code> so slow clients never stall fast ones. We support three streaming modes — construct events, CDC data events filtered by table name, and a configurable node-to-topic generic stream — and use unique consumer group IDs per instance so horizontal scaling delivers live broadcasts to every pod."</p>
