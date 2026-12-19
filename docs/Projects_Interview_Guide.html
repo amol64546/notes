@@ -1,0 +1,1721 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Projects Interview Guide V4 · Amol Nakhate</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{--bg:#f2f5f5;--paper:white;--ink:#192e43;--accent:#006857;--line:#d6e1e1;--code-bg:#e8f1f0;--code-ink:#0e3d35;margin:auto;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui;max-width:1180px}body.dark{--bg:#11202b;--ink:#e7eff9;--accent:#80e1cf;--paper:#192e40;--line:#385364;--code-bg:#223a4d;--code-ink:#a7f3e4}
+header{background:#132f45;color:white;padding:32px 4%;border-bottom:5px solid #29b59c}header a,header b{color:#91e6d6;font-size:14px}h1,h2,h3,p{margin:0}h1{font:bold clamp(28px,4vw,44px) Georgia;margin:9px 0}main{display:grid;grid-template-columns:250px minmax(0,1fr);gap:25px;padding:0 2% 100px}nav,aside{position:sticky;background:var(--bg);top:0}nav{display:flex;gap:7px;align-items:center;padding:14px 2%;z-index:1;flex-wrap:wrap}button,input{font:inherit;color:inherit;border:1px solid var(--line);padding:8px 12px;background:var(--paper);border-radius:7px}input{flex:1;min-width:140px}button,summary{cursor:pointer;font-weight:600;font-size:14px}button:hover,button[aria-pressed=true]{background:#006857;color:white}aside{top:82px;align-self:start;max-height:82vh;overflow:auto}a,summary,output{color:var(--accent)}aside a{display:block;font-size:13.5px;padding:6px 6px 6px 4px;text-decoration:none;border-bottom:1px solid var(--line)}aside a:hover{text-decoration:underline}aside details.proj-nav{border:1px solid var(--line);border-radius:10px;background:var(--paper);margin-bottom:10px;overflow:hidden}aside details.proj-nav>summary{margin:0;padding:10px 12px;font-size:14px;font-weight:700;color:var(--accent);background:var(--bg);border-bottom:1px solid var(--line);list-style:none;display:flex;align-items:center;justify-content:space-between}aside details.proj-nav>summary::-webkit-details-marker{display:none}aside details.proj-nav>summary::after{content:"▾";font-size:12px;transition:transform .15s ease}aside details.proj-nav:not([open])>summary{border-bottom:0}aside details.proj-nav:not([open])>summary::after{transform:rotate(-90deg)}aside details.proj-nav ul{list-style:disc;margin:0;padding:4px 10px 8px 24px}aside details.proj-nav li{margin:2px 0}aside details.proj-nav li a{border-bottom:0;padding:5px 4px;font-size:13.5px;color:var(--ink)}aside details.proj-nav li a:hover{color:var(--accent);text-decoration:underline}section{scroll-margin-top:85px;margin-bottom:35px}h2{font:bold 28px Georgia;margin:12px 0 16px}.subhead{font:bold 20px Georgia;color:var(--accent);margin:28px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line);scroll-margin-top:85px}article{background:var(--paper);padding:18px 22px;border:1px solid var(--line);border-radius:12px;margin-bottom:12px}h3{font-size:18px;line-height:1.4}p{border-left:3px solid #21a990;padding-left:14px;margin:14px 0}li{margin:8px 0}ul,ol{padding-left:22px}pre{background:#12293d;color:#e8fbff;padding:16px 18px;overflow:auto;border-radius:8px;font-size:13.5px;line-height:1.5;margin:12px 0}code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--code-bg);color:var(--code-ink);padding:2px 5px;border-radius:4px}pre code{background:none;color:inherit;padding:0;font-size:inherit}table{width:100%;border-collapse:collapse;background:var(--paper);font-size:.91rem;margin:12px 0}th,td{padding:8px 10px;text-align:left;vertical-align:top;border:1px solid var(--line)}th{color:var(--accent);background:var(--bg);font-weight:700}@media(max-width:830px){main{display:block}aside,nav{position:static}aside{max-height:none;display:block;margin-bottom:16px}input{flex-basis:100%}section{scroll-margin-top:8px}article{padding:15px}}
+@media print{nav,aside{display:none!important}main{display:block}article{break-inside:avoid}pre{white-space:pre-wrap;color:black;background:#f5f7f8;border:1px solid #ccc}body.dark{--ink:black;--bg:white;--paper:white}}
+select{background:var(--paper);color:inherit;border:1px solid var(--line);border-radius:7px;padding:9px;font:inherit}
+small{display:inline-block;font:600 12px system-ui;background:#d6f4e9;color:#155f53;border-radius:6px;padding:4px 8px}
+[data-level=Intermediate] small{background:#deebff;color:#234a88}
+[data-level=Advanced] small{background:#ffedc9;color:#884812}
+[data-level=Expert] small{background:#f3e1ff;color:#722d89}
+[data-level="Must Know"] small{background:#ffedc9;color:#784000}
+h4,summary{font-size:14px;margin:15px 0 6px;color:var(--accent)}
+p{margin:6px 0 14px}
+@media screen{.practice .mask{cursor:pointer;filter:blur(6px);user-select:none}.practice .mask.revealed{filter:none;user-select:text}.practice .mask:focus-visible{outline:3px solid var(--accent)}}
+@media(max-width:1050px){nav{position:static}}
+@media print{article{break-inside:auto}h3,h4,summary,strong{break-after:avoid}li,p,tr{break-inside:avoid}}
+article{scroll-margin-top:92px}.prose{border:0;padding:0}
+.walk{margin:16px 0;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow-wrap:anywhere}
+.walk h4{margin:0 0 8px;color:var(--accent);font-size:.98rem;line-height:1.4}
+.walk p.prose{margin:6px 0 10px}
+.walk ol,.walk ul{padding-left:1.5rem;margin:6px 0 0}
+.walk li{margin:8px 0;padding-left:3px}
+.walk ol li::marker{font-weight:700;color:var(--accent)}
+.walk pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5;margin:8px 0}
+.walk table{width:100%;border-collapse:collapse;display:table;background:var(--paper);font-size:.91rem;margin:10px 0}
+.walk th,.walk td{min-width:0;padding:8px 10px;text-align:left;vertical-align:top;border:1px solid var(--line)}
+.walk th{color:var(--accent);background:var(--paper)}
+@media(max-width:540px){.walk{padding:10px}td,th,.walk td,.walk th{padding:5px;font-size:.82rem}}
+@media print{.walk{background:white;padding:8px}.walk pre{background:#f5f7f8;color:black}.walk tr{break-inside:avoid}.walk h4{break-after:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <b>AMOL NAKHATE &nbsp; / &nbsp; JAVA BACKEND &nbsp; / &nbsp; PROJECT GUIDE V4</b>
+  <h1>Projects Interview Guide</h1>
+  Simple, interview-ready architecture, design &amp; flow documentation across backend projects. In practice mode, click a blurred answer to reveal it. Click again to blur it.
+</header>
+
+<nav>
+  <input aria-label="Search" placeholder="Search questions, concepts, flows..." type="search"/>
+  <select aria-label="Difficulty">
+    <option value="">All levels</option>
+    <option>Must Know</option>
+    <option>Intermediate</option>
+    <option>Advanced</option>
+    <option>Expert</option>
+  </select>
+  <output></output>
+  <button aria-pressed="false" id="practice">Practice mode</button>
+  <button id="expand">Collapse all</button>
+  <button id="theme">Dark mode</button>
+  <button onclick="print()">Print / PDF</button>
+</nav>
+
+<main>
+  <aside>
+    <!-- Duplicate this <details class="proj-nav"> block to add more projects later -->
+    <details class="proj-nav" open>
+      <summary>ACL</summary>
+      <ul>
+        <li><a href="#sub-problem">Problem &amp; Purpose</a></li>
+        <li><a href="#sub-arch">Architecture &amp; Flow</a></li>
+        <li><a href="#sub-spicedb">SpiceDB Basics</a></li>
+        <li><a href="#sub-models">RBAC vs ReBAC vs ABAC</a></li>
+        <li><a href="#sub-work-grpc">My Work · REST-to-gRPC Migration</a></li>
+        <li><a href="#sub-work-abac">My Work · ABAC Implementation</a></li>
+        <li><a href="#sub-work-schema">My Work · Authorization Schema Redesign</a></li>
+        <li><a href="#sub-work-kafka">My Work · Secured Async ACL Processing</a></li>
+        <li><a href="#sub-pitch">60-Second Interview Pitch</a></li>
+      </ul>
+    </details>
+    <details class="proj-nav" open>
+      <summary>Event Streaming Service</summary>
+      <ul>
+        <li><a href="#es-problem">Problem &amp; Purpose</a></li>
+        <li><a href="#es-arch">Architecture &amp; Flow</a></li>
+        <li><a href="#es-reactive">WebFlux, Reactor Kafka &amp; Sinks</a></li>
+        <li><a href="#es-pitch">60-Second Interview Pitch</a></li>
+      </ul>
+    </details>
+    <details class="proj-nav" open>
+      <summary>Idempotency Library</summary>
+      <ul>
+        <li><a href="#id-problem">Problem &amp; Purpose</a></li>
+        <li><a href="#id-arch">Architecture &amp; Components</a></li>
+        <li><a href="#id-flows">4 Request Cases &amp; Flow</a></li>
+        <li><a href="#id-fingerprint">SHA-256 Fingerprinting</a></li>
+        <li><a href="#id-limits">Storage, Headers &amp; Limits</a></li>
+        <li><a href="#id-pitch">60-Second Interview Pitch</a></li>
+      </ul>
+    </details>
+    <details class="proj-nav" open>
+      <summary>Mobius Security Fabric</summary>
+      <ul>
+        <li><a href="#msf-problem">Problem &amp; Purpose</a></li>
+        <li><a href="#msf-arch">Control-Plane Architecture</a></li>
+        <li><a href="#msf-services">Core Services Map</a></li>
+        <li><a href="#msf-concepts">Key Security Concepts</a></li>
+        <li><a href="#msf-flow">End-to-End Request Flow</a></li>
+        <li><a href="#msf-standards">Tech Stack &amp; Standards</a></li>
+        <li><a href="#msf-work-validator">My Work · Identity Token Validation</a></li>
+        <li><a href="#msf-work-issuer">My Work · Issuer Registry</a></li>
+        <li><a href="#msf-work-zt">My Work · Zero-Trust Identity Security</a></li>
+        <li><a href="#msf-work-replay">My Work · Replay Protection</a></li>
+        <li><a href="#msf-pitch">60-Second Interview Pitch</a></li>
+      </ul>
+    </details>
+    <details class="proj-nav" open>
+      <summary>ETL Orchestration</summary>
+      <ul>
+        <li><a href="#etl-problem">Problem &amp; Purpose</a></li>
+        <li><a href="#etl-arch">Architecture &amp; Components</a></li>
+        <li><a href="#etl-flow">Pipeline &amp; Job Flow</a></li>
+        <li><a href="#etl-features">Validation, CDC &amp; Savepoints</a></li>
+        <li><a href="#etl-pitch">60-Second Interview Pitch</a></li>
+      </ul>
+    </details>
+    <details class="proj-nav" open>
+      <summary>Universal AI Job Autofill</summary>
+      <ul>
+        <li><a href="#ja-problem">Problem &amp; Purpose</a></li>
+        <li><a href="#ja-arch">MV3 Extension Architecture</a></li>
+        <li><a href="#ja-dom">Form Engine &amp; ATS Adapters</a></li>
+        <li><a href="#ja-ai">Multi-Provider AI &amp; Q&amp;A Memory</a></li>
+        <li><a href="#ja-security">Security &amp; Privacy</a></li>
+        <li><a href="#ja-pitch">60-Second Interview Pitch</a></li>
+      </ul>
+    </details>
+  </aside>
+
+  <div>
+    <!-- ==================== SINGLE SECTION: ACL ==================== -->
+    <section id="acl">
+      <h2>ACL · Centralized Authorization Service</h2>
+      <p class="mask">This project is a standalone <b>Centralized Authorization Service (ACL)</b> built with <b>Java 21</b>, <b>Spring Boot</b>, <b>gRPC</b>, <b>SpiceDB</b>, and <b>Kafka</b>. Earlier it exposed REST APIs; it was migrated to <b>gRPC</b> for high-performance, strongly-typed service-to-service communication. Think of it as a single smart security guard that answers one core question for every microservice: <i>"Is this user or service allowed to perform this action on this resource right now?"</i></p>
+
+      <!-- SUBSECTION 1: PROBLEM & PURPOSE -->
+      <div class="subhead" id="sub-problem">1. What Problem Does It Solve?</div>
+
+      <article data-level="Must Know" id="q1">
+        <h3>1. What problem does a centralized ACL service solve? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">Without a centralized authorization service, every microservice duplicates its own permission tables and access logic, which leads to inconsistent security rules, hard-to-audit access, and slow cross-service checks. This ACL service centralizes ownership, resource hierarchies, grants, and context-aware rules in one place backed by SpiceDB.</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <p class="mask prose"><b>Simple analogy:</b> Imagine a large office campus with 20 buildings. If every building had its own paper guest list and its own rules, revoking someone's badge would mean running to 20 different desks—and you would easily miss one. A centralized ACL service is the <b>single security office</b> for the entire campus.</p>
+            <table class="mask">
+              <tr><th>Without Centralized ACL</th><th>With Centralized ACL (This Service)</th></tr>
+              <tr><td><b>Duplicated logic:</b> Every service writes its own <code>if (user.canRead())</code> checks.</td><td><b>Single source of truth:</b> One service stores all relationships, grants, and policies.</td></tr>
+              <tr><td><b>Inconsistent rules:</b> One service forgets to check parent-folder access or revocations.</td><td><b>Uniform enforcement:</b> Every caller gets the exact same SpiceDB graph + caveat decision.</td></tr>
+              <tr><td><b>Hard to scale hierarchies:</b> Deep SQL joins break down when resources inherit access from parents.</td><td><b>Fast graph traversal:</b> SpiceDB resolves nested parent-child permissions naturally.</td></tr>
+              <tr><td><b>Slow revocation:</b> Cached permissions stay stale across multiple apps.</td><td><b>Instant consistency control:</b> Update one tuple in SpiceDB and access changes everywhere.</td></tr>
+            </table>
+            <h4>Key points to remember</h4>
+            <ul class="mask">
+              <li><b>Decouples authorization from business logic</b> — Product services focus on features, ACL focuses on access.</li>
+              <li><b>Consistent policy enforcement</b> — Same rules whether called via gRPC, REST, or async Kafka.</li>
+              <li><b>Supports hierarchies &amp; context</b> — Handles ownership, sharing, inheritance, and runtime conditions.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 2: ARCHITECTURE -->
+      <div class="subhead" id="sub-arch">2. Architecture &amp; End-to-End Flow</div>
+
+      <article data-level="Must Know" id="q2">
+        <h3>2. Explain the architecture of this centralized ACL service. <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">Microservices talk to the ACL service over <b>gRPC</b> (primary contract) or <b>REST</b> (legacy) for synchronous checks and mutations. When a synchronous <b>write</b> fails, an asynchronous <b>Kafka fallback flow</b> ensures the write is not lost (reads/permission checks never fall back to Kafka). Both sync transports and the Kafka fallback consumer share the exact same service layer, identity validation, and centralized authorization gates before reading or writing relationship tuples in <b>SpiceDB</b>.</p>
+          <details open="">
+            <summary>Architecture diagram &amp; layers</summary>
+            <pre class="mask">                          ┌────────────────────────────────────────────────────────┐
+                          │            Centralized ACL Service (Java 21)           │
+  Calling Services        │                                                        │
+  ─────────────────┐      │  ┌──────────────────────┐    ┌──────────────────────┐  │
+   gRPC Clients    ├─────▶│  │   gRPC Server        │    │   Legacy REST API    │  │
+   (Primary, HTTP/2)      │  │   (Protobuf)         │    │   (Spring MVC,       │  │
+                   │      │  │                      │    │    being migrated)   │  │
+                          │  └──────────┬───────────┘    └──────────┬───────────┘  │
+                          │             │   same DTOs &amp; validation  │              │
+   Kafka Fallback  │      │             └─────────────┬─────────────┘              │
+   (On Sync Error) ├─────▶│  ┌────────────────────┐   ▼                            │
+  ─────────────────┘      │  │ Kafka Consumer     │┌────────────────────────────┐  │
+                          │  │ (Identity Check +  ├▶   Shared Service Layer     │  │
+                          │  │  Retry / DLT)      ││  • AuthZ Gate &amp; Validation │  │
+                          │  └────────────────────┘│  • Permission Checks       │  │
+                          │                        │  • Relation CRUD           │  │
+                          │                        │  • ABAC Caveat Builder     │  │
+                          │                        └──────────────┬─────────────┘  │
+                          └───────────────────────────────────────┼────────────────┘
+                                                                  │ gRPC (Authzed client)
+                                                                  ▼
+                                                   ┌─────────────────────────────┐
+                                                   │           SpiceDB           │
+                                                   │  (ReBAC Graph + ABAC        │
+                                                   │   Caveats + Schema)         │
+                                                   └─────────────────────────────┘</pre>
+            <table class="mask">
+              <tr><th>Layer</th><th>What it does in simple words</th></tr>
+              <tr><td><b>1. gRPC Server (Primary)</b></td><td>Receives strongly-typed Protobuf requests over HTTP/2 and maps DTOs.</td></tr>
+              <tr><td><b>2. REST API (Legacy)</b></td><td>Older HTTP/JSON endpoints kept temporarily for backward compatibility during migration; calls the same service layer.</td></tr>
+              <tr><td><b>3. Kafka Consumer (Fallback)</b></td><td>Fallback mechanism <b>only for failed synchronous writes</b> — verifies caller identity, runs the same pre-write authorization checks, and retries transient failures.</td></tr>
+              <tr><td><b>4. Shared Service Layer</b></td><td>Single place for validation, authorization write gates, ABAC caveat context building, and SpiceDB operations — zero duplicated business logic.</td></tr>
+              <tr><td><b>5. SpiceDB (Database)</b></td><td>Stores the authorization schema (<code>.zed</code>) and relationship tuples, and evaluates single/bulk permission checks with caveats.</td></tr>
+            </table>
+            <div class="walk mask">
+              <h4>Simple trace of a permission write (with Kafka fallback)</h4>
+              <ol>
+                <li>Caller sends a mutation such as <code>GrantPermission(user=alice, permission=gread, resource=entity:E1)</code> (with optional ABAC caveat attributes) over gRPC (or legacy REST).</li>
+                <li>The handler validates the request and passes caller identity metadata to the shared service layer.</li>
+                <li>The centralized <b>pre-write authorization gate</b> confirms the caller actually has permission to grant or modify access on <code>entity:E1</code> (if unauthorized, it rejects immediately with <code>PERMISSION_DENIED</code> — never sent to Kafka).</li>
+                <li>If ABAC attributes are attached, the caveat builder constructs the caveat context (e.g., <code>generic_abac</code> expected values).</li>
+                <li>The service writes the relationship tuple to <b>SpiceDB</b> (e.g., <code>entity:E1#gread@tenant_user:alice</code>).</li>
+                <li><b>Success:</b> ACL returns confirmation to the caller. <b>Transient write failure:</b> the failed write falls back to <b>Kafka</b>, where the fallback consumer re-validates identity, re-runs the same pre-write authorization gate, and retries transient SpiceDB outages with exponential backoff to a DLT.</li>
+              </ol>
+            </div>
+            <div class="walk mask">
+              <h4>Simple trace of a permission check</h4>
+              <ol>
+                <li>Caller sends <code>CheckPermission(user=alice, permission=read, resource=entity:E1)</code> over gRPC (with optional runtime context for ABAC caveats).</li>
+                <li>The gRPC handler validates the request and delegates to the shared service layer.</li>
+                <li>The service forwards the check to SpiceDB along with the caveat context.</li>
+                <li>SpiceDB walks the graph (e.g., <code>entity:E1 → parent → dataverse:D1</code>), evaluates any attached caveats, and returns <code>HAS_PERMISSION</code>, <code>NO_PERMISSION</code>, or <code>CONDITIONAL</code>.</li>
+                <li>ACL treats <code>CONDITIONAL</code> as <b>DENY</b> (fail-closed) and returns the final decision to the caller.</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 3: SPICEDB -->
+      <div class="subhead" id="sub-spicedb">3. What is SpiceDB?</div>
+
+      <article data-level="Must Know" id="q3">
+        <h3>3. What is SpiceDB and how does it work in simple words? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">SpiceDB is an open-source, distributed authorization database inspired by Google's Zanzibar paper. Instead of storing permissions in flat SQL tables, it stores simple graph facts called <b>relationships (tuples)</b> and uses a schema to compute permissions by walking those relationships at check time.</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <p class="mask prose"><b>Simple analogy:</b> Think of SpiceDB as a <b>family tree for permissions</b>. You only store simple facts ("Alice is an owner of Folder A", "Report 1 is inside Folder A"). You do <i>not</i> manually copy Alice's name onto every file inside Folder A. When someone asks "Can Alice read Report 1?", SpiceDB climbs the tree and instantly says YES.</p>
+            <pre class="mask">// 1. Schema defines the rules (how permissions flow):
+definition folder {
+    relation owner: user
+    relation viewer: user
+    permission read = viewer + owner
+}
+definition document {
+    relation parent: folder
+    relation viewer: user
+    permission read = viewer + parent-&gt;read   // inherits read from parent folder!
+}
+
+// 2. Stored tuples (facts):
+folder:A#owner@user:alice
+document:doc1#parent@folder:A
+
+// 3. Question to SpiceDB:
+CheckPermission(document:doc1, read, user:alice)  ──▶  HAS_PERMISSION</pre>
+            <ul class="mask prose">
+              <li><b>Relationship Tuple format:</b> <code>resource_type:resource_id#relation@subject_type:subject_id</code> (plus optional <code>[caveat_name:{context}]</code> for ABAC).</li>
+              <li><b>Built for speed &amp; consistency:</b> Uses gRPC APIs, caching, and ZedTokens to balance fresh security checks with low latency.</li>
+              <li><b>Native ABAC via Caveats:</b> Lets you attach conditional expressions (like region/environment/scope checks) directly to a relationship tuple.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 4: RBAC vs ReBAC vs ABAC -->
+      <div class="subhead" id="sub-models">4. RBAC vs ReBAC vs ABAC</div>
+
+      <article data-level="Must Know" id="q6">
+        <h3>4. What is the difference between RBAC, ReBAC, and ABAC? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask"><b>RBAC</b> checks what <i>role</i> a user has (e.g., Admin), <b>ReBAC</b> checks how a user is <i>related</i> to a specific resource (e.g., owner or member of its parent folder), and <b>ABAC</b> checks dynamic <i>attributes/context</i> at request time (e.g., region, environment, time). This ACL service combines <b>ReBAC + ABAC</b> in SpiceDB for scalable, context-aware authorization.</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <table class="mask">
+              <tr><th>Model</th><th>Core Question</th><th>Simple Example</th><th>Strength / Limitation</th></tr>
+              <tr><td><b>RBAC</b><br/>(Role-Based)</td><td><i>"What role does the user have?"</i></td><td><code>role == "ADMIN"</code> can delete users.</td><td>Simple to start, but causes <b>role explosion</b> when you need per-resource sharing (e.g., <code>editor_of_doc_42</code>).</td></tr>
+              <tr><td><b>ReBAC</b><br/>(Relationship-Based)</td><td><i>"How is the user connected to this resource?"</i></td><td>Alice is <code>owner</code> of <code>folder:A</code>, and <code>doc:1</code> has <code>parent = folder:A</code> → Alice can read <code>doc:1</code>.</td><td>Excels at resource hierarchies, sharing, inheritance, and fine-grained multi-tenant access.</td></tr>
+              <tr><td><b>ABAC</b><br/>(Attribute-Based)</td><td><i>"Do the current attributes &amp; context match?"</i></td><td>Allow <code>read</code> only if <code>region == "EU"</code> and <code>env == "prod"</code>.</td><td>Very flexible and context-aware; harder to audit alone without a structured graph.</td></tr>
+            </table>
+            <p class="mask prose"><b>Why ReBAC + ABAC together is the sweet spot:</b> ReBAC answers <i>who is connected to what</i> (fast graph structure), while ABAC caveats add <i>under what runtime conditions</i> (fine-grained context checks at evaluation time).</p>
+            <div class="walk mask">
+              <h4>How RBAC, ReBAC &amp; ABAC are implemented in this ACL project</h4>
+              <table>
+                <tr><th>Model</th><th>How it is implemented in ACL (SpiceDB)</th><th>Example in this service</th></tr>
+                <tr><td><b>RBAC</b></td><td>Represented through <b>coarse-grained ownership &amp; action relations</b> (<code>owner</code>, <code>gread</code>, <code>gwrite</code>, <code>gexecute</code>, <code>gapproval</code>, <code>gdecrypt</code>) and org-level subject types (<code>tenant</code>, <code>agent_tenant</code>) — no separate flat SQL role matrix.</td><td><code>dataverse:D1#owner@tenant:T1</code> gives the owning org full permissions on <code>D1</code>.</td></tr>
+                <tr><td><b>ReBAC</b></td><td><b>Core model in SpiceDB schema</b> using <code>parent</code> edges and computed permission expressions (<code>gread + owner + parent-&gt;read</code>) so permissions inherit down resource hierarchies.</td><td><code>entity:E1#parent@dataverse:D1</code> lets anyone with <code>read</code> on <code>D1</code> automatically read <code>E1</code>.</td></tr>
+                <tr><td><b>ABAC</b></td><td>Implemented using <b>SpiceDB caveats</b> attached directly to relationship tuples. Expected attributes are stored on grant; runtime context is supplied on single and bulk check APIs; <code>CONDITIONAL</code> is denied (fail-closed).</td><td><code>entity:E1#gread@tenant:T2[generic_abac:{expected:{region:"EU"}}]</code> allows read only when check context satisfies <code>region:"EU"</code>.</td></tr>
+              </table>
+              <pre class="mask">// All three working together in one SpiceDB check:
+definition entity {
+    relation parent: dataverse                                          // ReBAC (hierarchy)
+    relation owner:  tenant | tenant_user                               // RBAC-style ownership
+    relation gread:  tenant_user | tenant with generic_abac             // ReBAC + ABAC caveat
+    permission read = gread + owner + parent-&gt;read                      // Computed decision
+}</pre>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- ==================== MY CONTRIBUTIONS ==================== -->
+
+      <!-- SUBSECTION 5: WORK 1 - REST-TO-GRPC MIGRATION -->
+      <div class="subhead" id="sub-work-grpc">5. My Work · REST-to-gRPC Migration</div>
+
+      <article data-level="Must Know" id="q4">
+        <h3>5. What is gRPC and how is it different from REST? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">gRPC is a high-performance, open-source RPC framework created by Google that runs on <b>HTTP/2</b> and uses <b>Protocol Buffers (Protobuf)</b> binary serialization. Unlike REST—which sends human-readable JSON over HTTP/1.1 around resource URLs—gRPC invokes strongly-typed remote methods generated from a strict <code>.proto</code> contract and supports multiplexing and streaming out of the box.</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <p class="mask prose"><b>Simple analogy:</b> REST is like sending a written letter (JSON text) to a postal address (URL). gRPC is like pressing a speed-dial button that speaks in a compact, pre-agreed shorthand (binary Protobuf) over a single always-open phone line (HTTP/2).</p>
+            <table class="mask">
+              <tr><th>Feature</th><th>REST (HTTP/1.1 + JSON)</th><th>gRPC (HTTP/2 + Protobuf)</th></tr>
+              <tr><td><b>Data format</b></td><td>Text JSON (larger, slower to parse)</td><td>Compact binary Protobuf (smaller, faster)</td></tr>
+              <tr><td><b>Contract</b></td><td>Loose unless maintained via OpenAPI</td><td>Strict <code>.proto</code> contract generates client &amp; server stubs automatically</td></tr>
+              <tr><td><b>Transport</b></td><td>HTTP/1.1 (head-of-line blocking)</td><td>HTTP/2 multiplexing — many calls share one TCP connection</td></tr>
+              <tr><td><b>Style</b></td><td>Resource-oriented (<code>GET/POST /resources</code>)</td><td>Action/method-oriented (<code>CheckPermission()</code>)</td></tr>
+              <tr><td><b>Streaming</b></td><td>Limited (needs SSE/WebSockets separately)</td><td>Built-in unary, client, server, and bidirectional streaming</td></tr>
+              <tr><td><b>Best fit</b></td><td>Browsers &amp; public external APIs</td><td>Low-latency internal service-to-service communication</td></tr>
+            </table>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Must Know" id="q4b">
+        <h3>6. Why did we migrate from REST to gRPC in this ACL service? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">Authorization checks sit on the <b>hot path</b> of almost every microservice request. We migrated from REST to gRPC to cut serialization and network latency with binary Protobuf and HTTP/2 multiplexing, enforce one strict <code>.proto</code> contract across all calling services, eliminate hand-written client boilerplate, and improve throughput for bulk checks.</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <ul class="mask prose">
+              <li><b>Hot-path latency matters:</b> Every user action can trigger an ACL check. Avoiding repeated JSON parsing and TCP connection overhead shaves critical milliseconds off every downstream call.</li>
+              <li><b>Single source of truth (<code>.proto</code>):</b> REST/JSON payloads drifted easily between teams. Protobuf contracts enforce field types, enums, and backward compatibility at compile time.</li>
+              <li><b>Auto-generated type-safe clients:</b> Consuming services generate ready-to-use stubs directly from the <code>.proto</code> files instead of maintaining custom HTTP clients and DTO copies.</li>
+              <li><b>Better concurrency &amp; bulk performance:</b> HTTP/2 multiplexes many parallel checks over a single persistent connection.</li>
+              <li><b>No unnecessary risk:</b> Existing REST endpoints stayed available during migration while both transports called the exact same shared service layer.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Advanced" id="q7">
+        <h3>7. How did you implement the REST-to-gRPC migration? <small>Advanced</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">I exposed the existing REST access-control capabilities over gRPC without duplicating business logic. I authored Protocol Buffer contracts, built gRPC handlers over the shared service layer, and added REST–gRPC parity tests to guarantee identical behavior on both transports.</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <div class="walk mask">
+              <h4>Core pillars of the migration</h4>
+              <ol>
+                <li><b>Protocol Buffer contracts:</b> Defined strongly-typed <code>.proto</code> services and messages as the single source of truth (covering permission grants/revokes, single/bulk permission checks, node relation CRUD, and accessibility requests), along with server reflection and <code>grpc.health.v1.Health</code>.</li>
+                <li><b>REST–gRPC parity testing:</b> Wrote automated parity tests verifying that for the same inputs and identity metadata, gRPC and REST return matching outcomes, validation errors, and authorization denials.</li>
+              </ol>
+            </div>
+            <pre class="mask">// Shared-brain design (zero duplicated business logic):
+REST Controller ──┐
+                  ├──▶ Mapped DTO + Bean Validation ──▶ Shared I*Service ──▶ SpiceDB
+gRPC Handler ─────┘</pre>
+            <h4>Interview talking points</h4>
+            <ul class="mask">
+              <li><b>Zero logic drift:</b> Adapted gRPC metadata to reuse the same identity verification and DTO validation pipeline as REST.</li>
+              <li><b>Safe rollout:</b> Both transports run side-by-side so clients can migrate incrementally with confidence.</li>
+              <li><b>Hardened server:</b> Configured keepalive, max connection age, inbound message limits, concurrency backpressure, HTTP/2 Rapid Reset protection, and per-RPC metrics/logging.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Advanced" id="acl-parity">
+        <h3>8. How did you test REST and gRPC parity? <small>Advanced</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">I tested REST and gRPC parity by comparing semantic outcomes—allow/deny decisions, error categories, and persisted SpiceDB relationships—using identical verified inputs. Because JSON and Protobuf differ on the wire, parity means identical behavior and side effects rather than matching raw payloads.</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <p class="mask prose"><b>Start from the basics:</b> When one service supports both REST and gRPC, you cannot just compare HTTP JSON strings to Protobuf binary bytes—they look completely different on the wire. <b>Parity testing</b> checks that <i>meaning and side effects</i> are identical: if a caller has permission over REST, they must get the exact same permission over gRPC; if a write is forbidden over REST, gRPC must reject it and leave SpiceDB untouched.</p>
+            <p class="mask prose">Parity tests verify three layers at once:</p>
+            <table class="mask">
+              <tr><th>Check Dimension</th><th>What Parity Test Sends</th><th>What Both REST &amp; gRPC Must Match</th></tr>
+              <tr><td><b>1. Allow / Deny Decision</b></td><td>Same verified subject, resource, action, and caveat attributes</td><td>Identical boolean/permission outcome (including <code>CONDITIONAL_PERMISSION</code> → deny)</td></tr>
+              <tr><td><b>2. Validation &amp; Errors</b></td><td>Bad fields, missing headers, conflicting ownership</td><td>Matching error category (400 vs 403 vs 409 vs 503) and error code (via JSON body vs <code>x-acl-error-code</code> trailer)</td></tr>
+              <tr><td><b>3. Persistent Side Effects</b></td><td>Grant / Attach / Detach / Revoke mutations</td><td>Exact same relationships written or deleted in real SpiceDB (verified via read/check afterward)</td></tr>
+            </table>
+            <pre class="mask">Same Test Fixture (Verified Subject + Tenant + Resource + Action)
+        │
+        ├──▶ REST Call (/v1/node-relation or /v1/constructs) ──▶ Decision + HTTP Code + SpiceDB State
+        │                                                               │ (Assert Equivalent)
+        └──▶ gRPC Call (GrpcHandlerParityTest)              ──▶ Decision + Status/Trailer + SpiceDB State</pre>
+            <div class="walk mask">
+              <h4>Detailed example · Grant, check, revoke, and negative-path parity cycle</h4>
+              <p class="prose">Consider a parity test for a node permission lifecycle (as structured in <code>GrpcHandlerParityTest</code> and <code>ListConstructsGrpcParity</code>). In step 1, we grant a user read access to a construct over REST and check permission through <b>both</b> the REST client and the gRPC client—both must return allowed.</p>
+              <p class="prose">In step 2, we inspect SpiceDB directly (or via a read check) to confirm the exact relationship tuple exists, then issue a duplicate mutating request with a conflicting payload—both REST and gRPC must reject with conflict (HTTP <code>409</code> / matching gRPC conflict + <code>x-acl-error-code</code> trailer) rather than overwriting the record.</p>
+              <p class="prose">In step 3, we revoke the grant via gRPC and re-check access via REST—both must now deny immediately. Finally, we test an unauthorized cross-tenant request: both interfaces must return forbidden (<code>403003</code>) and leave SpiceDB unchanged. Where parity across all endpoints wasn't yet complete, we tracked remaining endpoints explicitly under the migration acceptance criteria rather than assuming coverage.</p>
+            </div>
+            <h4>Key points to remember</h4>
+            <ul class="mask">
+              <li><b>Semantic equivalence</b> — Compare access decisions, error semantics, and SpiceDB state—not raw bytes.</li>
+              <li><b>Dedicated parity suites</b> — Run equivalent caller, resource, and action checks through both REST and gRPC clients.</li>
+              <li><b>Verify side effects</b> — Inspect SpiceDB relationships after grants, revokes, and conflict tests.</li>
+              <li><b>Scope honesty</b> — Track remaining endpoints explicitly where full endpoint parity is still pending.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Intermediate" id="acl-error-map">
+        <h3>9. How did you map ACL errors to gRPC status codes? <small>Intermediate</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">I mapped service exceptions to canonical gRPC status codes based on what the caller should do next, while passing our numeric error code in a metadata trailer. Invalid inputs, missing credentials, denied access, conflicts, and transient dependency outages each get distinct codes without leaking internal details.</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <p class="mask prose"><b>Start from the basics:</b> In REST, errors use HTTP status codes like <code>400</code>, <code>401</code>, <code>403</code>, <code>409</code>, and <code>503</code>. In gRPC, every RPC completes with one of 17 standard <b>gRPC status codes</b> (like <code>INVALID_ARGUMENT</code> or <code>UNAVAILABLE</code>). Accurate mapping matters because automated clients and proxies decide whether to <b>retry</b>, <b>re-login</b>, or <b>stop</b> based on that status code. Returning <code>INTERNAL</code> or <code>UNAUTHENTICATED</code> when SpiceDB is temporarily down causes clients to either give up or hammer the login server unnecessarily.</p>
+            <p class="mask prose">In our ACL service, business and security failures throw <code>ApiException(AclError.X)</code> carrying both an HTTP status and a structured numeric code (like <code>403003</code> or <code>503005</code>). A central helper, <code>server/GrpcCalls.respond</code>, translates that into the right gRPC status code and puts the specific code into an <code>x-acl-error-code</code> metadata trailer so callers get both standard gRPC semantics and exact domain diagnostics.</p>
+            <table class="mask">
+              <tr><th>Domain Failure / <code>AclError</code></th><th>HTTP Equivalent</th><th>gRPC Status Code</th><th>Client Action &amp; Safe to Retry?</th></tr>
+              <tr><td>Malformed fields / missing required header (<code>400xxx</code>)</td><td><code>400 Bad Request</code></td><td><code>INVALID_ARGUMENT</code></td><td>Fix request payload or header. <b>Do not retry unchanged.</b></td></tr>
+              <tr><td>Missing/invalid identity token (<code>401000</code>)</td><td><code>401 Unauthorized</code></td><td><code>UNAUTHENTICATED</code></td><td>Re-authenticate / obtain valid credentials. <b>Do not retry as-is.</b></td></tr>
+              <tr><td>Policy/ACL denial or bad tenant claim (<code>403003</code>)</td><td><code>403 Forbidden</code></td><td><code>PERMISSION_DENIED</code></td><td>Caller lacks permission. <b>Never retry.</b></td></tr>
+              <tr><td>Exclusive owner conflict / key mismatch (<code>409008</code>)</td><td><code>409 Conflict</code></td><td><code>ALREADY_EXISTS</code> / <code>FAILED_PRECONDITION</code></td><td>Reload current state or fix conflict. <b>Do not blind-retry.</b></td></tr>
+              <tr><td>SpiceDB or identity service unreachable (<code>503005</code>)</td><td><code>503 Unavailable</code></td><td><code>UNAVAILABLE</code></td><td>Transient dependency failure. <b>Safe to retry with backoff.</b></td></tr>
+            </table>
+            <pre class="mask">Service throws ApiException(AclError.STORE_UNAVAILABLE, code=503005)
+        │
+        ├──▶ REST (AclGlobalExceptionHandler) ──▶ HTTP 503 + JSON error body (code 503005)
+        │
+        └──▶ gRPC (server/GrpcCalls.respond)  ──▶ Status.UNAVAILABLE + trailer: x-acl-error-code=503005
+                                                  (internal exception stack trace stripped)</pre>
+            <div class="walk mask">
+              <h4>Detailed example · Why distinguishing <code>PERMISSION_DENIED</code> from <code>UNAVAILABLE</code> saves production</h4>
+              <p class="prose">Suppose a client sends an attachment request while SpiceDB is briefly unreachable for 3 seconds. If the gRPC layer swallowed the exception and mapped every failure to <code>PERMISSION_DENIED</code> (<code>403003</code>), the calling service would think the user isn't allowed, show an "Access Denied" error, or drop a Kafka message permanently.</p>
+              <p class="prose">Instead, the service throws <code>ApiException</code> with <code>503005</code>. <code>GrpcCalls.respond</code> sees the 503 category, returns gRPC <code>Status.UNAVAILABLE</code>, and attaches <code>x-acl-error-code: 503005</code> in the metadata trailer without exposing internal URLs or stack traces. The caller immediately knows this is a temporary outage and can safely retry with backoff, whereas a real denial returns <code>Status.PERMISSION_DENIED</code> with <code>x-acl-error-code: 403003</code> and stops immediately.</p>
+            </div>
+            <h4>Key points to remember</h4>
+            <ul class="mask">
+              <li><b>Caller-focused codes</b> — Use <code>INVALID_ARGUMENT</code> for bad input, <code>UNAUTHENTICATED</code> for missing auth, and <code>PERMISSION_DENIED</code> for denials.</li>
+              <li><b>Retryable outages</b> — Map temporary SpiceDB or dependency failures to <code>UNAVAILABLE</code>, never <code>PERMISSION_DENIED</code>.</li>
+              <li><b>Structured trailer</b> — Attach <code>x-acl-error-code</code> metadata while stripping internal stack traces.</li>
+              <li><b>Error parity</b> — Keep REST HTTP statuses and gRPC codes aligned on retry vs stop behavior.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 6: WORK 2 - ABAC IMPLEMENTATION -->
+      <div class="subhead" id="sub-work-abac">6. My Work · ABAC Implementation with SpiceDB Caveats</div>
+
+      <article data-level="Advanced" id="q8">
+        <h3>10. How did you implement Attribute-Based Access Control (ABAC) using SpiceDB caveats? <small>Advanced</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">I implemented ABAC in the Java Spring Boot ACL service using <b>SpiceDB caveats</b> — parameterized boolean expressions attached directly to relationship tuples. At grant time, expected attributes are stored on the caveat; at check time, runtime context is passed into both single and bulk permission check APIs, and any <code>CONDITIONAL</code> result is strictly denied (fail-closed).</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <div class="walk mask">
+              <h4>How caveat-based ABAC works step by step</h4>
+              <ol>
+                <li><b>Define caveat in SpiceDB schema:</b> Declare typed parameter maps and containment logic (e.g., checking whether expected attributes are satisfied by provided runtime context, or vice versa for strict subset scope checks).</li>
+                <li><b>Write caveated tuple on grant:</b> When creating a conditional permission, attach the caveat name and its <code>expected</code> attribute map (e.g., <code>{region: "EU", tier: "gold"}</code>) directly to the SpiceDB relationship.</li>
+                <li><b>Evaluate on single &amp; bulk check APIs:</b> Build the runtime <code>provided</code> context for each request and pass it into both single <code>CheckPermission</code> and <code>BulkCheckPermission</code> calls so batch callers get the same fine-grained enforcement as single checks.</li>
+                <li><b>Fail-closed handling:</b> SpiceDB returns <code>HAS_PERMISSION</code>, <code>NO_PERMISSION</code>, or <code>CONDITIONAL</code> (when required context is missing). The service treats anything other than <code>HAS_PERMISSION</code> as <b>DENY</b>.</li>
+              </ol>
+            </div>
+            <pre class="mask">// Example SpiceDB caveats:
+caveat generic_abac(expected map&lt;any&gt;, provided map&lt;any&gt;) {
+    expected.isSubtreeOf(provided)       // caller must satisfy all expected attributes
+}
+
+caveat scope_abac(authorized map&lt;any&gt;, requested map&lt;any&gt;) {
+    requested.isSubtreeOf(authorized)    // requested scope must stay inside authorized scope
+}</pre>
+            <table class="mask">
+              <tr><th>Grant Caveat</th><th>Check-Time Context</th><th>SpiceDB Result</th><th>Final Decision</th></tr>
+              <tr><td><code>expected: {region: "EU"}</code></td><td><code>provided: {region: "EU", dept: "fin"}</code></td><td><code>HAS_PERMISSION</code></td><td><b>ALLOW</b></td></tr>
+              <tr><td><code>expected: {region: "EU"}</code></td><td><code>provided: {region: "US"}</code></td><td><code>NO_PERMISSION</code></td><td><b>DENY</b></td></tr>
+              <tr><td><code>expected: {region: "EU"}</code></td><td><i>(missing context)</i></td><td><code>CONDITIONAL</code></td><td><b>DENY (fail-closed)</b></td></tr>
+            </table>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 7: WORK 3 - AUTHORIZATION SCHEMA REDESIGN -->
+      <div class="subhead" id="sub-work-schema">7. My Work · Authorization Schema Redesign (Flat → ReBAC)</div>
+
+      <article data-level="Advanced" id="q9">
+        <h3>11. How and why did you redesign the SpiceDB schema from a flat model to ReBAC? <small>Advanced</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">In a flat permission model, access has to be granted separately on every single resource, causing tuple explosion and stale permissions when hierarchies change. I redesigned the SpiceDB schema into a hierarchical <b>ReBAC</b> model using <code>parent</code> relations and permission inheritance (<code>gread + owner + parent-&gt;read</code>), while keeping sensitive actions non-inherited for least privilege.</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <table class="mask">
+              <tr><th>Aspect</th><th>Before (Flat Permission Model)</th><th>After (ReBAC Model)</th></tr>
+              <tr><td><b>Storage growth</b></td><td>User needs a tuple on <i>every</i> child resource (O(users × resources)).</td><td>Grant once on parent + <code>parent</code> edge per child (huge tuple reduction).</td></tr>
+              <tr><td><b>Revocation</b></td><td>Must find and delete tuples across dozens of child objects.</td><td>Delete one parent grant — inherited access is revoked immediately.</td></tr>
+              <tr><td><b>New child resources</b></td><td>Must copy parent permissions to every newly created child.</td><td>Simply attach <code>#parent@parent_resource</code> — access is inherited automatically.</td></tr>
+              <tr><td><b>Least privilege</b></td><td>Hard to distinguish broad vs sensitive permissions.</td><td><code>read/write/execute</code> inherit via <code>parent-&gt;*</code>; sensitive actions (<code>approval</code>, <code>decrypt</code>, vault access) require explicit grant/owner.</td></tr>
+            </table>
+            <pre class="mask">// Redesigned ReBAC hierarchy example:
+dataverse:D1 ◀── parent ── entity:E1 ◀── parent ── cohorts:C1 / bigquery:B1 / context:X1
+workflow:W1  ◀── parent ── bricks:B1
+
+definition entity {
+    relation parent: dataverse
+    relation owner:  tenant | tenant_user | agent_tenant | agent_user | consumer
+    relation gread:  ...   // direct read grant (supports generic_abac caveat)
+    relation gwrite: ...
+    relation gexecute: ...
+    relation gapproval: ...
+    relation gdecrypt: ...
+
+    // Inherited permissions:
+    permission read     = gread + owner + parent-&gt;read
+    permission write    = gwrite + owner + parent-&gt;write
+    permission execute  = gexecute + owner + parent-&gt;execute
+
+    // Sensitive permissions — NOT inherited (explicit only):
+    permission approval = gapproval + owner
+    permission decrypt  = gdecrypt + owner
+}</pre>
+            <p class="mask prose"><b>Key takeaway:</b> Moving from flat tuples to graph-based inheritance makes authorization easier to reason about, dramatically shrinks tuple count, prevents permission drift on nested resources, and scales cleanly as new resource types are added.</p>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 8: WORK 4 - SECURED ASYNC ACL PROCESSING -->
+      <div class="subhead" id="sub-work-kafka">8. My Work · Secured Asynchronous ACL Processing (Kafka)</div>
+
+      <article data-level="Advanced" id="q10">
+        <h3>12. How did you build secured asynchronous Kafka fallback processing? <small>Advanced</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">I built an asynchronous <b>Kafka consumer as a fallback mechanism only for failed synchronous writes</b> (never for reads/permission checks). It treats every fallback message as <b>untrusted input</b>: it validates the caller's identity before any write, enforces the exact same centralized pre-write authorization gate shared with REST/gRPC APIs, and classifies failures so permanent auth denials are dropped immediately while transient SpiceDB outages retry with exponential backoff to a DLT.</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <pre class="mask">Failed Sync Write ──▶ Fallback Event (Kafka topic)
+   │
+   ▼
+1. Parse &amp; validate JSON payload  ──(invalid JSON)──▶ DROP (do not retry)
+   │
+   ▼
+2. Verify caller identity         ──(invalid/denied)─▶ DROP (log topic/partition/offset only)
+   │
+   ▼
+3. Shared Authorization Write Gate (same gate as REST/gRPC!)
+   ├── Forbidden / Unauthorized?  ──▶ DROP (deterministic — retries won't fix it)
+   └── Already exists?            ──▶ DROP (idempotent no-op)
+   │
+   ▼
+4. Write relationship to SpiceDB
+   ├── Success                    ──▶ Commit offset (manual ack)
+   └── Transient outage (503)     ──▶ RETRY (@RetryableTopic: 4 attempts, exponential backoff → DLT)</pre>
+            <table class="mask">
+              <tr><th>Error Type</th><th>Handling</th><th>Why?</th></tr>
+              <tr><td>Invalid JSON / empty payload</td><td><b>DROP</b></td><td>Malformed input will never succeed on retry.</td></tr>
+              <tr><td>Invalid or unauthorized identity</td><td><b>DROP</b></td><td>Deterministic failure; also logs coordinates only (topic/partition/offset) to prevent log injection from untrusted JSON strings.</td></tr>
+              <tr><td>Pre-write authorization refusal</td><td><b>DROP</b></td><td>Caller lacks <code>write</code> permission; retrying 4× would waste SpiceDB load and flood the DLT.</td></tr>
+              <tr><td>Duplicate / already granted</td><td><b>DROP</b></td><td>Safe idempotent handling.</td></tr>
+              <tr><td>SpiceDB / backend unavailable</td><td><b>RETRY → DLT</b></td><td>Transient outage — exponential backoff avoids losing valid writes.</td></tr>
+            </table>
+            <h4>Key points to remember</h4>
+            <ul class="mask">
+              <li><b>Shared security boundary:</b> Async Kafka messages cannot bypass the authorization checks enforced on sync APIs.</li>
+              <li><b>Smart retry hygiene:</b> Retrying only transient errors protects SpiceDB from retry storms and keeps the DLT clean for real incidents.</li>
+              <li><b>Manual offset commits + correlation MDC:</b> Ensures reliable processing and traceable logs across services.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 9: 60-SECOND PITCH -->
+      <div class="subhead" id="sub-pitch">9. 60-Second Interview Pitch</div>
+
+      <article data-level="Must Know" id="q11">
+        <h3>13. How do you explain this entire project clearly in 60 seconds? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">"I worked on a standalone <b>centralized authorization (ACL) service</b> built with Java 21, Spring Boot, gRPC, SpiceDB, and Kafka. It solves the problem of duplicated, inconsistent permission logic across microservices by serving as a single source of truth for resource relationships, ownership, and access checks using SpiceDB. My four main contributions were: (1) migrating the REST APIs to <b>gRPC</b> with Protobuf contracts and REST–gRPC parity tests; (2) implementing <b>ABAC using SpiceDB caveats</b> across both single and bulk APIs with fail-closed evaluation; (3) redesigning the <b>SpiceDB schema</b> from a flat model into a hierarchical ReBAC model with permission inheritance; and (4) building a <b>secured Kafka fallback consumer</b> (for failed synchronous writes only) that validates identities, reuses the same centralized authorization checks as sync APIs, and separates deterministic drops from transient retries."</p>
+          <details open="">
+            <summary>Quick cheat sheet for follow-up questions</summary>
+            <table>
+              <tr><th>Topic</th><th>1-line memory hook</th></tr>
+              <tr><td><b>Problem solved</b></td><td>One security office instead of duplicated permission logic in every microservice.</td></tr>
+              <tr><td><b>SpiceDB</b></td><td>Zanzibar-style graph DB: stores tuples + schema, computes access via graph traversal + caveats.</td></tr>
+              <tr><td><b>Why gRPC?</b></td><td>HTTP/2 multiplexing + binary Protobuf + strict contracts = faster, safer hot-path auth checks.</td></tr>
+              <tr><td><b>RBAC vs ReBAC vs ABAC</b></td><td>Role vs Relationship (graph) vs Attributes (runtime context). We use ReBAC + ABAC.</td></tr>
+              <tr><td><b>Schema redesign</b></td><td>Flat tuples → <code>parent-&gt;read/write/execute</code> inheritance; sensitive actions stay explicit.</td></tr>
+              <tr><td><b>Kafka security</b></td><td>Never trust payloads; validate identity, reuse sync write gate, drop permanent errors, retry outages.</td></tr>
+            </table>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== SECOND SECTION: EVENT STREAMING SERVICE ==================== -->
+    <section id="event-streaming">
+      <h2>Event Streaming Service</h2>
+      <p class="mask">The <b>Event Streaming Service</b> is a reactive microservice built with <b>Java 21</b>, <b>Spring Boot 3.5.0</b>, <b>Spring WebFlux</b>, <b>Project Reactor Kafka</b>, and <b>Reactive MongoDB</b> (port <code>8081</code>). Think of it as a <b>live radio broadcaster</b> sitting in front of Kafka: it listens to Kafka topics once, checks who is allowed to tune in, filters the stream per subscriber, and pushes matching events to browsers and apps in real time using <b>Server-Sent Events (SSE)</b>.</p>
+
+      <!-- SUBSECTION 1: PROBLEM & PURPOSE -->
+      <div class="subhead" id="es-problem">1. What Problem Does It Solve?</div>
+
+      <article data-level="Must Know" id="eq1">
+        <h3>1. What problem does the Event Streaming Service solve? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">Frontend apps and external clients should never connect directly to Kafka brokers or spam REST APIs with polling. This service sits between Kafka and clients: it manages event subscriptions in MongoDB, validates access before subscribing, fans out live Kafka messages over lightweight <b>SSE</b> connections, and applies per-client JSON filters on the fly.</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <table class="mask">
+              <tr><th>Without Event Streaming Service</th><th>With Event Streaming Service</th></tr>
+              <tr><td><b>Constant polling:</b> Clients hammer APIs every few seconds asking "anything new?"</td><td><b>Real-time push (SSE):</b> Server pushes events the moment they arrive from Kafka.</td></tr>
+              <tr><td><b>Exposing Kafka directly:</b> Unsafe for browsers/external clients; hard to enforce tenant access.</td><td><b>Secure gateway:</b> Clients connect over standard HTTP (<code>text/event-stream</code>) with access validation.</td></tr>
+              <tr><td><b>One Kafka consumer per client:</b> Opening hundreds of consumers overloads brokers.</td><td><b>Shared fan-out hub:</b> One <code>KafkaReceiver</code> feeds an in-memory <code>Sinks.Many</code> broadcast sink shared by many SSE clients.</td></tr>
+              <tr><td><b>Noisy firehose:</b> Every client receives every event for every resource.</td><td><b>Dynamic JSON filtering:</b> Each subscriber receives only events matching its <code>nodeId</code>, table name, or query-param filters.</td></tr>
+            </table>
+            <h4>Key points to remember</h4>
+            <ul class="mask">
+              <li><b>Kafka → SSE bridge</b> — Turns internal Kafka topics into clean, browser-friendly HTTP event streams.</li>
+              <li><b>One consumer, many listeners</b> — Broadcasts via Reactor <code>Sinks.Many</code> instead of creating a Kafka consumer per user.</li>
+              <li><b>Non-blocking stack</b> — WebFlux + Reactor Kafka + Reactive MongoDB handle long-lived connections efficiently.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 2: ARCHITECTURE & FLOW -->
+      <div class="subhead" id="es-arch">2. Architecture &amp; End-to-End Flow</div>
+
+      <article data-level="Must Know" id="eq2">
+        <h3>2. Explain the architecture of the Event Streaming Service. <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">At startup, streaming services create shared <code>KafkaReceiver</code> subscriptions connected to Reactor multicast sinks (<code>Sinks.Many</code>). When a client calls an SSE endpoint on <code>EventController</code>, the service validates the subscription against MongoDB event metadata, attaches query-param filters using <code>ReactiveJsonParser</code>, and streams matching messages over HTTP <code>text/event-stream</code>.</p>
+          <details open="">
+            <summary>Architecture diagram &amp; layers</summary>
+            <pre class="mask">  Kafka Topics                  ┌──────────────────────────────────────────────────────┐
+  ───────────────┐              │       Event Streaming Service (WebFlux :8081)        │
+  construct-data-1├────────────▶│  ┌─────────────────────┐                             │
+  mongo-cdc-dlq   ├────────────▶│  │ Streaming Services  │   In-Memory Broadcast Hub   │
+  custom topics   ├────────────▶│  │ • StreamingService  │──▶ Sinks.Many (multicast,   │
+  (generic map)   │             │  │ • DataStreamingSvc  │    directBestEffort)        │
+  ───────────────┘              │  │ • GenericStreaming  │           │                 │
+                                │  └─────────────────────┘           ▼                 │
+                                │                            ReactiveJsonParser        │
+                                │                            (per-client filters)      │
+                                │                                    │                 │
+  Reactive MongoDB              │  ┌─────────────────────┐           ▼                 │
+  (event_service) ◀────────────▶│  │ EventService +      │   EventController           │
+  Event metadata &amp;              │  │ AccessibilityCtrl   │   • POST/GET/PATCH /events  │
+  access lists                  │  │ (CRUD &amp; access sync)│   • GET /{id}/stream* (SSE) │
+                                │  └─────────────────────┘           │                 │
+                                └────────────────────────────────────┼─────────────────┘
+                                                                     ▼  text/event-stream
+                                                             Clients (Browsers / Apps)</pre>
+            <div class="walk mask">
+              <h4>Step-by-step flow when a client opens an SSE stream</h4>
+              <ol>
+                <li>Client calls <code>GET /v1.0/events/{id}/stream?key=val</code> with <code>Accept: text/event-stream</code>.</li>
+                <li><code>EventController</code> extracts caller headers via <code>HeaderUtils.createHeaderResponse(exchange)</code>.</li>
+                <li><code>ValidationUtils.validateEventSubscription(id, headerResponse)</code> checks Reactive MongoDB to confirm the event exists, is active, and the caller is authorized.</li>
+                <li>The service picks the right shared <code>Sinks.Many</code> sink and injects mandatory scope filters (e.g., <code>nodeId</code> + <code>nodeType</code>, or <code>table = t_{nodeId}_t</code>).</li>
+                <li>As Kafka records arrive, the sink broadcasts them to subscribers; <code>matchFilters()</code> parses JSON reactively and emits only matching messages over SSE.</li>
+                <li>If the client disconnects (<code>doOnCancel</code>), Reactor cleanly unsubscribes that client without interrupting the shared Kafka consumer.</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Advanced" id="es-q1">
+        <h3>3. How did you deliver real-time events from Kafka to browsers? <small>Advanced</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">I built a reactive streaming service using Spring Boot WebFlux and <code>reactor-kafka</code> that consumes Kafka topics and pushes matching JSON updates to browsers over Server-Sent Events (SSE). A shared <code>KafkaReceiver</code> feeds a Reactor multicast sink where each subscriber applies filters and drops slow-client backpressure—supporting 1,000+ concurrent clients and 8,000+ events/sec.</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <p class="mask prose"><b>Start from the basics:</b> Browsers can't connect directly to Apache Kafka. Normally, teams use either polling (the browser keeps asking <i>"anything new?"</i> every 2 seconds, wasting bandwidth) or WebSockets (two-way chat). For live dashboards and event feeds where data only flows <b>server → browser</b>, <b>Server-Sent Events (SSE)</b> is simpler and cleaner: it runs over standard HTTP, automatically reconnects in browsers via <code>EventSource</code>, and streams text events continuously.</p>
+            <p class="mask prose">Why didn't we create one Kafka consumer per browser tab? Because if 1,000 users open a dashboard, spinning up 1,000 Kafka consumers would crush Kafka group coordination and JVM memory! Instead, <b>one Kafka receiver fans out in-memory to 1,000+ lightweight WebFlux SSE connections</b>:</p>
+            <pre class="mask">Kafka Topic ──▶ reactor-kafka KafkaReceiver (1 shared stream per topic/nodeType)
+                     │
+                     ▼  emitMessageSafely()
+             Sinks.Many&lt;String&gt; (multicast().directBestEffort())
+               ├──▶ SSE Client 1 (/v1.0/events/{id}/stream/generic?status=FAILED)
+               │       └─ validateEventSubscription ─▶ ReactiveJsonParser matchFilters ─▶ onBackpressureDrop
+               ├──▶ SSE Client 2 (/v1.0/events/{topic}/stream/runtime?tenant=acme)
+               └──▶ SSE Client N (non-blocking Netty WebFlux response stream)</pre>
+            <table class="mask">
+              <tr><th>SSE Endpoint (<code>EventController</code>)</th><th>Backed By</th><th>Purpose &amp; Filtering</th></tr>
+              <tr><td><code>GET /v1.0/events/{id}/stream</code></td><td><code>StreamingService</code></td><td>Construct events by <code>NodeType</code>; auto-injects <code>nodeId</code> + <code>nodeType</code> filters</td></tr>
+              <tr><td><code>GET /v1.0/events/{id}/stream/data</code></td><td><code>DataStreamingService</code></td><td>Data/table events (<code>dataTopic</code>); auto-injects <code>table = "t_&lt;nodeId&gt;_t"</code> filter</td></tr>
+              <tr><td><code>GET /v1.0/events/{id}/stream/generic</code></td><td><code>GenericStreamingService</code></td><td>Node-to-topic mapped streams (<code>event.property.generic-stream-node-topic-map</code>)</td></tr>
+              <tr><td><code>GET /v1.0/events/{topic}/stream/runtime</code></td><td><code>GenericStreamingService</code></td><td>On-demand runtime topic streaming with <code>Sinks.One</code> readiness signal</td></tr>
+            </table>
+            <div class="walk mask">
+              <h4>Detailed example · End-to-end event push from Kafka to two filtered browsers</h4>
+              <p class="prose">Suppose a client opens <code>GET /v1.0/events/lineage-events/stream/runtime?type=INGESTION</code> with a Bearer JWT. First, <code>RequestFilter</code> (WebFilter) extracts and decodes the JWT payload into exchange attributes, and <code>HeaderUtils.createHeaderResponse</code> builds the requester context. (For registered event IDs, <code>ValidationUtils.validateEventSubscription</code> also confirms <code>AccessType.EXECUTE</code> and <code>event.isActive()</code>.)</p>
+              <p class="prose">Next, <code>GenericStreamingService.streamFromRuntimeTopic</code> obtains the shared <code>TopicStreamState</code> for <code>lineage-events</code> and attaches a per-subscriber Flux onto <code>state.getSink().asFlux()</code>. When a Kafka record arrives at <code>KafkaReceiver</code>, <code>emitMessageSafely</code> publishes it to the multicast sink. Each subscriber calls <code>matchFilters</code>—which uses <code>ReactiveJsonParser.parseReactive</code> (running Jackson <code>readTree</code> on <code>Schedulers.boundedElastic()</code>) and recursively matches keys/values case-insensitively—emitting only matching JSON payloads as SSE frames to the browser without blocking Netty event-loop threads. Because <code>directBestEffort()</code> drops updates only for slow subscribers, one stalled browser never freezes the other 999+ live dashboards.</p>
+            </div>
+            <h4>Key points to remember</h4>
+            <ul class="mask">
+              <li><b>WebFlux + reactor-kafka</b> — Non-blocking stack holds 1,000+ SSE streams without one thread per client.</li>
+              <li><b>Shared multicast sink</b> — One Kafka receiver fans out via <code>Sinks.many().multicast().directBestEffort()</code>.</li>
+              <li><b>Per-client JSON filters</b> — Parses and filters payloads asynchronously on <code>Schedulers.boundedElastic()</code>.</li>
+              <li><b>Live dashboard fit</b> — Handles 8,000+ events/sec with best-effort per-subscriber backpressure.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Advanced" id="es-q2">
+        <h3>4. How did you share a Kafka receiver across clients on the same topic? <small>Advanced</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">In <code>GenericStreamingService</code>, a <code>ConcurrentHashMap</code> caches one <code>TopicStreamState</code> per runtime topic, and a synchronized <code>enableStreamForTopic</code> method ensures only the first subscriber creates the <code>KafkaReceiver</code>. Each state holds the multicast sink, a <code>Sinks.One</code> readiness signal triggered when Kafka assigns partitions (15-second timeout), and the subscription handle.</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <p class="mask prose"><b>Start from the basics:</b> Imagine two browser tabs opening <code>/v1.0/events/orders/stream/runtime</code> at the exact same millisecond. If two threads both check <code>if (!map.containsKey("orders")) createKafkaReceiver()</code> without synchronization, you accidentally start <b>two</b> Kafka consumers for the same topic on the same pod (a race condition) and leak one of them! Conversely, if you connect the browser immediately before Kafka finishes joining the consumer group and getting partitions assigned, early events can be missed or delayed unpredictably.</p>
+            <p class="mask prose"><code>GenericStreamingService</code> solves both problems cleanly with three cooperating pieces:</p>
+            <ol class="mask">
+              <li><b><code>synchronized enableStreamForTopic(String topic)</code>:</b> Guards the entire check-then-create sequence so only the very first client on a topic spins up the <code>KafkaReceiver</code>, while every subsequent client reuses the cached <code>TopicStreamState</code>.</li>
+              <li><b><code>TopicStreamState(sink, readySignal, disposable)</code>:</b> Holds the shared <code>Sinks.Many</code>, the one-shot <code>Sinks.One&lt;Boolean&gt;</code> readiness signal, and the <code>Disposable</code> handle for lifecycle cleanup.</li>
+              <li><b>Partition assignment signal + 15s timeout:</b> Kafka's <code>ReceiverOptions.addAssignListener</code> fires <code>readySignal.tryEmitValue(true)</code> once partitions are non-empty, while <code>streamFromRuntimeTopic</code> waits up to <code>Duration.ofSeconds(15)</code> via <code>state.getReadySignal().asMono().timeout(...)</code> before streaming <code>state.getSink().asFlux()</code>.</li>
+            </ol>
+            <pre class="mask">Client 1 (t=0ms) ──┐
+                   ├──▶ synchronized enableStreamForTopic("orders")
+Client 2 (t=1ms) ──┘       ├── Client 1 wins: creates TopicStreamState(sink, readySignal, disposable)
+                           │     └─ KafkaReceiver subscribes with Retry.backoff(1s..30s)
+                           │     └─ addAssignListener (partitions non-empty) ──▶ readySignal.tryEmitValue(true)
+                           └── Client 2 gets same TopicStreamState from topicStreams map!
+                                 └─ Both wait on readySignal.asMono().timeout(15s) ──▶ sink.asFlux()</pre>
+            <pre class="mask"><code>// From GenericStreamingService.java (mobius-event-service)
+public synchronized TopicStreamState enableStreamForTopic(String topic) {
+  return topicStreams.computeIfAbsent(topic, this::initializeStreamForTopic);
+}
+// Inside streamFromRuntimeTopic(topic, filters, headerResponse):
+TopicStreamState state = enableStreamForTopic(topic);
+return state.getReadySignal().asMono()
+    .timeout(Duration.ofSeconds(15))
+    .thenMany(
+        state.getSink().asFlux()
+            .flatMap(record -&gt; matchFilters(record, filters)
+                .filter(Boolean.TRUE::equals).map(__ -&gt; record))
+            .onBackpressureDrop(dropped -&gt;
+                log.warn("Dropped message due to backpressure. topic={}", topic)));</code></pre>
+            <div class="walk mask">
+              <h4>Detailed example · First subscriber vs second subscriber &amp; cleanup nuance</h4>
+              <p class="prose">When Subscriber 1 arrives for topic <code>orders</code>, <code>enableStreamForTopic("orders")</code> creates one <code>Sinks.Many</code>, one <code>Sinks.One&lt;Boolean&gt; readySignal</code>, and subscribes a <code>KafkaReceiver</code> with consumer group <code>"streaming-group-orders"</code> and manual offset acknowledgement inside <code>subscribe</code> (<code>record.receiverOffset().acknowledge()</code>). While Kafka takes ~300 ms to join the group and get partitions assigned, Subscriber 1 suspends non-blockingly on <code>readySignal.asMono()</code>.</p>
+              <p class="prose">Suppose Subscriber 2 arrives 50 ms later: it enters <code>enableStreamForTopic</code>, immediately receives the <i>same</i> <code>TopicStreamState</code> without creating a second Kafka consumer, and shares the same <code>readySignal</code>. As soon as Kafka invokes <code>addAssignListener</code> with non-empty partitions, <code>readySignal.tryEmitValue(true)</code> completes and both clients begin receiving live events. Note also an important subtle detail in the existing code: if the 15-second timeout triggers <code>onErrorResume(TimeoutException.class, ...)</code> returning <code>Flux.error(ApiException)</code>, a trailing catch-all <code>.onErrorResume(error -&gt; Flux.empty())</code> currently catches it and completes silently—something worth tightening if explicit SSE timeout errors are desired.</p>
+            </div>
+            <h4>Key points to remember</h4>
+            <ul class="mask">
+              <li><b>One receiver per topic</b> — <code>synchronized enableStreamForTopic</code> prevents duplicate Kafka receivers on concurrent connects.</li>
+              <li><b>TopicStreamState bundle</b> — Stores the multicast sink, <code>Sinks.One</code> ready signal, and <code>Disposable</code>.</li>
+              <li><b>Partition-ready signal</b> — Kafka <code>addAssignListener</code> triggers readiness with a 15-second startup timeout.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Advanced" id="es-q3">
+        <h3>5. What happens when an SSE subscriber falls behind? <small>Advanced</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">I used <code>Sinks.many().multicast().directBestEffort()</code> paired with <code>.onBackpressureDrop()</code> per subscriber so a lagging browser never blocks fast subscribers or blows up heap. Missed events are dropped only for that slow client, it resumes automatically when caught up, and guaranteed catch-up would require event IDs plus a replay store.</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <p class="mask prose"><b>Start from the basics:</b> Imagine one presenter broadcasting live slides to 1,000 viewers. Viewer #42 is on a flaky 3G train connection and stops reading data from their socket. What happens depends entirely on your Reactor sink policy:</p>
+            <table class="mask">
+              <tr><th>Reactor Sink / Operator Strategy</th><th>What Happens to Slow Client</th><th>What Happens to Fast Clients &amp; Memory</th></tr>
+              <tr><td><code>directAllOrNothing()</code></td><td>Fails emission / stalls</td><td><b>Bad:</b> 1 slow client blocks or fails delivery to all 999 fast clients!</td></tr>
+              <tr><td>Unbounded <code>onBackpressureBuffer()</code></td><td>Queues every missed event in RAM</td><td><b>Dangerous:</b> A stalled client at 8,000 events/sec causes JVM OutOfMemoryError (OOM)!</td></tr>
+              <tr><td><b><code>directBestEffort()</code> + <code>onBackpressureDrop()</code> (Used here)</b></td><td><b>Drops missed events only for that slow client; resumes when ready</b></td><td><b>Safe:</b> Fast clients stay 100% real-time and JVM memory stays flat</td></tr>
+            </table>
+            <p class="mask prose">Inside <code>GenericStreamingService.emitMessageSafely</code>, we also handle every <code>Sinks.EmitResult</code> explicitly: if <code>sink.currentSubscriberCount() == 0</code> we skip emitting; on <code>FAIL_CANCELLED</code> or <code>FAIL_TERMINATED</code> we recreate the sink safely via <code>synchronized recreateSinkForType</code>; and on <code>FAIL_OVERFLOW</code> we log without crashing the Kafka receiver.</p>
+            <pre class="mask">Kafka (8,000 events/s) ──▶ Sinks.many().multicast().directBestEffort()
+                              ├── Fast Browser (demand &gt; 0)  ──▶ Receives every matching event
+                              └── Slow Browser (demand == 0) ──▶ onBackpressureDrop() logs &amp; skips frame
+                                                                 (resumes automatically when socket drains)</pre>
+            <div class="walk mask">
+              <h4>Detailed example · Why live dashboards work well here, and why audit workflows don't</h4>
+              <p class="prose">Suppose 1,000 dashboard users are watching live ingestion metrics at 8,000 events/sec. One user's laptop goes to sleep or sits behind a slow proxy, filling its Netty write buffer so downstream Reactor demand drops to zero. Because <code>GenericStreamingService</code> uses <code>directBestEffort()</code> + <code>.onBackpressureDrop(...)</code>, Reactor skips emitting to that single slow subscription, logs a backpressure warning, and keeps delivering sub-second updates to the other 999 users without growing JVM heap.</p>
+              <p class="prose">At the same time, look closely at what happens at the Kafka layer: <code>KafkaReceiver</code> calls <code>record.receiverOffset().acknowledge()</code> right after calling <code>emitMessageSafely</code>. That means acknowledging Kafka confirms <i>"this instance attempted live broadcast,"</i> <b>not</b> <i>"every browser rendered it."</i> If a business workflow needed guaranteed catch-up after a mobile disconnect or dropped frame, I would add monotonic event IDs (SSE <code>id:</code> field + <code>Last-Event-ID</code> header) backed by a short-window store (such as Redis Streams or MongoDB) so reconnecting clients can replay missed events before switching back to the live sink.</p>
+            </div>
+            <h4>Key points to remember</h4>
+            <ul class="mask">
+              <li><b>Per-client isolation</b> — <code>directBestEffort()</code> + <code>onBackpressureDrop()</code> drops frames only for slow subscribers.</li>
+              <li><b>Automatic recovery</b> — Lagging clients stay connected and resume receiving live events once caught up.</li>
+              <li><b>Live vs guaranteed</b> — Kafka offsets ack on sink emit; guaranteed replay needs <code>Last-Event-ID</code> + storage.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Advanced" id="es-q4">
+        <h3>6. How would you deliver updates across multiple service instances? <small>Advanced</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">Because an in-memory Reactor sink only reaches clients connected to that single pod, I first check how Kafka consumer groups divide partitions across instances. To broadcast across pods, either each instance uses a unique consumer group ID to read all partitions, or instances share one group and forward matched events via Redis Pub/Sub or connection routing.</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <p class="mask prose"><b>Start from the basics:</b> A Reactor <code>Sinks.Many</code> exists only inside <b>one JVM's RAM</b>. In Kubernetes, when you scale <code>mobius-event-service</code> from 1 pod to 3 pods behind a Load Balancer, Browser A opens its SSE connection to Pod 1, and Browser B opens its SSE connection to Pod 2.</p>
+            <p class="mask prose">Now look at how Kafka consumer groups behave:</p>
+            <ul class="mask">
+              <li><b>Shared consumer group (e.g., <code>"streaming-group-" + topicName</code> in runtime path):</b> Kafka splits partitions across Pod 1, Pod 2, and Pod 3. If Partition 0 lands on Pod 1 and carries an event matching Browser B (connected to Pod 2), Pod 2 never reads that event from Kafka!</li>
+              <li><b>Unique per-pod consumer group (e.g., <code>"streaming-group-" + nodeId + "-" + System.currentTimeMillis()</code> in <code>@PostConstruct</code> path):</b> Every pod joins its own consumer group and receives <i>all</i> partitions from Kafka, so Pod 2's local sink sees every event—no cross-pod hop needed!</li>
+            </ul>
+            <pre class="mask">PROBLEM (Shared Group ID across 2 pods):
+  Kafka P0 ──▶ Pod 1 (has Browser A)   [Event for Browser B stuck on Pod 1!]
+  Kafka P1 ──▶ Pod 2 (has Browser B)
+
+SOLUTION A (Per-Pod Group ID — simple fan-out):
+  Kafka P0+P1 ──▶ Pod 1 (group: pod1-ts) ──▶ Browser A
+              └──▶ Pod 2 (group: pod2-ts) ──▶ Browser B
+
+SOLUTION B (Shared Group + Redis Pub/Sub / Routing — scales Kafka reads):
+  Kafka P0 ──▶ Pod 1 ──▶ Redis Pub/Sub / Router ──▶ Pod 2 ──▶ Browser B</pre>
+            <table class="mask">
+              <tr><th>Multi-Pod Strategy</th><th>How It Works</th><th>Best For / Trade-Off</th></tr>
+              <tr><td><b>Unique Group ID per Pod</b></td><td>Each pod reads all partitions into its local <code>Sinks.Many</code></td><td>Zero extra infra, sub-ms local fan-out; every pod processes full topic rate</td></tr>
+              <tr><td><b>Shared Group + Redis Pub/Sub</b></td><td>Pods split Kafka partitions and publish matched/topic events to Redis Pub/Sub</td><td>Saves Kafka &amp; filtering CPU when topic rate is huge, at cost of an extra network hop</td></tr>
+              <tr><td><b>Partition-Aware / Tenant Routing</b></td><td>Route browsers for Tenant X to the pod owning Tenant X's partition/channel</td><td>Minimizes cross-pod chatter, but requires sticky/consistent routing on rebalance</td></tr>
+            </table>
+            <div class="walk mask">
+              <h4>Detailed example · Spotting the runtime-topic multi-pod bug</h4>
+              <p class="prose">Suppose we deploy 2 replicas of <code>mobius-event-service</code> and clients use <code>GET /v1.0/events/orders/stream/runtime</code>. Looking at <code>GenericStreamingService.initializeStreamForTopic</code>, the runtime path sets <code>groupId = "streaming-group-" + topicName</code> (identical on both pods!). If topic <code>orders</code> has 4 partitions, Pod 1 gets P0–P1 and Pod 2 gets P2–P3.</p>
+              <p class="prose">A user opens a dashboard and the load balancer routes their SSE connection to Pod 2. Seconds later, an order update arrives on Partition 0 (read by Pod 1). Because Pod 1's local <code>Sinks.Many</code> only broadcasts to clients attached to Pod 1, the user on Pod 2 misses the event completely! To fix this, either align the runtime path with the <code>@PostConstruct</code> pattern (append an instance/UUID suffix so every pod gets all partitions for pure live UI fan-out) or bridge pods through a lightweight Pub/Sub channel so any pod can forward events to the connection owner.</p>
+            </div>
+            <h4>Key points to remember</h4>
+            <ul class="mask">
+              <li><b>Local sink boundary</b> — <code>Sinks.Many</code> only delivers to SSE clients connected to the same JVM pod.</li>
+              <li><b>Consumer group nuance</b> — Static group IDs split partitions across pods; unique per-pod groups broadcast all events.</li>
+              <li><b>Scale-out options</b> — Use per-pod groups for simple fan-out, or shared groups + Redis Pub/Sub at high volume.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Expert" id="es-q5">
+        <h3>7. What do 1,000+ concurrent clients and 8,000+ events per second measure? <small>Expert</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">1,000+ concurrent clients measures how many open SSE connections the service holds at once, while 8,000+ events per second measures inbound Kafka processing throughput. Because one event can match zero or hundreds of subscribers, I pair those two figures with outbound send rates, drop counts, and delivery latency.</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <p class="mask prose"><b>Start from the basics:</b> Saying <i>"my service handles 1,000 clients and 8,000 events/sec"</i> sounds great, until an interviewer asks: <i>"Wait—is that 8,000 inbound Kafka messages, or 8,000 × 1,000 = 8 million outbound SSE pushes per second?"</i> Being crystal clear on what each number measures—and what it leaves unspecified—immediately signals senior-level engineering rigor.</p>
+            <table class="mask">
+              <tr><th>Metric</th><th>What It Actually Measures</th><th>What It Does NOT Tell You (Pair With)</th></tr>
+              <tr><td><b>1,000+ concurrent clients</b></td><td>Simultaneous open HTTP/SSE streams held in Netty/WebFlux</td><td>Whether clients are idle or receiving heavy filtered traffic; watch active subscribers &amp; socket buffers</td></tr>
+              <tr><td><b>8,000+ events/sec</b></td><td>Rate of Kafka records ingested, deserialized, and evaluated by the service</td><td>Fan-out factor (how many subscribers matched each event) or p99 latency / benchmark profile</td></tr>
+              <tr><td><b>Missing operational metrics to add</b></td><td><b>Outbound SSE frames/sec</b>, <b><code>onBackpressureDrop</code> / <code>FAIL_OVERFLOW</code> rate</b>, and <b>Kafka→SSE p95/p99 latency</b></td><td>Proves events actually reached healthy browsers quickly without silent slow-client drops</td></tr>
+            </table>
+            <pre class="mask">Inbound Rate (8,000 Kafka events/s)
+       │
+       ▼  ReactiveJsonParser.matchFilters (per subscriber)
+Fan-out Factor:
+  • Case 1 (Narrow tenant/nodeId filter: 0.1% match) ──▶ ~8 outbound SSE frames/s
+  • Case 2 (Broadcast alert: 100% of 1,000 match)   ──▶ 8,000,000 SSE writes/s (CPU/NIC bound!)</pre>
+            <div class="walk mask">
+              <h4>Detailed example · Why fan-out math changes capacity planning</h4>
+              <p class="prose">Consider two deployments both reporting 1,000 concurrent SSE clients and 8,000 Kafka events/sec. In Deployment A, each browser filters on a specific tenant or job ID (say <code>filters={"table":"t_123_t"}</code>), so each Kafka record matches only 1–2 clients—outbound SSE volume is ~10,000 frames/sec, well within a single pod's CPU and network bandwidth.</p>
+              <p class="prose">In Deployment B, all 1,000 clients subscribe without restrictive filters on a busy topic: suddenly 8,000 inbound events × 1,000 subscribers means running Jackson filter matching and socket writes millions of times per second! That is why <code>mobius-event-service</code> monitors Micrometer/Prometheus metrics (<code>management.metrics.tags.application=mobius-event-service</code>) alongside <code>onBackpressureDrop</code> warnings and p99 lag—and why I explicitly note that the resume states service-level concurrency and throughput without claiming an unverified latency percentile.</p>
+            </div>
+            <h4>Key points to remember</h4>
+            <ul class="mask">
+              <li><b>Concurrency vs throughput</b> — Open browser connections and inbound Kafka events/sec measure two distinct limits.</li>
+              <li><b>Fan-out multiplier</b> — Outbound SSE writes equal inbound events multiplied by matching subscribers.</li>
+              <li><b>Quality metrics</b> — Monitor matched sends, <code>onBackpressureDrop</code> counts, and p95/p99 latency.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 3: REACTIVE DESIGN -->
+      <div class="subhead" id="es-reactive">3. WebFlux, Reactor Kafka &amp; Sinks.Many</div>
+
+      <article data-level="Must Know" id="eq4">
+        <h3>8. Why use Spring WebFlux, Reactor Kafka, and <code>Sinks.Many.multicast().directBestEffort()</code>? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">SSE connections stay open for minutes or hours. Classic blocking Servlet threads would get tied up one-per-client, while <b>WebFlux</b> serves thousands of concurrent SSE connections on a small event-loop thread pool. <b>Reactor Kafka</b> integrates natively with <code>Flux</code>, and <b><code>directBestEffort()</code></b> delivers live messages to fast subscribers without letting one slow client stall everyone else.</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <ul class="mask prose">
+              <li><b>Zero wasted work when idle:</b> Before emitting to a sink, <code>emitMessageSafely()</code> checks <code>sink.currentSubscriberCount() == 0</code> and skips the message immediately.</li>
+              <li><b>Slow-client isolation:</b> With <code>directBestEffort()</code> and <code>onBackpressureDrop()</code>, a slow browser tab drops messages instead of causing unbounded memory growth or blocking other subscribers.</li>
+              <li><b>Self-healing cancelled sinks:</b> If a sink returns <code>FAIL_CANCELLED</code>, <code>recreateSinkForType()</code> swaps in a fresh sink so future subscribers keep working.</li>
+              <li><b>Unique broadcast group IDs:</b> Streams append a timestamp to <code>group.id</code> (e.g., <code>streaming-group-{type}-{timestamp}</code>) so every running service instance receives <i>all</i> Kafka messages for its own local SSE clients.</li>
+            </ul>
+            <table class="mask">
+              <tr><th>SSE vs WebSockets vs Polling</th><th>Best Fit</th></tr>
+              <tr><td><b>Polling</b></td><td>Simple low-frequency updates; wastes requests when nothing changes.</td></tr>
+              <tr><td><b>SSE (used here)</b></td><td>Server → Client real-time streams over plain HTTP; auto-reconnect built into browsers.</td></tr>
+              <tr><td><b>WebSockets</b></td><td>Full-duplex two-way chat/gaming where client also sends high-frequency frames.</td></tr>
+            </table>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 4: 60-SECOND PITCH -->
+      <div class="subhead" id="es-pitch">4. 60-Second Interview Pitch</div>
+
+      <article data-level="Must Know" id="eq7">
+        <h3>9. How do you explain the Event Streaming Service clearly in 60 seconds? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">"I worked on a reactive <b>Event Streaming Service</b> built with Java 21, Spring Boot 3.5, Spring WebFlux, Project Reactor Kafka, and Reactive MongoDB. It solves the problem of clients polling APIs or connecting directly to Kafka by acting as a real-time <b>Kafka-to-SSE (Server-Sent Events)</b> bridge. Instead of spawning one Kafka consumer per user, each service instance maintains shared <code>KafkaReceiver</code> streams feeding multicast <code>Sinks.Many</code> broadcast hubs. When a client subscribes over HTTP <code>text/event-stream</code>, we validate access against MongoDB event metadata, attach dynamic JSON filters via <code>ReactiveJsonParser</code>, and push only matching records with <code>onBackpressureDrop</code> so slow clients never stall fast ones. We support three streaming modes — construct events, CDC data events filtered by table name, and a configurable node-to-topic generic stream — and use unique consumer group IDs per instance so horizontal scaling delivers live broadcasts to every pod."</p>
+          <details open="">
+            <summary>Quick cheat sheet for follow-up questions</summary>
+            <table>
+              <tr><th>Topic</th><th>1-line memory hook</th></tr>
+              <tr><td><b>Problem solved</b></td><td>Live radio broadcaster in front of Kafka — real-time SSE without polling or exposing brokers.</td></tr>
+              <tr><td><b>Why WebFlux?</b></td><td>Non-blocking event loop serves thousands of long-lived SSE connections on few threads.</td></tr>
+              <tr><td><b>Fan-out pattern</b></td><td>One <code>KafkaReceiver</code> → <code>Sinks.Many.multicast().directBestEffort()</code> → many SSE clients.</td></tr>
+              <tr><td><b>Slow clients</b></td><td><code>onBackpressureDrop()</code> protects memory and isolates fast subscribers from slow tabs.</td></tr>
+              <tr><td><b>Idle efficiency</b></td><td>Skip emit when <code>currentSubscriberCount() == 0</code>; recreate sink on <code>FAIL_CANCELLED</code>.</td></tr>
+              <tr><td><b>3 streaming modes</b></td><td><code>/{id}/stream</code> (constructs), <code>/{id}/stream/data</code> (CDC table), <code>/{id}/stream/generic</code> (topic map).</td></tr>
+              <tr><td><b>Scaling pods</b></td><td>Unique timestamped <code>group.id</code> per instance gives every pod the full live broadcast.</td></tr>
+            </table>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== THIRD SECTION: IDEMPOTENCY LIBRARY ==================== -->
+    <section id="idempotency-lib">
+      <h2>Idempotency Library</h2>
+      <p class="mask">The <b>Idempotency Library</b> (<code>mobius-idempotency-lib</code>) is a reusable Spring Boot AOP library that protects mutating APIs from duplicate execution. Add one annotation — <code>@Idempotency</code> (tenant-scoped) or <code>@GlobalIdempotency</code> (global) — and the library automatically handles key checks, SHA-256 request fingerprinting, caching, replay headers, and conflict detection.</p>
+
+      <!-- SUBSECTION 1: PROBLEM & PURPOSE -->
+      <div class="subhead" id="id-problem">1. What Problem Does It Solve?</div>
+
+      <article data-level="Must Know" id="iq1">
+        <h3>1. What problem does this reusable idempotency library solve? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">When networks time out, users double-click submit, or load balancers/webhooks retry, a non-idempotent <code>POST</code> request can execute twice and cause duplicate payments or records. Instead of every microservice hand-coding duplicate-check logic, this library provides drop-in Spring AOP annotations that make retrying the same request return the exact same response safely.</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <table class="mask">
+              <tr><th>Real-World Scenario</th><th>What happens with this library</th></tr>
+              <tr><td><b>Network timeout</b></td><td>Client retries with the same key → gets the cached response automatically; business logic runs once.</td></tr>
+              <tr><td><b>Double-click / mobile hiccup</b></td><td>Second request hits cache and returns the original success result.</td></tr>
+              <tr><td><b>Load balancer retry across pods</b></td><td>With distributed cache (e.g., Redis), any pod recognizes the key and replays the stored result.</td></tr>
+              <tr><td><b>Webhook retry</b></td><td>Repeated deliveries return the same outcome without duplicating side effects.</td></tr>
+            </table>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 2: ARCHITECTURE & COMPONENTS -->
+      <div class="subhead" id="id-arch">2. Architecture &amp; Components</div>
+
+      <article data-level="Must Know" id="iq2">
+        <h3>2. How is the library architected internally? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">It is a clean, pluggable Spring Boot auto-configuration library built around <b>Spring AOP</b> and Spring's <b><code>CacheManager</code></b> abstraction. <code>IdempotencyAutoConfig</code> wires <code>CacheIdempotencyStore</code> and <code>IdempotencyAspect</code> when <code>mobius.idempotency.enabled=true</code>, allowing any service to switch cache providers (Redis, Caffeine, Ehcache) with zero code changes.</p>
+          <details open="">
+            <summary>Architecture diagram &amp; component map</summary>
+            <pre class="mask">Client Request (X-Idempotency-Key + optional tenantId)
+   │
+   ▼
+IdempotencyAspect (@Around @Idempotency / @GlobalIdempotency)
+   ├── Reads &amp; validates required headers
+   ├── Computes SHA-256 fingerprint (method + URI + sorted JSON body + tenant)
+   ▼
+IdempotencyStore ──▶ CacheIdempotencyStore ──▶ Spring CacheManager ("idempotencyCache")
+   │                                              └─ Redis / Caffeine / Ehcache
+   ├── HIT  ─▶ Compare SHA-256 ─▶ Match? REPLAY (replayed=true) / Mismatch? 409 CONFLICT
+   └── MISS ─▶ joinPoint.proceed() ─▶ 2xx? Cache IdempotencyRecord (replayed=false)
+                                     └─ non-2xx / error? Skip cache &amp; return live response</pre>
+            <table class="mask">
+              <tr><th>Class / Annotation</th><th>Role</th></tr>
+              <tr><td><code>@Idempotency</code></td><td>Tenant-scoped idempotency — requires both idempotency key and <code>tenantId</code> (or user header).</td></tr>
+              <tr><td><code>@GlobalIdempotency</code></td><td>Global scope — uses empty tenant slot and relies solely on the idempotency key.</td></tr>
+              <tr><td><code>IdempotencyAutoConfig</code></td><td>Conditionally registers store and aspect beans when <code>mobius.idempotency.enabled=true</code>.</td></tr>
+              <tr><td><code>IdempotencyAspect</code></td><td>Intercepts annotated controller methods, extracts headers, computes SHA-256 fingerprint, wraps response headers.</td></tr>
+              <tr><td><code>CacheIdempotencyStore</code></td><td>Implements <code>IdempotencyStore</code> using Spring's <code>CacheManager</code> (<code>idempotencyCache</code>).</td></tr>
+              <tr><td><code>Scope</code> / <code>IdempotencyRecord</code> / <code>Result</code></td><td><code>Scope(tenantId, key)</code> is the cache key; <code>IdempotencyRecord</code> stores fingerprint, status, body, timestamp; <code>Result(record, replayed)</code> signals replay vs fresh run.</td></tr>
+              <tr><td><code>ProceedFailure</code></td><td>Internal wrapper distinguishing exceptions thrown by the business method from store/cache failures.</td></tr>
+            </table>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 3: 4 REQUEST CASES -->
+      <div class="subhead" id="id-flows">3. 4 Request Cases &amp; Decision Flow</div>
+
+      <article data-level="Must Know" id="iq3">
+        <h3>3. Walk through all 4 execution cases for an incoming request. <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">Every request takes one of four paths: (1) <b>First success (cache miss + 2xx)</b> executes and caches the response with <code>replayed=false</code>; (2) <b>Duplicate retry (cache hit + same hash)</b> skips execution and returns the cached response with <code>replayed=true</code>; (3) <b>Conflict (cache hit + different hash)</b> throws <code>IDEMPOTENCY_KEY_CONFLICT</code>; and (4) <b>Failure (non-2xx / exception)</b> is never cached so the caller can safely retry.</p>
+          <details open="">
+            <summary>Summary table</summary>
+            <table class="mask">
+              <tr><th>Case</th><th>Key in Cache?</th><th>Fingerprint Match?</th><th>Business Logic Runs?</th><th>Cached?</th><th>Outcome</th></tr>
+              <tr><td><b>1. First Request</b></td><td>No</td><td>—</td><td>Yes (2xx)</td><td>Yes</td><td>Live response + <code>Idempotency-Replayed: false</code></td></tr>
+              <tr><td><b>2. Duplicate Retry</b></td><td>Yes</td><td>Yes</td><td><b>No</b></td><td>Already cached</td><td>Cached response + <code>Idempotency-Replayed: true</code></td></tr>
+              <tr><td><b>3. Key Conflict</b></td><td>Yes</td><td><b>No</b></td><td><b>No</b></td><td>Unchanged</td><td><code>IDEMPOTENCY_KEY_CONFLICT</code> (409)</td></tr>
+              <tr><td><b>4. Non-2xx / Error</b></td><td>No</td><td>—</td><td>Yes (4xx/5xx/throw)</td><td><b>No</b></td><td>Live error returned; retry allowed</td></tr>
+            </table>
+            <p class="mask prose"><b>Subtle detail:</b> On <code>IdempotencyAspect</code>, response headers are added automatically only when the controller method returns <code>ResponseEntity&lt;?&gt;</code>. Plain POJO returns still get cached on success, but headers can only be attached when wrapped in <code>ResponseEntity</code>.</p>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 4: FINGERPRINTING -->
+      <div class="subhead" id="id-fingerprint">4. SHA-256 Request Fingerprinting</div>
+
+      <article data-level="Must Know" id="iq4a">
+        <h3>4a. What is SHA-256 in simple language? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask"><b>SHA-256</b> (Secure Hash Algorithm 256-bit) is a one-way cryptographic hash function that turns any input of any size into a fixed-length <b>64-character hexadecimal string</b> (256 bits). The same input always produces the exact same hash, even a tiny 1-character change produces a completely different hash, and you cannot reverse the hash back into the original data.</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <p class="mask prose"><b>Simple analogy:</b> Think of SHA-256 as a <b>digital thumbprint</b>. Whether you hash a 2-word message or a 10 MB JSON payload, you always get a unique 64-character thumbprint. If someone changes even one digit (e.g., <code>amount: 100</code> → <code>amount: 500</code>), the thumbprint changes completely.</p>
+            <table class="mask">
+              <tr><th>Property</th><th>Meaning</th><th>Why it helps in Idempotency</th></tr>
+              <tr><td><b>Deterministic</b></td><td>Same input → always the same hash.</td><td>Exact retries match the cached fingerprint reliably.</td></tr>
+              <tr><td><b>Avalanche effect</b></td><td>Changing 1 character changes the whole hash.</td><td>Catches even tiny payload tampering or reuse (<code>409 CONFLICT</code>).</td></tr>
+              <tr><td><b>One-way</b></td><td>Cannot decode the original request body from the hash.</td><td>Safe to store in cache without duplicating raw sensitive payloads.</td></tr>
+              <tr><td><b>Fixed size</b></td><td>Always 256 bits (64 hex chars).</td><td>Tiny, constant memory footprint regardless of request body size.</td></tr>
+            </table>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Intermediate" id="iq4">
+        <h3>4b. How does request fingerprinting prevent false conflicts and misuse? <small>Intermediate</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">The aspect builds a canonical string from <code>HTTP_METHOD + "\n" + canonicalPath + "\n" + normalizedBody + "\n" + tenantId</code> and hashes it with <b>SHA-256</b>. JSON object keys are sorted recursively so <code>{"a":1,"b":2}</code> and <code>{"b":2,"a":1}</code> hash identically, while array order is preserved because order changes meaning.</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <ul class="mask prose">
+              <li><b>Deliberately excluded:</b> The idempotency key itself and correlation IDs are excluded from the fingerprint.</li>
+              <li><b>Smart argument extraction:</b> Servlet request/response objects and plain scalar IDs are ignored; only the JSON container body is canonicalized.</li>
+              <li><b>Why canonicalize keys?</b> Different JSON serializers or clients may emit fields in different orders — sorting keys prevents false <code>409 CONFLICT</code> errors on semantically identical retries.</li>
+              <li><b>Why preserve array order?</b> <code>["A","B"]</code> vs <code>["B","A"]</code> may mean different business requests, so array order stays significant.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 5: STORAGE, HEADERS & LIMITS -->
+      <div class="subhead" id="id-limits">5. Storage, Headers &amp; Known Limits</div>
+
+      <article data-level="Advanced" id="iq5">
+        <h3>5. What headers, storage options, and honest limitations should you mention in an interview? <small>Advanced</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">It supports primary/alias/legacy request headers (<code>X-Idempotency-Key</code> / aliases) and stores records via Spring <code>CacheManager</code> (Redis for distributed pods, Caffeine for local memory). Two honest limitations to know: there is <b>no in-flight lock</b> for concurrent identical requests, and a replay currently formats <code>new Date()</code> instead of the original <code>record.getProcessedAt()</code>.</p>
+          <details open="">
+            <summary>Checklist of trade-offs &amp; improvements</summary>
+            <ul class="mask prose">
+              <li><b>No in-flight lock (check-then-act race):</b> Two simultaneous requests with the same brand-new key can both see a cache miss and execute concurrently. A production upgrade would use an atomic Redis <code>SET NX</code> lock / <code>IN_PROGRESS</code> state.</li>
+              <li><b>Only 2xx responses are cached:</b> 4xx/5xx and thrown exceptions skip <code>cache.put()</code> via returning <code>null</code> (wrapped via <code>ProceedFailure</code> so business exceptions propagate cleanly).</li>
+              <li><b>Minor replay header quirk:</b> In <code>IdempotencyAspect</code>, the replay branch passes <code>new Date()</code> to <code>PROCESSED_AT_HEADER</code> rather than <code>record.getProcessedAt()</code> — easy one-line fix worth noting!</li>
+              <li><b>Cache provider flexibility:</b> Uses Spring's <code>CacheManager</code> interface, so the library never locks services into a single cache technology.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 6: 60-SECOND PITCH -->
+      <div class="subhead" id="id-pitch">6. 60-Second Interview Pitch</div>
+
+      <article data-level="Must Know" id="iq6">
+        <h3>6. How do you explain mobius-idempotency-lib clearly in 60 seconds? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">"I built a reusable Spring Boot <b>Idempotency Library</b> that prevents duplicate API execution during network retries, double clicks, and load-balancer retries using just one annotation — <code>@Idempotency</code> for tenant-scoped requests or <code>@GlobalIdempotency</code> for global scope. Internally, a Spring AOP aspect intercepts controller methods, computes a canonical <b>SHA-256 fingerprint</b> from the HTTP method, URI, recursively sorted JSON body, and tenant, and checks a pluggable <code>CacheIdempotencyStore</code> backed by Spring's <code>CacheManager</code> (such as Redis). Exact retries replay the cached 2xx response with replay headers, mismatched payloads on the same key throw a <code>409 IDEMPOTENCY_KEY_CONFLICT</code>, and failures are never cached so callers can safely retry."</p>
+          <details open="">
+            <summary>Quick cheat sheet for follow-up questions</summary>
+            <table>
+              <tr><th>Topic</th><th>1-line memory hook</th></tr>
+              <tr><td><b>Two annotations</b></td><td><code>@Idempotency</code> (tenant + key) vs <code>@GlobalIdempotency</code> (key only).</td></tr>
+              <tr><td><b>Cache key</b></td><td><code>Scope(tenantId, idempotencyKey)</code> in <code>idempotencyCache</code>.</td></tr>
+              <tr><td><b>Fingerprint</b></td><td><code>SHA-256(METHOD + URI + sorted JSON body + tenant)</code>; array order preserved.</td></tr>
+              <tr><td><b>Error handling</b></td><td><code>ProceedFailure</code> separates business exceptions from cache errors; non-2xx not cached.</td></tr>
+              <tr><td><b>Biggest trade-off</b></td><td>No in-flight lock yet → atomic <code>SET NX</code> lock is the next upgrade for concurrent races.</td></tr>
+            </table>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== FOURTH SECTION: MOBIUS SECURITY FABRIC ==================== -->
+    <section id="msf">
+      <h2>Mobius Security Fabric (MSF)</h2>
+      <p class="mask"><b>Mobius Security Fabric</b> is a zero-trust security control-plane monorepo designed to close 26 confirmed live security exposures in IAM/ACL and govern every action safely. Think of it as an <b>airport security system</b>: identity is checked once at the front, untrusted hints are verified against an authoritative registry, a policy board decides yes/no, a short-lived single-use boarding pass (<b>breath token</b>) is issued, and only isolated specialists ever touch external secret keys.</p>
+
+      <!-- SUBSECTION 1: PROBLEM & PURPOSE -->
+      <div class="subhead" id="msf-problem">1. What Problem Does It Solve?</div>
+
+      <article data-level="Must Know" id="mq1">
+        <h3>1. What problem does Mobius Security Fabric solve? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">It replaces scattered, spoofable IAM/ACL checks and broad long-lived tokens with a unified zero-trust control plane. It closes 26 live security exposures by separating identity (Keycloak) from authoritative resolution (<b>Resolve</b>), centralizing fail-closed policy decisions (<b>PDP</b>), issuing short-lived single-purpose <b>breath tokens</b> (<b>STS</b>), and isolating external credentials behind risk-sharded <b>Brokers</b>.</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <table class="mask">
+              <tr><th>Problem Before MSF</th><th>How MSF Solves It</th></tr>
+              <tr><td><b>Caller-supplied headers trusted:</b> Spoofable <code>tenantId</code> / <code>platformId</code> claims.</td><td><b>Resolve + dual header namespaces:</b> Inbound listeners strip untrusted headers; only Resolve turns hints into verified tenant/world claims.</td></tr>
+              <tr><td><b>Long-lived, broad tokens:</b> One leaked token gives wide access for hours.</td><td><b>Breath tokens (STS):</b> Short-lived (2–10 min, or 30–60s single-use for high-risk) scoped to one exact action.</td></tr>
+              <tr><td><b>External API keys exposed everywhere:</b> One compromised service leaks OpenAI or Stripe keys.</td><td><b>Sharded Brokers + Vault:</b> Only Broker shards (<code>llm</code>, <code>financial</code>, <code>chain</code>, <code>knowledge</code>) ever touch real provider credentials.</td></tr>
+              <tr><td><b>Inconsistent policy enforcement:</b> Services decide access differently.</td><td><b>Central PDP (fail-closed):</b> Composes SpiceDB + OPA + Entitlement budget into one authoritative decision.</td></tr>
+            </table>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 2: CONTROL-PLANE ARCHITECTURE -->
+      <div class="subhead" id="msf-arch">2. Control-Plane Architecture</div>
+
+      <article data-level="Must Know" id="mq2">
+        <h3>2. Explain the high-level architecture of Mobius Security Fabric. <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">MSF separates the <b>control plane</b> (identity verification, claim resolution, policy decision, token minting) from the <b>enforcement &amp; execution plane</b> (breath validation and credential-isolated broker shards). New services are written in <b>Go + gRPC</b> with shared observability in <code>libs/platform</code>, integrating alongside existing IAM/ACL services.</p>
+          <details open="">
+            <summary>Architecture diagram</summary>
+            <pre class="mask">  User / Agent / Service
+         │
+         ▼
+  ┌──────────────┐     ┌────────────────┐
+  │     BFF      │────▶│    Keycloak    │  (Realm: "who are you?" — identity only)
+  └──────┬───────┘     └────────────────┘
+         │  (candidate claims)
+         ▼
+  ┌──────────────┐     ┌────────────────┐     ┌──────────────────────────────────┐
+  │     STS      │────▶│    Resolve     │     │   PDP (fail-closed decision)     │
+  │ (mints Breath│     │ (authoritative │────▶│   • SpiceDB (relationships)      │
+  │  token)      │     │  tenant/world) │     │   • OPA (policy rules)           │
+  └──────┬───────┘     └────────────────┘     │   • Entitlement (budget/quota)   │
+         │                                    └──────────────────────────────────┘
+         │  short-lived Breath Token (2–10 min, or 30–60s single-use)
+         ▼
+  ┌──────────────────┐      ┌─────────────────────────────────────────────────────┐
+  │ Breath Validator │─────▶│ Broker Shards (ONLY layer touching Vault secrets!)  │
+  │ (PEP, gRPC-only) │      │  [llm]  [financial]  [chain]  [knowledge]           │
+  └──────────────────┘      └──────────────────────────┬──────────────────────────┘
+                                                       ▼
+                                         External Providers (OpenAI, Stripe, etc.)</pre>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 3: CORE SERVICES MAP -->
+      <div class="subhead" id="msf-services">3. Core Services Map</div>
+
+      <article data-level="Intermediate" id="mq3">
+        <h3>3. What are the main services inside Mobius Security Fabric? <small>Intermediate</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">The repo organizes its security plane into focused microservices: <b>BFF</b> (login/cookies), <b>Resolve</b> (authoritative tenant/world lookup), <b>Capability Registry</b> (approved actions), <b>PDP</b> (policy decision), <b>STS</b> (breath token minting), <b>Breath Validator</b> (gRPC enforcement), <b>Entitlement</b> (budget ledger), <b>Human Approval</b>, <b>Broker shards</b> (secret isolation), plus IAM/ACL and reconciliation jobs.</p>
+          <details open="">
+            <summary>Services cheat sheet</summary>
+            <table class="mask">
+              <tr><th>Service</th><th>Plain-English Role</th></tr>
+              <tr><td><code>bff</code></td><td>Handles OAuth redirect/cookie browser flow securely.</td></tr>
+              <tr><td><code>resolve</code></td><td>Only service allowed to convert caller hints (platform/product IDs) into verified <code>tenant</code>, <code>world</code>, and capability answers.</td></tr>
+              <tr><td><code>capability-registry</code></td><td>Stores approved capability definitions (Postgres reference service).</td></tr>
+              <tr><td><code>pdp</code></td><td>Policy Decision Point — combines SpiceDB + OPA + Entitlement; strictly fail-closed.</td></tr>
+              <tr><td><code>sts</code></td><td>Security Token Service — mints short-lived, single-purpose breath tokens &amp; serves JWKS.</td></tr>
+              <tr><td><code>breath-validator</code></td><td>gRPC-only Policy Enforcement Point (PEP) that validates breath tokens and emits verified headers.</td></tr>
+              <tr><td><code>broker</code></td><td>Only component allowed to read real external provider keys from Vault, split into 4 risk shards (<code>llm</code>, <code>financial</code>, <code>chain</code>, <code>knowledge</code>).</td></tr>
+              <tr><td><code>entitlement-service</code></td><td>Budget/quota ledger backing authorization decisions.</td></tr>
+              <tr><td><code>human-approval-service</code></td><td>Lookup &amp; gating for high-risk actions needing human sign-off.</td></tr>
+              <tr><td><code>mobius-iam-service</code> / <code>mobius-acl-web</code></td><td>Existing IAM &amp; ACL (SpiceDB) services integrated into the fabric.</td></tr>
+              <tr><td><code>registration-reconciler</code> / <code>keycloak-drift-job</code></td><td>Kubernetes reconciler &amp; CronJob detecting drift in registrations and Keycloak config.</td></tr>
+            </table>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 4: KEY SECURITY CONCEPTS -->
+      <div class="subhead" id="msf-concepts">4. Key Security Concepts</div>
+
+      <article data-level="Must Know" id="mq4">
+        <h3>4. Explain Realm, Breath Token, Candidate vs Verified Claims, and Shard Isolation. <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">A <b>Realm</b> answers "who are you?" (authentication). A <b>Breath Token</b> authorizes one short-lived action (not a session). <b>Candidate claims</b> (<code>x-mobius-candidate-*</code>) are only asserted by a token signature, whereas <b>Verified claims</b> (<code>x-mobius-verified-*</code>) are confirmed by <b>Resolve</b>. <b>Shard classes</b> isolate Vault credentials by risk tier (<code>llm</code>, <code>financial</code>, <code>chain</code>, <code>knowledge</code>).</p>
+          <details open="">
+            <summary>Quick comparison table</summary>
+            <table class="mask">
+              <tr><th>Concept</th><th>What it means in simple words</th><th>Common mistake to avoid</th></tr>
+              <tr><td><b>Realm vs Tenant vs World</b></td><td>Realm = Keycloak login boundary ("who"). Tenant/World = authorization boundary ("what you can see/do").</td><td>Do not treat Realm and Tenant as the same thing.</td></tr>
+              <tr><td><b>Breath Token</b></td><td>Short-lived (2–10 min, or 30–60s single-use) token scoped to <i>one</i> exact action.</td><td>Do not call it a "session" — it is never renewed and never broad.</td></tr>
+              <tr><td><b>Candidate vs Verified Claim</b></td><td><code>x-mobius-candidate-*</code> = token-asserted hint; <code>x-mobius-verified-*</code> = Resolve-confirmed truth.</td><td>A valid JWT signature proves it wasn't forged — not that the claim value is authoritative!</td></tr>
+              <tr><td><b>Shard Class</b></td><td>Risk isolation bucket: <code>llm</code>, <code>financial</code>, <code>chain</code>, <code>knowledge</code>; each gets its own Vault path &amp; audience (<code>mobius:broker:&lt;class&gt;</code>).</td><td>Do not mix auth schemes (like <code>api-key</code>) into Vault isolation paths — an OpenAI key and a Stripe key must never share a Vault prefix.</td></tr>
+              <tr><td><b>Vault Response Wrapping</b></td><td>Uses <code>sys/wrapping/wrap</code> (single-use cubbyhole token) so the sender hands off a credential without keeping a copy.</td><td>Requires <code>token_no_default_policy=true</code> so arbitrary identities cannot unwrap it.</td></tr>
+            </table>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 5: END-TO-END FLOW -->
+      <div class="subhead" id="msf-flow">5. End-to-End Request Flow</div>
+
+      <article data-level="Must Know" id="mq5">
+        <h3>5. Trace a protected request from user login to external API call. <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">User logs in via BFF/Keycloak → inbound layer strips spoofable headers → <b>STS</b> calls <b>Resolve</b> to verify tenant/world → <b>PDP</b> checks SpiceDB + OPA + Entitlement (fail-closed) → STS mints a short-lived <b>breath token</b> → downstream service verifies it via <b>Breath Validator</b> → if an external key is needed, the matching <b>Broker shard</b> fetches the secret from Vault and executes the call.</p>
+          <details open="">
+            <summary>Step-by-step walkthrough</summary>
+            <div class="walk mask">
+              <h4>6 steps of a zero-trust action in MSF</h4>
+              <ol>
+                <li><b>Authenticate:</b> User logs in through <b>BFF</b> against Keycloak (establishes identity only).</li>
+                <li><b>Strip &amp; classify headers:</b> Every inbound listener strips both <code>x-mobius-candidate-*</code> and <code>x-mobius-verified-*</code> so callers can never inject forged claims.</li>
+                <li><b>Resolve authoritative context:</b> <b>Resolve</b> turns caller hints into verified <code>tenant</code>, <code>world</code>, and capability values.</li>
+                <li><b>Decide (PDP):</b> <b>PDP</b> composes SpiceDB (relationships), OPA (rules), and Entitlement (budget). Missing context or outages always <b>DENY</b> (fail-closed).</li>
+                <li><b>Mint &amp; verify breath token:</b> <b>STS</b> issues a 2–10 min (or 30–60s single-use) breath token; the target service validates it with <b>Breath Validator</b> (gRPC-only).</li>
+                <li><b>Isolated external call:</b> Only the matching <b>Broker shard</b> (<code>llm</code> / <code>financial</code> / <code>chain</code> / <code>knowledge</code>) reads the credential from Vault and calls the external provider.</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 6: TECH STACK & STANDARDS -->
+      <div class="subhead" id="msf-standards">6. Tech Stack &amp; Engineering Standards</div>
+
+      <article data-level="Intermediate" id="mq6">
+        <h3>6. What engineering standards and toolchain does MSF enforce? <small>Intermediate</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">Every new MSF service is built in <b>Go + gRPC</b> using <code>buf</code> and <code>protovalidate</code> (with <code>grpc-gateway</code> for HTTP-facing services), tied together by root <code>buf.yaml</code> and <code>go.work</code> workspaces. Every long-running service wires the same observability baseline from <code>libs/platform</code>: structured <code>slog</code> with secret masking, OpenTelemetry tracing/metrics, <code>pprof</code>, and liveness/readiness probes.</p>
+          <details open="">
+            <summary>Key architectural guardrails</summary>
+            <ul class="mask prose">
+              <li><b>Contract-first (ADR-0007):</b> Protos + <code>buf</code> + <code>protovalidate</code> + <code>protoc-gen-openapiv2</code> generate server stubs, clients, and OpenAPI docs from one source of truth.</li>
+              <li><b>Uniform observability (ADR-0008):</b> <code>libs/platform</code> ships secret-masked <code>slog</code> logging, OpenTelemetry spans/metrics on every RPC, <code>/debug/pprof/*</code>, and native gRPC + HTTP health endpoints on a separate admin port.</li>
+              <li><b>Service mesh &amp; infra-as-code:</b> Istio/SPIRE, Vault/KMS policies, and Redis live in <code>infra/</code>, with CI guard scripts (such as <code>check_vault_shard_scope.py</code> and <code>make check-vault-policy</code>) preventing security regressions.</li>
+              <li><b>ADR &amp; spec discipline:</b> Decisions are recorded permanently in <code>docs/adr/</code> and stories in <code>docs/specs/</code>.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 7: MY WORK - IDENTITY TOKEN VALIDATION -->
+      <div class="subhead" id="msf-work-validator">7. My Work · Identity Token Validation (Breath Validator)</div>
+
+      <article data-level="Advanced" id="mq8">
+        <h3>7. How did you build the Breath Validator and integrate it with Envoy ext_authz? <small>Advanced</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">I developed a gRPC-based <b>Breath Validator</b> microservice integrated with <b>Envoy <code>ext_authz</code></b> to validate every short-lived JWT capability (breath) token before a request reaches a downstream service. It verifies the token against four dimensions — <b>workload identity</b>, <b>tenant context</b>, <b>route permissions</b>, and <b>policy epochs</b> — and fails closed on any mismatch.</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <div class="walk mask">
+              <h4>What Envoy ext_authz + Breath Validator check on every call</h4>
+              <ol>
+                <li><b>Envoy intercepts the inbound request</b> and calls Breath Validator over gRPC (<code>ext_authz</code>) before forwarding traffic to the target microservice.</li>
+                <li><b>Token signature &amp; expiry:</b> Validates the short-lived JWT capability token signature, issuer trust, and expiration window.</li>
+                <li><b>Workload identity:</b> Confirms the calling workload matches who the token was minted for (stops token forwarding/theft across services).</li>
+                <li><b>Tenant context:</b> Verifies the token's tenant/world matches the authoritative request context.</li>
+                <li><b>Route permissions:</b> Ensures the token authorizes the exact HTTP/gRPC route and action being requested.</li>
+                <li><b>Policy epoch:</b> Rejects stale tokens minted before a policy revocation/epoch bump, giving fast global invalidation.</li>
+              </ol>
+            </div>
+            <p class="mask prose"><b>Why Envoy <code>ext_authz</code>?</b> Moving validation into the mesh edge keeps every downstream microservice clean, guarantees consistent fail-closed enforcement, and avoids duplicating JWT/policy-verification code across services.</p>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 8: MY WORK - ISSUER REGISTRY -->
+      <div class="subhead" id="msf-work-issuer">8. My Work · Issuer Registry</div>
+
+      <article data-level="Advanced" id="mq9">
+        <h3>8. How did you design and build the PostgreSQL-backed Issuer Registry? <small>Advanced</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">I built a <b>PostgreSQL-backed Issuer Registry</b> exposing both <b>REST and gRPC APIs</b> to manage trusted identity providers (issuers). It enforces explicit <b>lifecycle state transitions</b> and records every change in an <b>auditable event ledger</b>, allowing operators to immediately revoke trust in a compromised or retired identity provider.</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <table class="mask">
+              <tr><th>Capability</th><th>Why it matters</th></tr>
+              <tr><td><b>PostgreSQL storage</b></td><td>Strongly consistent, durable source of truth for registered issuers and their trust status.</td></tr>
+              <tr><td><b>Lifecycle state transitions</b></td><td>Prevents invalid ad-hoc edits (e.g., active, suspended, revoked) so trust moves only through valid states.</td></tr>
+              <tr><td><b>Auditable event ledger</b></td><td>Append-only history of who changed issuer trust, when, and why — essential for security audits and incident response.</td></tr>
+              <tr><td><b>Dual REST &amp; gRPC APIs</b></td><td>REST serves admin/operational tooling while gRPC serves low-latency internal control-plane lookups.</td></tr>
+              <tr><td><b>Immediate trust revocation</b></td><td>Revoking an issuer cuts off tokens signed by it immediately without waiting for deployments or long TTLs.</td></tr>
+            </table>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 9: MY WORK - ZERO-TRUST IDENTITY SECURITY -->
+      <div class="subhead" id="msf-work-zt">9. My Work · Zero-Trust Identity Security</div>
+
+      <article data-level="Must Know" id="mq10">
+        <h3>9. How did you eliminate spoofable identity headers at the Envoy mesh layer? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">I strengthened service-to-service identity security by configuring the <b>Envoy mesh layer</b> to stop trusting caller-controlled identity headers (stripping spoofable inbound values) and establishing a standardized <b>verified-identity header contract</b> emitted only after cryptographic and policy validation.</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <pre class="mask">Before (vulnerable):
+  Caller sends forged header "tenantId: victim-org" ──▶ Downstream service trusts it blindly!
+
+After (zero-trust contract):
+  Caller ──▶ Envoy Mesh (STRIPS untrusted inbound identity headers)
+                │
+                ▼
+         Breath Validator (validates JWT + workload + tenant + route + epoch)
+                │
+                ▼  (injects standardized x-mobius-verified-* headers)
+         Downstream Service (trusts ONLY verified contract headers from the mesh)</pre>
+            <ul class="mask prose">
+              <li><b>Prevents header injection / impersonation:</b> External or lateral callers can no longer smuggle fake <code>tenantId</code> or user headers.</li>
+              <li><b>One clear contract:</b> Downstream services rely on a single standardized set of verified-identity headers instead of parsing arbitrary legacy headers.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 10: MY WORK - REPLAY PROTECTION -->
+      <div class="subhead" id="msf-work-replay">10. My Work · Replay Protection (Redis)</div>
+
+      <article data-level="Advanced" id="mq11">
+        <h3>10. How did you engineer Redis replay protection and fix the outage-vs-denial defect? <small>Advanced</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">I built a <b>least-privilege Redis replay-check layer</b> that supports <b>Cluster, Sentinel, and TLS</b>. Non-consuming hops (validator) use a read-only, non-destructive <b><code>EXISTS</code> peek</b>, while the executing <b>Broker</b> performs the atomic destructive <b><code>GETDEL</code></b> consume. I also fixed a production-impacting defect by separating Redis/dependency outages (internal errors / 5xx) from typed <b>401/403 token denials</b> while preserving fail-closed security.</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <table class="mask">
+              <tr><th>Component</th><th>Redis Command</th><th>Permission / Behavior</th><th>Why?</th></tr>
+              <tr><td><b>Breath Validator (peek)</b></td><td><code>EXISTS</code></td><td>Read-only, <b>non-destructive</b></td><td>Checks if a single-use token was already spent <i>without</i> burning it before execution reaches the Broker.</td></tr>
+              <tr><td><b>Broker (consume)</b></td><td><code>GETDEL</code></td><td>Atomic read-and-delete</td><td>Consumes the token exactly once at execution time so any replay attempt fails immediately (prevents TOCTOU race).</td></tr>
+            </table>
+            <div class="walk mask">
+              <h4>Production defect solved: Outages vs Typed Token Denials</h4>
+              <ol>
+                <li><b>The bug:</b> When Redis or a dependency failed, fail-closed handling collapsed infrastructure errors into the same <code>401/403</code> token-denial path — masking real outages, triggering wrong client behavior, and hurting incident triage/alerting.</li>
+                <li><b>The fix:</b> Separated <b>dependency/Redis outages → internal error (5xx)</b> from <b>invalid/replayed/unauthorized tokens → typed 401/403 denials</b>, while still strictly <b>failing closed</b> (never allowing the request through!).</li>
+                <li><b>Production hardening:</b> Added full support for Redis <b>Cluster</b>, <b>Sentinel</b>, and <b>TLS</b> topologies with least-privilege Redis ACL commands per service.</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 11: 60-SECOND PITCH -->
+      <div class="subhead" id="msf-pitch">11. 60-Second Interview Pitch</div>
+
+      <article data-level="Must Know" id="mq7">
+        <h3>11. How do you explain Mobius Security Fabric and your work in 60 seconds? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">"<b>Mobius Security Fabric</b> is a zero-trust security control-plane built to close 26 live IAM/ACL exposures by separating login identity, truth resolution, policy decisions, token minting, and secret isolation. I delivered four core pieces: (1) a gRPC <b>Breath Validator</b> integrated with Envoy <code>ext_authz</code> validating short-lived JWT capability tokens against workload identity, tenant context, route permissions, and policy epochs; (2) a PostgreSQL-backed <b>Issuer Registry</b> with lifecycle state transitions, an auditable event ledger, and REST/gRPC APIs for immediate issuer revocation; (3) <b>zero-trust identity hardening</b> at the Envoy mesh layer by stripping caller-controlled identity headers and introducing a standardized verified-identity header contract; and (4) a least-privilege <b>Redis replay-protection layer</b> (non-destructive <code>EXISTS</code> peek vs Broker atomic <code>GETDEL</code>) supporting Cluster, Sentinel, and TLS — where I also resolved a production defect by separating Redis/dependency outages (5xx internal errors) from typed 401/403 denials under fail-closed semantics."</p>
+          <details open="">
+            <summary>Quick cheat sheet for follow-up questions</summary>
+            <table>
+              <tr><th>Topic</th><th>1-line memory hook</th></tr>
+              <tr><td><b>Goal</b></td><td>Zero-trust control plane closing 26 live IAM/ACL exposures.</td></tr>
+              <tr><td><b>Resolve</b></td><td>Only component turning untrusted candidate claims into verified tenant/world truth.</td></tr>
+              <tr><td><b>PDP</b></td><td>Fail-closed decision = SpiceDB + OPA + Entitlement.</td></tr>
+              <tr><td><b>Breath token</b></td><td>2–10 min (or 30–60s single-use) action pass minted by STS, never a session.</td></tr>
+              <tr><td><b>Broker shards</b></td><td><code>llm</code>, <code>financial</code>, <code>chain</code>, <code>knowledge</code> — only layer touching Vault keys.</td></tr>
+              <tr><td><b>Standards</b></td><td>Go + gRPC + <code>buf</code>/<code>protovalidate</code> + <code>libs/platform</code> observability baseline.</td></tr>
+            </table>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== FIFTH SECTION: ETL ORCHESTRATION ==================== -->
+    <section id="etl">
+      <h2>ETL Orchestration</h2>
+      <p class="mask"><b>ETL Orchestration</b> is a full-stack visual data-pipeline platform built with <b>React / Vite</b> (UI), <b>Java 21 / Spring Boot 3.2.2</b> (orchestrator backend), <b>MongoDB</b>, and <b>Apache SeaTunnel 2.3.13</b> (distributed ETL engine). Think of it as a <b>no-code control center</b> for moving and transforming data: users drag-and-drop Source → Transform → Sink nodes on a canvas, and the backend automatically compiles that graph into a SeaTunnel job and monitors its execution.</p>
+
+      <!-- SUBSECTION 1: PROBLEM & PURPOSE -->
+      <div class="subhead" id="etl-problem">1. What Problem Does It Solve?</div>
+
+      <article data-level="Must Know" id="eq_etl1">
+        <h3>1. What problem does this ETL Orchestration platform solve? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">Running Apache SeaTunnel directly requires hand-writing complex HOCON config files, manually wiring <code>plugin_input</code>/<code>plugin_output</code> names, and tracking jobs via CLI/APIs. This platform wraps SeaTunnel in a visual UI and Spring Boot orchestrator that lets teams manage reusable connectors, build pipelines visually, validate batch vs streaming rules before submission, and monitor or resume jobs from savepoints.</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <table class="mask">
+              <tr><th>Without ETL Orchestration</th><th>With ETL Orchestration</th></tr>
+              <tr><td><b>Hand-written configs:</b> Easy to mistype connector options or node connections.</td><td><b>Visual React Flow builder:</b> Drag-and-drop <code>SOURCE</code>, <code>TRANSFORM</code>, and <code>SINK</code> bricks; edges auto-wire inputs/outputs.</td></tr>
+              <tr><td><b>Runtime failures:</b> Submitting a batch source in streaming mode fails late inside the engine.</td><td><b>Pre-flight validation:</b> <code>PipelineValidator</code> and <code>JobService</code> catch invalid modes/CDC mismatches before submission.</td></tr>
+              <tr><td><b>No reusable templates:</b> Every pipeline copies database credentials and settings.</td><td><b>Connector ("Brick") library:</b> Reusable connectors stored in MongoDB and referenced by pipelines.</td></tr>
+              <tr><td><b>Hard to monitor/resume:</b> Operators track job IDs and savepoints manually.</td><td><b>Job Monitor UI + savepoint resume:</b> Centralized status tracking, stop-with-savepoint, and restart.</td></tr>
+            </table>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 2: ARCHITECTURE & COMPONENTS -->
+      <div class="subhead" id="etl-arch">2. Architecture &amp; Components</div>
+
+      <article data-level="Must Know" id="eq_etl2">
+        <h3>2. Explain the 3-tier architecture of ETL Orchestration. <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">It has three runtime services plus MongoDB: the <b>React/Vite UI</b> (port <code>3000</code>) for visual pipeline design and monitoring, the <b>Spring Boot Orchestrator</b> (port <code>8082</code>) handling JWT auth, validation, graph-to-job compilation, and MongoDB storage (port <code>27017</code>), and <b>Apache SeaTunnel 2.3.13</b> (ports <code>5801/8081</code>) executing batch and streaming jobs.</p>
+          <details open="">
+            <summary>Architecture diagram &amp; modules</summary>
+            <pre class="mask">  ┌──────────────────────────┐
+  │  etl-orchestration-ui    │  React + Vite + Tailwind + React Flow (:3000)
+  │  (PipelineBuilder,       │  • Drag-and-drop canvas
+  │   BrickManager,          │  • JobMonitor &amp; JobDetails
+  │   JobMonitor)            │
+  └────────────┬─────────────┘
+               │ REST + JWT
+               ▼
+  ┌──────────────────────────┐      ┌──────────────────────────┐
+  │ etl-orchestration-service│◀────▶│        MongoDB           │
+  │ Spring Boot 3.2.2 (:8082)│      │        (:27017)          │
+  │ • Auth / Pipeline /      │      │ • Connector (bricks)     │
+  │   Connector / Job APIs   │      │ • Pipeline (nodes/edges) │
+  │ • Graph-to-Config wiring │      │ • Job (execution state)  │
+  │ • Validators &amp; @ActionLog│      └──────────────────────────┘
+  └────────────┬─────────────┘
+               │ WebClient (POST /submit-job)
+               ▼
+  ┌──────────────────────────┐
+  │ Apache SeaTunnel 2.3.13  │  Distributed ETL Engine (:5801 / :8081)
+  │ (Zeta / Hazelcast)       │  Runs BATCH &amp; STREAMING (CDC) jobs
+  └──────────────────────────┘</pre>
+            <table class="mask">
+              <tr><th>Layer</th><th>Key Files / Components</th></tr>
+              <tr><td><b>UI (<code>etl-orchestration-ui</code>)</b></td><td><code>PipelineBuilder.jsx</code> (React Flow canvas), <code>BrickManager.jsx</code>, <code>PipelineLibrary.jsx</code>, <code>JobMonitor.jsx</code>, <code>JobDetails.jsx</code>.</td></tr>
+              <tr><td><b>Backend (<code>etl-orchestration-service</code>)</b></td><td><code>AuthController</code>, <code>ConnectorController</code>, <code>PipelineController</code>, <code>JobController</code>, <code>PipelineService</code>, <code>JobService</code>, <code>JwtAuthenticationFilter</code>.</td></tr>
+              <tr><td><b>Engine (<code>apache-seatunnel-2.3.13</code>)</b></td><td>Hazelcast-based Zeta cluster executing submitted job JSON configs in <code>BATCH</code> or <code>STREAMING</code> mode.</td></tr>
+              <tr><td><b>Local Dev Automation</b></td><td><code>run.sh</code> &amp; <code>stop.sh</code> start/stop MongoDB check, SeaTunnel, backend, and UI with <code>.services.pid</code> and timestamped logs.</td></tr>
+            </table>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 3: PIPELINE & JOB FLOW -->
+      <div class="subhead" id="etl-flow">3. Pipeline Compilation &amp; Job Execution Flow</div>
+
+      <article data-level="Must Know" id="eq_etl3">
+        <h3>3. How does a visual pipeline become a running SeaTunnel job? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">When a user saves a pipeline, <code>PipelineService</code> merges each node with its reusable <code>Connector</code> brick config and walks the graph <code>edges</code> to automatically wire SeaTunnel's <code>plugin_output</code> (string) and <code>plugin_input</code> (list of strings). On execution, <code>JobService</code> validates the pipeline, checks <code>job.mode</code> vs source plugin type, builds a <code>JobInstance</code>, and submits it to SeaTunnel via <code>WebClient</code> (<code>POST /submit-job</code>).</p>
+          <details open="">
+            <summary>Step-by-step flow</summary>
+            <div class="walk mask">
+              <h4>From canvas drag-and-drop to running job</h4>
+              <ol>
+                <li><b>Create Connectors (Bricks):</b> Define reusable <code>SOURCE</code>, <code>TRANSFORM</code>, or <code>SINK</code> templates stored in MongoDB.</li>
+                <li><b>Build Pipeline DAG:</b> Connect nodes visually on React Flow (<code>nodes</code> + <code>edges</code>) and override node-specific settings.</li>
+                <li><b>Auto-wire edges (<code>connectNodes()</code>):</b> The backend translates each edge <code>source → target</code> into SeaTunnel's <code>plugin_output</code> and <code>plugin_input</code> fields so users never manage dataset names manually.</li>
+                <li><b>Validate &amp; Submit (<code>executePipeline()</code>):</b> Verifies pipeline structure, checks <code>job.mode</code> compatibility, optionally sets <code>isStartWithSavePoint=true</code>, and posts the <code>JobInstance</code> to SeaTunnel's REST API.</li>
+                <li><b>Monitor &amp; Control:</b> Tracks job status, metrics, and savepoint state in MongoDB and displays them in <code>JobMonitor</code>.</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 4: VALIDATION, CDC & SAVEPOINTS -->
+      <div class="subhead" id="etl-features">4. Validation, Batch vs Streaming (CDC) &amp; Savepoints</div>
+
+      <article data-level="Intermediate" id="eq_etl4">
+        <h3>4. How does JobService enforce Batch vs Streaming rules and safe Savepoint restarts? <small>Intermediate</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask"><code>JobService</code> keeps an explicit allowlist of streaming/CDC source plugins (<code>Kafka</code>, <code>MySQL-CDC</code>, <code>PostgreSQL-CDC</code>, <code>TiDB-CDC</code>, <code>MongoDB-CDC</code>, <code>Oracle-CDC</code>, <code>SQLServer-CDC</code>). It rejects non-CDC sources in <code>STREAMING</code> mode and rejects CDC sources in <code>BATCH</code> mode. For restarts, it only allows <code>isStartWithSavePoint=true</code> when the prior job is confirmed <code>isStoppedWithSavePoint()</code>.</p>
+          <details open="">
+            <summary>Rules cheat sheet</summary>
+            <table class="mask">
+              <tr><th>Check</th><th>Rule Enforced</th><th>Why it matters</th></tr>
+              <tr><td><b>STREAMING mode</b></td><td>Source plugin must be in CDC/streaming set (or <code>FakeSource</code>).</td><td>Prevents launching a one-shot batch connector as an infinite stream.</td></tr>
+              <tr><td><b>BATCH mode</b></td><td>Source plugin must <i>not</i> be in the CDC/streaming set.</td><td>Prevents infinite CDC streams from hanging batch runs.</td></tr>
+              <tr><td><b>Savepoint resume</b></td><td>Existing <code>jobId</code> must exist and have <code>stoppedWithSavePoint == true</code>.</td><td>Guarantees clean, consistent state recovery without lost/duplicated offsets.</td></tr>
+              <tr><td><b>Security &amp; Audit</b></td><td><code>JwtAuthenticationFilter</code> secures APIs; <code>@ActionLog</code> AOP logs key operations.</td><td>Clear audit trail for pipeline creation, edits, and job execution.</td></tr>
+            </table>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 5: 60-SECOND PITCH -->
+      <div class="subhead" id="etl-pitch">5. 60-Second Interview Pitch</div>
+
+      <article data-level="Must Know" id="eq_etl5">
+        <h3>5. How do you explain the ETL Orchestration project clearly in 60 seconds? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">"I worked on a full-stack <b>ETL Orchestration</b> platform that puts a visual control plane on top of <b>Apache SeaTunnel 2.3.13</b>. It has three parts: a <b>React/Vite + React Flow UI</b> for drag-and-drop pipeline building and job monitoring, a <b>Java 21 / Spring Boot 3.2.2</b> orchestrator backend with JWT auth and MongoDB storage, and a <b>SeaTunnel Zeta cluster</b> executing the jobs. Instead of writing SeaTunnel configs by hand, users connect reusable Source, Transform, and Sink bricks on a canvas. The backend merges configs, walks graph edges to automatically wire <code>plugin_input</code> and <code>plugin_output</code>, validates <code>BATCH</code> vs <code>STREAMING</code> CDC plugin compatibility before submission, submits the job over <code>WebClient</code>, and supports safe restarts from savepoints."</p>
+          <details open="">
+            <summary>Quick cheat sheet for follow-up questions</summary>
+            <table>
+              <tr><th>Topic</th><th>1-line memory hook</th></tr>
+              <tr><td><b>3 tiers</b></td><td>React Flow UI (<code>:3000</code>) → Spring Boot Orchestrator (<code>:8082</code>) → Apache SeaTunnel (<code>:5801/:8081</code>).</td></tr>
+              <tr><td><b>Storage</b></td><td>MongoDB (<code>:27017</code>) stores reusable <code>Connector</code> bricks, <code>Pipeline</code> DAGs, and <code>Job</code> history.</td></tr>
+              <tr><td><b>Edge wiring</b></td><td><code>connectNodes()</code> turns visual edges into SeaTunnel <code>plugin_output</code> / <code>plugin_input</code>.</td></tr>
+              <tr><td><b>CDC guard</b></td><td>Blocks non-CDC sources in <code>STREAMING</code> and CDC sources in <code>BATCH</code>.</td></tr>
+              <tr><td><b>Savepoints</b></td><td>Resumes via <code>isStartWithSavePoint=true</code> only if <code>isStoppedWithSavePoint()</code> is true.</td></tr>
+            </table>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== SIXTH SECTION: UNIVERSAL AI JOB AUTOFILL ==================== -->
+    <section id="job-autofill">
+      <h2>Universal AI Job Autofill</h2>
+      <p class="mask"><b>Universal AI Job Autofill</b> is a privacy-first, local-only <b>Chrome Extension (Manifest V3)</b> built with <b>React</b>, <b>TypeScript</b>, <b>Vite</b>, and <b>Tailwind CSS</b>. It scans job application forms across major ATS portals, maps fields using a hybrid deterministic + AI engine (<b>Gemini, ChatGPT, Claude</b>), attaches your parsed resume automatically, reuses learned Q&amp;A memory, and fills forms safely — <b>without ever clicking Submit</b>.</p>
+
+      <!-- SUBSECTION 1: PROBLEM & PURPOSE -->
+      <div class="subhead" id="ja-problem">1. What Problem Does It Solve?</div>
+
+      <article data-level="Must Know" id="jq1">
+        <h3>1. What problem does Universal AI Job Autofill solve? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">Applying to dozens of jobs means re-typing the exact same profile, experience, and custom answers across inconsistent portals (Greenhouse, Lever, Workday, LinkedIn, etc.). This extension runs entirely locally in the browser with no external backend: it auto-detects and fills fields accurately, attaches your PDF/DOCX resume, lets you review every answer first, and remembers custom Q&amp;As for future applications.</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <table class="mask">
+              <tr><th>Pain Point</th><th>How this extension solves it</th></tr>
+              <tr><td><b>Different ATS layouts</b></td><td>9 pluggable adapters (Greenhouse, Lever, Ashby, Workday, SmartRecruiters, iCIMS, LinkedIn, Indeed, Generic).</td></tr>
+              <tr><td><b>React/Angular/Vue inputs ignore <code>.value =</code></b></td><td>Uses native prototype setters + <code>_valueTracker</code> reset + <code>focus/input/change/blur</code> events.</td></tr>
+              <tr><td><b>Repetitive custom questions</b></td><td>Multi-provider AI drafts truthful answers from your profile/JD, plus local Q&amp;A memory reuses past answers.</td></tr>
+              <tr><td><b>Privacy concerns</b></td><td>All data lives in <code>chrome.storage.local</code>; API keys stay isolated inside the MV3 background service worker.</td></tr>
+            </table>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 2: MV3 ARCHITECTURE -->
+      <div class="subhead" id="ja-arch">2. MV3 Extension Architecture</div>
+
+      <article data-level="Must Know" id="jq2">
+        <h3>2. Explain the Chrome Extension Manifest V3 architecture. <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">It follows Chrome MV3's three-context separation: the <b>Popup/Options React UI</b> (review &amp; settings), the <b>Background Service Worker</b> (security boundary holding API keys and making AI HTTP calls with <code>zod</code> validation), and the <b>Content Script</b> (IIFE bundle handling DOM scanning, ATS adapters, field mapping, and safe filling). All three communicate through a typed <code>ExtensionMessage</code> discriminated union.</p>
+          <details open="">
+            <summary>Architecture diagram</summary>
+            <pre class="mask">  ┌─────────────────────────┐    chrome.runtime.sendMessage    ┌──────────────────────────┐
+  │  Popup / Options UI     │◀────────────────────────────────▶│ Background Service Worker│
+  │  (React + Tailwind)     │                                  │ • Holds AI API keys      │
+  │  • Profile &amp; Resumes    │                                  │ • Gemini/OpenAI/Claude   │
+  │  • Review Before Fill   │                                  │ • Zod schema validation  │
+  │  • Q&amp;A Memory &amp; Backup  │                                  │ • Retries &amp; rate limits  │
+  └────────────┬────────────┘                                  └─────────────▲────────────┘
+               │ chrome.tabs.sendMessage                                     │
+               ▼                                                             │
+  ┌─────────────────────────┐                                                │
+  │  Content Script (IIFE)  │───── (AI requests routed via Background; ──────┘
+  │  • DOMScanner &amp; Observer│       API key never enters webpage!)
+  │  • 9 ATS Adapters       │
+  │  • FieldMapper &amp; Filler │      ┌──────────────────────────┐
+  │  • JD Extractor         │      │   chrome.storage.local   │
+  │  • PageQALearner        │      │ Profile, Resumes (≤4MB), │
+  └─────────────────────────┘      │ Q&amp;A Memory, History      │
+                                   └──────────────────────────┘</pre>
+            <p class="mask prose"><b>Typed message protocol:</b> <code>SCAN_FORM</code>, <code>FILL_FIELDS</code>, <code>CLEAR_FILLED_FIELDS</code>, <code>HIGHLIGHT_FIELD</code>, <code>AI_PARSE_RESUME</code>, <code>AI_MAP_FIELDS</code>, <code>AI_GENERATE_ANSWERS</code>, <code>AI_ANALYZE_JD</code>, and <code>AI_TEST_CONNECTION</code>.</p>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 3: FORM ENGINE & ATS ADAPTERS -->
+      <div class="subhead" id="ja-dom">3. Form Engine, Framework Compatibility &amp; ATS Adapters</div>
+
+      <article data-level="Advanced" id="jq3">
+        <h3>3. How does the extension reliably detect and fill modern SPA job forms? <small>Advanced</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">The <code>DOMScanner</code> traverses standard DOM, accessible Shadow DOM, and same-origin iframes with a debounced <code>MutationObserver</code> for multi-step portals. <code>AdapterRegistry</code> selects one of 9 ATS adapters, and <code>FormFiller</code> uses native prototype setters (resetting React's <code>_valueTracker</code>), dispatches full DOM events, attaches resumes via <code>DataTransfer</code>, verifies filled values, and preserves existing user input.</p>
+          <details open="">
+            <summary>Detailed capabilities</summary>
+            <ul class="mask prose">
+              <li><b>Broad control support:</b> Text/textarea, native &amp; ARIA dropdowns (<code>[role="combobox"]</code>), radio groups, checkboxes, date/month auto-formatting, numeric extraction, <code>contenteditable</code> rich-text, and <code>&lt;input type="file"&gt;</code>.</li>
+              <li><b>Local resume parsing:</b> Extracts text client-side from <code>.pdf</code> (<code>pdfjs-dist</code>), <code>.docx</code> (<code>mammoth</code>), and <code>.txt</code>; stores binaries up to 4 MB for automatic upload.</li>
+              <li><b>9 ATS adapters:</b> Greenhouse, Lever, Ashby, Workday (multi-step detection), SmartRecruiters, iCIMS, LinkedIn Easy Apply, Indeed SmartApply, and Generic fallback.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 4: AI & Q&A MEMORY -->
+      <div class="subhead" id="ja-ai">4. Multi-Provider AI &amp; Learned Q&amp;A Memory</div>
+
+      <article data-level="Intermediate" id="jq4">
+        <h3>4. How do multi-provider AI and learned Q&amp;A memory work together? <small>Intermediate</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">It supports <b>Google Gemini</b>, <b>OpenAI (ChatGPT)</b>, and <b>Anthropic (Claude)</b> behind one background AI client with strict <code>zod</code> JSON validation and anti-fabrication prompts (returning <code>NEEDS_USER_INPUT</code> when data is missing). In parallel, <b>Learned Q&amp;A Memory</b> saves answers from both the Review tab and manual page edits, reusing them via exact normalized match (95%) or Jaccard token similarity (<code>≥ 0.72</code>).</p>
+          <details open="">
+            <summary>Mapping priority &amp; AI features</summary>
+            <table class="mask">
+              <tr><th>Capability</th><th>How it works</th></tr>
+              <tr><td><b>Deterministic mapping</b></td><td>Exact label, synonym dictionary, and input-type heuristics run first (fast, free, offline).</td></tr>
+              <tr><td><b>Learned Q&amp;A Memory</b></td><td>Exact normalized match (<code>95%</code> confidence) or token-overlap Jaccard similarity (<code>≥ 0.72</code>).</td></tr>
+              <tr><td><b>AI Map / Parse / JD / Answers</b></td><td>Classifies ambiguous fields, extracts resume JSON, analyzes job descriptions, and drafts truthful answers using profile + active resume + JD.</td></tr>
+              <tr><td><b>Review Before Fill</b></td><td>Shows source (<code>Profile</code>, <code>Saved Q&amp;A</code>, or <code>AI Generated</code>) and confidence score before modifying the page.</td></tr>
+            </table>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 5: SECURITY & PRIVACY -->
+      <div class="subhead" id="ja-security">5. Security, Privacy &amp; Browser Limitations</div>
+
+      <article data-level="Must Know" id="jq5">
+        <h3>5. How does the extension protect user privacy and API keys? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">Everything is stored locally in <code>chrome.storage.local</code> with optional JSON backup/restore (API keys unchecked by default). API keys are read exclusively by the MV3 background service worker—never exposed to content scripts or webpage JS. Prompts wrap webpage text in untrusted-data delimiters to defend against prompt injection, AI calls require explicit user consent, and <code>FormFiller</code> never clicks Submit or bypasses CAPTCHAs.</p>
+          <details open="">
+            <summary>Key safeguards &amp; limits</summary>
+            <ul class="mask prose">
+              <li><b>API key isolation:</b> Keys stay inside <code>src/background/ai-client.ts</code>; logs redact key patterns.</li>
+              <li><b>Prompt-injection defense:</b> External JD/form labels are wrapped as untrusted data with strict non-override system instructions.</li>
+              <li><b>Schema validation:</b> All AI responses pass runtime <code>zod</code> validation; malformed output safely falls back to <code>NEEDS_USER_INPUT</code>.</li>
+              <li><b>Browser limits:</b> Respects Chrome same-origin policy for cross-origin iframes and caps binary resumes at 4 MB per file.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 6: 60-SECOND PITCH -->
+      <div class="subhead" id="ja-pitch">6. 60-Second Interview Pitch</div>
+
+      <article data-level="Must Know" id="jq6">
+        <h3>6. How do you explain Universal AI Job Autofill clearly in 60 seconds? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">"I built <b>Universal AI Job Autofill</b>, a privacy-first Chrome Extension (Manifest V3) using React, TypeScript, Vite, and Tailwind CSS that automates job applications across 9 ATS portals including Greenhouse, Lever, Workday, LinkedIn, and Indeed with zero backend server. It separates concerns across the three MV3 contexts: a React Popup/Options UI, a Background Service Worker that isolates API keys and validates <b>Gemini, OpenAI, and Claude</b> responses with <code>zod</code>, and a Content Script that traverses Shadow DOM/iframes, handles React/Angular/Vue controlled inputs with native prototype setters, and uploads local PDF/DOCX resumes via <code>DataTransfer</code>. It combines deterministic field mapping, learned Q&amp;A memory (exact + Jaccard similarity), and anti-fabrication AI prompts, always giving the user a review step and never auto-submitting."</p>
+          <details open="">
+            <summary>Quick cheat sheet for follow-up questions</summary>
+            <table>
+              <tr><th>Topic</th><th>1-line memory hook</th></tr>
+              <tr><td><b>MV3 split</b></td><td>React UI ↔ Background Worker (API key boundary) ↔ Content Script (DOM/fill).</td></tr>
+              <tr><td><b>SPA support</b></td><td>Native prototype setters + <code>_valueTracker</code> reset + full event dispatch.</td></tr>
+              <tr><td><b>AI safety</b></td><td>Background-only keys, untrusted-data prompt delimiters, <code>zod</code> validation, <code>NEEDS_USER_INPUT</code>.</td></tr>
+              <tr><td><b>Q&amp;A memory</b></td><td>Exact normalized match (95%) + Jaccard token similarity (<code>≥ 0.72</code>).</td></tr>
+              <tr><td><b>Resume upload</b></td><td>Local parsing (<code>pdfjs-dist</code>, <code>mammoth</code>) + <code>DataTransfer</code> into <code>&lt;input type="file"&gt;</code>.</td></tr>
+              <tr><td><b>Trust rule</b></td><td>Review before fill; zero auto-submit; zero CAPTCHA bypass.</td></tr>
+            </table>
+          </details>
+        </div>
+      </article>
+    </section>
+  </div>
+</main>
+
+<script>
+const all=s=>Array.from(document.querySelectorAll(s)),one=s=>document.querySelector(s),cards=all('article'),parts=all('main > div details')
+function filter(){
+ const words=one('input').value.toLowerCase().trim().split(/\s+/).filter(Boolean)
+ const level=one('select').value
+ cards.forEach(c=>{
+  const t=c.textContent.toLowerCase()
+  c.hidden=(!!level && level!==c.dataset.level)||!words.every(w=>t.includes(w))
+ })
+ all('.subhead').forEach(sh=>{
+  let el=sh.nextElementSibling,any=false
+  while(el && !el.classList.contains('subhead')){
+   if(el.tagName==='ARTICLE' && !el.hidden) any=true
+   el=el.nextElementSibling
+  }
+  sh.hidden=!any
+  const link=one(`aside a[href="#${sh.id}"]`)
+  if(link){const li=link.closest('li');if(li)li.hidden=!any;else link.hidden=!any}
+ })
+ all('aside details.proj-nav').forEach(d=>{
+  const anyItem=Array.from(d.querySelectorAll('li')).some(li=>!li.hidden)
+  d.hidden=!anyItem
+ })
+ one('output').textContent=cards.filter(c=>!c.hidden).length+' / '+cards.length
+}
+one('input').oninput=filter;filter()
+one('select').onchange=filter
+const masks=all('.mask')
+one('#practice').onclick=function(){
+ const active=document.body.classList.toggle('practice')
+ this.setAttribute('aria-pressed',active)
+ masks.forEach(m=>{m.classList.remove('revealed');if(active){m.tabIndex=0;m.title='Click or press Enter to reveal or blur'}else{m.removeAttribute('tabindex');m.removeAttribute('title')}})
+}
+masks.forEach(m=>{
+ m.onclick=()=>{if(document.body.classList.contains('practice'))m.classList.toggle('revealed')}
+ m.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();m.click()}}
+})
+parts.forEach(d=>d.ontoggle=()=>one('#expand').textContent=parts.every(x=>x.open)?'Collapse all':'Expand all')
+one('#expand').onclick=function(){const open=this.textContent==='Expand all';parts.forEach(d=>d.open=open);this.textContent=open?'Collapse all':'Expand all'}
+one('#theme').onclick=function(){this.textContent=document.body.classList.toggle('dark')?'Light mode':'Dark mode'}
+let saved;onbeforeprint=()=>{saved=parts.map(d=>d.open);parts.forEach(d=>d.open=true)};onafterprint=()=>parts.forEach((d,i)=>d.open=saved[i])
+all('aside a[href^="#sub-"], aside a[href^="#es-"], aside a[href^="#id-"], aside a[href^="#msf-"], aside a[href^="#etl-"], aside a[href^="#ja-"]').forEach(a=>a.addEventListener('click',()=>{
+ if(document.querySelector(a.hash)?.hidden){one('input').value='';one('select').value='';filter()}
+}))
+</script>
+</body>
+</html>
