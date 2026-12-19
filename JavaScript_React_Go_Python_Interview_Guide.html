@@ -1,0 +1,1344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>JS, React, Go &amp; Python Fundamentals · Interview Guide</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{--bg:#f2f5f5;--paper:white;--ink:#192e43;--accent:#006857;--line:#d6e1e1;--code-bg:#e8f1f0;--code-ink:#0e3d35;margin:auto;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui;max-width:1180px}body.dark{--bg:#11202b;--ink:#e7eff9;--accent:#80e1cf;--paper:#192e40;--line:#385364;--code-bg:#223a4d;--code-ink:#a7f3e4}
+header{background:#132f45;color:white;padding:32px 4%;border-bottom:5px solid #29b59c}header a,header b{color:#91e6d6;font-size:14px}h1,h2,h3,p{margin:0}h1{font:bold clamp(28px,4vw,44px) Georgia;margin:9px 0}main{display:grid;grid-template-columns:250px minmax(0,1fr);gap:25px;padding:0 2% 100px}nav,aside{position:sticky;background:var(--bg);top:0}nav{display:flex;gap:7px;align-items:center;padding:14px 2%;z-index:1;flex-wrap:wrap}button,input{font:inherit;color:inherit;border:1px solid var(--line);padding:8px 12px;background:var(--paper);border-radius:7px}input{flex:1;min-width:140px}button,summary{cursor:pointer;font-weight:600;font-size:14px}button:hover,button[aria-pressed=true]{background:#006857;color:white}aside{top:82px;align-self:start;max-height:82vh;overflow:auto}a,summary,output{color:var(--accent)}aside a{display:block;font-size:13.5px;padding:6px 6px 6px 4px;text-decoration:none;border-bottom:1px solid var(--line)}aside a:hover{text-decoration:underline}aside details.proj-nav{border:1px solid var(--line);border-radius:10px;background:var(--paper);margin-bottom:10px;overflow:hidden}aside details.proj-nav>summary{margin:0;padding:10px 12px;font-size:14px;font-weight:700;color:var(--accent);background:var(--bg);border-bottom:1px solid var(--line);list-style:none;display:flex;align-items:center;justify-content:space-between}aside details.proj-nav>summary::-webkit-details-marker{display:none}aside details.proj-nav>summary::after{content:"▾";font-size:12px;transition:transform .15s ease}aside details.proj-nav:not([open])>summary{border-bottom:0}aside details.proj-nav:not([open])>summary::after{transform:rotate(-90deg)}aside details.proj-nav ul{list-style:disc;margin:0;padding:4px 10px 8px 24px}aside details.proj-nav li{margin:2px 0}aside details.proj-nav li a{border-bottom:0;padding:5px 4px;font-size:13.5px;color:var(--ink)}aside details.proj-nav li a:hover{color:var(--accent);text-decoration:underline}section{scroll-margin-top:85px;margin-bottom:35px}h2{font:bold 28px Georgia;margin:12px 0 16px}.subhead{font:bold 20px Georgia;color:var(--accent);margin:28px 0 12px;padding-bottom:6px;border-bottom:2px solid var(--line);scroll-margin-top:85px}article{background:var(--paper);padding:18px 22px;border:1px solid var(--line);border-radius:12px;margin-bottom:12px}h3{font-size:18px;line-height:1.4}p{border-left:3px solid #21a990;padding-left:14px;margin:14px 0}li{margin:8px 0}ul,ol{padding-left:22px}pre{background:#12293d;color:#e8fbff;padding:16px 18px;overflow:auto;border-radius:8px;font-size:13.5px;line-height:1.5;margin:12px 0}code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--code-bg);color:var(--code-ink);padding:2px 5px;border-radius:4px}pre code{background:none;color:inherit;padding:0;font-size:inherit}table{width:100%;border-collapse:collapse;background:var(--paper);font-size:.91rem;margin:12px 0}th,td{padding:8px 10px;text-align:left;vertical-align:top;border:1px solid var(--line)}th{color:var(--accent);background:var(--bg);font-weight:700}@media(max-width:830px){main{display:block}aside,nav{position:static}aside{max-height:none;display:block;margin-bottom:16px}input{flex-basis:100%}section{scroll-margin-top:8px}article{padding:15px}}
+@media print{nav,aside{display:none!important}main{display:block}article{break-inside:avoid}pre{white-space:pre-wrap;color:black;background:#f5f7f8;border:1px solid #ccc}body.dark{--ink:black;--bg:white;--paper:white}}
+select{background:var(--paper);color:inherit;border:1px solid var(--line);border-radius:7px;padding:9px;font:inherit}
+small{display:inline-block;font:600 12px system-ui;background:#d6f4e9;color:#155f53;border-radius:6px;padding:4px 8px}
+[data-level=Intermediate] small{background:#deebff;color:#234a88}
+[data-level="Must Know"] small{background:#ffedc9;color:#784000}
+h4,summary{font-size:14px;margin:15px 0 6px;color:var(--accent)}
+p{margin:6px 0 14px}
+@media screen{.practice .mask{cursor:pointer;filter:blur(6px);user-select:none}.practice .mask.revealed{filter:none;user-select:text}.practice .mask:focus-visible{outline:3px solid var(--accent)}}
+@media(max-width:1050px){nav{position:static}}
+@media print{article{break-inside:auto}h3,h4,summary,strong{break-after:avoid}li,p,tr{break-inside:avoid}}
+article{scroll-margin-top:92px}.prose{border:0;padding:0}
+.walk{margin:16px 0;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow-wrap:anywhere}
+.walk h4{margin:0 0 8px;color:var(--accent);font-size:.98rem;line-height:1.4}
+.walk p.prose{margin:6px 0 10px}
+.walk ol,.walk ul{padding-left:1.5rem;margin:6px 0 0}
+.walk li{margin:8px 0;padding-left:3px}
+.walk ol li::marker{font-weight:700;color:var(--accent)}
+.walk pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13.5px;line-height:1.5;margin:8px 0}
+.walk table{width:100%;border-collapse:collapse;display:table;background:var(--paper);font-size:.91rem;margin:10px 0}
+.walk th,.walk td{min-width:0;padding:8px 10px;text-align:left;vertical-align:top;border:1px solid var(--line)}
+.walk th{color:var(--accent);background:var(--paper)}
+@media(max-width:540px){.walk{padding:10px}td,th,.walk td,.walk th{padding:5px;font-size:.82rem}}
+@media print{.walk{background:white;padding:8px}.walk pre{background:#f5f7f8;color:black}.walk tr{break-inside:avoid}.walk h4{break-after:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <b>BEGINNER FUNDAMENTALS &nbsp; / &nbsp; JS, REACT, GO &amp; PYTHON &nbsp; / &nbsp; INTERVIEW GUIDE</b>
+  <h1>JS, React, Go &amp; Python Fundamentals</h1>
+  Simple, beginner-friendly concepts, analogies, and code examples for frontend and full-stack interviews. In practice mode, click a blurred answer to reveal it. Click again to blur it.
+</header>
+
+<nav>
+  <input aria-label="Search" placeholder="Search concepts, hooks, examples..." type="search"/>
+  <select aria-label="Difficulty">
+    <option value="">All levels</option>
+    <option>Must Know</option>
+    <option>Intermediate</option>
+  </select>
+  <output></output>
+  <button aria-pressed="false" id="practice">Practice mode</button>
+  <button id="expand">Collapse all</button>
+  <button id="theme">Dark mode</button>
+  <button onclick="print()">Print / PDF</button>
+</nav>
+
+<main>
+  <aside>
+    <details class="proj-nav" open>
+      <summary>JavaScript Fundamentals</summary>
+      <ul>
+        <li><a href="#js-basics">1. Variables, Types &amp; Equality</a></li>
+        <li><a href="#js-functions">2. Functions, Scope &amp; Closures</a></li>
+        <li><a href="#js-es6">3. Arrays, Objects &amp; ES6+</a></li>
+        <li><a href="#js-async">4. Async JS &amp; Event Loop</a></li>
+        <li><a href="#js-dom">5. DOM &amp; Events</a></li>
+      </ul>
+    </details>
+    <details class="proj-nav" open>
+      <summary>React Fundamentals</summary>
+      <ul>
+        <li><a href="#react-basics">6. React Basics, Virtual DOM &amp; JSX</a></li>
+        <li><a href="#react-state">7. Props &amp; State</a></li>
+        <li><a href="#react-hooks">8. Core Hooks</a></li>
+        <li><a href="#react-forms">9. Rendering, Events &amp; Forms</a></li>
+        <li><a href="#cheatsheet">10. Quick Cheat Sheet &amp; Gotchas</a></li>
+      </ul>
+    </details>
+    <details class="proj-nav" open>
+      <summary>Go (Golang) Fundamentals</summary>
+      <ul>
+        <li><a href="#go-basics">11. Go Basics &amp; Types</a></li>
+        <li><a href="#go-collections">12. Arrays, Slices &amp; Maps</a></li>
+        <li><a href="#go-structs">13. Pointers, Structs &amp; Interfaces</a></li>
+        <li><a href="#go-errors">14. Error Handling &amp; Defer</a></li>
+        <li><a href="#go-concurrency">15. Goroutines &amp; Channels</a></li>
+        <li><a href="#go-cheatsheet">16. Go Quick Cheat Sheet</a></li>
+      </ul>
+    </details>
+    <details class="proj-nav" open>
+      <summary>Python Fundamentals</summary>
+      <ul>
+        <li><a href="#py-basics">17. Python Basics &amp; Types</a></li>
+        <li><a href="#py-collections">18. Collections &amp; Comprehensions</a></li>
+        <li><a href="#py-functions">19. Functions, <code>is</code>/<code>==</code> &amp; Copying</a></li>
+        <li><a href="#py-oop">20. OOP &amp; Decorators</a></li>
+        <li><a href="#py-errors">21. Exceptions &amp; <code>with</code></a></li>
+        <li><a href="#py-cheatsheet">22. Python Quick Cheat Sheet</a></li>
+      </ul>
+    </details>
+  </aside>
+
+  <div>
+    <!-- ==================== PART 1: JAVASCRIPT ==================== -->
+    <section id="javascript">
+      <h2>Part 1 · JavaScript Fundamentals</h2>
+      <p class="mask">JavaScript is the programming language of the web. It is <b>single-threaded</b>, <b>dynamically typed</b>, and runs inside browsers (and on servers via Node.js). Understanding these core building blocks makes both JS interviews and React much easier to learn.</p>
+
+      <!-- 1. VARIABLES, TYPES & EQUALITY -->
+      <div class="subhead" id="js-basics">1. Variables, Types &amp; Equality</div>
+
+      <article data-level="Must Know" id="jq1">
+        <h3>1. What is the difference between <code>var</code>, <code>let</code>, and <code>const</code>? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask"><code>var</code> is function-scoped, can be redeclared, and is hoisted with <code>undefined</code>. <code>let</code> and <code>const</code> are block-scoped and cannot be redeclared in the same scope. Use <code>const</code> by default (the binding cannot be reassigned), use <code>let</code> when a value needs to change, and avoid <code>var</code> in modern code.</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <table class="mask">
+              <tr><th>Feature</th><th><code>var</code></th><th><code>let</code></th><th><code>const</code></th></tr>
+              <tr><td><b>Scope</b></td><td>Function</td><td>Block (<code>{ ... }</code>)</td><td>Block (<code>{ ... }</code>)</td></tr>
+              <tr><td><b>Reassignable?</b></td><td>Yes</td><td>Yes</td><td>No</td></tr>
+              <tr><td><b>Redeclare in same scope?</b></td><td>Yes</td><td>No</td><td>No</td></tr>
+              <tr><td><b>Hoisting behavior</b></td><td>Initialized as <code>undefined</code></td><td>In TDZ until declared</td><td>In TDZ until declared</td></tr>
+            </table>
+            <pre class="mask">const user = { name: "Alice" };
+user.name = "Bob";   // ALLOWED: object contents can change
+// user = {};        // ERROR: cannot reassign the variable itself
+
+let count = 0;
+count = 1;           // ALLOWED</pre>
+            <ul class="mask">
+              <li><b>Common trap:</b> <code>const</code> does <i>not</i> make an object or array immutable — it only locks the variable reference.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Must Know" id="jq2">
+        <h3>2. What are the data types in JavaScript? (Primitive vs. Reference) <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">JavaScript has 7 <b>primitive</b> types (<code>string</code>, <code>number</code>, <code>boolean</code>, <code>undefined</code>, <code>null</code>, <code>bigint</code>, <code>symbol</code>) which are copied by value and immutable, and <b>reference</b> types (objects, arrays, functions) which are copied by reference (memory address).</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <pre class="mask">// Primitive: copied by value
+let a = 10;
+let b = a;
+b = 20;
+console.log(a); // 10 (unchanged)
+
+// Reference: copied by reference
+let obj1 = { city: "Pune" };
+let obj2 = obj1;
+obj2.city = "Mumbai";
+console.log(obj1.city); // "Mumbai" (both point to the same object!)</pre>
+            <ul class="mask">
+              <li><b><code>undefined</code> vs <code>null</code>:</b> <code>undefined</code> means a variable was declared but not given a value. <code>null</code> is an intentional "empty" value set by the programmer.</li>
+              <li><b>Famous quirk:</b> <code>typeof null</code> returns <code>"object"</code> (a legacy JavaScript bug).</li>
+              <li><b>Arrays check:</b> Use <code>Array.isArray(x)</code> instead of <code>typeof x</code> (which returns <code>"object"</code>).</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Must Know" id="jq3">
+        <h3>3. What is the difference between <code>==</code> and <code>===</code>? What are truthy and falsy values? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask"><code>==</code> (loose equality) compares values <b>after type coercion</b>, while <code>===</code> (strict equality) compares both <b>value and type</b> with no conversion. Always prefer <code>===</code> to avoid unexpected bugs.</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <pre class="mask">5 == "5"      // true  (converts string "5" to number 5)
+5 === "5"     // false (number !== string)
+null == undefined  // true
+null === undefined // false
+0 == false    // true
+0 === false   // false</pre>
+            <div class="walk mask">
+              <h4>The 8 falsy values (memorize these!)</h4>
+              <p class="prose">Everything in JavaScript is <b>truthy</b> in an <code>if</code> statement <i>except</i> these 8 falsy values:</p>
+              <ul>
+                <li><code>false</code>, <code>0</code>, <code>-0</code>, <code>0n</code> (BigInt zero), <code>""</code> (empty string), <code>null</code>, <code>undefined</code>, and <code>NaN</code>.</li>
+                <li><b>Watch out:</b> Empty array <code>[]</code> and empty object <code>{}</code> are <b>truthy</b>!</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Intermediate" id="jq4">
+        <h3>4. What are hoisting and the Temporal Dead Zone (TDZ)? <small>Intermediate</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask"><b>Hoisting</b> is JavaScript's behavior of moving declarations to the top of their scope before code runs. Function declarations and <code>var</code> can be accessed before their line (though <code>var</code> is <code>undefined</code>). <code>let</code> and <code>const</code> are hoisted too, but stay in the <b>Temporal Dead Zone (TDZ)</b> until their declaration line, throwing a <code>ReferenceError</code> if accessed early.</p>
+          <details open="">
+            <summary>Code example</summary>
+            <pre class="mask">console.log(x); // undefined (var is hoisted &amp; initialized)
+var x = 5;
+
+console.log(y); // ReferenceError: Cannot access 'y' before initialization (TDZ)
+let y = 10;
+
+sayHi();        // "Hi!" (function declarations are fully hoisted)
+function sayHi() { console.log("Hi!"); }</pre>
+          </details>
+        </div>
+      </article>
+
+      <!-- 2. FUNCTIONS, SCOPE & CLOSURES -->
+      <div class="subhead" id="js-functions">2. Functions, Scope &amp; Closures</div>
+
+      <article data-level="Must Know" id="jq5">
+        <h3>5. What is the difference between a regular function and an arrow function? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">Arrow functions (<code>=&gt;</code>) have shorter syntax and can implicitly return single expressions. More importantly, arrow functions do <b>not</b> have their own <code>this</code> binding — they inherit <code>this</code> from the surrounding scope, and they cannot be used as constructors with <code>new</code>.</p>
+          <details open="">
+            <summary>Comparison &amp; example</summary>
+            <pre class="mask">// Regular function declaration (hoisted)
+function add(a, b) {
+  return a + b;
+}
+
+// Arrow function (not hoisted, concise)
+const addArrow = (a, b) =&gt; a + b;
+
+// 'this' difference:
+const person = {
+  name: "Riya",
+  regular: function () { return this.name; }, // "Riya"
+  arrow: () =&gt; this.name,                     // undefined (inherits outer 'this')
+};</pre>
+            <ul class="mask">
+              <li>Arrow functions are great for callbacks (<code>items.map(x =&gt; x * 2)</code>) and React event handlers.</li>
+              <li>Regular functions are better for object methods that need their own <code>this</code>.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Must Know" id="jq6">
+        <h3>6. What is a closure in JavaScript? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">A <b>closure</b> is a function that remembers variables from the outer scope where it was created, even after that outer function has finished running. It is commonly used for data privacy (like private counters) and callbacks.</p>
+          <details open="">
+            <summary>Simple analogy &amp; example</summary>
+            <p class="mask prose"><b>Simple analogy:</b> Think of a closure like a <b>backpack</b>. When an inner function leaves its parent function, it packs up the variables it needs from that parent so it can still use them later.</p>
+            <pre class="mask">function createCounter() {
+  let count = 0;                 // private variable inside outer function
+  return function () {
+    count += 1;                  // inner function remembers 'count'
+    return count;
+  };
+}
+
+const counter = createCounter(); // createCounter has finished running!
+console.log(counter()); // 1
+console.log(counter()); // 2
+console.log(counter()); // 3</pre>
+            <ul class="mask">
+              <li>No outside code can directly change <code>count</code> — only the returned function can.</li>
+              <li>In React, hooks and event handlers rely heavily on closures to read component state and props.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Intermediate" id="jq7">
+        <h3>7. What is scope and lexical scope? <small>Intermediate</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask"><b>Scope</b> decides where a variable can be accessed: global, function, or block (<code>{ }</code>). <b>Lexical scope</b> means a function can access variables from the outer scopes where it was <i>written</i> in the code — not where it is called.</p>
+          <details open="">
+            <summary>Example</summary>
+            <pre class="mask">const globalVar = "everywhere";
+
+function outer() {
+  const outerVar = "outer";
+  function inner() {
+    const innerVar = "inner";
+    console.log(globalVar, outerVar, innerVar); // can see all 3!
+  }
+  inner();
+  // console.log(innerVar); // ReferenceError: outer cannot see inside inner
+}</pre>
+          </details>
+        </div>
+      </article>
+
+      <!-- 3. ARRAYS, OBJECTS & ES6+ -->
+      <div class="subhead" id="js-es6">3. Arrays, Objects &amp; ES6+</div>
+
+      <article data-level="Must Know" id="jq8">
+        <h3>8. Explain <code>map</code>, <code>filter</code>, <code>reduce</code>, <code>forEach</code>, and <code>find</code>. <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask"><code>map</code> transforms every item into a new array of the same length. <code>filter</code> returns a new array with items that pass a test. <code>reduce</code> combines all items into a single value. <code>find</code> returns the first matching item. <code>forEach</code> loops to run side effects and returns <code>undefined</code>.</p>
+          <details open="">
+            <summary>Comparison table &amp; examples</summary>
+            <table class="mask">
+              <tr><th>Method</th><th>Returns</th><th>Mutates original?</th><th>Use in React?</th></tr>
+              <tr><td><code>map()</code></td><td>New array (same length)</td><td>No</td><td>Yes — rendering lists of JSX!</td></tr>
+              <tr><td><code>filter()</code></td><td>New array (smaller or equal)</td><td>No</td><td>Yes — removing or searching items</td></tr>
+              <tr><td><code>reduce()</code></td><td>Single value (number, object, etc.)</td><td>No</td><td>Totals, grouping data</td></tr>
+              <tr><td><code>find()</code></td><td>First matching item or <code>undefined</code></td><td>No</td><td>Finding one item by ID</td></tr>
+              <tr><td><code>forEach()</code></td><td><code>undefined</code></td><td>No</td><td>Rarely (cannot return JSX)</td></tr>
+            </table>
+            <pre class="mask">const nums = [1, 2, 3, 4];
+
+const doubled = nums.map(n =&gt; n * 2);           // [2, 4, 6, 8]
+const evens   = nums.filter(n =&gt; n % 2 === 0);  // [2, 4]
+const sum     = nums.reduce((acc, n) =&gt; acc + n, 0); // 10
+const firstBig = nums.find(n =&gt; n &gt; 2);         // 3</pre>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Must Know" id="jq9">
+        <h3>9. What are destructuring, spread (<code>...</code>), and rest (<code>...</code>)? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask"><b>Destructuring</b> unpacks values from arrays or objects into variables cleanly. <b>Spread</b> (<code>...</code>) expands an array or object into individual elements (great for shallow copies). <b>Rest</b> (<code>...</code>) collects remaining values into a single array or object.</p>
+          <details open="">
+            <summary>Code examples</summary>
+            <pre class="mask">// Object &amp; array destructuring
+const user = { name: "Amit", role: "Dev" };
+const { name, role } = user;        // "Amit", "Dev"
+
+const [first, second] = [10, 20];   // 10, 20
+
+// Spread: copy &amp; add without mutating original (super important in React!)
+const updatedUser = { ...user, role: "Senior Dev" };
+const newList = [...[1, 2], 3];     // [1, 2, 3]
+
+// Rest: gather remaining arguments
+function sumAll(...numbers) {
+  return numbers.reduce((acc, n) =&gt; acc + n, 0);
+}
+sumAll(1, 2, 3, 4);                 // 10</pre>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Must Know" id="jq10">
+        <h3>10. What are template literals, optional chaining (<code>?.</code>), and nullish coalescing (<code>??</code>)? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">Template literals use backticks (<code>`...`</code>) for string interpolation with <code>${}</code>. Optional chaining (<code>?.</code>) safely reads nested properties without crashing if something is <code>null</code> or <code>undefined</code>. Nullish coalescing (<code>??</code>) provides a fallback value <b>only</b> when the left side is <code>null</code> or <code>undefined</code>.</p>
+          <details open="">
+            <summary>Code examples</summary>
+            <pre class="mask">const name = "Sam";
+const greeting = `Hello, ${name}!`;     // "Hello, Sam!"
+
+const user = { profile: null };
+console.log(user.profile?.email);       // undefined (no crash!)
+
+const count = 0;
+console.log(count || 10);               // 10 (0 is falsy!)
+console.log(count ?? 10);               // 0  (0 is NOT null/undefined)</pre>
+          </details>
+        </div>
+      </article>
+
+      <!-- 4. ASYNC JS & EVENT LOOP -->
+      <div class="subhead" id="js-async">4. Async JavaScript &amp; Event Loop</div>
+
+      <article data-level="Must Know" id="jq11">
+        <h3>11. How does the JavaScript Event Loop work? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">JavaScript is single-threaded (one call stack), so slow tasks like timers or API calls are handed off to browser/Node Web APIs. When they finish, their callbacks wait in queues. The <b>Event Loop</b> watches the call stack and pushes queued callbacks onto it whenever the stack is empty — running <b>Microtasks</b> (Promises) before <b>Macrotasks</b> (<code>setTimeout</code>).</p>
+          <details open="">
+            <summary>Simple diagram &amp; classic output question</summary>
+            <pre class="mask">┌──────────────┐     async work     ┌────────────────────┐
+│  Call Stack  │ ─────────────────▶ │  Web APIs / Timer  │
+│  (runs 1 line│                    │  (fetch,setTimeout)│
+│   at a time) │                    └─────────┬──────────┘
+└──────▲───────┘                              │ callback ready
+       │   Event Loop pushes                  ▼
+       │   when stack is empty      ┌────────────────────┐
+       └────────────────────────────┤ 1. Microtask Queue │ (Promises, await)
+                                    │ 2. Macrotask Queue │ (setTimeout)
+                                    └────────────────────┘</pre>
+            <pre class="mask">console.log("1");
+setTimeout(() =&gt; console.log("2"), 0);       // Macrotask
+Promise.resolve().then(() =&gt; console.log("3")); // Microtask
+console.log("4");
+
+// Output order: 1, 4, 3, 2
+// Why? Synchronous (1, 4) → Microtask (3) → Macrotask (2)</pre>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Must Know" id="jq12">
+        <h3>12. What is a Promise? How does <code>async</code> / <code>await</code> compare? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">A <b>Promise</b> is an object representing a future value of an async operation (like fetching API data). It has 3 states: <code>pending</code>, <code>fulfilled</code>, or <code>rejected</code>. <code>async</code>/<code>await</code> is cleaner syntax built on top of Promises that lets you write async code that reads like top-to-bottom synchronous code using <code>try</code>/<code>catch</code> for errors.</p>
+          <details open="">
+            <summary>Same fetch call both ways</summary>
+            <pre class="mask">// Using Promise .then() / .catch()
+fetch("https://api.example.com/user")
+  .then(res =&gt; res.json())
+  .then(data =&gt; console.log(data))
+  .catch(err =&gt; console.error("Error:", err));
+
+// Using async / await (preferred in modern JS)
+async function loadUser() {
+  try {
+    const res = await fetch("https://api.example.com/user");
+    const data = await res.json();
+    console.log(data);
+  } catch (err) {
+    console.error("Error:", err);
+  }
+}</pre>
+            <ul class="mask">
+              <li>An <code>async</code> function <b>always returns a Promise</b>.</li>
+              <li><code>await</code> pauses only inside that <code>async</code> function — it does not block the whole browser.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <!-- 5. DOM & EVENTS -->
+      <div class="subhead" id="js-dom">5. DOM &amp; Events</div>
+
+      <article data-level="Must Know" id="jq13">
+        <h3>13. What is the DOM, and what are event bubbling and event delegation? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">The <b>DOM</b> (Document Object Model) is the browser's tree representation of an HTML page that JavaScript can read and change. <b>Event bubbling</b> means when you click a child element, the event travels up through its parent elements. <b>Event delegation</b> uses bubbling by attaching one listener on a parent instead of many listeners on each child.</p>
+          <details open="">
+            <summary>Example</summary>
+            <pre class="mask">// Event delegation: ONE listener handles all &lt;li&gt; clicks
+document.querySelector("ul").addEventListener("click", (event) =&gt; {
+  if (event.target.tagName === "LI") {
+    console.log("Clicked:", event.target.textContent);
+  }
+});
+
+// Stop an event from bubbling up to parents:
+// event.stopPropagation();
+
+// Stop default browser action (like form page reload):
+// event.preventDefault();</pre>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== PART 2: REACT ==================== -->
+    <section id="react">
+      <h2>Part 2 · React Fundamentals</h2>
+      <p class="mask">React is a JavaScript <b>library</b> (not a full framework) for building user interfaces out of reusable <b>components</b>. Its core mental model is simple: <code>UI = f(state)</code> — when your data (state) changes, React automatically updates the screen to match.</p>
+
+      <!-- 6. REACT BASICS, VIRTUAL DOM & JSX -->
+      <div class="subhead" id="react-basics">6. React Basics, Virtual DOM &amp; JSX</div>
+
+      <article data-level="Must Know" id="rq1">
+        <h3>14. What is React and what is the Virtual DOM? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">React is a component-based JavaScript library for building interactive UIs. The <b>Virtual DOM</b> is a lightweight JavaScript copy of the real DOM kept in memory. When state changes, React creates a new Virtual DOM, compares (diffs) it with the previous one, and updates <b>only the changed parts</b> of the real DOM.</p>
+          <details open="">
+            <summary>Simple analogy &amp; flow</summary>
+            <p class="mask prose"><b>Simple analogy:</b> Instead of repainting the entire wall every time you fix one scratch, React checks a quick sketch (Virtual DOM), finds the exact scratch, and touches up only that spot on the real wall (Real DOM).</p>
+            <pre class="mask">State changes → New Virtual DOM → Compare (Diff) with Old Virtual DOM → Update only changed Real DOM nodes</pre>
+            <ul class="mask">
+              <li><b>Declarative UI:</b> You describe <i>what</i> the UI should look like for a given state; React handles <i>how</i> to update the DOM.</li>
+              <li><b>Reusable components:</b> Split UI into small functions like <code>&lt;Navbar /&gt;</code>, <code>&lt;Card /&gt;</code>, <code>&lt;Button /&gt;</code>.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Must Know" id="rq2">
+        <h3>15. What is JSX and what are its main rules? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask"><b>JSX</b> (JavaScript XML) is a syntax extension that lets you write HTML-like markup inside JavaScript files. Browsers cannot read JSX directly — build tools (like Vite or Babel) compile it into regular <code>React.createElement()</code> JavaScript calls.</p>
+          <details open="">
+            <summary>Key rules to know</summary>
+            <ul class="mask">
+              <li><b>Return one root element:</b> Wrap siblings in a <code>&lt;div&gt;</code> or a Fragment <code>&lt;&gt;...&lt;/&gt;</code>.</li>
+              <li><b>Close all tags:</b> Self-closing tags need a slash: <code>&lt;img /&gt;</code>, <code>&lt;input /&gt;</code>, <code>&lt;br /&gt;</code>.</li>
+              <li><b>Use <code>className</code> instead of <code>class</code></b> (and <code>htmlFor</code> instead of <code>for</code>), because <code>class</code> is a reserved JS keyword.</li>
+              <li><b>Use curly braces <code>{ }</code></b> to embed JavaScript expressions (variables, ternaries, <code>.map()</code>).</li>
+            </ul>
+            <pre class="mask">function Greeting({ name }) {
+  return (
+    &lt;&gt;
+      &lt;h1 className="title"&gt;Hello, {name}!&lt;/h1&gt;
+      &lt;p&gt;2 + 2 = {2 + 2}&lt;/p&gt;
+    &lt;/&gt;
+  );
+}</pre>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Must Know" id="rq3">
+        <h3>16. How do you render a list in React, and why is the <code>key</code> prop important? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">Use JavaScript's <code>.map()</code> method to turn an array of data into JSX elements, and pass a unique, stable <code>key</code> prop to each item. Keys help React identify which items were added, changed, or removed so it can update the DOM accurately and efficiently.</p>
+          <details open="">
+            <summary>Example &amp; common mistake</summary>
+            <pre class="mask">function TodoList({ todos }) {
+  return (
+    &lt;ul&gt;
+      {todos.map(todo =&gt; (
+        &lt;li key={todo.id}&gt;{todo.text}&lt;/li&gt;  {/* Use a stable unique ID */}
+      ))}
+    &lt;/ul&gt;
+  );
+}</pre>
+            <ul class="mask">
+              <li><b>Avoid array index as <code>key</code></b> when items can be reordered, inserted, or deleted — it can cause wrong UI state or input bugs.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <!-- 7. PROPS & STATE -->
+      <div class="subhead" id="react-state">7. Props &amp; State</div>
+
+      <article data-level="Must Know" id="rq4">
+        <h3>17. What is the difference between <code>props</code> and <code>state</code>? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask"><b>Props</b> (properties) are inputs passed from a parent component to a child and are <b>read-only</b> (immutable). <b>State</b> is data owned and managed <i>inside</i> a component that can change over time using <code>useState</code> — changing state triggers a re-render.</p>
+          <details open="">
+            <summary>Comparison table</summary>
+            <table class="mask">
+              <tr><th>Feature</th><th>Props</th><th>State</th></tr>
+              <tr><td><b>Owned by</b></td><td>Parent component</td><td>The component itself</td></tr>
+              <tr><td><b>Can the component change it?</b></td><td>No (read-only)</td><td>Yes (via setter like <code>setCount</code>)</td></tr>
+              <tr><td><b>Purpose</b></td><td>Pass data &amp; callbacks down</td><td>Remember changing UI data (inputs, counters, modals)</td></tr>
+              <tr><td><b>Triggers re-render?</b></td><td>Yes, when parent passes new props</td><td>Yes, when updated via setter</td></tr>
+            </table>
+            <pre class="mask">// Parent passes props down to Child
+function App() {
+  const [count, setCount] = useState(0); // state lives here
+  return &lt;CounterButton count={count} onAdd={() =&gt; setCount(c =&gt; c + 1)} /&gt;;
+}
+
+// Child receives props (cannot mutate them)
+function CounterButton({ count, onAdd }) {
+  return &lt;button onClick={onAdd}&gt;Clicked {count} times&lt;/button&gt;;
+}</pre>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Must Know" id="rq5">
+        <h3>18. How does <code>useState</code> work? Why shouldn't you mutate state directly? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask"><code>useState(initialValue)</code> returns a pair: <code>[currentValue, setterFunction]</code>. Always update state using the setter with a <b>new value/copy</b>. If you mutate an object or array directly (e.g., <code>items.push(x)</code>), React sees the same object reference and will <b>not</b> re-render.</p>
+          <details open="">
+            <summary>Right vs. wrong examples</summary>
+            <pre class="mask">const [items, setItems] = useState(["Apple"]);
+
+// WRONG: mutates existing array, React may skip re-render
+// items.push("Banana");
+// setItems(items);
+
+// RIGHT: create a brand-new array using spread
+setItems(prev =&gt; [...prev, "Banana"]);
+
+// Updating based on previous state? Use the updater function!
+const [count, setCount] = useState(0);
+setCount(prev =&gt; prev + 1); // Always uses the latest value</pre>
+            <ul class="mask">
+              <li><b>Why not a normal <code>let count = 0</code>?</b> Normal variables reset on every render and do not tell React to update the screen.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Intermediate" id="rq6">
+        <h3>19. What is "lifting state up" and unidirectional data flow? <small>Intermediate</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">React uses <b>one-way (unidirectional) data flow</b>: data flows down from parent to child via props. When two sibling components need to share or sync the same data, you <b>lift state up</b> to their closest common parent and pass the state and setter down as props.</p>
+          <details open="">
+            <summary>Visual diagram</summary>
+            <pre class="mask">        Parent (owns shared state: [query, setQuery])
+           /                              \
+   passes setQuery                   passes query
+         /                                  \
+  &lt;SearchInput /&gt;                    &lt;ResultsList /&gt;</pre>
+          </details>
+        </div>
+      </article>
+
+      <!-- 8. CORE HOOKS -->
+      <div class="subhead" id="react-hooks">8. Core Hooks</div>
+
+      <article data-level="Must Know" id="rq7">
+        <h3>20. What is <code>useEffect</code> and how does the dependency array work? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask"><code>useEffect</code> lets a component run <b>side effects</b> after rendering — things like fetching API data, setting timers, or subscribing to events. Its second argument, the <b>dependency array</b>, controls <i>when</i> the effect re-runs. You can also return a cleanup function to clear timers or listeners.</p>
+          <details open="">
+            <summary>The 3 dependency array modes</summary>
+            <table class="mask">
+              <tr><th>Syntax</th><th>When does it run?</th></tr>
+              <tr><td><code>useEffect(() =&gt; { ... })</code></td><td>After <b>every</b> render (no array).</td></tr>
+              <tr><td><code>useEffect(() =&gt; { ... }, [])</code></td><td><b>Once</b> after the first mount (empty array).</td></tr>
+              <tr><td><code>useEffect(() =&gt; { ... }, [userId])</code></td><td>On mount, and whenever <code>userId</code> changes.</td></tr>
+            </table>
+            <pre class="mask">useEffect(() =&gt; {
+  const timer = setInterval(() =&gt; console.log("tick"), 1000);
+
+  // Cleanup runs before the next effect or when component unmounts
+  return () =&gt; clearInterval(timer);
+}, []);</pre>
+            <ul class="mask">
+              <li>Think of the 3 lifecycle phases with <code>useEffect</code>: <b>Mount</b> (runs with <code>[]</code>), <b>Update</b> (runs when dependencies change), and <b>Unmount</b> (runs the returned cleanup function).</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Must Know" id="rq8">
+        <h3>21. What are <code>useRef</code> and <code>useContext</code>? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask"><code>useRef</code> stores a mutable value (<code>ref.current</code>) that persists across renders <b>without triggering a re-render</b> — most commonly used to focus a DOM input. <code>useContext</code> lets deeply nested components read shared data (like theme or logged-in user) directly, avoiding <b>prop drilling</b> through intermediate components.</p>
+          <details open="">
+            <summary>Examples</summary>
+            <pre class="mask">// 1. useRef: focus an input element
+function SearchBox() {
+  const inputRef = useRef(null);
+  return (
+    &lt;&gt;
+      &lt;input ref={inputRef} /&gt;
+      &lt;button onClick={() =&gt; inputRef.current.focus()}&gt;Focus&lt;/button&gt;
+    &lt;/&gt;
+  );
+}
+
+// 2. useContext: avoid passing theme prop through 5 layers
+const ThemeContext = createContext("light");
+
+function Toolbar() {
+  const theme = useContext(ThemeContext); // reads nearest Provider value
+  return &lt;div className={theme}&gt;Toolbar&lt;/div&gt;;
+}</pre>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Must Know" id="rq9">
+        <h3>22. What are the Rules of Hooks? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">There are two strict rules: (1) Only call Hooks at the <b>top level</b> of a component — never inside loops, conditions, or nested functions. (2) Only call Hooks from <b>React function components</b> or custom hooks (names starting with <code>use</code>).</p>
+          <details open="">
+            <summary>Why?</summary>
+            <p class="mask prose">React tracks each component's hooks by the <b>exact order</b> they are called on every render. Putting a hook inside an <code>if</code> statement could shift that order and mix up state values.</p>
+          </details>
+        </div>
+      </article>
+
+      <!-- 9. RENDERING, EVENTS & FORMS -->
+      <div class="subhead" id="react-forms">9. Rendering, Events &amp; Forms</div>
+
+      <article data-level="Must Know" id="rq10">
+        <h3>23. How do conditional rendering and event handling work in React? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">You conditionally render JSX using standard JavaScript: the ternary operator (<code>condition ? &lt;A /&gt; : &lt;B /&gt;</code>), logical AND (<code>condition &amp;&amp; &lt;A /&gt;</code>), or early <code>return</code>. React events use <b>camelCase</b> names (<code>onClick</code>, <code>onChange</code>) and take a <b>function reference</b>, not a function call.</p>
+          <details open="">
+            <summary>Examples &amp; common bug</summary>
+            <pre class="mask">// Conditional rendering
+if (isLoading) return &lt;p&gt;Loading...&lt;/p&gt;;
+return (
+  &lt;div&gt;
+    {isLoggedIn ? &lt;Dashboard /&gt; : &lt;LoginForm /&gt;}
+    {hasError &amp;&amp; &lt;p className="error"&gt;Something went wrong&lt;/p&gt;}
+  &lt;/div&gt;
+);
+
+// Event handling
+// WRONG: calls handleSave() immediately during render!
+// &lt;button onClick={handleSave()}&gt;Save&lt;/button&gt;
+
+// RIGHT: pass a function
+&lt;button onClick={handleSave}&gt;Save&lt;/button&gt;
+&lt;button onClick={() =&gt; handleDelete(item.id)}&gt;Delete&lt;/button&gt;</pre>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Must Know" id="rq11">
+        <h3>24. What is the difference between controlled and uncontrolled components? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">In a <b>controlled component</b>, React state is the single source of truth for a form input (<code>value={state}</code> + <code>onChange</code>). In an <b>uncontrolled component</b>, the DOM itself holds the input's value, and you read it when needed using a <code>ref</code>. Controlled components are preferred in React because validation and formatting are easy.</p>
+          <details open="">
+            <summary>Controlled input example</summary>
+            <pre class="mask">function NameForm() {
+  const [name, setName] = useState("");
+
+  function handleSubmit(e) {
+    e.preventDefault(); // stop browser page reload
+    alert(`Hello, ${name}`);
+  }
+
+  return (
+    &lt;form onSubmit={handleSubmit}&gt;
+      &lt;input
+        value={name}
+        onChange={e =&gt; setName(e.target.value)}
+        placeholder="Enter name"
+      /&gt;
+      &lt;button type="submit"&gt;Submit&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}</pre>
+          </details>
+        </div>
+      </article>
+
+      <!-- 10. QUICK CHEAT SHEET -->
+      <div class="subhead" id="cheatsheet">10. Quick Cheat Sheet &amp; Beginner Gotchas</div>
+
+      <article data-level="Must Know" id="cq1">
+        <h3>25. Quick 1-line memory hooks for the most common beginner questions <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready cheat sheet</h4>
+          <table class="mask">
+            <tr><th>Topic</th><th>1-line memory hook</th></tr>
+            <tr><td><b><code>var</code> / <code>let</code> / <code>const</code></b></td><td>Function vs. block scope; prefer <code>const</code>, use <code>let</code> if reassigned, avoid <code>var</code>.</td></tr>
+            <tr><td><b><code>==</code> vs <code>===</code></b></td><td><code>==</code> converts types; <code>===</code> checks value <i>and</i> type (always prefer <code>===</code>).</td></tr>
+            <tr><td><b>Closure</b></td><td>Inner function keeps access to outer function's variables after outer returns.</td></tr>
+            <tr><td><b><code>map</code> vs <code>forEach</code></b></td><td><code>map</code> returns a new array (used in React JSX); <code>forEach</code> returns <code>undefined</code>.</td></tr>
+            <tr><td><b>Event Loop order</b></td><td>Sync code first → Microtasks (Promises) → Macrotasks (<code>setTimeout</code>).</td></tr>
+            <tr><td><b>Promise / <code>async-await</code></b></td><td><code>pending/fulfilled/rejected</code>; <code>async/await</code> is cleaner syntax + <code>try/catch</code>.</td></tr>
+            <tr><td><b>Virtual DOM</b></td><td>In-memory copy; React diffs changes and patches only what changed in real DOM.</td></tr>
+            <tr><td><b>Props vs State</b></td><td>Props = passed down &amp; read-only; State = owned inside &amp; triggers re-render.</td></tr>
+            <tr><td><b><code>key</code> prop</b></td><td>Unique stable ID on list items so React tracks additions/removals correctly.</td></tr>
+            <tr><td><b><code>useEffect</code> array</b></td><td>Omitted = every render; <code>[]</code> = once on mount; <code>[x]</code> = when <code>x</code> changes.</td></tr>
+            <tr><td><b><code>useRef</code> vs <code>useState</code></b></td><td>Updating <code>useState</code> re-renders; updating <code>ref.current</code> does not.</td></tr>
+            <tr><td><b>Controlled input</b></td><td>Input <code>value</code> comes from React state and updates via <code>onChange</code>.</td></tr>
+          </table>
+          <details open="">
+            <summary>Classic beginner output &amp; bug traps</summary>
+            <pre class="mask">// Trap 1: var vs let in a loop
+for (var i = 0; i &lt; 3; i++) {
+  setTimeout(() =&gt; console.log(i), 0); // prints: 3, 3, 3 (one shared 'i')
+}
+for (let j = 0; j &lt; 3; j++) {
+  setTimeout(() =&gt; console.log(j), 0); // prints: 0, 1, 2 (new 'j' per loop)
+}
+
+// Trap 2: 0 with && in React
+// {count &amp;&amp; &lt;Badge /&gt;}  → renders the digit "0" on screen if count is 0!
+// Fix: {count &gt; 0 &amp;&amp; &lt;Badge /&gt;}
+
+// Trap 3: Mutating state directly in React
+// setUser(Object.assign(user, { age: 25 }))  → same reference, no re-render!
+// Fix: setUser(prev =&gt; ({ ...prev, age: 25 }))</pre>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== PART 3: GO (GOLANG) ==================== -->
+    <section id="golang">
+      <h2>Part 3 · Go (Golang) Fundamentals</h2>
+      <p class="mask">Go (Golang) is a <b>statically typed, compiled</b> language created at Google. It is designed to be simple, fast, and great for backend APIs, microservices, and concurrent systems using lightweight <b>goroutines</b> and <b>channels</b>.</p>
+
+      <!-- 11. GO BASICS & TYPES -->
+      <div class="subhead" id="go-basics">11. Go Basics &amp; Types</div>
+
+      <article data-level="Must Know" id="gq1">
+        <h3>26. What is Go (Golang) and why is it popular? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">Go is an open-source, compiled, garbage-collected language with static typing and built-in concurrency. Developers like it because it compiles to a single fast binary, has clean minimal syntax, handles concurrency easily with goroutines, and comes with a strong standard library (including HTTP servers and JSON).</p>
+          <details open="">
+            <summary>Key features to mention</summary>
+            <ul class="mask">
+              <li><b>Fast compilation &amp; execution:</b> Compiles directly to machine code (one standalone binary).</li>
+              <li><b>Simple &amp; readable:</b> No classes, no inheritance, no exceptions — fewer ways to do the same thing.</li>
+              <li><b>Built-in concurrency:</b> Goroutines and channels are first-class language features.</li>
+              <li><b>Batteries included:</b> Built-in formatter (<code>gofmt</code>), testing (<code>go test</code>), and HTTP server (<code>net/http</code>).</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Must Know" id="gq2">
+        <h3>27. How do variables, <code>:=</code>, and zero values work in Go? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">You can declare variables with <code>var</code> (works everywhere, including package level) or the short declaration <code>:=</code> (only inside functions, infers the type automatically). If you declare a variable without a value, Go gives it a safe <b>zero value</b> instead of <code>undefined</code> or garbage memory.</p>
+          <details open="">
+            <summary>Code example &amp; zero values</summary>
+            <pre class="mask">var name string = "Amol" // explicit type
+var count int            // zero value: 0
+age := 25                // short declaration (inside a function only)
+
+const Pi = 3.14          // constant</pre>
+            <table class="mask">
+              <tr><th>Type</th><th>Zero Value</th></tr>
+              <tr><td><code>int</code>, <code>float64</code></td><td><code>0</code></td></tr>
+              <tr><td><code>string</code></td><td><code>""</code> (empty string)</td></tr>
+              <tr><td><code>bool</code></td><td><code>false</code></td></tr>
+              <tr><td>Pointers, slices, maps, channels, functions</td><td><code>nil</code></td></tr>
+            </table>
+            <ul class="mask">
+              <li><b>Exported vs. unexported:</b> Names starting with an <b>Uppercase</b> letter are exported (public outside the package); lowercase names are private to the package.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <!-- 12. ARRAYS, SLICES & MAPS -->
+      <div class="subhead" id="go-collections">12. Arrays, Slices &amp; Maps</div>
+
+      <article data-level="Must Know" id="gq3">
+        <h3>28. What is the difference between an Array and a Slice in Go? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">An <b>array</b> has a fixed size that is part of its type (<code>[3]int</code>). A <b>slice</b> (<code>[]int</code>) is a dynamic, flexible view over an underlying array that can grow with <code>append()</code>. In everyday Go code, you almost always use <b>slices</b>.</p>
+          <details open="">
+            <summary>Comparison &amp; example</summary>
+            <table class="mask">
+              <tr><th>Feature</th><th>Array</th><th>Slice</th></tr>
+              <tr><td><b>Size</b></td><td>Fixed (e.g., <code>[3]int</code>)</td><td>Dynamic (<code>[]int</code>)</td></tr>
+              <tr><td><b>Passed to functions</b></td><td>Copies all elements (value)</td><td>Copies small header pointing to same backing array</td></tr>
+              <tr><td><b>Growable?</b></td><td>No</td><td>Yes, via <code>append()</code></td></tr>
+            </table>
+            <pre class="mask">arr := [3]int{1, 2, 3}        // fixed-size array
+nums := []int{1, 2, 3}        // slice
+nums = append(nums, 4, 5)     // [1, 2, 3, 4, 5]
+
+// length (items in slice) vs capacity (space in backing array)
+fmt.Println(len(nums), cap(nums))
+
+// Pre-allocate with make() when size is known
+s := make([]int, 0, 10)       // len=0, cap=10</pre>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Must Know" id="gq4">
+        <h3>29. How do Maps work in Go? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">A <b>map</b> (<code>map[KeyType]ValueType</code>) stores key-value pairs for fast lookup. Always initialize a map with <code>make()</code> or a literal before writing to it (writing to a <code>nil</code> map panics). Use the <b>comma-ok idiom</b> to check whether a key actually exists.</p>
+          <details open="">
+            <summary>Code example</summary>
+            <pre class="mask">scores := make(map[string]int)
+scores["Alice"] = 90
+delete(scores, "Bob")
+
+// Reading a missing key returns the zero value (0)
+// Use comma-ok to tell "missing" apart from "stored 0"
+val, ok := scores["Alice"]
+if ok {
+    fmt.Println("Found:", val)
+}</pre>
+            <ul class="mask">
+              <li><b>Loop order:</b> Iterating over a map with <code>for k, v := range m</code> happens in random order by design.</li>
+              <li><b>Concurrency note:</b> Standard Go maps are <b>not</b> safe for concurrent writes from multiple goroutines (use a <code>sync.Mutex</code> or <code>sync.Map</code>).</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <!-- 13. POINTERS, STRUCTS & INTERFACES -->
+      <div class="subhead" id="go-structs">13. Pointers, Structs &amp; Interfaces</div>
+
+      <article data-level="Must Know" id="gq5">
+        <h3>30. What is a pointer in Go? (<code>&amp;</code> vs <code>*</code>) <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">Go passes arguments <b>by value</b> (makes a copy). A <b>pointer</b> stores the memory address of a variable so a function can modify the original value directly (or avoid copying a large struct). Use <code>&amp;x</code> to get the address of <code>x</code>, and <code>*p</code> to read or change the value at that address.</p>
+          <details open="">
+            <summary>Code example</summary>
+            <pre class="mask">func double(n *int) {
+    *n = *n * 2 // dereference to modify the original value
+}
+
+func main() {
+    x := 5
+    double(&amp;x)     // pass address of x
+    fmt.Println(x) // 10
+}</pre>
+            <ul class="mask">
+              <li>Unlike C/C++, Go does <b>not</b> allow pointer arithmetic — it is simpler and safer.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Must Know" id="gq6">
+        <h3>31. What are Structs and Methods? (Value vs. Pointer receiver) <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">A <b>struct</b> groups related fields together (similar to a class's data, since Go has no classes). A <b>method</b> is a function attached to a type via a receiver. Use a <b>value receiver</b> when you only read data, and a <b>pointer receiver</b> (<code>*User</code>) when you need to modify the struct.</p>
+          <details open="">
+            <summary>Code example</summary>
+            <pre class="mask">type User struct {
+    Name string
+    Age  int
+}
+
+// Value receiver: gets a copy (cannot modify original)
+func (u User) Greet() string {
+    return "Hi, " + u.Name
+}
+
+// Pointer receiver: modifies the original struct
+func (u *User) Birthday() {
+    u.Age++
+}</pre>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Intermediate" id="gq7">
+        <h3>32. How do Interfaces work in Go? <small>Intermediate</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">An <b>interface</b> defines a set of method signatures (behavior). In Go, interfaces are satisfied <b>implicitly</b> — there is no <code>implements</code> keyword. If a type defines all the methods of an interface, it automatically implements that interface.</p>
+          <details open="">
+            <summary>Code example</summary>
+            <pre class="mask">type Speaker interface {
+    Speak() string
+}
+
+type Dog struct{}
+
+// Dog automatically implements Speaker (no "implements" keyword!)
+func (d Dog) Speak() string {
+    return "Woof!"
+}
+
+func makeItSpeak(s Speaker) {
+    fmt.Println(s.Speak())
+}</pre>
+            <ul class="mask">
+              <li><code>any</code> (alias for <code>interface{}</code>) matches every type — useful when a value's type isn't known upfront.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <!-- 14. ERROR HANDLING & DEFER -->
+      <div class="subhead" id="go-errors">14. Error Handling &amp; Defer</div>
+
+      <article data-level="Must Know" id="gq8">
+        <h3>33. How does Go handle errors, and what does <code>defer</code> do? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">Go has <b>no <code>try</code>/<code>catch</code> exceptions</b>. Instead, functions return an <code>error</code> as their last return value, and callers explicitly check <code>if err != nil</code>. <code>defer</code> schedules a function call (like closing a file or DB connection) to run right before the surrounding function returns.</p>
+          <details open="">
+            <summary>Code example</summary>
+            <pre class="mask">func divide(a, b float64) (float64, error) {
+    if b == 0 {
+        return 0, errors.New("cannot divide by zero")
+    }
+    return a / b, nil
+}
+
+result, err := divide(10, 0)
+if err != nil {
+    fmt.Println("Error:", err)
+    return
+}
+
+// defer runs when the function exits (LIFO order if multiple defers)
+f, err := os.Open("data.txt")
+if err != nil {
+    return err
+}
+defer f.Close()</pre>
+            <ul class="mask">
+              <li><b><code>panic</code> / <code>recover</code>:</b> Reserved only for truly unrecoverable bugs — do not use them for normal error handling.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <!-- 15. GOROUTINES & CHANNELS -->
+      <div class="subhead" id="go-concurrency">15. Goroutines &amp; Channels</div>
+
+      <article data-level="Must Know" id="gq9">
+        <h3>34. What are Goroutines, Channels, and <code>sync.WaitGroup</code>? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">A <b>goroutine</b> is a very lightweight concurrent function started with the <code>go</code> keyword (much cheaper than OS threads). A <b>channel</b> is a typed pipe that lets goroutines safely send values to each other. A <code>sync.WaitGroup</code> lets your main function wait until a group of goroutines finishes.</p>
+          <details open="">
+            <summary>Simple analogy &amp; example</summary>
+            <p class="mask prose"><b>Simple analogy:</b> Goroutines are like lightweight <b>workers</b>. Channels are like <b>conveyor belts</b> that safely pass work between workers. A <code>WaitGroup</code> is the <b>checklist</b> you mark off so you don't close the shop before every worker finishes.</p>
+            <pre class="mask">// Using a channel to get a result back from a goroutine
+ch := make(chan string)
+
+go func() {
+    ch &lt;- "hello from goroutine" // send value into channel
+}()
+
+msg := &lt;-ch                      // receive (waits until value arrives)
+fmt.Println(msg)
+
+// Using sync.WaitGroup to wait for multiple goroutines
+var wg sync.WaitGroup
+wg.Add(1)
+go func() {
+    defer wg.Done()              // mark finished when done
+    fmt.Println("background task done")
+}()
+wg.Wait()                        // wait until counter hits 0</pre>
+            <ul class="mask">
+              <li><b>Unbuffered vs. buffered channel:</b> <code>make(chan int)</code> blocks until both sender and receiver are ready. <code>make(chan int, 3)</code> holds up to 3 values before blocking the sender.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <!-- 16. GO QUICK CHEAT SHEET -->
+      <div class="subhead" id="go-cheatsheet">16. Go Quick Cheat Sheet</div>
+
+      <article data-level="Must Know" id="gq10">
+        <h3>35. Quick 1-line memory hooks for Go beginner interviews <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready cheat sheet</h4>
+          <table class="mask">
+            <tr><th>Topic</th><th>1-line memory hook</th></tr>
+            <tr><td><b><code>:=</code> vs <code>var</code></b></td><td><code>:=</code> infers type inside functions; <code>var</code> works everywhere and sets zero values.</td></tr>
+            <tr><td><b>Visibility</b></td><td>Uppercase name = exported (public); lowercase = private to package.</td></tr>
+            <tr><td><b>Array vs Slice</b></td><td>Array has fixed size (<code>[3]int</code>); slice is dynamic (<code>[]int</code>) and uses <code>append()</code>.</td></tr>
+            <tr><td><b>Map check</b></td><td>Always init with <code>make()</code>; check existence with <code>val, ok := m[k]</code>.</td></tr>
+            <tr><td><b>Pointers</b></td><td><code>&amp;x</code> gets address; <code>*p</code> reads/writes the value at that address.</td></tr>
+            <tr><td><b>Receivers</b></td><td>Value receiver reads a copy; pointer receiver (<code>*T</code>) modifies the original struct.</td></tr>
+            <tr><td><b>Interfaces</b></td><td>Implicit — implement the methods, no <code>implements</code> keyword needed.</td></tr>
+            <tr><td><b>Errors &amp; <code>defer</code></b></td><td>Return <code>(val, err)</code> and check <code>if err != nil</code>; <code>defer</code> cleans up on return (LIFO).</td></tr>
+            <tr><td><b>Goroutines &amp; Channels</b></td><td><code>go fn()</code> runs concurrently; channels pass data safely; <code>WaitGroup</code> waits for completion.</td></tr>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== PART 4: PYTHON ==================== -->
+    <section id="python">
+      <h2>Part 4 · Python Fundamentals</h2>
+      <p class="mask">Python is a <b>high-level, interpreted, dynamically typed</b> language known for clean, readable indentation-based syntax. It is widely used for backend APIs, automation, scripting, data engineering, and AI/ML.</p>
+
+      <!-- 17. PYTHON BASICS & TYPES -->
+      <div class="subhead" id="py-basics">17. Python Basics &amp; Data Types</div>
+
+      <article data-level="Must Know" id="pq1">
+        <h3>36. What is Python and what are its main characteristics? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">Python is an interpreted, dynamically typed, high-level language with automatic memory management (garbage collection). It emphasizes readability using indentation instead of braces <code>{}</code>, supports multiple paradigms (procedural, object-oriented, functional), and has a huge standard library and ecosystem.</p>
+          <details open="">
+            <summary>Key points</summary>
+            <ul class="mask">
+              <li><b>Dynamically typed:</b> You don't declare variable types (<code>x = 10</code>); types are checked at runtime.</li>
+              <li><b>Interpreted:</b> Code runs line-by-line via the Python interpreter (no manual compile step like Go or Java).</li>
+              <li><b>Indentation matters:</b> Spaces (usually 4) define code blocks for <code>if</code>, <code>for</code>, <code>def</code>, and <code>class</code>.</li>
+              <li><b><code>if __name__ == "__main__":</code></b> Ensures code runs only when the file is executed directly, not when imported as a module.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Must Know" id="pq2">
+        <h3>37. What is the difference between mutable and immutable types in Python? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask"><b>Mutable</b> objects can be changed in place after creation (e.g., <code>list</code>, <code>dict</code>, <code>set</code>). <b>Immutable</b> objects cannot be changed — any "update" creates a new object in memory (e.g., <code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>, <code>tuple</code>).</p>
+          <details open="">
+            <summary>Code example</summary>
+            <pre class="mask"># Immutable: string cannot be modified in place
+s = "hello"
+# s[0] = "H"          # TypeError!
+s = "H" + s[1:]       # Creates a brand-new string "Hello"
+
+# Mutable: list changes in place
+nums = [1, 2, 3]
+nums.append(4)        # Modifies the same list: [1, 2, 3, 4]</pre>
+            <ul class="mask">
+              <li><b>Why it matters:</b> Only immutable (hashable) objects can be used as dictionary keys or set elements (so <code>tuple</code> works as a dict key, <code>list</code> does not).</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <!-- 18. COLLECTIONS & COMPREHENSIONS -->
+      <div class="subhead" id="py-collections">18. Collections &amp; Comprehensions</div>
+
+      <article data-level="Must Know" id="pq3">
+        <h3>38. Compare <code>list</code>, <code>tuple</code>, <code>set</code>, and <code>dict</code> in Python. <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">A <code>list</code> is ordered and mutable. A <code>tuple</code> is ordered and immutable. A <code>set</code> is unordered with only unique elements. A <code>dict</code> stores key-value pairs with unique keys for fast O(1) average lookup.</p>
+          <details open="">
+            <summary>Comparison table</summary>
+            <table class="mask">
+              <tr><th>Type</th><th>Syntax</th><th>Ordered?</th><th>Mutable?</th><th>Duplicates?</th></tr>
+              <tr><td><b><code>list</code></b></td><td><code>[1, 2, 3]</code></td><td>Yes</td><td>Yes</td><td>Allowed</td></tr>
+              <tr><td><b><code>tuple</code></b></td><td><code>(1, 2, 3)</code></td><td>Yes</td><td>No</td><td>Allowed</td></tr>
+              <tr><td><b><code>set</code></b></td><td><code>{1, 2, 3}</code></td><td>No</td><td>Yes</td><td>No (unique)</td></tr>
+              <tr><td><b><code>dict</code></b></td><td><code>{"a": 1}</code></td><td>Yes (3.7+)</td><td>Yes</td><td>Unique keys</td></tr>
+            </table>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Must Know" id="pq4">
+        <h3>39. What are list comprehensions and slicing in Python? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">A <b>list comprehension</b> is a short, readable one-liner for building a new list from an existing iterable (optionally filtering with <code>if</code>). <b>Slicing</b> (<code>[start:stop:step]</code>) extracts a portion of a list, tuple, or string — with <code>stop</code> excluded.</p>
+          <details open="">
+            <summary>Code examples</summary>
+            <pre class="mask"># List comprehension: squares of even numbers
+nums = [1, 2, 3, 4, 5, 6]
+evens_sq = [n * n for n in nums if n % 2 == 0]  # [4, 16, 36]
+
+# Slicing: [start:stop:step]
+print(nums[1:4])    # [2, 3, 4] (index 1 up to 3)
+print(nums[-1])     # 6 (last item)
+print(nums[::-1])   # [6, 5, 4, 3, 2, 1] (reversed copy)</pre>
+          </details>
+        </div>
+      </article>
+
+      <!-- 19. FUNCTIONS, IS/== & COPYING -->
+      <div class="subhead" id="py-functions">19. Functions, <code>is</code>/<code>==</code> &amp; Copying</div>
+
+      <article data-level="Must Know" id="pq5">
+        <h3>40. What are <code>*args</code>, <code>**kwargs</code>, and <code>lambda</code> functions? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask"><code>*args</code> collects any extra positional arguments into a <b>tuple</b>, and <code>**kwargs</code> collects any extra keyword arguments into a <b>dictionary</b>. A <code>lambda</code> is a small anonymous one-line function often passed to helpers like <code>sorted()</code> or <code>map()</code>.</p>
+          <details open="">
+            <summary>Code examples</summary>
+            <pre class="mask">def show_info(*args, **kwargs):
+    print(args)    # tuple of positional values: (1, 2)
+    print(kwargs)  # dict of named values: {"name": "Sam"}
+
+show_info(1, 2, name="Sam")
+
+# lambda: short inline function
+square = lambda x: x * x
+print(square(5))  # 25
+
+# Common trap: NEVER use mutable default args like def f(items=[])
+def add_item(item, items=None):
+    if items is None:
+        items = []
+    items.append(item)
+    return items</pre>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Intermediate" id="pq6">
+        <h3>41. What is the difference between <code>is</code> and <code>==</code>? (and shallow vs. deep copy) <small>Intermediate</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask"><code>==</code> checks if two objects have the <b>same value</b>, while <code>is</code> checks if they are the <b>exact same object in memory</b> (same identity). A <b>shallow copy</b> copies only the outer container (nested objects stay shared), whereas a <b>deep copy</b> recursively copies nested objects too.</p>
+          <details open="">
+            <summary>Code examples</summary>
+            <pre class="mask">a = [1, 2]
+b = [1, 2]
+print(a == b)  # True  (same contents)
+print(a is b)  # False (different list objects in memory)
+
+# Use "is" for None checks (PEP 8 best practice)
+x = None
+if x is None:
+    print("empty")
+
+import copy
+nested = [[1, 2], [3, 4]]
+shallow = copy.copy(nested)     # inner lists are still shared!
+deep = copy.deepcopy(nested)    # completely independent copy</pre>
+          </details>
+        </div>
+      </article>
+
+      <!-- 20. OOP & DECORATORS -->
+      <div class="subhead" id="py-oop">20. OOP Basics &amp; Decorators</div>
+
+      <article data-level="Must Know" id="pq7">
+        <h3>42. How do classes, <code>__init__</code>, and <code>self</code> work in Python? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">A <code>class</code> is a blueprint for creating objects. <code>__init__</code> is the constructor method that runs automatically when a new object is created. <code>self</code> is the first parameter of instance methods and refers to the specific object being used.</p>
+          <details open="">
+            <summary>Code example</summary>
+            <pre class="mask">class Person:
+    def __init__(self, name):
+        self.name = name  # instance attribute
+
+    def greet(self):
+        return f"Hi, I'm {self.name}"
+
+# Inheritance
+class Developer(Person):
+    def __init__(self, name, lang):
+        super().__init__(name)
+        self.lang = lang
+
+dev = Developer("Riya", "Python")
+print(dev.greet())  # "Hi, I'm Riya"</pre>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Intermediate" id="pq8">
+        <h3>43. What is a decorator in Python? <small>Intermediate</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">A <b>decorator</b> is a function that wraps another function to add extra behavior (like logging, timing, or auth checks) <b>without modifying</b> the original function's code. It is applied using the <code>@decorator_name</code> syntax above a function definition.</p>
+          <details open="">
+            <summary>Simple example</summary>
+            <pre class="mask">def log_call(func):
+    def wrapper(*args, **kwargs):
+        print(f"Calling {func.__name__}...")
+        return func(*args, **kwargs)
+    return wrapper
+
+@log_call
+def say_hello(name):
+    print(f"Hello, {name}!")
+
+say_hello("Amol")
+# Calling say_hello...
+# Hello, Amol!</pre>
+          </details>
+        </div>
+      </article>
+
+      <!-- 21. EXCEPTIONS & WITH -->
+      <div class="subhead" id="py-errors">21. Exceptions &amp; <code>with</code> Statement</div>
+
+      <article data-level="Must Know" id="pq9">
+        <h3>44. How do <code>try</code>/<code>except</code>/<code>finally</code> and the <code>with</code> statement work? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">Python handles errors with <code>try</code> (code that may fail), <code>except</code> (catch specific errors), <code>else</code> (runs if no error occurred), and <code>finally</code> (always runs for cleanup). The <code>with</code> statement (context manager) automatically closes resources like files even if an error happens.</p>
+          <details open="">
+            <summary>Code examples</summary>
+            <pre class="mask">try:
+    result = 10 / 0
+except ZeroDivisionError as e:
+    print("Cannot divide by zero:", e)
+finally:
+    print("Always runs (cleanup)")
+
+# Context manager: file is automatically closed after the block
+with open("notes.txt", "r") as f:
+    content = f.read()</pre>
+          </details>
+        </div>
+      </article>
+
+      <!-- 22. PYTHON QUICK CHEAT SHEET -->
+      <div class="subhead" id="py-cheatsheet">22. Python Quick Cheat Sheet</div>
+
+      <article data-level="Must Know" id="pq10">
+        <h3>45. Quick 1-line memory hooks for Python beginner interviews <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready cheat sheet</h4>
+          <table class="mask">
+            <tr><th>Topic</th><th>1-line memory hook</th></tr>
+            <tr><td><b>Mutable vs Immutable</b></td><td>Mutable: <code>list</code>, <code>dict</code>, <code>set</code>. Immutable: <code>int</code>, <code>str</code>, <code>tuple</code>, <code>bool</code>.</td></tr>
+            <tr><td><b><code>list</code> vs <code>tuple</code></b></td><td><code>list</code> is mutable (<code>[]</code>); <code>tuple</code> is immutable (<code>()</code>) &amp; hashable.</td></tr>
+            <tr><td><b><code>set</code> vs <code>dict</code></b></td><td><code>set</code> stores unique items; <code>dict</code> stores unique keys mapped to values.</td></tr>
+            <tr><td><b>Slicing</b></td><td><code>items[start:stop:step]</code>; <code>items[::-1]</code> reverses a sequence.</td></tr>
+            <tr><td><b><code>*args</code> / <code>**kwargs</code></b></td><td><code>*args</code> = tuple of positional args; <code>**kwargs</code> = dict of keyword args.</td></tr>
+            <tr><td><b><code>is</code> vs <code>==</code></b></td><td><code>==</code> compares values; <code>is</code> compares memory identity (use <code>is None</code>).</td></tr>
+            <tr><td><b>Default arg trap</b></td><td>Use <code>None</code> instead of <code>[]</code> or <code>{}</code> as a mutable default argument.</td></tr>
+            <tr><td><b><code>__init__</code> &amp; <code>self</code></b></td><td><code>__init__</code> initializes new objects; <code>self</code> refers to the current instance.</td></tr>
+            <tr><td><b>Decorator</b></td><td><code>@name</code> wraps a function to add extra behavior without editing it.</td></tr>
+            <tr><td><b><code>with</code> statement</b></td><td>Context manager that automatically closes files/resources safely.</td></tr>
+          </table>
+        </div>
+      </article>
+    </section>
+  </div>
+</main>
+
+<script>
+const all=s=>Array.from(document.querySelectorAll(s)),one=s=>document.querySelector(s),cards=all('article'),parts=all('main > div details')
+function filter(){
+ const words=one('input').value.toLowerCase().trim().split(/\s+/).filter(Boolean)
+ const level=one('select').value
+ cards.forEach(c=>{
+  const t=c.textContent.toLowerCase()
+  c.hidden=(!!level && level!==c.dataset.level)||!words.every(w=>t.includes(w))
+ })
+ all('.subhead').forEach(sh=>{
+  let el=sh.nextElementSibling,any=false
+  while(el && !el.classList.contains('subhead')){
+   if(el.tagName==='ARTICLE' && !el.hidden) any=true
+   el=el.nextElementSibling
+  }
+  sh.hidden=!any
+  const link=one(`aside a[href="#${sh.id}"]`)
+  if(link){const li=link.closest('li');if(li)li.hidden=!any;else link.hidden=!any}
+ })
+ all('aside details.proj-nav').forEach(d=>{
+  const anyItem=Array.from(d.querySelectorAll('li')).some(li=>!li.hidden)
+  d.hidden=!anyItem
+ })
+ one('output').textContent=cards.filter(c=>!c.hidden).length+' / '+cards.length
+}
+one('input').oninput=filter;filter()
+one('select').onchange=filter
+const masks=all('.mask')
+one('#practice').onclick=function(){
+ const active=document.body.classList.toggle('practice')
+ this.setAttribute('aria-pressed',active)
+ masks.forEach(m=>{m.classList.remove('revealed');if(active){m.tabIndex=0;m.title='Click or press Enter to reveal or blur'}else{m.removeAttribute('tabindex');m.removeAttribute('title')}})
+}
+masks.forEach(m=>{
+ m.onclick=()=>{if(document.body.classList.contains('practice'))m.classList.toggle('revealed')}
+ m.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();m.click()}}
+})
+parts.forEach(d=>d.ontoggle=()=>one('#expand').textContent=parts.every(x=>x.open)?'Collapse all':'Expand all')
+one('#expand').onclick=function(){const open=this.textContent==='Expand all';parts.forEach(d=>d.open=open);this.textContent=open?'Collapse all':'Expand all'}
+one('#theme').onclick=function(){this.textContent=document.body.classList.toggle('dark')?'Light mode':'Dark mode'}
+let saved;onbeforeprint=()=>{saved=parts.map(d=>d.open);parts.forEach(d=>d.open=true)};onafterprint=()=>parts.forEach((d,i)=>d.open=saved[i])
+all('aside a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{
+ if(document.querySelector(a.hash)?.hidden){one('input').value='';one('select').value='';filter()}
+}))
+</script>
+</body>
+</html>

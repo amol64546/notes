@@ -12,6 +12,7 @@ select{background:var(--paper);color:inherit;border:1px solid var(--line);border
 small{display:inline-block;font:600 12px system-ui;background:#d6f4e9;color:#155f53;border-radius:6px;padding:4px 8px}
 [data-level=Intermediate] small{background:#deebff;color:#234a88}
 [data-level=Advanced] small{background:#ffedc9;color:#884812}
+[data-level=Expert] small{background:#f3e1ff;color:#722d89}
 [data-level="Must Know"] small{background:#ffedc9;color:#784000}
 h4,summary{font-size:14px;margin:15px 0 6px;color:var(--accent)}
 p{margin:6px 0 14px}
@@ -47,6 +48,7 @@ article{scroll-margin-top:92px}.prose{border:0;padding:0}
     <option>Must Know</option>
     <option>Intermediate</option>
     <option>Advanced</option>
+    <option>Expert</option>
   </select>
   <output></output>
   <button aria-pressed="false" id="practice">Practice mode</button>
@@ -64,7 +66,6 @@ article{scroll-margin-top:92px}.prose{border:0;padding:0}
         <li><a href="#sub-problem">Problem &amp; Purpose</a></li>
         <li><a href="#sub-arch">Architecture &amp; Flow</a></li>
         <li><a href="#sub-spicedb">SpiceDB Basics</a></li>
-        <li><a href="#sub-idempotency">Idempotency</a></li>
         <li><a href="#sub-models">RBAC vs ReBAC vs ABAC</a></li>
         <li><a href="#sub-work-grpc">My Work · REST-to-gRPC Migration</a></li>
         <li><a href="#sub-work-abac">My Work · ABAC Implementation</a></li>
@@ -78,10 +79,7 @@ article{scroll-margin-top:92px}.prose{border:0;padding:0}
       <ul>
         <li><a href="#es-problem">Problem &amp; Purpose</a></li>
         <li><a href="#es-arch">Architecture &amp; Flow</a></li>
-        <li><a href="#es-modes">Three Streaming Modes</a></li>
         <li><a href="#es-reactive">WebFlux, Reactor Kafka &amp; Sinks</a></li>
-        <li><a href="#es-data">Event Metadata &amp; Access Sync</a></li>
-        <li><a href="#es-resilience">Resilience &amp; Gotchas</a></li>
         <li><a href="#es-pitch">60-Second Interview Pitch</a></li>
       </ul>
     </details>
@@ -185,7 +183,7 @@ article{scroll-margin-top:92px}.prose{border:0;padding:0}
   ─────────────────┐      │  ┌──────────────────────┐    ┌──────────────────────┐  │
    gRPC Clients    ├─────▶│  │   gRPC Server        │    │   Legacy REST API    │  │
    (Primary, HTTP/2│      │  │   (Protobuf +        │    │   (Spring MVC,       │  │
-    Virtual Threads│      │  │    Idempotency)      │    │    being migrated)   │  │
+    Virtual Threads│      │  │    Virtual Threads)  │    │    being migrated)   │  │
                           │  └──────────┬───────────┘    └──────────┬───────────┘  │
                           │             │   same DTOs &amp; validation  │              │
    Kafka Producer  │      │             └─────────────┬─────────────┘              │
@@ -207,7 +205,7 @@ article{scroll-margin-top:92px}.prose{border:0;padding:0}
                                                    └─────────────────────────────┘</pre>
             <table class="mask">
               <tr><th>Layer</th><th>What it does in simple words</th></tr>
-              <tr><td><b>1. gRPC Server (Primary)</b></td><td>Receives strongly-typed Protobuf requests over HTTP/2, runs on Java 21 virtual threads, enforces idempotency on mutations, and maps DTOs.</td></tr>
+              <tr><td><b>1. gRPC Server (Primary)</b></td><td>Receives strongly-typed Protobuf requests over HTTP/2, runs on Java 21 virtual threads, and maps DTOs.</td></tr>
               <tr><td><b>2. REST API (Legacy)</b></td><td>Older HTTP/JSON endpoints kept temporarily for backward compatibility during migration; calls the same service layer.</td></tr>
               <tr><td><b>3. Kafka Consumer (Async)</b></td><td>Consumes bulk relationship-creation events, verifies caller identity, runs the same pre-write authorization checks, and retries transient failures.</td></tr>
               <tr><td><b>4. Shared Service Layer</b></td><td>Single place for validation, authorization write gates, ABAC caveat context building, and SpiceDB operations — zero duplicated business logic.</td></tr>
@@ -265,37 +263,11 @@ CheckPermission(document:doc1, read, user:alice)  ──▶  HAS_PERMISSION</pre
         </div>
       </article>
 
-      <!-- SUBSECTION 4: IDEMPOTENCY -->
-      <div class="subhead" id="sub-idempotency">4. Idempotency</div>
-
-      <article data-level="Must Know" id="q5">
-        <h3>4. What is idempotency and how does it work in this ACL service? <small>Must Know</small></h3>
-        <div class="answer">
-          <h4>Interview-ready answer</h4>
-          <p class="mask">Idempotency means performing the same mutation multiple times produces the exact same result as performing it once. Every mutating RPC requires an <code>X-Idempotency-Key</code>: the service hashes the request fingerprint with SHA-256, replays the stored response on an exact retry (with replay metadata headers), and rejects reusing the same key with a different payload (<code>ALREADY_EXISTS</code> / 409).</p>
-          <details open="">
-            <summary>Detailed explanation</summary>
-            <p class="mask prose"><b>Why we need it:</b> Networks drop responses. If a client sends <code>GrantPermission</code>, times out, and retries, we must not create duplicate side effects or return a confusing error.</p>
-            <pre class="mask">Client sends GrantPermission + metadata: X-Idempotency-Key: "abc-123"
-   │
-   ├── Missing key? ──────────────────────────▶ Reject: INVALID_ARGUMENT (400 / 400030)
-   ├── Key seen before + SAME SHA-256 hash? ──▶ Return stored Protobuf response + x-idempotency-replayed: true
-   ├── Key seen before + DIFFERENT hash? ─────▶ Reject: ALREADY_EXISTS (409 / 409030)
-   └── Brand new key? ────────────────────────▶ Execute mutation ─▶ Store success response bytes ─▶ Return</pre>
-            <ul class="mask prose">
-              <li><b>Same key namespace across REST and gRPC:</b> Prevents a caller from accidentally bypassing deduplication by retrying over the other transport.</li>
-              <li><b>Binary response storage on gRPC:</b> Stores the serialized Protobuf bytes (Base64-encoded) rather than JSON so replayed responses never lose fields.</li>
-              <li><b>Only successes are stored:</b> Failed mutations are not cached, so callers can safely retry after fixing a transient error.</li>
-            </ul>
-          </details>
-        </div>
-      </article>
-
-      <!-- SUBSECTION 5: RBAC vs ReBAC vs ABAC -->
-      <div class="subhead" id="sub-models">5. RBAC vs ReBAC vs ABAC</div>
+      <!-- SUBSECTION 4: RBAC vs ReBAC vs ABAC -->
+      <div class="subhead" id="sub-models">4. RBAC vs ReBAC vs ABAC</div>
 
       <article data-level="Must Know" id="q6">
-        <h3>5. What is the difference between RBAC, ReBAC, and ABAC? <small>Must Know</small></h3>
+        <h3>4. What is the difference between RBAC, ReBAC, and ABAC? <small>Must Know</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
           <p class="mask"><b>RBAC</b> checks what <i>role</i> a user has (e.g., Admin), <b>ReBAC</b> checks how a user is <i>related</i> to a specific resource (e.g., owner or member of its parent folder), and <b>ABAC</b> checks dynamic <i>attributes/context</i> at request time (e.g., region, environment, time). This ACL service combines <b>ReBAC + ABAC</b> in SpiceDB for scalable, context-aware authorization.</p>
@@ -330,11 +302,11 @@ definition entity {
 
       <!-- ==================== MY CONTRIBUTIONS ==================== -->
 
-      <!-- SUBSECTION 6: WORK 1 - REST-TO-GRPC MIGRATION -->
-      <div class="subhead" id="sub-work-grpc">6. My Work · REST-to-gRPC Migration</div>
+      <!-- SUBSECTION 5: WORK 1 - REST-TO-GRPC MIGRATION -->
+      <div class="subhead" id="sub-work-grpc">5. My Work · REST-to-gRPC Migration</div>
 
       <article data-level="Must Know" id="q4">
-        <h3>6a. What is gRPC and how is it different from REST? <small>Must Know</small></h3>
+        <h3>5. What is gRPC and how is it different from REST? <small>Must Know</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
           <p class="mask">gRPC is a high-performance, open-source RPC framework created by Google that runs on <b>HTTP/2</b> and uses <b>Protocol Buffers (Protobuf)</b> binary serialization. Unlike REST—which sends human-readable JSON over HTTP/1.1 around resource URLs—gRPC invokes strongly-typed remote methods generated from a strict <code>.proto</code> contract and supports multiplexing and streaming out of the box.</p>
@@ -355,7 +327,7 @@ definition entity {
       </article>
 
       <article data-level="Must Know" id="q4b">
-        <h3>6b. Why did we migrate from REST to gRPC in this ACL service? <small>Must Know</small></h3>
+        <h3>6. Why did we migrate from REST to gRPC in this ACL service? <small>Must Know</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
           <p class="mask">Authorization checks sit on the <b>hot path</b> of almost every microservice request. We migrated from REST to gRPC to cut serialization and network latency with binary Protobuf and HTTP/2 multiplexing, enforce one strict <code>.proto</code> contract across all calling services, eliminate hand-written client boilerplate, and improve throughput for bulk checks.</p>
@@ -373,26 +345,24 @@ definition entity {
       </article>
 
       <article data-level="Advanced" id="q7">
-        <h3>6c. How did you implement the REST-to-gRPC migration? <small>Advanced</small></h3>
+        <h3>7. How did you implement the REST-to-gRPC migration? <small>Advanced</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
-          <p class="mask">I exposed the existing REST access-control capabilities over gRPC without duplicating business logic. I authored Protocol Buffer contracts, built gRPC handlers backed by Java 21 virtual threads over the shared service layer, implemented gRPC idempotency matching REST semantics, and added REST–gRPC parity tests to guarantee identical behavior on both transports.</p>
+          <p class="mask">I exposed the existing REST access-control capabilities over gRPC without duplicating business logic. I authored Protocol Buffer contracts, built gRPC handlers backed by Java 21 virtual threads over the shared service layer, and added REST–gRPC parity tests to guarantee identical behavior on both transports.</p>
           <details open="">
             <summary>Detailed explanation</summary>
             <div class="walk mask">
-              <h4>Four pillars of the migration</h4>
+              <h4>Three pillars of the migration</h4>
               <ol>
                 <li><b>Protocol Buffer contracts:</b> Defined strongly-typed <code>.proto</code> services and messages as the single source of truth (covering permission grants/revokes, single/bulk permission checks, node relation CRUD, and accessibility requests), along with server reflection and <code>grpc.health.v1.Health</code>.</li>
                 <li><b>Virtual-thread-backed execution:</b> Because ACL handlers make blocking calls to SpiceDB, running gRPC request execution on <b>Java 21 virtual threads</b> lets the server handle high concurrency cleanly without exhausting a small pool of heavy OS platform threads.</li>
-                <li><b>Idempotency parity:</b> Built a dedicated gRPC idempotency wrapper because the existing Spring AOP <code>@GlobalIdempotency</code> annotation only intercepts REST controllers and relies on a request-scoped servlet proxy that doesn't exist on gRPC threads. The wrapper enforces the same key header, SHA-256 DTO fingerprint, replay headers, and error codes (<code>400030</code> / <code>409030</code>).</li>
-                <li><b>REST–gRPC parity testing:</b> Wrote automated parity tests verifying that for the same inputs and identity metadata, gRPC and REST return matching outcomes, validation errors, authorization denials, and idempotency replay/conflict behavior.</li>
+                <li><b>REST–gRPC parity testing:</b> Wrote automated parity tests verifying that for the same inputs and identity metadata, gRPC and REST return matching outcomes, validation errors, and authorization denials.</li>
               </ol>
             </div>
             <pre class="mask">// Shared-brain design (zero duplicated business logic):
 REST Controller ──┐
                   ├──▶ Mapped DTO + Bean Validation ──▶ Shared I*Service ──▶ SpiceDB
-gRPC Handler ─────┘    (Virtual Thread execution)
-  └─ wrapped with GrpcIdempotency (same key namespace &amp; SHA-256 fingerprint)</pre>
+gRPC Handler ─────┘    (Virtual Thread execution)</pre>
             <h4>Interview talking points</h4>
             <ul class="mask">
               <li><b>Zero logic drift:</b> Adapted gRPC metadata to reuse the same identity verification and DTO validation pipeline as REST.</li>
@@ -403,11 +373,87 @@ gRPC Handler ─────┘    (Virtual Thread execution)
         </div>
       </article>
 
-      <!-- SUBSECTION 7: WORK 2 - ABAC IMPLEMENTATION -->
-      <div class="subhead" id="sub-work-abac">7. My Work · ABAC Implementation with SpiceDB Caveats</div>
+      <article data-level="Advanced" id="acl-parity">
+        <h3>8. How did you test REST and gRPC parity? <small>Advanced</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">I tested REST and gRPC parity by comparing semantic outcomes—allow/deny decisions, error categories, and persisted SpiceDB relationships—using identical verified inputs. Because JSON and Protobuf differ on the wire, parity means identical behavior and side effects rather than matching raw payloads.</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <p class="mask prose"><b>Start from the basics:</b> When one service supports both REST and gRPC, you cannot just compare HTTP JSON strings to Protobuf binary bytes—they look completely different on the wire. <b>Parity testing</b> checks that <i>meaning and side effects</i> are identical: if a caller has permission over REST, they must get the exact same permission over gRPC; if a write is forbidden over REST, gRPC must reject it and leave SpiceDB untouched.</p>
+            <p class="mask prose">Parity tests verify three layers at once:</p>
+            <table class="mask">
+              <tr><th>Check Dimension</th><th>What Parity Test Sends</th><th>What Both REST &amp; gRPC Must Match</th></tr>
+              <tr><td><b>1. Allow / Deny Decision</b></td><td>Same verified subject, resource, action, and caveat attributes</td><td>Identical boolean/permission outcome (including <code>CONDITIONAL_PERMISSION</code> → deny)</td></tr>
+              <tr><td><b>2. Validation &amp; Errors</b></td><td>Bad fields, missing headers, conflicting ownership</td><td>Matching error category (400 vs 403 vs 409 vs 503) and error code (via JSON body vs <code>x-acl-error-code</code> trailer)</td></tr>
+              <tr><td><b>3. Persistent Side Effects</b></td><td>Grant / Attach / Detach / Revoke mutations</td><td>Exact same relationships written or deleted in real SpiceDB (verified via read/check afterward)</td></tr>
+            </table>
+            <pre class="mask">Same Test Fixture (Verified Subject + Tenant + Resource + Action)
+        │
+        ├──▶ REST Call (/v1/node-relation or /v1/constructs) ──▶ Decision + HTTP Code + SpiceDB State
+        │                                                               │ (Assert Equivalent)
+        └──▶ gRPC Call (GrpcHandlerParityTest)              ──▶ Decision + Status/Trailer + SpiceDB State</pre>
+            <div class="walk mask">
+              <h4>Detailed example · Grant, check, revoke, and negative-path parity cycle</h4>
+              <p class="prose">Consider a parity test for a node permission lifecycle (as structured in <code>GrpcHandlerParityTest</code> and <code>ListConstructsGrpcParity</code>). In step 1, we grant a user read access to a construct over REST and check permission through <b>both</b> the REST client and the gRPC client—both must return allowed.</p>
+              <p class="prose">In step 2, we inspect SpiceDB directly (or via a read check) to confirm the exact relationship tuple exists, then issue a duplicate mutating request with a conflicting payload—both REST and gRPC must reject with conflict (HTTP <code>409</code> / matching gRPC conflict + <code>x-acl-error-code</code> trailer) rather than overwriting the record.</p>
+              <p class="prose">In step 3, we revoke the grant via gRPC and re-check access via REST—both must now deny immediately. Finally, we test an unauthorized cross-tenant request: both interfaces must return forbidden (<code>403003</code>) and leave SpiceDB unchanged. Where parity across all endpoints wasn't yet complete, we tracked remaining endpoints explicitly under the migration acceptance criteria rather than assuming coverage.</p>
+            </div>
+            <h4>Key points to remember</h4>
+            <ul class="mask">
+              <li><b>Semantic equivalence</b> — Compare access decisions, error semantics, and SpiceDB state—not raw bytes.</li>
+              <li><b>Dedicated parity suites</b> — Run equivalent caller, resource, and action checks through both REST and gRPC clients.</li>
+              <li><b>Verify side effects</b> — Inspect SpiceDB relationships after grants, revokes, and conflict tests.</li>
+              <li><b>Scope honesty</b> — Track remaining endpoints explicitly where full endpoint parity is still pending.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Intermediate" id="acl-error-map">
+        <h3>9. How did you map ACL errors to gRPC status codes? <small>Intermediate</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">I mapped service exceptions to canonical gRPC status codes based on what the caller should do next, while passing our numeric error code in a metadata trailer. Invalid inputs, missing credentials, denied access, conflicts, and transient dependency outages each get distinct codes without leaking internal details.</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <p class="mask prose"><b>Start from the basics:</b> In REST, errors use HTTP status codes like <code>400</code>, <code>401</code>, <code>403</code>, <code>409</code>, and <code>503</code>. In gRPC, every RPC completes with one of 17 standard <b>gRPC status codes</b> (like <code>INVALID_ARGUMENT</code> or <code>UNAVAILABLE</code>). Accurate mapping matters because automated clients and proxies decide whether to <b>retry</b>, <b>re-login</b>, or <b>stop</b> based on that status code. Returning <code>INTERNAL</code> or <code>UNAUTHENTICATED</code> when SpiceDB is temporarily down causes clients to either give up or hammer the login server unnecessarily.</p>
+            <p class="mask prose">In our ACL service, business and security failures throw <code>ApiException(AclError.X)</code> carrying both an HTTP status and a structured numeric code (like <code>403003</code> or <code>503005</code>). A central helper, <code>server/GrpcCalls.respond</code>, translates that into the right gRPC status code and puts the specific code into an <code>x-acl-error-code</code> metadata trailer so callers get both standard gRPC semantics and exact domain diagnostics.</p>
+            <table class="mask">
+              <tr><th>Domain Failure / <code>AclError</code></th><th>HTTP Equivalent</th><th>gRPC Status Code</th><th>Client Action &amp; Safe to Retry?</th></tr>
+              <tr><td>Malformed fields / missing required header (<code>400xxx</code>)</td><td><code>400 Bad Request</code></td><td><code>INVALID_ARGUMENT</code></td><td>Fix request payload or header. <b>Do not retry unchanged.</b></td></tr>
+              <tr><td>Missing/invalid identity token (<code>401000</code>)</td><td><code>401 Unauthorized</code></td><td><code>UNAUTHENTICATED</code></td><td>Re-authenticate / obtain valid credentials. <b>Do not retry as-is.</b></td></tr>
+              <tr><td>Policy/ACL denial or bad tenant claim (<code>403003</code>)</td><td><code>403 Forbidden</code></td><td><code>PERMISSION_DENIED</code></td><td>Caller lacks permission. <b>Never retry.</b></td></tr>
+              <tr><td>Exclusive owner conflict / key mismatch (<code>409008</code>)</td><td><code>409 Conflict</code></td><td><code>ALREADY_EXISTS</code> / <code>FAILED_PRECONDITION</code></td><td>Reload current state or fix conflict. <b>Do not blind-retry.</b></td></tr>
+              <tr><td>SpiceDB or identity service unreachable (<code>503005</code>)</td><td><code>503 Unavailable</code></td><td><code>UNAVAILABLE</code></td><td>Transient dependency failure. <b>Safe to retry with backoff.</b></td></tr>
+            </table>
+            <pre class="mask">Service throws ApiException(AclError.STORE_UNAVAILABLE, code=503005)
+        │
+        ├──▶ REST (AclGlobalExceptionHandler) ──▶ HTTP 503 + JSON error body (code 503005)
+        │
+        └──▶ gRPC (server/GrpcCalls.respond)  ──▶ Status.UNAVAILABLE + trailer: x-acl-error-code=503005
+                                                  (internal exception stack trace stripped)</pre>
+            <div class="walk mask">
+              <h4>Detailed example · Why distinguishing <code>PERMISSION_DENIED</code> from <code>UNAVAILABLE</code> saves production</h4>
+              <p class="prose">Suppose a client sends an attachment request while SpiceDB is briefly unreachable for 3 seconds. If the gRPC layer swallowed the exception and mapped every failure to <code>PERMISSION_DENIED</code> (<code>403003</code>), the calling service would think the user isn't allowed, show an "Access Denied" error, or drop a Kafka message permanently.</p>
+              <p class="prose">Instead, the service throws <code>ApiException</code> with <code>503005</code>. <code>GrpcCalls.respond</code> sees the 503 category, returns gRPC <code>Status.UNAVAILABLE</code>, and attaches <code>x-acl-error-code: 503005</code> in the metadata trailer without exposing internal URLs or stack traces. The caller immediately knows this is a temporary outage and can safely retry with backoff, whereas a real denial returns <code>Status.PERMISSION_DENIED</code> with <code>x-acl-error-code: 403003</code> and stops immediately.</p>
+            </div>
+            <h4>Key points to remember</h4>
+            <ul class="mask">
+              <li><b>Caller-focused codes</b> — Use <code>INVALID_ARGUMENT</code> for bad input, <code>UNAUTHENTICATED</code> for missing auth, and <code>PERMISSION_DENIED</code> for denials.</li>
+              <li><b>Retryable outages</b> — Map temporary SpiceDB or dependency failures to <code>UNAVAILABLE</code>, never <code>PERMISSION_DENIED</code>.</li>
+              <li><b>Structured trailer</b> — Attach <code>x-acl-error-code</code> metadata while stripping internal stack traces.</li>
+              <li><b>Error parity</b> — Keep REST HTTP statuses and gRPC codes aligned on retry vs stop behavior.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 6: WORK 2 - ABAC IMPLEMENTATION -->
+      <div class="subhead" id="sub-work-abac">6. My Work · ABAC Implementation with SpiceDB Caveats</div>
 
       <article data-level="Advanced" id="q8">
-        <h3>8. How did you implement Attribute-Based Access Control (ABAC) using SpiceDB caveats? <small>Advanced</small></h3>
+        <h3>10. How did you implement Attribute-Based Access Control (ABAC) using SpiceDB caveats? <small>Advanced</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
           <p class="mask">I implemented ABAC in the Java Spring Boot ACL service using <b>SpiceDB caveats</b> — parameterized boolean expressions attached directly to relationship tuples. At grant time, expected attributes are stored on the caveat; at check time, runtime context is passed into both single and bulk permission check APIs, and any <code>CONDITIONAL</code> result is strictly denied (fail-closed).</p>
@@ -440,11 +486,11 @@ caveat scope_abac(authorized map&lt;any&gt;, requested map&lt;any&gt;) {
         </div>
       </article>
 
-      <!-- SUBSECTION 8: WORK 3 - AUTHORIZATION SCHEMA REDESIGN -->
-      <div class="subhead" id="sub-work-schema">8. My Work · Authorization Schema Redesign (Flat → ReBAC)</div>
+      <!-- SUBSECTION 7: WORK 3 - AUTHORIZATION SCHEMA REDESIGN -->
+      <div class="subhead" id="sub-work-schema">7. My Work · Authorization Schema Redesign (Flat → ReBAC)</div>
 
       <article data-level="Advanced" id="q9">
-        <h3>9. How and why did you redesign the SpiceDB schema from a flat model to ReBAC? <small>Advanced</small></h3>
+        <h3>11. How and why did you redesign the SpiceDB schema from a flat model to ReBAC? <small>Advanced</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
           <p class="mask">In a flat permission model, access has to be granted separately on every single resource, causing tuple explosion and stale permissions when hierarchies change. I redesigned the SpiceDB schema into a hierarchical <b>ReBAC</b> model using <code>parent</code> relations and permission inheritance (<code>gread + owner + parent-&gt;read</code>), while keeping sensitive actions non-inherited for least privilege.</p>
@@ -484,11 +530,11 @@ definition entity {
         </div>
       </article>
 
-      <!-- SUBSECTION 9: WORK 4 - SECURED ASYNC ACL PROCESSING -->
-      <div class="subhead" id="sub-work-kafka">9. My Work · Secured Asynchronous ACL Processing (Kafka)</div>
+      <!-- SUBSECTION 8: WORK 4 - SECURED ASYNC ACL PROCESSING -->
+      <div class="subhead" id="sub-work-kafka">8. My Work · Secured Asynchronous ACL Processing (Kafka)</div>
 
       <article data-level="Advanced" id="q10">
-        <h3>10. How did you build secured asynchronous bulk relationship processing with Kafka? <small>Advanced</small></h3>
+        <h3>12. How did you build secured asynchronous bulk relationship processing with Kafka? <small>Advanced</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
           <p class="mask">I built a Kafka consumer for bulk relationship creation that treats every message payload as <b>untrusted input</b>: it validates the caller's identity before any write, enforces the exact same centralized pre-write authorization gate shared with REST/gRPC APIs, and classifies failures so permanent auth denials are dropped immediately while transient SpiceDB outages retry with exponential backoff to a DLT.</p>
@@ -529,14 +575,14 @@ definition entity {
         </div>
       </article>
 
-      <!-- SUBSECTION 10: 60-SECOND PITCH -->
-      <div class="subhead" id="sub-pitch">10. 60-Second Interview Pitch</div>
+      <!-- SUBSECTION 9: 60-SECOND PITCH -->
+      <div class="subhead" id="sub-pitch">9. 60-Second Interview Pitch</div>
 
       <article data-level="Must Know" id="q11">
-        <h3>11. How do you explain this entire project clearly in 60 seconds? <small>Must Know</small></h3>
+        <h3>13. How do you explain this entire project clearly in 60 seconds? <small>Must Know</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
-          <p class="mask">"I worked on a standalone <b>centralized authorization (ACL) service</b> built with Java 21, Spring Boot, gRPC, SpiceDB, and Kafka. It solves the problem of duplicated, inconsistent permission logic across microservices by serving as a single source of truth for resource relationships, ownership, and access checks using SpiceDB. My four main contributions were: (1) migrating the REST APIs to <b>gRPC</b> with Protobuf contracts, Java 21 virtual threads, shared-namespace idempotency, and REST–gRPC parity tests; (2) implementing <b>ABAC using SpiceDB caveats</b> across both single and bulk APIs with fail-closed evaluation; (3) redesigning the <b>SpiceDB schema</b> from a flat model into a hierarchical ReBAC model with permission inheritance; and (4) building a <b>secured Kafka consumer</b> for bulk relationship creation that validates identities, reuses the same centralized authorization checks as sync APIs, and separates deterministic drops from transient retries."</p>
+          <p class="mask">"I worked on a standalone <b>centralized authorization (ACL) service</b> built with Java 21, Spring Boot, gRPC, SpiceDB, and Kafka. It solves the problem of duplicated, inconsistent permission logic across microservices by serving as a single source of truth for resource relationships, ownership, and access checks using SpiceDB. My four main contributions were: (1) migrating the REST APIs to <b>gRPC</b> with Protobuf contracts, Java 21 virtual threads, and REST–gRPC parity tests; (2) implementing <b>ABAC using SpiceDB caveats</b> across both single and bulk APIs with fail-closed evaluation; (3) redesigning the <b>SpiceDB schema</b> from a flat model into a hierarchical ReBAC model with permission inheritance; and (4) building a <b>secured Kafka consumer</b> for bulk relationship creation that validates identities, reuses the same centralized authorization checks as sync APIs, and separates deterministic drops from transient retries."</p>
           <details open="">
             <summary>Quick cheat sheet for follow-up questions</summary>
             <table>
@@ -544,7 +590,6 @@ definition entity {
               <tr><td><b>Problem solved</b></td><td>One security office instead of duplicated permission logic in every microservice.</td></tr>
               <tr><td><b>SpiceDB</b></td><td>Zanzibar-style graph DB: stores tuples + schema, computes access via graph traversal + caveats.</td></tr>
               <tr><td><b>Why gRPC?</b></td><td>HTTP/2 multiplexing + binary Protobuf + strict contracts = faster, safer hot-path auth checks.</td></tr>
-              <tr><td><b>Idempotency</b></td><td>Key + SHA-256 fingerprint: replay stored response on exact retry, 409 conflict on mismatched payload.</td></tr>
               <tr><td><b>RBAC vs ReBAC vs ABAC</b></td><td>Role vs Relationship (graph) vs Attributes (runtime context). We use ReBAC + ABAC.</td></tr>
               <tr><td><b>Schema redesign</b></td><td>Flat tuples → <code>parent-&gt;read/write/execute</code> inheritance; sensitive actions stay explicit.</td></tr>
               <tr><td><b>Kafka security</b></td><td>Never trust payloads; validate identity, reuse sync write gate, drop permanent errors, retry outages.</td></tr>
@@ -630,32 +675,214 @@ definition entity {
         </div>
       </article>
 
-      <!-- SUBSECTION 3: THREE STREAMING MODES -->
-      <div class="subhead" id="es-modes">3. Three Streaming Modes</div>
-
-      <article data-level="Intermediate" id="eq3">
-        <h3>3. What are the three SSE streaming endpoints and how do they differ? <small>Intermediate</small></h3>
+      <article data-level="Advanced" id="es-q1">
+        <h3>3. How did you deliver real-time events from Kafka to browsers? <small>Advanced</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
-          <p class="mask">The service exposes three SSE endpoints on <code>EventController</code>: <code>/{id}/stream</code> for construct-level events (<code>construct-data-1</code>), <code>/{id}/stream/data</code> for CDC data events (<code>mongo-cdc-dlq</code> filtered by table name), and <code>/{id}/stream/generic</code> for node-to-topic mappings configured in properties.</p>
+          <p class="mask">I built a reactive streaming service using Spring Boot WebFlux and <code>reactor-kafka</code> that consumes Kafka topics and pushes matching JSON updates to browsers over Server-Sent Events (SSE). A shared <code>KafkaReceiver</code> feeds a Reactor multicast sink where each subscriber applies filters and drops slow-client backpressure—supporting 1,000+ concurrent clients and 8,000+ events/sec.</p>
           <details open="">
-            <summary>Comparison table</summary>
+            <summary>Detailed explanation</summary>
+            <p class="mask prose"><b>Start from the basics:</b> Browsers can't connect directly to Apache Kafka. Normally, teams use either polling (the browser keeps asking <i>"anything new?"</i> every 2 seconds, wasting bandwidth) or WebSockets (two-way chat). For live dashboards and event feeds where data only flows <b>server → browser</b>, <b>Server-Sent Events (SSE)</b> is simpler and cleaner: it runs over standard HTTP, automatically reconnects in browsers via <code>EventSource</code>, and streams text events continuously.</p>
+            <p class="mask prose">Why didn't we create one Kafka consumer per browser tab? Because if 1,000 users open a dashboard, spinning up 1,000 Kafka consumers would crush Kafka group coordination and JVM memory! Instead, <b>one Kafka receiver fans out in-memory to 1,000+ lightweight WebFlux SSE connections</b>:</p>
+            <pre class="mask">Kafka Topic ──▶ reactor-kafka KafkaReceiver (1 shared stream per topic/nodeType)
+                     │
+                     ▼  emitMessageSafely()
+             Sinks.Many&lt;String&gt; (multicast().directBestEffort())
+               ├──▶ SSE Client 1 (/v1.0/events/{id}/stream/generic?status=FAILED)
+               │       └─ validateEventSubscription ─▶ ReactiveJsonParser matchFilters ─▶ onBackpressureDrop
+               ├──▶ SSE Client 2 (/v1.0/events/{topic}/stream/runtime?tenant=acme)
+               └──▶ SSE Client N (non-blocking Netty WebFlux response stream)</pre>
             <table class="mask">
-              <tr><th>Endpoint</th><th>Service Class</th><th>Kafka Topic Source</th><th>Automatic Filter Added</th></tr>
-              <tr><td><code>GET /v1.0/events/{id}/stream</code></td><td><code>StreamingService</code></td><td><code>construct-data-1</code> (initialized per <code>NodeType</code>)</td><td><code>nodeId</code> + <code>nodeType</code></td></tr>
-              <tr><td><code>GET /v1.0/events/{id}/stream/data</code></td><td><code>DataStreamingService</code></td><td><code>mongo-cdc-dlq</code></td><td><code>table = t_{nodeId}_t</code></td></tr>
-              <tr><td><code>GET /v1.0/events/{id}/stream/generic</code></td><td><code>GenericStreamingService</code></td><td><code>generic-stream-node-topic-map</code> (e.g., <code>ingestion-failed-records</code>, <code>lineage-events</code>)</td><td>User-supplied query-param filters</td></tr>
+              <tr><th>SSE Endpoint (<code>EventController</code>)</th><th>Backed By</th><th>Purpose &amp; Filtering</th></tr>
+              <tr><td><code>GET /v1.0/events/{id}/stream</code></td><td><code>StreamingService</code></td><td>Construct events by <code>NodeType</code>; auto-injects <code>nodeId</code> + <code>nodeType</code> filters</td></tr>
+              <tr><td><code>GET /v1.0/events/{id}/stream/data</code></td><td><code>DataStreamingService</code></td><td>Data/table events (<code>dataTopic</code>); auto-injects <code>table = "t_&lt;nodeId&gt;_t"</code> filter</td></tr>
+              <tr><td><code>GET /v1.0/events/{id}/stream/generic</code></td><td><code>GenericStreamingService</code></td><td>Node-to-topic mapped streams (<code>event.property.generic-stream-node-topic-map</code>)</td></tr>
+              <tr><td><code>GET /v1.0/events/{topic}/stream/runtime</code></td><td><code>GenericStreamingService</code></td><td>On-demand runtime topic streaming with <code>Sinks.One</code> readiness signal</td></tr>
             </table>
-            <p class="mask prose"><b>Why separate services?</b> Each stream has a different topic topology and mandatory filter rule, while all three share the same safe pattern: <code>KafkaReceiver → Sinks.Many → matchFilters() → onBackpressureDrop()</code>.</p>
+            <div class="walk mask">
+              <h4>Detailed example · End-to-end event push from Kafka to two filtered browsers</h4>
+              <p class="prose">Suppose a client opens <code>GET /v1.0/events/lineage-events/stream/runtime?type=INGESTION</code> with a Bearer JWT. First, <code>RequestFilter</code> (WebFilter) extracts and decodes the JWT payload into exchange attributes, and <code>HeaderUtils.createHeaderResponse</code> builds the requester context. (For registered event IDs, <code>ValidationUtils.validateEventSubscription</code> also confirms <code>AccessType.EXECUTE</code> and <code>event.isActive()</code>.)</p>
+              <p class="prose">Next, <code>GenericStreamingService.streamFromRuntimeTopic</code> obtains the shared <code>TopicStreamState</code> for <code>lineage-events</code> and attaches a per-subscriber Flux onto <code>state.getSink().asFlux()</code>. When a Kafka record arrives at <code>KafkaReceiver</code>, <code>emitMessageSafely</code> publishes it to the multicast sink. Each subscriber calls <code>matchFilters</code>—which uses <code>ReactiveJsonParser.parseReactive</code> (running Jackson <code>readTree</code> on <code>Schedulers.boundedElastic()</code>) and recursively matches keys/values case-insensitively—emitting only matching JSON payloads as SSE frames to the browser without blocking Netty event-loop threads. Because <code>directBestEffort()</code> drops updates only for slow subscribers, one stalled browser never freezes the other 999+ live dashboards.</p>
+            </div>
+            <h4>Key points to remember</h4>
+            <ul class="mask">
+              <li><b>WebFlux + reactor-kafka</b> — Non-blocking stack holds 1,000+ SSE streams without one thread per client.</li>
+              <li><b>Shared multicast sink</b> — One Kafka receiver fans out via <code>Sinks.many().multicast().directBestEffort()</code>.</li>
+              <li><b>Per-client JSON filters</b> — Parses and filters payloads asynchronously on <code>Schedulers.boundedElastic()</code>.</li>
+              <li><b>Live dashboard fit</b> — Handles 8,000+ events/sec with best-effort per-subscriber backpressure.</li>
+            </ul>
           </details>
         </div>
       </article>
 
-      <!-- SUBSECTION 4: REACTIVE DESIGN -->
-      <div class="subhead" id="es-reactive">4. WebFlux, Reactor Kafka &amp; Sinks.Many</div>
+      <article data-level="Advanced" id="es-q2">
+        <h3>4. How did you share a Kafka receiver across clients on the same topic? <small>Advanced</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">In <code>GenericStreamingService</code>, a <code>ConcurrentHashMap</code> caches one <code>TopicStreamState</code> per runtime topic, and a synchronized <code>enableStreamForTopic</code> method ensures only the first subscriber creates the <code>KafkaReceiver</code>. Each state holds the multicast sink, a <code>Sinks.One</code> readiness signal triggered when Kafka assigns partitions (15-second timeout), and the subscription handle.</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <p class="mask prose"><b>Start from the basics:</b> Imagine two browser tabs opening <code>/v1.0/events/orders/stream/runtime</code> at the exact same millisecond. If two threads both check <code>if (!map.containsKey("orders")) createKafkaReceiver()</code> without synchronization, you accidentally start <b>two</b> Kafka consumers for the same topic on the same pod (a race condition) and leak one of them! Conversely, if you connect the browser immediately before Kafka finishes joining the consumer group and getting partitions assigned, early events can be missed or delayed unpredictably.</p>
+            <p class="mask prose"><code>GenericStreamingService</code> solves both problems cleanly with three cooperating pieces:</p>
+            <ol class="mask">
+              <li><b><code>synchronized enableStreamForTopic(String topic)</code>:</b> Guards the entire check-then-create sequence so only the very first client on a topic spins up the <code>KafkaReceiver</code>, while every subsequent client reuses the cached <code>TopicStreamState</code>.</li>
+              <li><b><code>TopicStreamState(sink, readySignal, disposable)</code>:</b> Holds the shared <code>Sinks.Many</code>, the one-shot <code>Sinks.One&lt;Boolean&gt;</code> readiness signal, and the <code>Disposable</code> handle for lifecycle cleanup.</li>
+              <li><b>Partition assignment signal + 15s timeout:</b> Kafka's <code>ReceiverOptions.addAssignListener</code> fires <code>readySignal.tryEmitValue(true)</code> once partitions are non-empty, while <code>streamFromRuntimeTopic</code> waits up to <code>Duration.ofSeconds(15)</code> via <code>state.getReadySignal().asMono().timeout(...)</code> before streaming <code>state.getSink().asFlux()</code>.</li>
+            </ol>
+            <pre class="mask">Client 1 (t=0ms) ──┐
+                   ├──▶ synchronized enableStreamForTopic("orders")
+Client 2 (t=1ms) ──┘       ├── Client 1 wins: creates TopicStreamState(sink, readySignal, disposable)
+                           │     └─ KafkaReceiver subscribes with Retry.backoff(1s..30s)
+                           │     └─ addAssignListener (partitions non-empty) ──▶ readySignal.tryEmitValue(true)
+                           └── Client 2 gets same TopicStreamState from topicStreams map!
+                                 └─ Both wait on readySignal.asMono().timeout(15s) ──▶ sink.asFlux()</pre>
+            <pre class="mask"><code>// From GenericStreamingService.java (mobius-event-service)
+public synchronized TopicStreamState enableStreamForTopic(String topic) {
+  return topicStreams.computeIfAbsent(topic, this::initializeStreamForTopic);
+}
+// Inside streamFromRuntimeTopic(topic, filters, headerResponse):
+TopicStreamState state = enableStreamForTopic(topic);
+return state.getReadySignal().asMono()
+    .timeout(Duration.ofSeconds(15))
+    .thenMany(
+        state.getSink().asFlux()
+            .flatMap(record -&gt; matchFilters(record, filters)
+                .filter(Boolean.TRUE::equals).map(__ -&gt; record))
+            .onBackpressureDrop(dropped -&gt;
+                log.warn("Dropped message due to backpressure. topic={}", topic)));</code></pre>
+            <div class="walk mask">
+              <h4>Detailed example · First subscriber vs second subscriber &amp; cleanup nuance</h4>
+              <p class="prose">When Subscriber 1 arrives for topic <code>orders</code>, <code>enableStreamForTopic("orders")</code> creates one <code>Sinks.Many</code>, one <code>Sinks.One&lt;Boolean&gt; readySignal</code>, and subscribes a <code>KafkaReceiver</code> with consumer group <code>"streaming-group-orders"</code> and manual offset acknowledgement inside <code>subscribe</code> (<code>record.receiverOffset().acknowledge()</code>). While Kafka takes ~300 ms to join the group and get partitions assigned, Subscriber 1 suspends non-blockingly on <code>readySignal.asMono()</code>.</p>
+              <p class="prose">Suppose Subscriber 2 arrives 50 ms later: it enters <code>enableStreamForTopic</code>, immediately receives the <i>same</i> <code>TopicStreamState</code> without creating a second Kafka consumer, and shares the same <code>readySignal</code>. As soon as Kafka invokes <code>addAssignListener</code> with non-empty partitions, <code>readySignal.tryEmitValue(true)</code> completes and both clients begin receiving live events. Note also an important subtle detail in the existing code: if the 15-second timeout triggers <code>onErrorResume(TimeoutException.class, ...)</code> returning <code>Flux.error(ApiException)</code>, a trailing catch-all <code>.onErrorResume(error -&gt; Flux.empty())</code> currently catches it and completes silently—something worth tightening if explicit SSE timeout errors are desired.</p>
+            </div>
+            <h4>Key points to remember</h4>
+            <ul class="mask">
+              <li><b>One receiver per topic</b> — <code>synchronized enableStreamForTopic</code> prevents duplicate Kafka receivers on concurrent connects.</li>
+              <li><b>TopicStreamState bundle</b> — Stores the multicast sink, <code>Sinks.One</code> ready signal, and <code>Disposable</code>.</li>
+              <li><b>Partition-ready signal</b> — Kafka <code>addAssignListener</code> triggers readiness with a 15-second startup timeout.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Advanced" id="es-q3">
+        <h3>5. What happens when an SSE subscriber falls behind? <small>Advanced</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">I used <code>Sinks.many().multicast().directBestEffort()</code> paired with <code>.onBackpressureDrop()</code> per subscriber so a lagging browser never blocks fast subscribers or blows up heap. Missed events are dropped only for that slow client, it resumes automatically when caught up, and guaranteed catch-up would require event IDs plus a replay store.</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <p class="mask prose"><b>Start from the basics:</b> Imagine one presenter broadcasting live slides to 1,000 viewers. Viewer #42 is on a flaky 3G train connection and stops reading data from their socket. What happens depends entirely on your Reactor sink policy:</p>
+            <table class="mask">
+              <tr><th>Reactor Sink / Operator Strategy</th><th>What Happens to Slow Client</th><th>What Happens to Fast Clients &amp; Memory</th></tr>
+              <tr><td><code>directAllOrNothing()</code></td><td>Fails emission / stalls</td><td><b>Bad:</b> 1 slow client blocks or fails delivery to all 999 fast clients!</td></tr>
+              <tr><td>Unbounded <code>onBackpressureBuffer()</code></td><td>Queues every missed event in RAM</td><td><b>Dangerous:</b> A stalled client at 8,000 events/sec causes JVM OutOfMemoryError (OOM)!</td></tr>
+              <tr><td><b><code>directBestEffort()</code> + <code>onBackpressureDrop()</code> (Used here)</b></td><td><b>Drops missed events only for that slow client; resumes when ready</b></td><td><b>Safe:</b> Fast clients stay 100% real-time and JVM memory stays flat</td></tr>
+            </table>
+            <p class="mask prose">Inside <code>GenericStreamingService.emitMessageSafely</code>, we also handle every <code>Sinks.EmitResult</code> explicitly: if <code>sink.currentSubscriberCount() == 0</code> we skip emitting; on <code>FAIL_CANCELLED</code> or <code>FAIL_TERMINATED</code> we recreate the sink safely via <code>synchronized recreateSinkForType</code>; and on <code>FAIL_OVERFLOW</code> we log without crashing the Kafka receiver.</p>
+            <pre class="mask">Kafka (8,000 events/s) ──▶ Sinks.many().multicast().directBestEffort()
+                              ├── Fast Browser (demand &gt; 0)  ──▶ Receives every matching event
+                              └── Slow Browser (demand == 0) ──▶ onBackpressureDrop() logs &amp; skips frame
+                                                                 (resumes automatically when socket drains)</pre>
+            <div class="walk mask">
+              <h4>Detailed example · Why live dashboards work well here, and why audit workflows don't</h4>
+              <p class="prose">Suppose 1,000 dashboard users are watching live ingestion metrics at 8,000 events/sec. One user's laptop goes to sleep or sits behind a slow proxy, filling its Netty write buffer so downstream Reactor demand drops to zero. Because <code>GenericStreamingService</code> uses <code>directBestEffort()</code> + <code>.onBackpressureDrop(...)</code>, Reactor skips emitting to that single slow subscription, logs a backpressure warning, and keeps delivering sub-second updates to the other 999 users without growing JVM heap.</p>
+              <p class="prose">At the same time, look closely at what happens at the Kafka layer: <code>KafkaReceiver</code> calls <code>record.receiverOffset().acknowledge()</code> right after calling <code>emitMessageSafely</code>. That means acknowledging Kafka confirms <i>"this instance attempted live broadcast,"</i> <b>not</b> <i>"every browser rendered it."</i> If a business workflow needed guaranteed catch-up after a mobile disconnect or dropped frame, I would add monotonic event IDs (SSE <code>id:</code> field + <code>Last-Event-ID</code> header) backed by a short-window store (such as Redis Streams or MongoDB) so reconnecting clients can replay missed events before switching back to the live sink.</p>
+            </div>
+            <h4>Key points to remember</h4>
+            <ul class="mask">
+              <li><b>Per-client isolation</b> — <code>directBestEffort()</code> + <code>onBackpressureDrop()</code> drops frames only for slow subscribers.</li>
+              <li><b>Automatic recovery</b> — Lagging clients stay connected and resume receiving live events once caught up.</li>
+              <li><b>Live vs guaranteed</b> — Kafka offsets ack on sink emit; guaranteed replay needs <code>Last-Event-ID</code> + storage.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Advanced" id="es-q4">
+        <h3>6. How would you deliver updates across multiple service instances? <small>Advanced</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">Because an in-memory Reactor sink only reaches clients connected to that single pod, I first check how Kafka consumer groups divide partitions across instances. To broadcast across pods, either each instance uses a unique consumer group ID to read all partitions, or instances share one group and forward matched events via Redis Pub/Sub or connection routing.</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <p class="mask prose"><b>Start from the basics:</b> A Reactor <code>Sinks.Many</code> exists only inside <b>one JVM's RAM</b>. In Kubernetes, when you scale <code>mobius-event-service</code> from 1 pod to 3 pods behind a Load Balancer, Browser A opens its SSE connection to Pod 1, and Browser B opens its SSE connection to Pod 2.</p>
+            <p class="mask prose">Now look at how Kafka consumer groups behave:</p>
+            <ul class="mask">
+              <li><b>Shared consumer group (e.g., <code>"streaming-group-" + topicName</code> in runtime path):</b> Kafka splits partitions across Pod 1, Pod 2, and Pod 3. If Partition 0 lands on Pod 1 and carries an event matching Browser B (connected to Pod 2), Pod 2 never reads that event from Kafka!</li>
+              <li><b>Unique per-pod consumer group (e.g., <code>"streaming-group-" + nodeId + "-" + System.currentTimeMillis()</code> in <code>@PostConstruct</code> path):</b> Every pod joins its own consumer group and receives <i>all</i> partitions from Kafka, so Pod 2's local sink sees every event—no cross-pod hop needed!</li>
+            </ul>
+            <pre class="mask">PROBLEM (Shared Group ID across 2 pods):
+  Kafka P0 ──▶ Pod 1 (has Browser A)   [Event for Browser B stuck on Pod 1!]
+  Kafka P1 ──▶ Pod 2 (has Browser B)
+
+SOLUTION A (Per-Pod Group ID — simple fan-out):
+  Kafka P0+P1 ──▶ Pod 1 (group: pod1-ts) ──▶ Browser A
+              └──▶ Pod 2 (group: pod2-ts) ──▶ Browser B
+
+SOLUTION B (Shared Group + Redis Pub/Sub / Routing — scales Kafka reads):
+  Kafka P0 ──▶ Pod 1 ──▶ Redis Pub/Sub / Router ──▶ Pod 2 ──▶ Browser B</pre>
+            <table class="mask">
+              <tr><th>Multi-Pod Strategy</th><th>How It Works</th><th>Best For / Trade-Off</th></tr>
+              <tr><td><b>Unique Group ID per Pod</b></td><td>Each pod reads all partitions into its local <code>Sinks.Many</code></td><td>Zero extra infra, sub-ms local fan-out; every pod processes full topic rate</td></tr>
+              <tr><td><b>Shared Group + Redis Pub/Sub</b></td><td>Pods split Kafka partitions and publish matched/topic events to Redis Pub/Sub</td><td>Saves Kafka &amp; filtering CPU when topic rate is huge, at cost of an extra network hop</td></tr>
+              <tr><td><b>Partition-Aware / Tenant Routing</b></td><td>Route browsers for Tenant X to the pod owning Tenant X's partition/channel</td><td>Minimizes cross-pod chatter, but requires sticky/consistent routing on rebalance</td></tr>
+            </table>
+            <div class="walk mask">
+              <h4>Detailed example · Spotting the runtime-topic multi-pod bug</h4>
+              <p class="prose">Suppose we deploy 2 replicas of <code>mobius-event-service</code> and clients use <code>GET /v1.0/events/orders/stream/runtime</code>. Looking at <code>GenericStreamingService.initializeStreamForTopic</code>, the runtime path sets <code>groupId = "streaming-group-" + topicName</code> (identical on both pods!). If topic <code>orders</code> has 4 partitions, Pod 1 gets P0–P1 and Pod 2 gets P2–P3.</p>
+              <p class="prose">A user opens a dashboard and the load balancer routes their SSE connection to Pod 2. Seconds later, an order update arrives on Partition 0 (read by Pod 1). Because Pod 1's local <code>Sinks.Many</code> only broadcasts to clients attached to Pod 1, the user on Pod 2 misses the event completely! To fix this, either align the runtime path with the <code>@PostConstruct</code> pattern (append an instance/UUID suffix so every pod gets all partitions for pure live UI fan-out) or bridge pods through a lightweight Pub/Sub channel so any pod can forward events to the connection owner.</p>
+            </div>
+            <h4>Key points to remember</h4>
+            <ul class="mask">
+              <li><b>Local sink boundary</b> — <code>Sinks.Many</code> only delivers to SSE clients connected to the same JVM pod.</li>
+              <li><b>Consumer group nuance</b> — Static group IDs split partitions across pods; unique per-pod groups broadcast all events.</li>
+              <li><b>Scale-out options</b> — Use per-pod groups for simple fan-out, or shared groups + Redis Pub/Sub at high volume.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <article data-level="Expert" id="es-q5">
+        <h3>7. What do 1,000+ concurrent clients and 8,000+ events per second measure? <small>Expert</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">1,000+ concurrent clients measures how many open SSE connections the service holds at once, while 8,000+ events per second measures inbound Kafka processing throughput. Because one event can match zero or hundreds of subscribers, I pair those two figures with outbound send rates, drop counts, and delivery latency.</p>
+          <details open="">
+            <summary>Detailed explanation</summary>
+            <p class="mask prose"><b>Start from the basics:</b> Saying <i>"my service handles 1,000 clients and 8,000 events/sec"</i> sounds great, until an interviewer asks: <i>"Wait—is that 8,000 inbound Kafka messages, or 8,000 × 1,000 = 8 million outbound SSE pushes per second?"</i> Being crystal clear on what each number measures—and what it leaves unspecified—immediately signals senior-level engineering rigor.</p>
+            <table class="mask">
+              <tr><th>Metric</th><th>What It Actually Measures</th><th>What It Does NOT Tell You (Pair With)</th></tr>
+              <tr><td><b>1,000+ concurrent clients</b></td><td>Simultaneous open HTTP/SSE streams held in Netty/WebFlux</td><td>Whether clients are idle or receiving heavy filtered traffic; watch active subscribers &amp; socket buffers</td></tr>
+              <tr><td><b>8,000+ events/sec</b></td><td>Rate of Kafka records ingested, deserialized, and evaluated by the service</td><td>Fan-out factor (how many subscribers matched each event) or p99 latency / benchmark profile</td></tr>
+              <tr><td><b>Missing operational metrics to add</b></td><td><b>Outbound SSE frames/sec</b>, <b><code>onBackpressureDrop</code> / <code>FAIL_OVERFLOW</code> rate</b>, and <b>Kafka→SSE p95/p99 latency</b></td><td>Proves events actually reached healthy browsers quickly without silent slow-client drops</td></tr>
+            </table>
+            <pre class="mask">Inbound Rate (8,000 Kafka events/s)
+       │
+       ▼  ReactiveJsonParser.matchFilters (per subscriber)
+Fan-out Factor:
+  • Case 1 (Narrow tenant/nodeId filter: 0.1% match) ──▶ ~8 outbound SSE frames/s
+  • Case 2 (Broadcast alert: 100% of 1,000 match)   ──▶ 8,000,000 SSE writes/s (CPU/NIC bound!)</pre>
+            <div class="walk mask">
+              <h4>Detailed example · Why fan-out math changes capacity planning</h4>
+              <p class="prose">Consider two deployments both reporting 1,000 concurrent SSE clients and 8,000 Kafka events/sec. In Deployment A, each browser filters on a specific tenant or job ID (say <code>filters={"table":"t_123_t"}</code>), so each Kafka record matches only 1–2 clients—outbound SSE volume is ~10,000 frames/sec, well within a single pod's CPU and network bandwidth.</p>
+              <p class="prose">In Deployment B, all 1,000 clients subscribe without restrictive filters on a busy topic: suddenly 8,000 inbound events × 1,000 subscribers means running Jackson filter matching and socket writes millions of times per second! That is why <code>mobius-event-service</code> monitors Micrometer/Prometheus metrics (<code>management.metrics.tags.application=mobius-event-service</code>) alongside <code>onBackpressureDrop</code> warnings and p99 lag—and why I explicitly note that the resume states service-level concurrency and throughput without claiming an unverified latency percentile.</p>
+            </div>
+            <h4>Key points to remember</h4>
+            <ul class="mask">
+              <li><b>Concurrency vs throughput</b> — Open browser connections and inbound Kafka events/sec measure two distinct limits.</li>
+              <li><b>Fan-out multiplier</b> — Outbound SSE writes equal inbound events multiplied by matching subscribers.</li>
+              <li><b>Quality metrics</b> — Monitor matched sends, <code>onBackpressureDrop</code> counts, and p95/p99 latency.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
+      <!-- SUBSECTION 3: REACTIVE DESIGN -->
+      <div class="subhead" id="es-reactive">3. WebFlux, Reactor Kafka &amp; Sinks.Many</div>
 
       <article data-level="Must Know" id="eq4">
-        <h3>4. Why use Spring WebFlux, Reactor Kafka, and <code>Sinks.Many.multicast().directBestEffort()</code>? <small>Must Know</small></h3>
+        <h3>8. Why use Spring WebFlux, Reactor Kafka, and <code>Sinks.Many.multicast().directBestEffort()</code>? <small>Must Know</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
           <p class="mask">SSE connections stay open for minutes or hours. Classic blocking Servlet threads would get tied up one-per-client, while <b>WebFlux</b> serves thousands of concurrent SSE connections on a small event-loop thread pool. <b>Reactor Kafka</b> integrates natively with <code>Flux</code>, and <b><code>directBestEffort()</code></b> delivers live messages to fast subscribers without letting one slow client stall everyone else.</p>
@@ -677,50 +904,11 @@ definition entity {
         </div>
       </article>
 
-      <!-- SUBSECTION 5: METADATA & ACCESS SYNC -->
-      <div class="subhead" id="es-data">5. Event Metadata &amp; Access Sync</div>
-
-      <article data-level="Intermediate" id="eq5">
-        <h3>5. How are Event metadata and access lists stored and updated? <small>Intermediate</small></h3>
-        <div class="answer">
-          <h4>Interview-ready answer</h4>
-          <p class="mask">Each stream subscription definition is stored as an <code>Event</code> document in <b>Reactive MongoDB</b> (<code>event_service</code>), holding resource info (<code>nodeType</code>, <code>nodeId</code>, <code>nodeVersion</code>) and cached access sets (read/write/execute for tenants and users). <code>AccessibilityController</code> exposes an internal endpoint that syncs approved or revoked access changes directly into MongoDB.</p>
-          <details open="">
-            <summary>Detailed explanation</summary>
-            <table class="mask">
-              <tr><th>Component</th><th>Role</th></tr>
-              <tr><td><code>Event</code> (MongoDB <code>@Document</code>)</td><td>Stores <code>id</code>, <code>version</code>, <code>name</code>, <code>tenantId</code>, <code>nodeType</code>, <code>nodeId</code>, <code>active</code>, plus <code>tenantsWith*Access</code> and <code>tenantUsersWith*Access</code> sets.</td></tr>
-              <tr><td><code>EventController</code> CRUD</td><td><code>POST /v1.0/events</code>, <code>GET /v1.0/events/{id}</code>, paginated <code>GET /v1.0/events</code> (with filters, field projection, <code>ownedOnly</code>), <code>PATCH /v1.0/events/{id}</code>.</td></tr>
-              <tr><td><code>AccessibilityController</code></td><td><code>POST /v1.0/events/metadata/update</code> — takes <code>AccessibilityStatusKafkaDto</code>; adds access on <code>APPROVED</code> or removes it otherwise, then saves reactively.</td></tr>
-            </table>
-          </details>
-        </div>
-      </article>
-
-      <!-- SUBSECTION 6: RESILIENCE & GOTCHAS -->
-      <div class="subhead" id="es-resilience">6. Resilience &amp; Gotchas</div>
-
-      <article data-level="Advanced" id="eq6">
-        <h3>6. What resilience patterns, trade-offs, and gotchas exist in this service? <small>Advanced</small></h3>
-        <div class="answer">
-          <h4>Interview-ready answer</h4>
-          <p class="mask">Resilience relies on <code>onErrorContinue</code> (and <code>Retry.backoff</code> up to 30s in <code>GenericStreamingService.initializeStreamForTopic</code>), <code>onBackpressureDrop</code> for slow clients, and <code>@PreDestroy</code> disposal of Kafka receivers. Key trade-offs: <code>directBestEffort()</code> favors low latency and memory safety over guaranteed delivery, and unique timestamped group IDs mean a restarted instance receives only <i>new</i> live events.</p>
-          <details open="">
-            <summary>Key trade-offs &amp; operational notes</summary>
-            <ul class="mask prose">
-              <li><b>Delivery guarantee trade-off:</b> Best-effort live streaming drops events when a client is slow or offline — it is designed for real-time dashboards/notifications, not durable billing replay.</li>
-              <li><b>Horizontal scaling works naturally for SSE:</b> Because each pod uses its own unique Kafka <code>group.id</code>, every pod receives the full stream and serves whichever clients hold an open SSE connection to that pod.</li>
-              <li><b>CRIU &amp; OpenTelemetry ready:</b> Includes <code>docker/criu.sh</code> and <code>opentelemetry-javaagent.jar</code> for fast startup and distributed tracing, plus Micrometer/Prometheus Actuator metrics.</li>
-            </ul>
-          </details>
-        </div>
-      </article>
-
-      <!-- SUBSECTION 7: 60-SECOND PITCH -->
-      <div class="subhead" id="es-pitch">7. 60-Second Interview Pitch</div>
+      <!-- SUBSECTION 4: 60-SECOND PITCH -->
+      <div class="subhead" id="es-pitch">4. 60-Second Interview Pitch</div>
 
       <article data-level="Must Know" id="eq7">
-        <h3>7. How do you explain the Event Streaming Service clearly in 60 seconds? <small>Must Know</small></h3>
+        <h3>9. How do you explain the Event Streaming Service clearly in 60 seconds? <small>Must Know</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
           <p class="mask">"I worked on a reactive <b>Event Streaming Service</b> built with Java 21, Spring Boot 3.5, Spring WebFlux, Project Reactor Kafka, and Reactive MongoDB. It solves the problem of clients polling APIs or connecting directly to Kafka by acting as a real-time <b>Kafka-to-SSE (Server-Sent Events)</b> bridge. Instead of spawning one Kafka consumer per user, each service instance maintains shared <code>KafkaReceiver</code> streams feeding multicast <code>Sinks.Many</code> broadcast hubs. When a client subscribes over HTTP <code>text/event-stream</code>, we validate access against MongoDB event metadata, attach dynamic JSON filters via <code>ReactiveJsonParser</code>, and push only matching records with <code>onBackpressureDrop</code> so slow clients never stall fast ones. We support three streaming modes — construct events, CDC data events filtered by table name, and a configurable node-to-topic generic stream — and use unique consumer group IDs per instance so horizontal scaling delivers live broadcasts to every pod."</p>
