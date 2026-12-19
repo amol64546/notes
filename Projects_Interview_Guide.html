@@ -789,10 +789,21 @@ return state.getReadySignal().asMono()
               <tr><td><b><code>GenericStreamingService</code></b> (<code>@PostConstruct</code>)</td><td><code>@PostConstruct</code> (startup)</td><td><b>1 receiver + 1 sink per entry</b> in <code>generic-stream-node-topic-map</code></td><td>Each entry's configured topic (e.g., <code>ingestion-failed-records</code>, <code>lineage-events</code>) with <code>streaming-group-{nodeId}-{timestamp}</code></td></tr>
               <tr><td><b><code>GenericStreamingService</code></b> (runtime)</td><td>On-demand (first client)</td><td><b>1 receiver + 1 sink per topic</b> (cached in <code>topicStreams</code> as <code>TopicStreamState</code>)</td><td>Requested runtime topic with <code>streaming-group-{topicName}</code></td></tr>
             </table>
+            <div class="walk mask">
+              <h4>1:1 mapping &amp; why we still use separate receivers even though Kafka supports multi-topic</h4>
+              <p class="prose"><b>Strict 1:1 mapping:</b> There is always <b>1 <code>KafkaReceiver</code> → 1 active <code>Sinks.Many</code></b> for every stream. Even during error recovery, if a sink hits <code>FAIL_CANCELLED</code> or <code>FAIL_TERMINATED</code>, <code>recreateSinkForType()</code> simply replaces the dead sink with a fresh one — keeping the mapping 1:1.</p>
+              <p class="prose"><b>Multi-topic support vs separate receivers:</b> Both <code>reactor-kafka</code> (<code>subscription(List.of("a", "b"))</code> or regex <code>Pattern</code>) and Spring Kafka (<code>@KafkaListener(topics = {"a", "b"})</code>) <i>do</i> support consuming multiple topics in one receiver. However, this service deliberately creates separate <code>KafkaReceiver</code> instances per stream for three reasons:</p>
+              <ol>
+                <li><b>Isolation:</b> Each stream owns its own <code>Sinks.Many</code>, error handling, and <code>Disposable</code> lifecycle.</li>
+                <li><b>No head-of-line interference:</b> A noisy, high-volume topic cannot delay records from a lower-volume topic in the same poll loop.</li>
+                <li><b>Simpler routing:</b> No <code>if (record.topic().equals(...))</code> branching needed inside a shared consumer.</li>
+              </ol>
+            </div>
             <h4>Key points to remember</h4>
             <ul class="mask">
+              <li><b>Strict 1:1 mapping</b> — Always 1 <code>KafkaReceiver</code> per 1 active <code>Sinks.Many</code> (clients share the sink via <code>.asFlux()</code>).</li>
               <li><b>1 topic per <code>KafkaReceiver</code></b> — Every receiver subscribes with <code>Collections.singleton(topicName)</code>.</li>
-              <li><b>1 <code>Sinks.Many</code> per receiver</b> — Clients share the sink via <code>.asFlux()</code> instead of creating a consumer per browser tab.</li>
+              <li><b>Multi-topic capable, single-topic by design</b> — Keeps isolation, poll fairness, and simple routing.</li>
               <li><b><code>StreamingService</code> nuance</b> — Even though every <code>NodeType</code> reads <code>construct-data-1</code>, it creates a separate receiver and sink per <code>NodeType</code> enum value at startup.</li>
             </ul>
           </details>
