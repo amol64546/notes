@@ -110,6 +110,29 @@ table.ref th,.walk th{color:var(--accent);font-weight:700}
   .walk{background:#fff;padding:8px}
   .walk h4{break-after:avoid}
 }
+
+.toc-toggle,.toc-head,.toc-backdrop{display:none}.nav-top,.nav-tools{display:contents}
+@media(max-width:830px){
+  :root{--nav-h:96px}
+  nav{position:sticky!important;top:0;z-index:20;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.08)}
+  body.dark nav{box-shadow:0 2px 10px rgba(0,0,0,.35)}
+  .nav-top{display:flex;align-items:center;gap:6px;width:100%}
+  .nav-tools{display:flex;align-items:center;gap:6px;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:1px}
+  .nav-tools::-webkit-scrollbar{display:none}
+  .toc-toggle{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:38px;height:38px;padding:0;font-size:20px;line-height:1}
+  nav input{flex:1;flex-basis:auto;min-width:0;padding:7px 10px;font-size:14px;height:38px}
+  nav output{flex:0 0 auto;font-size:12px;font-weight:600;white-space:nowrap;padding:0 2px}
+  .nav-tools select,.nav-tools button{flex:0 0 auto;white-space:nowrap;font-size:12.5px;padding:6px 10px}
+  aside{display:block;position:fixed;top:0;left:0;bottom:0;width:min(82vw,310px);max-height:none;z-index:50;background:var(--paper);border-right:1px solid var(--line);padding:0 0 24px;overflow-y:auto;transform:translateX(-105%);transition:transform .22s ease;box-shadow:4px 0 24px rgba(0,0,0,.2)}
+  aside.open{transform:translateX(0)}
+  aside a{padding:12px 16px;font-size:14.5px}
+  .toc-head{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 14px;font-weight:700;color:var(--accent);z-index:1}
+  .toc-head button{width:34px;height:34px;padding:0;font-size:22px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+  .toc-backdrop{display:block;position:fixed;inset:0;z-index:40;background:rgba(10,24,35,.48)}
+  body.toc-open{overflow:hidden}
+  section,article{scroll-margin-top:calc(var(--nav-h) + 10px)}
+}
+@media print{.toc-toggle,.toc-head,.toc-backdrop{display:none!important}}
 </style>
 </head>
 <body>
@@ -124,9 +147,9 @@ table.ref th,.walk th{color:var(--accent);font-weight:700}
   </defs>
 </svg>
 <header><b>AMOL NAKHATE &nbsp; / &nbsp; JAVA BACKEND &nbsp; / &nbsp; V3</b><h1>Complete Interview Guide</h1>In practice mode, click a blurred answer to reveal it. Click again to blur it. <a href="Resume_Amol_Nakhate.pdf">Resume ↗</a></header>
-<nav><input aria-label="Search" placeholder="Search questions and answers" type="search"/><select aria-label="Difficulty"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>Expert</option></select><output></output><button aria-pressed="false" id="practice">Practice mode</button><button id="expand">Collapse all</button><button id="theme">Dark mode</button><button onclick="print()">Print / PDF</button></nav>
+<nav><div class="nav-top"><button aria-controls="toc-drawer" aria-expanded="false" aria-label="Open topics menu" class="toc-toggle" id="toc-toggle" type="button">&#9776;</button><input aria-label="Search" placeholder="Search questions and answers" type="search"/><output></output></div><div class="nav-tools"><select aria-label="Difficulty"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>Expert</option></select><button aria-pressed="false" id="practice">Practice mode</button><button id="expand">Collapse all</button><button id="theme">Dark mode</button><button onclick="print()">Print / PDF</button></div></nav>
 <main>
-<aside><a href="#s2">01 &nbsp;Java collections</a><a href="#s3">02 &nbsp;Core Java</a><a href="#s4">03 &nbsp;Concurrency and JVM</a><a href="#s5">04 &nbsp;Spring Boot and JPA</a><a href="#s6">05 &nbsp;Distributed systems</a><a href="#s7">06 &nbsp;SQL and databases</a><a href="#s8">07 &nbsp;Redis and idempotency</a><a href="#s9">08 &nbsp;Security and APIs</a><a href="#s10">09 &nbsp;Delivery and testing</a><a href="#s11">10 &nbsp;Production scenarios</a><a href="#s12">11 &nbsp;System design</a><a href="#s13">12 &nbsp;Java coding</a></aside>
+<aside aria-label="Topics" id="toc-drawer"><div class="toc-head"><span>Topics</span><button aria-label="Close topics menu" id="toc-close" type="button">&times;</button></div><a href="#s2">01 &nbsp;Java collections</a><a href="#s3">02 &nbsp;Core Java</a><a href="#s4">03 &nbsp;Concurrency and JVM</a><a href="#s5">04 &nbsp;Spring Boot and JPA</a><a href="#s6">05 &nbsp;Distributed systems</a><a href="#s7">06 &nbsp;SQL and databases</a><a href="#s8">07 &nbsp;Redis and idempotency</a><a href="#s9">08 &nbsp;Security and APIs</a><a href="#s10">09 &nbsp;Delivery and testing</a><a href="#s11">10 &nbsp;Production scenarios</a><a href="#s12">11 &nbsp;System design</a><a href="#s13">12 &nbsp;Java coding</a></aside><div class="toc-backdrop" hidden="" id="toc-backdrop"></div>
 <div>
 <section id="s2"><h2>Java collections</h2><article data-level="Intermediate">
 <h3>001 &nbsp;How does HashMap work internally? <small>Intermediate</small></h3>
@@ -4746,6 +4769,22 @@ parts.forEach(d=>d.ontoggle=()=>one('#expand').textContent=parts.every(x=>x.open
 one('#expand').onclick=function(){const open=this.textContent==='Expand all';parts.forEach(d=>d.open=open);this.textContent=open?'Collapse all':'Expand all'}
 one('#theme').onclick=function(){this.textContent=document.body.classList.toggle('dark')?'Light mode':'Dark mode'}
 let saved;onbeforeprint=()=>{saved=parts.map(d=>d.open);parts.forEach(d=>d.open=true)};onafterprint=()=>parts.forEach((d,i)=>d.open=saved[i])
+
+const tocToggle=one('#toc-toggle'),tocDrawer=one('#toc-drawer'),tocClose=one('#toc-close'),tocBackdrop=one('#toc-backdrop'),topNav=one('nav')
+function setToc(open){
+ tocDrawer.classList.toggle('open',open)
+ tocBackdrop.hidden=!open
+ document.body.classList.toggle('toc-open',open)
+ tocToggle.setAttribute('aria-expanded',open)
+}
+function syncNavHeight(){document.documentElement.style.setProperty('--nav-h',topNav.offsetHeight+'px')}
+tocToggle.onclick=()=>setToc(!tocDrawer.classList.contains('open'))
+tocClose.onclick=()=>setToc(false)
+tocBackdrop.onclick=()=>setToc(false)
+all('aside a').forEach(a=>a.addEventListener('click',()=>{if(window.innerWidth<=830)setToc(false)}))
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tocDrawer.classList.contains('open'))setToc(false)})
+window.addEventListener('resize',()=>{syncNavHeight();if(window.innerWidth>830&&tocDrawer.classList.contains('open'))setToc(false)})
+syncNavHeight()
 </script>
 </body>
 </html>
