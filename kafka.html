@@ -30,9 +30,74 @@ article{scroll-margin-top:92px}.prose{border:0;padding:0}.extra{overflow-wrap:an
 .walk figure{margin:12px 0 0}
 @media(max-width:540px){.walk{padding:10px}td,th,.walk td,.walk th{padding:5px;font-size:.82rem}}
 @media print{.walk{background:white;padding:8px}.walk pre{background:#f5f7f8;color:black}.walk figure,.walk tr{break-inside:avoid}.walk h4{break-after:avoid}}
+.toc-toggle,.toc-head,.toc-backdrop{display:none}.nav-top,.nav-tools{display:contents}
+@media(max-width:830px){
+  :root{--nav-h:96px}
+  nav{position:sticky!important;top:0;z-index:20;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.08)}
+  body.dark nav{box-shadow:0 2px 10px rgba(0,0,0,.35)}
+  .nav-top{display:flex;align-items:center;gap:6px;width:100%}
+  .nav-tools{display:flex;align-items:center;gap:6px;width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:1px}
+  .nav-tools::-webkit-scrollbar{display:none}
+  .toc-toggle{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:38px;height:38px;padding:0;font-size:20px;line-height:1}
+  nav input{flex:1;flex-basis:auto;min-width:0;padding:7px 10px;font-size:14px;height:38px}
+  nav output{flex:0 0 auto;font-size:12px;font-weight:600;white-space:nowrap;padding:0 2px}
+  .nav-tools select,.nav-tools button{flex:0 0 auto;white-space:nowrap;font-size:12.5px;padding:6px 10px}
+  aside{display:block;position:fixed;top:0;left:0;bottom:0;width:min(82vw,310px);max-height:none;z-index:50;background:var(--paper);border-right:1px solid var(--line);padding:0 0 24px;overflow-y:auto;transform:translateX(-105%);transition:transform .22s ease;box-shadow:4px 0 24px rgba(0,0,0,.2)}
+  aside.open{transform:translateX(0)}
+  aside a{padding:12px 16px;font-size:14.5px}
+  .toc-head{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 14px;font-weight:700;color:var(--accent);z-index:1}
+  .toc-head button{width:34px;height:34px;padding:0;font-size:22px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+  .toc-backdrop{display:block;position:fixed;inset:0;z-index:40;background:rgba(10,24,35,.48)}
+  body.toc-open{overflow:hidden}
+  section,article{scroll-margin-top:calc(var(--nav-h) + 10px);min-width:0;max-width:100%}
+  html,body{width:100%;max-width:100%;overflow-x:clip}
+  main{width:100%;max-width:100%;padding:0 12px 80px;overflow-x:clip}
+  main>div{min-width:0;max-width:100%}
+  header,nav{width:100%;max-width:100%}
+  article,p,li,h1,h2,h3,h4,a,td,th{overflow-wrap:anywhere;word-wrap:break-word}
+  code{overflow-wrap:anywhere;word-break:break-word}
+  pre{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table,.walk table{display:block;width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table thead,table tbody{width:100%}
+  .walk{max-width:100%;min-width:0}
+}
+@media print{.toc-toggle,.toc-head,.toc-backdrop,.voice-ctrl{display:none!important}}
+article{position:relative}
+article>h3{padding-right:48px}
+article.voice-active>h3{padding-right:126px}
+.voice-ctrl{position:absolute;top:14px;right:14px;display:inline-flex;align-items:center;gap:4px}
+.speak-btn{width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--accent);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.speak-btn svg{width:16px;height:16px;display:block;pointer-events:none}
+.speak-btn:hover,.speak-btn.active{background:var(--accent);color:white;border-color:var(--accent)}
+.speak-btn.paused{background:var(--paper);color:var(--accent);border-color:var(--accent)}
+body.dark .speak-btn:hover,body.dark .speak-btn.active{color:#11202b}
+.voice-ctrl .sub-btn{display:none}
+article.voice-active .voice-ctrl .sub-btn{display:inline-flex}
+@media(max-width:830px){.voice-ctrl{top:12px;right:12px}.speak-btn{width:34px;height:34px}article>h3{padding-right:44px}article.voice-active>h3{padding-right:122px}}
+.fc-wrap{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;max-width:100%}
+.fc-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13.5px;color:var(--accent);font-weight:600;margin-bottom:12px}
+.fc-stage{perspective:1000px;width:100%;max-width:100%;cursor:pointer;outline:none}
+.fc-card{position:relative;width:100%;min-height:190px;transform-style:preserve-3d;transition:transform .42s ease;border-radius:12px}
+.fc-card.flipped{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 20px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.fc-face.fc-back{transform:rotateY(180deg);border-color:var(--accent);background:var(--paper)}
+.fc-tag{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);background:var(--paper);border:1px solid var(--line);padding:3px 9px;border-radius:99px;margin-bottom:12px}
+.fc-back .fc-tag{background:var(--accent);color:white;border-color:var(--accent)}
+body.dark .fc-back .fc-tag{color:#11202b}
+.fc-text{font-size:clamp(16px,2.4vw,20px);line-height:1.45;font-weight:600;max-width:62ch;overflow-wrap:anywhere}
+.fc-back .fc-text{font-weight:500;font-size:clamp(15px,2.2vw,18.5px)}
+.fc-hint{font-size:12px;opacity:.68;margin-top:14px}
+.fc-bar{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.fc-bar button{font-size:13.5px;padding:8px 13px}
+.fc-bar button.fc-known-on{background:var(--accent);color:white;border-color:var(--accent)}
+body.dark .fc-bar button.fc-known-on{color:#11202b}
+.fc-progress{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:12px}
+.fc-progress>i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s ease}
+@media(max-width:540px){.fc-wrap{padding:12px}.fc-card{min-height:175px}.fc-face{padding:18px 14px}.fc-bar button{flex:1 1 auto;padding:8px 10px;font-size:13px}}
+@media print{.fc-bar,.fc-hint,.fc-progress{display:none!important}}
 </style>
 <header><b>AMOL NAKHATE &nbsp; / &nbsp; JAVA BACKEND &nbsp; / &nbsp; V3</b><h1>Apache Kafka Interview Guide</h1>In practice mode, click a blurred answer to reveal it. Click again to blur it. <a href="Resume_Amol_Nakhate.pdf">Resume ↗</a></header>
-<nav><input aria-label="Search" placeholder="Search questions and answers" type="search"/><select aria-label="Difficulty"><option value="">All levels</option><option>Must Know</option><option>Intermediate</option></select><output></output><button aria-pressed="false" id="practice">Practice mode</button><button id="expand">Collapse all</button><button id="theme">Dark mode</button><button onclick="print()">Print / PDF</button></nav><main><aside><a href="#m1">01 · Fundamentals</a><a href="#m2">02 · Architecture</a><a href="#m3">03 · Partitions &amp; replication</a><a href="#m4">04 · Producer</a><a href="#m5">05 · Consumer</a><a href="#m6">06 · Offsets &amp; guarantees</a><a href="#m7">07 · Spring Boot Kafka</a><a href="#m8">08 · Design patterns</a><a href="#m9">09 · Production troubleshooting</a><a href="#m10">10 · Practical implementation</a><a href="#revision">Quick revision · 45–60 minutes</a><a href="#index">Question index</a></aside><div><section id="m1"><h2>01 · Fundamentals</h2><p class="mask">Use synchronous REST when the caller needs an immediate result. Use Kafka when independent services need durable asynchronous events, replay or high throughput. Avoid Kafka for simple request-response workflows without those needs.</p><article data-level="Must Know" id="q1"><h3>1. What is Kafka and why do we use it? <small>Must Know</small></h3><div class="answer"><h4>Interview-ready answer</h4><p class="mask">Apache Kafka is a distributed event streaming platform for asynchronous communication using a durable, append-only log. Producers publish events once, and independent consumer groups read them at their own pace and can replay history.</p><details open=""><summary>Detailed explanation</summary>
+<nav><div class="nav-top"><button aria-controls="toc-drawer" aria-expanded="false" aria-label="Open topics menu" class="toc-toggle" id="toc-toggle" type="button">&#9776;</button><input aria-label="Search" placeholder="Search questions and answers" type="search"/><output></output></div><div class="nav-tools"><select aria-label="Difficulty"><option value="">All levels</option><option>Must Know</option><option>Intermediate</option></select><button aria-pressed="false" id="practice">Practice mode</button><button id="expand">Collapse all</button><button id="theme">Dark mode</button><button onclick="print()">Print / PDF</button></div></nav><main><aside aria-label="Topics" id="toc-drawer"><div class="toc-head"><span>Topics</span><button aria-label="Close topics menu" id="toc-close" type="button">&times;</button></div><a href="#m1">01 · Fundamentals</a><a href="#m2">02 · Architecture</a><a href="#m3">03 · Partitions &amp; replication</a><a href="#m4">04 · Producer</a><a href="#m5">05 · Consumer</a><a href="#m6">06 · Offsets &amp; guarantees</a><a href="#m7">07 · Spring Boot Kafka</a><a href="#m8">08 · Design patterns</a><a href="#m9">09 · Production troubleshooting</a><a href="#m10">10 · Practical implementation</a><a href="#flashcards">Flashcards · Random Q&amp;A</a><a href="#revision">Quick revision · 45–60 minutes</a><a href="#index">Question index</a></aside><div class="toc-backdrop" hidden="" id="toc-backdrop"></div><div><section id="m1"><h2>01 · Fundamentals</h2><p class="mask">Use synchronous REST when the caller needs an immediate result. Use Kafka when independent services need durable asynchronous events, replay or high throughput. Avoid Kafka for simple request-response workflows without those needs.</p><article data-level="Must Know" id="q1"><h3>1. What is Kafka and why do we use it? <small>Must Know</small></h3><div class="answer"><h4>Interview-ready answer</h4><p class="mask">Apache Kafka is a distributed event streaming platform for asynchronous communication using a durable, append-only log. Producers publish events once, and independent consumer groups read them at their own pace and can replay history.</p><details open=""><summary>Detailed explanation</summary>
 <p class="mask prose"><b>Start from the basics:</b> Imagine an e-commerce website when a customer clicks "Buy". In a traditional setup using direct REST calls, the Order Service must call the Inventory Service, then the Payment Service, then the Shipping Service, and finally the Email Service one after another. If the Email Service is slow or down for maintenance, the customer waits—or the entire checkout fails.</p>
 <p class="mask prose"><b>What Kafka actually is:</b> Apache Kafka is a <b>distributed event streaming platform</b>. Think of it as a super-reliable, append-only notebook (called a <b>commit log</b>) shared across servers. Instead of calling other services directly, the Order Service simply writes a short fact—<i>"Order 42 was created"</i>—into Kafka and immediately returns success to the customer. Other services read that notebook whenever they are ready.</p>
 <p class="mask prose"><b>Why we use Kafka (the four big superpowers):</b></p>
@@ -1320,7 +1385,7 @@ docker compose exec kafka /opt/kafka/bin/kafka-consumer-groups.sh \
   --bootstrap-server localhost:9092 --describe --group notifications
 # Inspect dead letters after publishing an invalid event:
 docker compose exec kafka /opt/kafka/bin/kafka-console-consumer.sh \
-  --bootstrap-server localhost:9092 --topic orders.DLT --from-beginning</code></pre><p>Expected: two Kafka records but one notification row. Send an event with a missing ID to exercise recovery. This demo uses blocking retries; for non-blocking retries, replace the error-handler strategy with @RetryableTopic(attempts="3") and configure its retry/DLT topics and acknowledgment behavior. Do not combine both strategies blindly. A real email or payment call requires destination idempotency; the database row here is the entire simulated notification effect. Single-broker replication is for local learning only. Code is provided for local execution, not runtime-tested here.</p><p><b>Active recall:</b> Why use orderId as key? Why acknowledge after insert? What happens if the same event arrives twice?</p><h3>Technical references</h3><p><a href="https://kafka.apache.org/41/design/design/">Kafka design</a> · <a href="https://kafka.apache.org/41/configuration/producer-configs/">Producer configuration</a> · <a href="https://docs.spring.io/spring-kafka/reference/retrytopic/how-the-pattern-works.html">Spring Kafka retry topics</a></p></section><section class="extra" id="revision"><h2>Quick revision · 45–60 minutes</h2><h3>Top 20 must-know questions</h3><ol><li><a href="#q1">What is Kafka and why do we use it?</a></li><li><a href="#q2">How does Kafka work internally?</a></li><li><a href="#q4">Why is Kafka so fast?</a></li><li><a href="#q5">What are brokers, topics, and partitions?</a></li><li><a href="#q6">What is an offset?</a></li><li><a href="#q7">What is a consumer group?</a></li><li><a href="#q9">Does Kafka delete messages after consumption?</a></li><li><a href="#q12">Why does Kafka need partitions?</a></li><li><a href="#q14">How does Kafka maintain message ordering?</a></li><li><a href="#q16">What is replication factor?</a></li><li><a href="#q18">What is ISR?</a></li><li><a href="#q20">What is min.insync.replicas?</a></li><li><a href="#q22">What are acks=0, acks=1, and acks=all?</a></li><li><a href="#q24">What is an idempotent producer?</a></li><li><a href="#q28">What happens when consumers exceed partitions?</a></li><li><a href="#q30">What is consumer lag?</a></li><li><a href="#q31">What is consumer rebalancing?</a></li><li><a href="#q35">What is automatic vs manual offset commit?</a></li><li><a href="#q39">What is at-most-once, at-least-once, and exactly-once?</a></li><li><a href="#q40">How can we prevent duplicate message processing?</a></li></ol><h3>Configuration cheat sheet</h3><table><tr><th>Setting</th><th>Remember</th></tr><tr><td>acks</td><td>Acknowledgment durability</td></tr><tr><td>min.insync.replicas</td><td>Minimum ISR for acks=all</td></tr><tr><td>batch.size / linger.ms</td><td>Batch bytes / wait time</td></tr><tr><td>retries / delivery.timeout.ms</td><td>Retry attempts / total delivery budget</td></tr><tr><td>enable.idempotence</td><td>Deduplicate producer retries</td></tr><tr><td>max.in.flight.requests.per.connection</td><td>Outstanding requests; ≤5 with idempotence</td></tr><tr><td>max.poll.records</td><td>Records per poll</td></tr><tr><td>max.poll.interval.ms</td><td>Maximum interval between polls</td></tr><tr><td>session.timeout.ms</td><td>Classic group failure detection</td></tr><tr><td>auto.offset.reset</td><td>Start when no valid offset</td></tr><tr><td>enable.auto.commit</td><td>Automatic offset commits</td></tr></table><h3>Terminology &amp; memory hooks</h3><table><tr><td><a href="#q5">Server, stream, shard</a></td><td>A broker is a Kafka server, a topic is a named stream, and a partition is an ordered shard of that stream.</td></tr><tr><td><a href="#q6">Partition position</a></td><td>An offset is a record position within a partition.</td></tr><tr><td><a href="#q7">Team shares work</a></td><td>A consumer group is a team of consumers sharing partitions.</td></tr><tr><td><a href="#q12">Partition = parallelism</a></td><td>Partitions enable parallel storage and consumption, increasing throughput.</td></tr><tr><td><a href="#q16">Copies include leader</a></td><td>Replication factor is the number of copies of a partition, including its leader.</td></tr><tr><td><a href="#q18">Caught-up copies</a></td><td>ISR is the set of replicas sufficiently caught up with the leader.</td></tr><tr><td><a href="#q24">ID, sequence, dedup</a></td><td>An idempotent producer prevents duplicate log appends caused by producer retries.</td></tr><tr><td><a href="#q30">End minus committed</a></td><td>Consumer lag is the gap between the end offset and a consumer group's committed offset.</td></tr><tr><td><a href="#q31">Redistribute work</a></td><td>Rebalancing redistributes partition assignments when group membership or subscribed partitions change.</td></tr><tr><td><a href="#q40">Unique ID, atomic effect</a></td><td>Use a stable event ID and make processing idempotent, ideally with a unique database constraint in the same transaction as the business change.</td></tr><tr><td><a href="#q46">Failed, inspect, fix, replay</a></td><td>A dead-letter topic stores records that could not be processed after configured recovery attempts.</td></tr><tr><td><a href="#q48">One DB transaction, relay</a></td><td>Transactional Outbox stores a business change and an event row in the same database transaction.</td></tr></table><h3>Common confusions</h3><p><a href="#q10">Retention vs compaction</a> · <a href="#q22">acks levels</a> · <a href="#q36">Sync vs async commit</a> · <a href="#q39">Delivery guarantees</a> · <a href="#q47">Blocking vs non-blocking retry</a></p><h3>Production checklist</h3><p>Lag → <a href="#q57">measure bottleneck</a>; duplicates → <a href="#q40">deduplicate</a>; rebalance → <a href="#q55">poll and membership</a>; skew → <a href="#q58">inspect keys</a>; DB outage → <a href="#q56">backoff and recovery</a>.</p><h3>Connect to your experience</h3><p>Practice these prompts using only your actual implementation details: Why did you use Kafka fallback for failed REST authorization writes? How did you make relationship creation idempotent and handle retries/DLT? How did Kafka feed SSE broadcasting? Why separate Camunda history persistence from runtime processing? Why publish audit logs asynchronously? For each, explain problem → design → failure handling → measured outcome (only if known).</p><h3>Spaced repetition</h3><p>Day 1: modules 1–10, with breaks. Day 3: recall top 20 without reading. Day 7: troubleshoot scenarios aloud and run the demo. Day 14: mock interview; revisit only weak answers. Start with the interview-ready line, then expand on request.</p></section><section class="extra" id="index"><h2>Question index</h2><div><a href="#q1">1. What is Kafka and why do we use it?</a></div><div><a href="#q2">2. How does Kafka work internally?</a></div><div><a href="#q3">3. What is the difference between Kafka and RabbitMQ?</a></div><div><a href="#q4">4. Why is Kafka so fast?</a></div><div><a href="#q5">5. What are brokers, topics, and partitions?</a></div><div><a href="#q6">6. What is an offset?</a></div><div><a href="#q7">7. What is a consumer group?</a></div><div><a href="#q8">8. How does Kafka store messages?</a></div><div><a href="#q9">9. Does Kafka delete messages after consumption?</a></div><div><a href="#q10">10. What is retention vs log compaction?</a></div><div><a href="#q11">11. What is ZooKeeper vs KRaft?</a></div><div><a href="#q12">12. Why does Kafka need partitions?</a></div><div><a href="#q13">13. How does Kafka select a partition?</a></div><div><a href="#q14">14. How does Kafka maintain message ordering?</a></div><div><a href="#q15">15. What happens when we increase partitions?</a></div><div><a href="#q16">16. What is replication factor?</a></div><div><a href="#q17">17. What are leader and follower replicas?</a></div><div><a href="#q18">18. What is ISR?</a></div><div><a href="#q19">19. What happens when a Kafka broker crashes?</a></div><div><a href="#q20">20. What is min.insync.replicas?</a></div><div><a href="#q21">21. How does a Kafka producer work internally?</a></div><div><a href="#q22">22. What are acks=0, acks=1, and acks=all?</a></div><div><a href="#q23">23. How do producer retries work?</a></div><div><a href="#q24">24. What is an idempotent producer?</a></div><div><a href="#q25">25. What are batch.size and linger.ms?</a></div><div><a href="#q26">26. How does a Kafka consumer work internally?</a></div><div><a href="#q27">27. Why is Kafka pull-based?</a></div><div><a href="#q28">28. What happens when consumers exceed partitions?</a></div><div><a href="#q29">29. Can different consumer groups consume the same message?</a></div><div><a href="#q30">30. What is consumer lag?</a></div><div><a href="#q31">31. What is consumer rebalancing?</a></div><div><a href="#q32">32. How do you scale Kafka consumers?</a></div><div><a href="#q33">33. Is KafkaConsumer thread-safe?</a></div><div><a href="#q34">34. Where does Kafka store consumer offsets?</a></div><div><a href="#q35">35. What is automatic vs manual offset commit?</a></div><div><a href="#q36">36. What is commitSync() vs commitAsync()?</a></div><div><a href="#q37">37. What is earliest vs latest?</a></div><div><a href="#q38">38. How can we replay messages?</a></div><div><a href="#q39">39. What is at-most-once, at-least-once, and exactly-once?</a></div><div><a href="#q40">40. How can we prevent duplicate message processing?</a></div><div><a href="#q41">41. Does Kafka guarantee exactly-once processing with external databases?</a></div><div><a href="#q42">42. How do you integrate Kafka with Spring Boot?</a></div><div><a href="#q43">43. How does @KafkaListener work?</a></div><div><a href="#q44">44. How do you handle Kafka consumer exceptions?</a></div><div><a href="#q45">45. What is @RetryableTopic?</a></div><div><a href="#q46">46. What is a dead-letter topic?</a></div><div><a href="#q47">47. What is blocking vs non-blocking retry?</a></div><div><a href="#q48">48. What is the Transactional Outbox pattern?</a></div><div><a href="#q49">49. What is the dual-write problem?</a></div><div><a href="#q50">50. How does the Saga pattern work with Kafka?</a></div><div><a href="#q51">51. A producer generates 50 lakh messages per hour, but consumers process only 20 lakh. How would you solve this?</a></div><div><a href="#q52">52. A consumer updates the database but crashes before committing its offset. What happens?</a></div><div><a href="#q53">53. A consumer commits its offset but crashes before processing the message. What happens?</a></div><div><a href="#q54">54. How do you prevent duplicate payment processing?</a></div><div><a href="#q55">55. Why does a consumer continuously rebalance?</a></div><div><a href="#q56">56. How do you handle downstream database failures?</a></div><div><a href="#q57">57. How do you troubleshoot increasing consumer lag?</a></div><div><a href="#q58">58. How do you resolve hot partitions?</a></div><div><a href="#q59">59. How do you handle failed messages without blocking other messages?</a></div><div><a href="#q60">60. How do you design a reliable event-driven microservice using Kafka?</a></div></section></div></main>
+  --bootstrap-server localhost:9092 --topic orders.DLT --from-beginning</code></pre><p>Expected: two Kafka records but one notification row. Send an event with a missing ID to exercise recovery. This demo uses blocking retries; for non-blocking retries, replace the error-handler strategy with @RetryableTopic(attempts="3") and configure its retry/DLT topics and acknowledgment behavior. Do not combine both strategies blindly. A real email or payment call requires destination idempotency; the database row here is the entire simulated notification effect. Single-broker replication is for local learning only. Code is provided for local execution, not runtime-tested here.</p><p><b>Active recall:</b> Why use orderId as key? Why acknowledge after insert? What happens if the same event arrives twice?</p><h3>Technical references</h3><p><a href="https://kafka.apache.org/41/design/design/">Kafka design</a> · <a href="https://kafka.apache.org/41/configuration/producer-configs/">Producer configuration</a> · <a href="https://docs.spring.io/spring-kafka/reference/retrytopic/how-the-pattern-works.html">Spring Kafka retry topics</a></p></section><section class="extra" id="flashcards"><h2>Flashcards · Quick recall</h2><p class="prose">Short one-line random questions and answers across all Kafka concepts. Tap the card (or press Space/Enter) to flip between question and answer.</p><div class="fc-wrap"><div class="fc-meta"><span id="fc-count">Card 1 / 60</span><span id="fc-score">Known: 0 / 60</span></div><div aria-label="Flashcard. Press Enter or Space to flip." class="fc-stage" id="fc-stage" role="button" tabindex="0"><div class="fc-card" id="fc-card"><div class="fc-face fc-front"><span class="fc-tag" id="fc-cat-q">Concept</span><div class="fc-text" id="fc-q">Loading flashcards...</div><span class="fc-hint">Tap card to reveal answer</span></div><div class="fc-face fc-back"><span class="fc-tag" id="fc-cat-a">Answer</span><div class="fc-text" id="fc-a"></div><span class="fc-hint">Tap card to see question</span></div></div></div><div class="fc-bar"><button id="fc-prev" type="button">← Prev</button><button id="fc-flip" type="button">Flip</button><button id="fc-next" type="button">Next →</button><button id="fc-shuffle" type="button">Shuffle</button><button id="fc-know" type="button">Got it ✓</button><button id="fc-reset" type="button">Reset</button></div><div class="fc-progress"><i id="fc-fill"></i></div></div></section><section class="extra" id="revision"><h2>Quick revision · 45–60 minutes</h2><h3>Top 20 must-know questions</h3><ol><li><a href="#q1">What is Kafka and why do we use it?</a></li><li><a href="#q2">How does Kafka work internally?</a></li><li><a href="#q4">Why is Kafka so fast?</a></li><li><a href="#q5">What are brokers, topics, and partitions?</a></li><li><a href="#q6">What is an offset?</a></li><li><a href="#q7">What is a consumer group?</a></li><li><a href="#q9">Does Kafka delete messages after consumption?</a></li><li><a href="#q12">Why does Kafka need partitions?</a></li><li><a href="#q14">How does Kafka maintain message ordering?</a></li><li><a href="#q16">What is replication factor?</a></li><li><a href="#q18">What is ISR?</a></li><li><a href="#q20">What is min.insync.replicas?</a></li><li><a href="#q22">What are acks=0, acks=1, and acks=all?</a></li><li><a href="#q24">What is an idempotent producer?</a></li><li><a href="#q28">What happens when consumers exceed partitions?</a></li><li><a href="#q30">What is consumer lag?</a></li><li><a href="#q31">What is consumer rebalancing?</a></li><li><a href="#q35">What is automatic vs manual offset commit?</a></li><li><a href="#q39">What is at-most-once, at-least-once, and exactly-once?</a></li><li><a href="#q40">How can we prevent duplicate message processing?</a></li></ol><h3>Configuration cheat sheet</h3><table><tr><th>Setting</th><th>Remember</th></tr><tr><td>acks</td><td>Acknowledgment durability</td></tr><tr><td>min.insync.replicas</td><td>Minimum ISR for acks=all</td></tr><tr><td>batch.size / linger.ms</td><td>Batch bytes / wait time</td></tr><tr><td>retries / delivery.timeout.ms</td><td>Retry attempts / total delivery budget</td></tr><tr><td>enable.idempotence</td><td>Deduplicate producer retries</td></tr><tr><td>max.in.flight.requests.per.connection</td><td>Outstanding requests; ≤5 with idempotence</td></tr><tr><td>max.poll.records</td><td>Records per poll</td></tr><tr><td>max.poll.interval.ms</td><td>Maximum interval between polls</td></tr><tr><td>session.timeout.ms</td><td>Classic group failure detection</td></tr><tr><td>auto.offset.reset</td><td>Start when no valid offset</td></tr><tr><td>enable.auto.commit</td><td>Automatic offset commits</td></tr></table><h3>Terminology &amp; memory hooks</h3><table><tr><td><a href="#q5">Server, stream, shard</a></td><td>A broker is a Kafka server, a topic is a named stream, and a partition is an ordered shard of that stream.</td></tr><tr><td><a href="#q6">Partition position</a></td><td>An offset is a record position within a partition.</td></tr><tr><td><a href="#q7">Team shares work</a></td><td>A consumer group is a team of consumers sharing partitions.</td></tr><tr><td><a href="#q12">Partition = parallelism</a></td><td>Partitions enable parallel storage and consumption, increasing throughput.</td></tr><tr><td><a href="#q16">Copies include leader</a></td><td>Replication factor is the number of copies of a partition, including its leader.</td></tr><tr><td><a href="#q18">Caught-up copies</a></td><td>ISR is the set of replicas sufficiently caught up with the leader.</td></tr><tr><td><a href="#q24">ID, sequence, dedup</a></td><td>An idempotent producer prevents duplicate log appends caused by producer retries.</td></tr><tr><td><a href="#q30">End minus committed</a></td><td>Consumer lag is the gap between the end offset and a consumer group's committed offset.</td></tr><tr><td><a href="#q31">Redistribute work</a></td><td>Rebalancing redistributes partition assignments when group membership or subscribed partitions change.</td></tr><tr><td><a href="#q40">Unique ID, atomic effect</a></td><td>Use a stable event ID and make processing idempotent, ideally with a unique database constraint in the same transaction as the business change.</td></tr><tr><td><a href="#q46">Failed, inspect, fix, replay</a></td><td>A dead-letter topic stores records that could not be processed after configured recovery attempts.</td></tr><tr><td><a href="#q48">One DB transaction, relay</a></td><td>Transactional Outbox stores a business change and an event row in the same database transaction.</td></tr></table><h3>Common confusions</h3><p><a href="#q10">Retention vs compaction</a> · <a href="#q22">acks levels</a> · <a href="#q36">Sync vs async commit</a> · <a href="#q39">Delivery guarantees</a> · <a href="#q47">Blocking vs non-blocking retry</a></p><h3>Production checklist</h3><p>Lag → <a href="#q57">measure bottleneck</a>; duplicates → <a href="#q40">deduplicate</a>; rebalance → <a href="#q55">poll and membership</a>; skew → <a href="#q58">inspect keys</a>; DB outage → <a href="#q56">backoff and recovery</a>.</p><h3>Connect to your experience</h3><p>Practice these prompts using only your actual implementation details: Why did you use Kafka fallback for failed REST authorization writes? How did you make relationship creation idempotent and handle retries/DLT? How did Kafka feed SSE broadcasting? Why separate Camunda history persistence from runtime processing? Why publish audit logs asynchronously? For each, explain problem → design → failure handling → measured outcome (only if known).</p><h3>Spaced repetition</h3><p>Day 1: modules 1–10, with breaks. Day 3: recall top 20 without reading. Day 7: troubleshoot scenarios aloud and run the demo. Day 14: mock interview; revisit only weak answers. Start with the interview-ready line, then expand on request.</p></section><section class="extra" id="index"><h2>Question index</h2><div><a href="#q1">1. What is Kafka and why do we use it?</a></div><div><a href="#q2">2. How does Kafka work internally?</a></div><div><a href="#q3">3. What is the difference between Kafka and RabbitMQ?</a></div><div><a href="#q4">4. Why is Kafka so fast?</a></div><div><a href="#q5">5. What are brokers, topics, and partitions?</a></div><div><a href="#q6">6. What is an offset?</a></div><div><a href="#q7">7. What is a consumer group?</a></div><div><a href="#q8">8. How does Kafka store messages?</a></div><div><a href="#q9">9. Does Kafka delete messages after consumption?</a></div><div><a href="#q10">10. What is retention vs log compaction?</a></div><div><a href="#q11">11. What is ZooKeeper vs KRaft?</a></div><div><a href="#q12">12. Why does Kafka need partitions?</a></div><div><a href="#q13">13. How does Kafka select a partition?</a></div><div><a href="#q14">14. How does Kafka maintain message ordering?</a></div><div><a href="#q15">15. What happens when we increase partitions?</a></div><div><a href="#q16">16. What is replication factor?</a></div><div><a href="#q17">17. What are leader and follower replicas?</a></div><div><a href="#q18">18. What is ISR?</a></div><div><a href="#q19">19. What happens when a Kafka broker crashes?</a></div><div><a href="#q20">20. What is min.insync.replicas?</a></div><div><a href="#q21">21. How does a Kafka producer work internally?</a></div><div><a href="#q22">22. What are acks=0, acks=1, and acks=all?</a></div><div><a href="#q23">23. How do producer retries work?</a></div><div><a href="#q24">24. What is an idempotent producer?</a></div><div><a href="#q25">25. What are batch.size and linger.ms?</a></div><div><a href="#q26">26. How does a Kafka consumer work internally?</a></div><div><a href="#q27">27. Why is Kafka pull-based?</a></div><div><a href="#q28">28. What happens when consumers exceed partitions?</a></div><div><a href="#q29">29. Can different consumer groups consume the same message?</a></div><div><a href="#q30">30. What is consumer lag?</a></div><div><a href="#q31">31. What is consumer rebalancing?</a></div><div><a href="#q32">32. How do you scale Kafka consumers?</a></div><div><a href="#q33">33. Is KafkaConsumer thread-safe?</a></div><div><a href="#q34">34. Where does Kafka store consumer offsets?</a></div><div><a href="#q35">35. What is automatic vs manual offset commit?</a></div><div><a href="#q36">36. What is commitSync() vs commitAsync()?</a></div><div><a href="#q37">37. What is earliest vs latest?</a></div><div><a href="#q38">38. How can we replay messages?</a></div><div><a href="#q39">39. What is at-most-once, at-least-once, and exactly-once?</a></div><div><a href="#q40">40. How can we prevent duplicate message processing?</a></div><div><a href="#q41">41. Does Kafka guarantee exactly-once processing with external databases?</a></div><div><a href="#q42">42. How do you integrate Kafka with Spring Boot?</a></div><div><a href="#q43">43. How does @KafkaListener work?</a></div><div><a href="#q44">44. How do you handle Kafka consumer exceptions?</a></div><div><a href="#q45">45. What is @RetryableTopic?</a></div><div><a href="#q46">46. What is a dead-letter topic?</a></div><div><a href="#q47">47. What is blocking vs non-blocking retry?</a></div><div><a href="#q48">48. What is the Transactional Outbox pattern?</a></div><div><a href="#q49">49. What is the dual-write problem?</a></div><div><a href="#q50">50. How does the Saga pattern work with Kafka?</a></div><div><a href="#q51">51. A producer generates 50 lakh messages per hour, but consumers process only 20 lakh. How would you solve this?</a></div><div><a href="#q52">52. A consumer updates the database but crashes before committing its offset. What happens?</a></div><div><a href="#q53">53. A consumer commits its offset but crashes before processing the message. What happens?</a></div><div><a href="#q54">54. How do you prevent duplicate payment processing?</a></div><div><a href="#q55">55. Why does a consumer continuously rebalance?</a></div><div><a href="#q56">56. How do you handle downstream database failures?</a></div><div><a href="#q57">57. How do you troubleshoot increasing consumer lag?</a></div><div><a href="#q58">58. How do you resolve hot partitions?</a></div><div><a href="#q59">59. How do you handle failed messages without blocking other messages?</a></div><div><a href="#q60">60. How do you design a reliable event-driven microservice using Kafka?</a></div></section></div></main>
 <script>
 const all=s=>Array.from(document.querySelectorAll(s)),one=s=>document.querySelector(s),cards=all('article'),parts=all('details')
 function filter(){
@@ -1358,4 +1423,297 @@ let saved;onbeforeprint=()=>{saved=parts.map(d=>d.open);parts.forEach(d=>d.open=
 all('a[href^="#q"]').forEach(a=>a.addEventListener('click',()=>{
  if(document.querySelector(a.hash)?.hidden){one('input').value='';one('select').value='';filter()}
 }))
+const tocToggle=one('#toc-toggle'),tocDrawer=one('#toc-drawer'),tocClose=one('#toc-close'),tocBackdrop=one('#toc-backdrop'),topNav=one('nav')
+function setToc(open){
+ tocDrawer.classList.toggle('open',open)
+ tocBackdrop.hidden=!open
+ document.body.classList.toggle('toc-open',open)
+ tocToggle.setAttribute('aria-expanded',open)
+}
+function syncNavHeight(){document.documentElement.style.setProperty('--nav-h',topNav.offsetHeight+'px')}
+tocToggle.onclick=()=>setToc(!tocDrawer.classList.contains('open'))
+tocClose.onclick=()=>setToc(false)
+tocBackdrop.onclick=()=>setToc(false)
+all('aside a').forEach(a=>a.addEventListener('click',()=>{if(window.innerWidth<=830)setToc(false)}))
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tocDrawer.classList.contains('open'))setToc(false)})
+window.addEventListener('resize',()=>{syncNavHeight();if(window.innerWidth>830&&tocDrawer.classList.contains('open'))setToc(false)})
+syncNavHeight()
+if('speechSynthesis' in window){
+ const synth=window.speechSynthesis
+ const icons={
+  listen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.5" height="14" rx="1"/><rect x="13.5" y="5" width="4.5" height="14" rx="1"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 5 19 12 7 19 7 5"/></svg>',
+  restart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>',
+  stop:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/></svg>'
+ }
+ let active=null,speakToken=0
+ function updateCardUI(state){
+  if(!state)return
+  const isPlaying=state.mode==='playing',isPaused=state.mode==='paused'
+  state.card.classList.toggle('voice-active',isPlaying||isPaused)
+  state.mainBtn.classList.toggle('active',isPlaying)
+  state.mainBtn.classList.toggle('paused',isPaused)
+  if(isPlaying){
+   state.mainBtn.innerHTML=icons.pause
+   state.mainBtn.title='Pause'
+   state.mainBtn.setAttribute('aria-label','Pause voice')
+   state.mainBtn.setAttribute('aria-pressed','true')
+  }else if(isPaused){
+   state.mainBtn.innerHTML=icons.play
+   state.mainBtn.title='Resume'
+   state.mainBtn.setAttribute('aria-label','Resume voice')
+   state.mainBtn.setAttribute('aria-pressed','false')
+  }else{
+   state.mainBtn.innerHTML=icons.listen
+   state.mainBtn.title='Listen to answer'
+   state.mainBtn.setAttribute('aria-label','Play answer voice')
+   state.mainBtn.setAttribute('aria-pressed','false')
+  }
+ }
+ function stopSpeech(){
+  speakToken++
+  synth.cancel()
+  if(active){active.mode='idle';updateCardUI(active);active=null}
+ }
+ function extractAnswerText(card){
+  const parts=[]
+  const h3=card.querySelector('h3')
+  if(h3){const c=h3.cloneNode(true);c.querySelectorAll('small').forEach(el=>el.remove());parts.push(c.textContent.trim())}
+  const ans=card.querySelector('.answer')
+  if(ans){
+   const clone=ans.cloneNode(true)
+   clone.querySelectorAll('pre,summary').forEach(el=>el.remove())
+   const det=clone.querySelector('details')
+   if(det&&!ans.querySelector('details')?.open)det.remove()
+   clone.querySelectorAll('h4,p,li,tr').forEach(el=>el.append(' . '))
+   parts.push(clone.textContent)
+  }
+  return parts.join('. ').replace(/[─│┌┐└┘├┤┬┴┼▶◀►◄·]/g,' ').replace(/\s*\.\s*(\.\s*)+/g,'. ').replace(/\s+/g,' ').trim()
+ }
+ function chunkText(text,maxLen=200){
+  const chunks=[]
+  const sentences=text.match(/[^.!?]+[.!?]*/g)||[text]
+  let cur=''
+  for(const raw of sentences){
+   const s=raw.trim()
+   if(!s)continue
+   if((cur+' '+s).trim().length<=maxLen){cur=(cur+' '+s).trim()}
+   else{
+    if(cur)chunks.push(cur)
+    if(s.length<=maxLen){cur=s}
+    else{
+     let i=0
+     while(i<s.length){chunks.push(s.slice(i,i+maxLen));i+=maxLen}
+     cur=''
+    }
+   }
+  }
+  if(cur)chunks.push(cur)
+  return chunks
+ }
+ function speakFrom(state,startIdx,startChar=0){
+  speakToken++
+  const token=speakToken
+  synth.cancel()
+  if(!state.chunks.length){stopSpeech();return}
+  state.idx=Math.max(0,Math.min(startIdx,state.chunks.length-1))
+  state.resumeChar=Math.max(0,startChar)
+  state.mode='playing'
+  active=state
+  updateCardUI(state)
+  function next(){
+   if(token!==speakToken||active!==state||state.mode!=='playing')return
+   if(state.idx>=state.chunks.length){stopSpeech();return}
+   const full=state.chunks[state.idx]
+   const baseChar=Math.min(state.resumeChar,full.length)
+   const slice=full.slice(baseChar).trimStart()
+   const trimShift=full.length-baseChar-slice.length
+   const offset=baseChar+trimShift
+   if(!slice){state.idx++;state.resumeChar=0;next();return}
+   state.resumeChar=offset
+   state.boundaryFired=false
+   state.chunkStartTime=Date.now()
+   state.chunkOffset=offset
+   const u=new SpeechSynthesisUtterance(slice)
+   u.rate=1
+   u.onboundary=e=>{
+    if(token!==speakToken||active!==state||state.mode!=='playing')return
+    if(typeof e.charIndex==='number'&&e.charIndex>=0){
+     state.boundaryFired=true
+     state.resumeChar=offset+e.charIndex
+    }
+   }
+   u.onend=()=>{
+    if(token!==speakToken||active!==state||state.mode!=='playing')return
+    state.idx++
+    state.resumeChar=0
+    next()
+   }
+   u.onerror=e=>{if(token===speakToken&&e.error!=='interrupted'&&e.error!=='canceled')stopSpeech()}
+   synth.speak(u)
+  }
+  next()
+ }
+ function pauseSpeech(){
+  if(!active||active.mode!=='playing')return
+  if(!active.boundaryFired&&active.chunkStartTime){
+   const elapsed=(Date.now()-active.chunkStartTime)/1000
+   const full=active.chunks[active.idx]||''
+   const est=Math.min(full.length,active.chunkOffset+Math.floor(elapsed*14))
+   const spaceIdx=full.lastIndexOf(' ',est)
+   if(spaceIdx>active.chunkOffset)active.resumeChar=spaceIdx+1
+  }
+  speakToken++
+  synth.cancel()
+  active.mode='paused'
+  updateCardUI(active)
+ }
+ cards.forEach(card=>{
+  const wrap=document.createElement('div')
+  wrap.className='voice-ctrl'
+  const mainBtn=document.createElement('button')
+  mainBtn.type='button'
+  mainBtn.className='speak-btn'
+  const restartBtn=document.createElement('button')
+  restartBtn.type='button'
+  restartBtn.className='speak-btn sub-btn'
+  restartBtn.innerHTML=icons.restart
+  restartBtn.title='Restart from beginning'
+  restartBtn.setAttribute('aria-label','Restart voice from beginning')
+  const stopBtn=document.createElement('button')
+  stopBtn.type='button'
+  stopBtn.className='speak-btn sub-btn'
+  stopBtn.innerHTML=icons.stop
+  stopBtn.title='Stop'
+  stopBtn.setAttribute('aria-label','Stop voice')
+  const state={card,mainBtn,chunks:[],idx:0,resumeChar:0,chunkOffset:0,boundaryFired:false,chunkStartTime:0,mode:'idle'}
+  updateCardUI(state)
+  mainBtn.addEventListener('click',e=>{
+   e.stopPropagation()
+   if(active===state&&state.mode==='playing'){pauseSpeech();return}
+   if(active===state&&state.mode==='paused'){speakFrom(state,state.idx,state.resumeChar);return}
+   stopSpeech()
+   state.chunks=chunkText(extractAnswerText(card))
+   speakFrom(state,0,0)
+  })
+  restartBtn.addEventListener('click',e=>{
+   e.stopPropagation()
+   state.chunks=chunkText(extractAnswerText(card))
+   speakFrom(state,0,0)
+  })
+  stopBtn.addEventListener('click',e=>{e.stopPropagation();stopSpeech()})
+  wrap.append(mainBtn,restartBtn,stopBtn)
+  card.appendChild(wrap)
+ })
+ window.addEventListener('pagehide',stopSpeech)
+ window.addEventListener('beforeunload',stopSpeech)
+}
+const fcData=[
+ ['Fundamentals','What is Apache Kafka?','A distributed, append-only event streaming platform built for durable async messaging and replay.'],
+ ['Fundamentals','Kafka vs traditional RabbitMQ queues?','Kafka retains logs after reads for replay; classic RabbitMQ queues delete messages on ack.'],
+ ['Fundamentals','What is a Kafka broker?','A single Kafka server that stores partition replicas and serves client read/write requests.'],
+ ['Fundamentals','What is a topic?','A named logical stream that groups related events, like orders or payments.'],
+ ['Fundamentals','What is a partition?','An ordered, immutable physical log shard of a topic used for scaling and parallelism.'],
+ ['Fundamentals','What uniquely identifies a record in Kafka?','The 3-part coordinate: (topic, partition, offset).'],
+ ['Fundamentals','Does Kafka delete messages when a consumer reads them?','No; reading only moves a group’s offset—segments expire only via retention policies.'],
+ ['Fundamentals','What does a committed offset represent?','The next offset a consumer wants to read on restart (after offset N, commit N + 1).'],
+ ['Fundamentals','Why is Kafka so fast?','Sequential disk I/O, OS page cache, batching/compression, and zero-copy sendfile (on plaintext).'],
+ ['Fundamentals','What files sit inside a partition segment?','A .log data file plus sparse .index (offset→byte) and .timeindex (timestamp→offset) files.'],
+ ['Architecture','How does a client discover partition leaders?','It connects to any broker in bootstrap.servers and receives cluster metadata.'],
+ ['Architecture','What is the difference between LEO and High Watermark (HW)?','LEO is the next offset to write on the leader; HW is the highest offset replicated to all ISR.'],
+ ['Architecture','What replaced ZooKeeper in modern Kafka?','KRaft (Kafka Raft), storing cluster metadata directly inside Kafka controllers.'],
+ ['Architecture','What is retention vs log compaction?','Retention deletes old segments by time/size; compaction keeps only the latest value per key.'],
+ ['Architecture','What is a tombstone record in compacted topics?','A record with a key and null value that tells compaction to eventually delete that key.'],
+ ['Architecture','What does producer acks confirm?','Broker log storage only—not that any downstream consumer has processed the event.'],
+ ['Partitions','Why do we add more partitions to a topic?','To increase write/read parallelism across brokers and consumers in a group.'],
+ ['Partitions','How does Kafka pick a partition when a key is provided?','By hashing the key (e.g., murmur2) modulo the partition count, keeping same keys together.'],
+ ['Partitions','What is the ordering guarantee in Kafka?','Strict order is guaranteed only within a single partition, not across the whole topic.'],
+ ['Partitions','What happens when you increase partitions on an existing key-based topic?','New key hashes can map to different partitions, breaking future ordering for existing keys.'],
+ ['Partitions','What is replication factor?','Total number of copies of each partition across brokers, including the leader.'],
+ ['Partitions','What is ISR (In-Sync Replicas)?','The set of leader + followers currently caught up with the leader within replica lag limits.'],
+ ['Partitions','What happens when a leader broker crashes?','A new leader is elected from the ISR; unclean election risks data loss if enabled.'],
+ ['Partitions','What does min.insync.replicas=2 with acks=all enforce?','Writes succeed only when at least 2 in-sync replicas acknowledge the record.'],
+ ['Producer','What does acks=0 mean?','Fire-and-forget; producer doesn’t wait for any broker acknowledgment (fastest, highest loss risk).'],
+ ['Producer','What does acks=1 mean?','Only the partition leader must write before acking; data can be lost if the leader crashes before replication.'],
+ ['Producer','What does acks=all mean?','Leader waits for all in-sync replicas (ISR) to acknowledge before confirming success.'],
+ ['Producer','How does an idempotent producer prevent duplicates?','Using a Producer ID (PID) and per-partition sequence number so brokers deduplicate retries.'],
+ ['Producer','What is batch.size vs linger.ms?','batch.size caps batch memory bytes; linger.ms waits briefly to fill batches for better throughput.'],
+ ['Producer','What is delivery.timeout.ms?','The total upper time budget for a record from send() through retries until ack or failure.'],
+ ['Producer','Max in-flight requests allowed with idempotence enabled?','Up to 5 per connection (max.in.flight.requests.per.connection <= 5) while preserving order.'],
+ ['Consumer','What is a consumer group?','Consumers sharing the same group.id to divide partitions without duplicate reads.'],
+ ['Consumer','Why is Kafka pull-based instead of push-based?','Consumers pull batches at their own speed, preventing slow consumers from being overwhelmed.'],
+ ['Consumer','What happens when consumers exceed partitions in a group?','Extra consumers sit idle because one partition has at most one owner per standard group.'],
+ ['Consumer','Can two different consumer groups read the same message?','Yes; each group gets the full stream and maintains its own offsets independently.'],
+ ['Consumer','What is consumer lag?','Log End Offset minus the consumer group’s committed offset for a partition.'],
+ ['Consumer','What is consumer rebalancing?','Redistributing partition ownership when group membership or topic partitions change.'],
+ ['Consumer','Is KafkaConsumer thread-safe?','No; use one consumer per thread or separate worker pools with careful offset tracking.'],
+ ['Offsets','Where does Kafka store consumer offsets?','In the compacted internal topic __consumer_offsets.'],
+ ['Offsets','Auto commit vs manual commit?','Auto commits periodically on poll (risking loss/dups); manual commits only after processing succeeds.'],
+ ['Offsets','commitSync() vs commitAsync()?','commitSync() blocks and retries on transient errors; commitAsync() is non-blocking but doesn’t auto-retry.'],
+ ['Offsets','What does auto.offset.reset=earliest vs latest do?','Starts from oldest retained offset vs newest arriving records when no valid committed offset exists.'],
+ ['Offsets','How do you replay old Kafka messages?','Reset the consumer group offset to an earlier offset or timestamp (within retention) and re-consume.'],
+ ['Offsets','At-most-once vs at-least-once?','At-most-once commits before processing (may lose); at-least-once commits after (may duplicate).'],
+ ['Offsets','How do you prevent duplicate processing in practice?','Use a unique event ID with idempotent handling or a DB unique constraint in the same transaction.'],
+ ['Offsets','Does Kafka EOS guarantee exactly-once into PostgreSQL?','No; Kafka transactions cover Kafka-to-Kafka—external DBs still need idempotency or atomic offset storage.'],
+ ['Spring Boot','What annotation creates a Kafka consumer in Spring Boot?','@KafkaListener(topics = "...", groupId = "...").'],
+ ['Spring Boot','What is a Dead-Letter Topic (DLT)?','A fallback topic storing poison/failed records after configured retry attempts are exhausted.'],
+ ['Spring Boot','Blocking retry vs non-blocking retry?','Blocking retries pause the partition thread (preserving order); non-blocking uses retry topics (@RetryableTopic).'],
+ ['Spring Boot','What class handles retries and recovery in Spring Kafka?','DefaultErrorHandler, commonly paired with DeadLetterPublishingRecoverer.'],
+ ['Patterns','What is the dual-write problem?','Writing to a DB and Kafka separately isn’t atomic, risking one succeeding while the other fails.'],
+ ['Patterns','How does the Transactional Outbox pattern solve dual writes?','Writes business data and an outbox event row in one DB transaction, then a relay publishes to Kafka.'],
+ ['Patterns','How does the Saga pattern work with Kafka?','Coordinates distributed steps via events/commands with compensating actions on failure.'],
+ ['Troubleshooting','Consumer updates DB then crashes before committing offset—result?','Duplicate processing on restart (at-least-once delivery), solved by idempotency.'],
+ ['Troubleshooting','Consumer commits offset then crashes before processing—result?','Message loss (at-most-once), avoided by committing only after durable work completes.'],
+ ['Troubleshooting','Why does a consumer keep rebalancing in a loop?','Processing takes longer than max.poll.interval.ms, or heartbeats miss session.timeout.ms.'],
+ ['Troubleshooting','How do you fix a slow downstream DB without causing rebalances?','Lower max.poll.records, apply backoff/pause(), or scale consumers up to partition count.'],
+ ['Troubleshooting','How do you fix a hot partition (skew)?','Inspect key distribution and salt/compound hot keys or change partitioning strategy.'],
+ ['Troubleshooting','How do you troubleshoot rising consumer lag?','Check whether bottleneck is consumer count, slow I/O/DB, GC/CPU, rebalances, or hot partitions.'],
+ ['Practical','Producer writes 50L msgs/hr, consumers handle 20L/hr—first step?','Measure per-stage bottleneck, increase partitions + consumer instances, batch/tune processing, or scale DB.']
+]
+;(function(){
+ const card=one('#fc-card'),stage=one('#fc-stage'),qEl=one('#fc-q'),aEl=one('#fc-a')
+ const catQ=one('#fc-cat-q'),catA=one('#fc-cat-a'),countEl=one('#fc-count'),scoreEl=one('#fc-score')
+ const fillEl=one('#fc-fill'),knowBtn=one('#fc-know')
+ if(!card)return
+ let order=fcData.map((_,i)=>i),pos=0
+ const known=new Set()
+ function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1))
+   ;[arr[i],arr[j]]=[arr[j],arr[i]]
+  }
+  return arr
+ }
+ function render(resetFlip=true){
+  if(resetFlip)card.classList.remove('flipped')
+  const item=fcData[order[pos]]
+  catQ.textContent=item[0]
+  catA.textContent=item[0]+' · Answer'
+  qEl.textContent=item[1]
+  aEl.textContent=item[2]
+  countEl.textContent='Card '+(pos+1)+' / '+order.length
+  scoreEl.textContent='Known: '+known.size+' / '+order.length
+  fillEl.style.width=Math.round((known.size/order.length)*100)+'%'
+  const isKnown=known.has(order[pos])
+  knowBtn.classList.toggle('fc-known-on',isKnown)
+  knowBtn.textContent=isKnown?'Known ✓':'Got it ✓'
+ }
+ function flip(){card.classList.toggle('flipped')}
+ stage.onclick=flip
+ stage.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}}
+ one('#fc-flip').onclick=flip
+ one('#fc-prev').onclick=()=>{pos=(pos-1+order.length)%order.length;render()}
+ one('#fc-next').onclick=()=>{pos=(pos+1)%order.length;render()}
+ one('#fc-shuffle').onclick=()=>{shuffle(order);pos=0;render()}
+ knowBtn.onclick=()=>{
+  const id=order[pos]
+  if(known.has(id))known.delete(id)
+  else known.add(id)
+  render(false)
+ }
+ one('#fc-reset').onclick=()=>{known.clear();shuffle(order);pos=0;render()}
+ shuffle(order)
+ render()
+})()
 </script></html>

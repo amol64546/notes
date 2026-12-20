@@ -130,9 +130,52 @@ table.ref th,.walk th{color:var(--accent);font-weight:700}
   .toc-head button{width:34px;height:34px;padding:0;font-size:22px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
   .toc-backdrop{display:block;position:fixed;inset:0;z-index:40;background:rgba(10,24,35,.48)}
   body.toc-open{overflow:hidden}
-  section,article{scroll-margin-top:calc(var(--nav-h) + 10px)}
+  section,article{scroll-margin-top:calc(var(--nav-h) + 10px);min-width:0;max-width:100%}
+  html,body{width:100%;max-width:100%;overflow-x:clip}
+  main{width:100%;max-width:100%;padding:0 12px 80px;overflow-x:clip}
+  main>div{min-width:0;max-width:100%}
+  header,nav{width:100%;max-width:100%}
+  article,p,li,h1,h2,h3,h4,a,td,th{overflow-wrap:anywhere;word-wrap:break-word}
+  code{overflow-wrap:anywhere;word-break:break-word}
+  pre{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table,.walk table{display:block;width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table thead,table tbody{width:100%}
+  .walk{max-width:100%;min-width:0}
 }
-@media print{.toc-toggle,.toc-head,.toc-backdrop{display:none!important}}
+@media print{.toc-toggle,.toc-head,.toc-backdrop,.voice-ctrl{display:none!important}}
+article{position:relative}
+article>h3{padding-right:48px}
+article.voice-active>h3{padding-right:126px}
+.voice-ctrl{position:absolute;top:14px;right:14px;display:inline-flex;align-items:center;gap:4px}
+.speak-btn{width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--accent);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.speak-btn svg{width:16px;height:16px;display:block;pointer-events:none}
+.speak-btn:hover,.speak-btn.active{background:var(--accent);color:white;border-color:var(--accent)}
+.speak-btn.paused{background:var(--paper);color:var(--accent);border-color:var(--accent)}
+body.dark .speak-btn:hover,body.dark .speak-btn.active{color:#11202b}
+.voice-ctrl .sub-btn{display:none}
+article.voice-active .voice-ctrl .sub-btn{display:inline-flex}
+@media(max-width:830px){.voice-ctrl{top:12px;right:12px}.speak-btn{width:34px;height:34px}article>h3{padding-right:44px}article.voice-active>h3{padding-right:122px}}
+.fc-wrap{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;max-width:100%}
+.fc-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13.5px;color:var(--accent);font-weight:600;margin-bottom:12px}
+.fc-stage{perspective:1000px;width:100%;max-width:100%;cursor:pointer;outline:none}
+.fc-card{position:relative;width:100%;min-height:190px;transform-style:preserve-3d;transition:transform .42s ease;border-radius:12px}
+.fc-card.flipped{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 20px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.fc-face.fc-back{transform:rotateY(180deg);border-color:var(--accent);background:var(--paper)}
+.fc-tag{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);background:var(--paper);border:1px solid var(--line);padding:3px 9px;border-radius:99px;margin-bottom:12px}
+.fc-back .fc-tag{background:var(--accent);color:white;border-color:var(--accent)}
+body.dark .fc-back .fc-tag{color:#11202b}
+.fc-text{font-size:clamp(16px,2.4vw,20px);line-height:1.45;font-weight:600;max-width:62ch;overflow-wrap:anywhere}
+.fc-back .fc-text{font-weight:500;font-size:clamp(15px,2.2vw,18.5px)}
+.fc-hint{font-size:12px;opacity:.68;margin-top:14px}
+.fc-bar{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.fc-bar button{font-size:13.5px;padding:8px 13px}
+.fc-bar button.fc-known-on{background:var(--accent);color:white;border-color:var(--accent)}
+body.dark .fc-bar button.fc-known-on{color:#11202b}
+.fc-progress{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:12px}
+.fc-progress>i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s ease}
+@media(max-width:540px){.fc-wrap{padding:12px}.fc-card{min-height:175px}.fc-face{padding:18px 14px}.fc-bar button{flex:1 1 auto;padding:8px 10px;font-size:13px}}
+@media print{.fc-bar,.fc-hint,.fc-progress{display:none!important}}
 </style>
 </head>
 <body>
@@ -149,7 +192,7 @@ table.ref th,.walk th{color:var(--accent);font-weight:700}
 <header><b>AMOL NAKHATE &nbsp; / &nbsp; JAVA BACKEND &nbsp; / &nbsp; V3</b><h1>Complete Interview Guide</h1>In practice mode, click a blurred answer to reveal it. Click again to blur it. <a href="Resume_Amol_Nakhate.pdf">Resume ↗</a></header>
 <nav><div class="nav-top"><button aria-controls="toc-drawer" aria-expanded="false" aria-label="Open topics menu" class="toc-toggle" id="toc-toggle" type="button">&#9776;</button><input aria-label="Search" placeholder="Search questions and answers" type="search"/><output></output></div><div class="nav-tools"><select aria-label="Difficulty"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>Expert</option></select><button aria-pressed="false" id="practice">Practice mode</button><button id="expand">Collapse all</button><button id="theme">Dark mode</button><button onclick="print()">Print / PDF</button></div></nav>
 <main>
-<aside aria-label="Topics" id="toc-drawer"><div class="toc-head"><span>Topics</span><button aria-label="Close topics menu" id="toc-close" type="button">&times;</button></div><a href="#s2">01 &nbsp;Java collections</a><a href="#s3">02 &nbsp;Core Java</a><a href="#s4">03 &nbsp;Concurrency and JVM</a><a href="#s5">04 &nbsp;Spring Boot and JPA</a><a href="#s6">05 &nbsp;Distributed systems</a><a href="#s7">06 &nbsp;SQL and databases</a><a href="#s8">07 &nbsp;Redis and idempotency</a><a href="#s9">08 &nbsp;Security and APIs</a><a href="#s10">09 &nbsp;Delivery and testing</a><a href="#s11">10 &nbsp;Production scenarios</a><a href="#s12">11 &nbsp;System design</a><a href="#s13">12 &nbsp;Java coding</a></aside><div class="toc-backdrop" hidden="" id="toc-backdrop"></div>
+<aside aria-label="Topics" id="toc-drawer"><div class="toc-head"><span>Topics</span><button aria-label="Close topics menu" id="toc-close" type="button">&times;</button></div><a href="#s2">01 &nbsp;Java collections</a><a href="#s3">02 &nbsp;Core Java</a><a href="#s4">03 &nbsp;Concurrency and JVM</a><a href="#s5">04 &nbsp;Spring Boot and JPA</a><a href="#s6">05 &nbsp;Distributed systems</a><a href="#s7">06 &nbsp;SQL and databases</a><a href="#s8">07 &nbsp;Redis and idempotency</a><a href="#s9">08 &nbsp;Security and APIs</a><a href="#s10">09 &nbsp;Delivery and testing</a><a href="#s11">10 &nbsp;Production scenarios</a><a href="#s12">11 &nbsp;System design</a><a href="#s13">12 &nbsp;Java coding</a><a href="#flashcards">Flashcards · Random Q&amp;A</a></aside><div class="toc-backdrop" hidden="" id="toc-backdrop"></div>
 <div>
 <section id="s2"><h2>Java collections</h2><article data-level="Intermediate">
 <h3>001 &nbsp;How does HashMap work internally? <small>Intermediate</small></h3>
@@ -4740,13 +4783,18 @@ static class LruCache&lt;K, V&gt; extends LinkedHashMap&lt;K, V&gt; {
 </details>
 </div>
 </article></section>
-</div>
+<section class="extra" id="flashcards"><h2>Flashcards · Quick recall</h2><p class="prose">Short random questions and answers built from every topic in this guide. Tap the card (or press Space/Enter) to flip between question and answer.</p><div class="fc-wrap"><div class="fc-meta"><span id="fc-count">Card 1 / 1</span><span id="fc-score">Known: 0 / 1</span></div><div aria-label="Flashcard. Press Enter or Space to flip." class="fc-stage" id="fc-stage" role="button" tabindex="0"><div class="fc-card" id="fc-card"><div class="fc-face fc-front"><span class="fc-tag" id="fc-cat-q">Concept</span><div class="fc-text" id="fc-q">Loading flashcards...</div><span class="fc-hint">Tap card to reveal answer</span></div><div class="fc-face fc-back"><span class="fc-tag" id="fc-cat-a">Answer</span><div class="fc-text" id="fc-a"></div><span class="fc-hint">Tap card to see question</span></div></div></div><div class="fc-bar"><button id="fc-prev" type="button">← Prev</button><button id="fc-flip" type="button">Flip</button><button id="fc-next" type="button">Next →</button><button id="fc-shuffle" type="button">Shuffle</button><button id="fc-know" type="button">Got it ✓</button><button id="fc-reset" type="button">Reset</button></div><div class="fc-progress"><i id="fc-fill"></i></div></div></section></div>
 </main>
 <script>
 const all=s=>Array.from(document.querySelectorAll(s)),one=s=>document.querySelector(s),cards=all('article'),parts=all('details')
 function filter(){
  const words=one('input').value.toLowerCase().trim().split(/\s+/)
  all('section').forEach((s,i)=>{
+ if(s.classList.contains('extra')){
+  const hide=!!one('select').value || !words.every(w=>s.textContent.toLowerCase().includes(w))
+  all('aside a')[i].hidden=s.hidden=hide
+  return
+ }
  const items=Array.from(s.querySelectorAll('article'))
  items.forEach(c=>{const t=(s.firstChild.textContent+' '+c.textContent).toLowerCase();c.hidden=(!!one("select").value && one("select").value!==c.dataset.level)||!words.every(w=>t.includes(w))})
  all('aside a')[i].hidden=s.hidden=items.every(c=>c.hidden)
@@ -4785,6 +4833,248 @@ all('aside a').forEach(a=>a.addEventListener('click',()=>{if(window.innerWidth<=
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tocDrawer.classList.contains('open'))setToc(false)})
 window.addEventListener('resize',()=>{syncNavHeight();if(window.innerWidth>830&&tocDrawer.classList.contains('open'))setToc(false)})
 syncNavHeight()
+if('speechSynthesis' in window){
+ const synth=window.speechSynthesis
+ const icons={
+  listen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.5" height="14" rx="1"/><rect x="13.5" y="5" width="4.5" height="14" rx="1"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 5 19 12 7 19 7 5"/></svg>',
+  restart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>',
+  stop:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/></svg>'
+ }
+ let active=null,speakToken=0
+ function updateCardUI(state){
+  if(!state)return
+  const isPlaying=state.mode==='playing',isPaused=state.mode==='paused'
+  state.card.classList.toggle('voice-active',isPlaying||isPaused)
+  state.mainBtn.classList.toggle('active',isPlaying)
+  state.mainBtn.classList.toggle('paused',isPaused)
+  if(isPlaying){
+   state.mainBtn.innerHTML=icons.pause
+   state.mainBtn.title='Pause'
+   state.mainBtn.setAttribute('aria-label','Pause voice')
+   state.mainBtn.setAttribute('aria-pressed','true')
+  }else if(isPaused){
+   state.mainBtn.innerHTML=icons.play
+   state.mainBtn.title='Resume'
+   state.mainBtn.setAttribute('aria-label','Resume voice')
+   state.mainBtn.setAttribute('aria-pressed','false')
+  }else{
+   state.mainBtn.innerHTML=icons.listen
+   state.mainBtn.title='Listen to answer'
+   state.mainBtn.setAttribute('aria-label','Play answer voice')
+   state.mainBtn.setAttribute('aria-pressed','false')
+  }
+ }
+ function stopSpeech(){
+  speakToken++
+  synth.cancel()
+  if(active){active.mode='idle';updateCardUI(active);active=null}
+ }
+ function extractAnswerText(card){
+  const parts=[]
+  const h3=card.querySelector('h3')
+  if(h3){const c=h3.cloneNode(true);c.querySelectorAll('small').forEach(el=>el.remove());parts.push(c.textContent.trim())}
+  const ans=card.querySelector('.answer')
+  if(ans){
+   const clone=ans.cloneNode(true)
+   clone.querySelectorAll('pre,summary').forEach(el=>el.remove())
+   const det=clone.querySelector('details')
+   if(det&&!ans.querySelector('details')?.open)det.remove()
+   clone.querySelectorAll('h4,p,li,tr').forEach(el=>el.append(' . '))
+   parts.push(clone.textContent)
+  }
+  return parts.join('. ').replace(/[─│┌┐└┘├┤┬┴┼▶◀►◄·]/g,' ').replace(/\s*\.\s*(\.\s*)+/g,'. ').replace(/\s+/g,' ').trim()
+ }
+ function chunkText(text,maxLen=200){
+  const chunks=[]
+  const sentences=text.match(/[^.!?]+[.!?]*/g)||[text]
+  let cur=''
+  for(const raw of sentences){
+   const s=raw.trim()
+   if(!s)continue
+   if((cur+' '+s).trim().length<=maxLen){cur=(cur+' '+s).trim()}
+   else{
+    if(cur)chunks.push(cur)
+    if(s.length<=maxLen){cur=s}
+    else{
+     let i=0
+     while(i<s.length){chunks.push(s.slice(i,i+maxLen));i+=maxLen}
+     cur=''
+    }
+   }
+  }
+  if(cur)chunks.push(cur)
+  return chunks
+ }
+ function speakFrom(state,startIdx,startChar=0){
+  speakToken++
+  const token=speakToken
+  synth.cancel()
+  if(!state.chunks.length){stopSpeech();return}
+  state.idx=Math.max(0,Math.min(startIdx,state.chunks.length-1))
+  state.resumeChar=Math.max(0,startChar)
+  state.mode='playing'
+  active=state
+  updateCardUI(state)
+  function next(){
+   if(token!==speakToken||active!==state||state.mode!=='playing')return
+   if(state.idx>=state.chunks.length){stopSpeech();return}
+   const full=state.chunks[state.idx]
+   const baseChar=Math.min(state.resumeChar,full.length)
+   const slice=full.slice(baseChar).trimStart()
+   const trimShift=full.length-baseChar-slice.length
+   const offset=baseChar+trimShift
+   if(!slice){state.idx++;state.resumeChar=0;next();return}
+   state.resumeChar=offset
+   state.boundaryFired=false
+   state.chunkStartTime=Date.now()
+   state.chunkOffset=offset
+   const u=new SpeechSynthesisUtterance(slice)
+   u.rate=1
+   u.onboundary=e=>{
+    if(token!==speakToken||active!==state||state.mode!=='playing')return
+    if(typeof e.charIndex==='number'&&e.charIndex>=0){
+     state.boundaryFired=true
+     state.resumeChar=offset+e.charIndex
+    }
+   }
+   u.onend=()=>{
+    if(token!==speakToken||active!==state||state.mode!=='playing')return
+    state.idx++
+    state.resumeChar=0
+    next()
+   }
+   u.onerror=e=>{if(token===speakToken&&e.error!=='interrupted'&&e.error!=='canceled')stopSpeech()}
+   synth.speak(u)
+  }
+  next()
+ }
+ function pauseSpeech(){
+  if(!active||active.mode!=='playing')return
+  if(!active.boundaryFired&&active.chunkStartTime){
+   const elapsed=(Date.now()-active.chunkStartTime)/1000
+   const full=active.chunks[active.idx]||''
+   const est=Math.min(full.length,active.chunkOffset+Math.floor(elapsed*14))
+   const spaceIdx=full.lastIndexOf(' ',est)
+   if(spaceIdx>active.chunkOffset)active.resumeChar=spaceIdx+1
+  }
+  speakToken++
+  synth.cancel()
+  active.mode='paused'
+  updateCardUI(active)
+ }
+ cards.forEach(card=>{
+  const wrap=document.createElement('div')
+  wrap.className='voice-ctrl'
+  const mainBtn=document.createElement('button')
+  mainBtn.type='button'
+  mainBtn.className='speak-btn'
+  const restartBtn=document.createElement('button')
+  restartBtn.type='button'
+  restartBtn.className='speak-btn sub-btn'
+  restartBtn.innerHTML=icons.restart
+  restartBtn.title='Restart from beginning'
+  restartBtn.setAttribute('aria-label','Restart voice from beginning')
+  const stopBtn=document.createElement('button')
+  stopBtn.type='button'
+  stopBtn.className='speak-btn sub-btn'
+  stopBtn.innerHTML=icons.stop
+  stopBtn.title='Stop'
+  stopBtn.setAttribute('aria-label','Stop voice')
+  const state={card,mainBtn,chunks:[],idx:0,resumeChar:0,chunkOffset:0,boundaryFired:false,chunkStartTime:0,mode:'idle'}
+  updateCardUI(state)
+  mainBtn.addEventListener('click',e=>{
+   e.stopPropagation()
+   if(active===state&&state.mode==='playing'){pauseSpeech();return}
+   if(active===state&&state.mode==='paused'){speakFrom(state,state.idx,state.resumeChar);return}
+   stopSpeech()
+   state.chunks=chunkText(extractAnswerText(card))
+   speakFrom(state,0,0)
+  })
+  restartBtn.addEventListener('click',e=>{
+   e.stopPropagation()
+   state.chunks=chunkText(extractAnswerText(card))
+   speakFrom(state,0,0)
+  })
+  stopBtn.addEventListener('click',e=>{e.stopPropagation();stopSpeech()})
+  wrap.append(mainBtn,restartBtn,stopBtn)
+  card.appendChild(wrap)
+ })
+ window.addEventListener('pagehide',stopSpeech)
+ window.addEventListener('beforeunload',stopSpeech)
+}
+
+;(function(){
+ const card=one('#fc-card'),stage=one('#fc-stage'),qEl=one('#fc-q'),aEl=one('#fc-a')
+ const catQ=one('#fc-cat-q'),catA=one('#fc-cat-a'),countEl=one('#fc-count'),scoreEl=one('#fc-score')
+ const fillEl=one('#fc-fill'),knowBtn=one('#fc-know')
+ if(!card)return
+ function shortAns(raw){
+  const clean=raw.replace(/[─│┌┐└┘├┤┬┴┼▶◀►◄·]/g,' ').replace(/\s+/g,' ').trim()
+  if(clean.length<=190)return clean
+  const m=clean.match(/^.{60,185}?[.!?](?=\s|$)/)
+  if(m)return m[0].trim()
+  const cut=clean.lastIndexOf(' ',185)
+  return (cut>80?clean.slice(0,cut):clean.slice(0,185)).trim()+'…'
+ }
+ const fcData=cards.map(c=>{
+  const sec=c.closest('section')
+  let cat=sec?.querySelector('h2')?.textContent?.replace(/^Part\s*\d+\s*[·•\-]\s*/i,'').trim()||'Concept'
+  if(cat.length>32)cat=cat.split(/[·•—–]/)[0].trim()
+  const h3=c.querySelector('h3')
+  let q=''
+  if(h3){const cl=h3.cloneNode(true);cl.querySelectorAll('small,button,.voice-ctrl').forEach(el=>el.remove());q=cl.textContent.replace(/^\s*\d+\s*[. \-–:]*\s*/,'').replace(/\s+/g,' ').trim()}
+  const ans=c.querySelector('.answer')
+  let a=''
+  if(ans){
+   const firstP=ans.querySelector('p')
+   if(firstP){a=shortAns(firstP.textContent)}
+   else{const cl=ans.cloneNode(true);cl.querySelectorAll('pre,summary,h4').forEach(el=>el.remove());a=shortAns(cl.textContent)}
+  }
+  return [cat,q,a]
+ }).filter(x=>x[1]&&x[2])
+ if(!fcData.length)return
+ let order=fcData.map((_,i)=>i),pos=0
+ const known=new Set()
+ function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){
+   const j=Math.floor(Math.random()*(i+1))
+   ;[arr[i],arr[j]]=[arr[j],arr[i]]
+  }
+  return arr
+ }
+ function render(resetFlip=true){
+  if(resetFlip)card.classList.remove('flipped')
+  const item=fcData[order[pos]]
+  catQ.textContent=item[0]
+  catA.textContent=item[0]+' · Answer'
+  qEl.textContent=item[1]
+  aEl.textContent=item[2]
+  countEl.textContent='Card '+(pos+1)+' / '+order.length
+  scoreEl.textContent='Known: '+known.size+' / '+order.length
+  fillEl.style.width=Math.round((known.size/order.length)*100)+'%'
+  const isKnown=known.has(order[pos])
+  knowBtn.classList.toggle('fc-known-on',isKnown)
+  knowBtn.textContent=isKnown?'Known ✓':'Got it ✓'
+ }
+ function flip(){card.classList.toggle('flipped')}
+ stage.onclick=flip
+ stage.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}}
+ one('#fc-flip').onclick=flip
+ one('#fc-prev').onclick=()=>{pos=(pos-1+order.length)%order.length;render()}
+ one('#fc-next').onclick=()=>{pos=(pos+1)%order.length;render()}
+ one('#fc-shuffle').onclick=()=>{shuffle(order);pos=0;render()}
+ knowBtn.onclick=()=>{
+  const id=order[pos]
+  if(known.has(id))known.delete(id)
+  else known.add(id)
+  render(false)
+ }
+ one('#fc-reset').onclick=()=>{known.clear();shuffle(order);pos=0;render()}
+ shuffle(order)
+ render()
+})()
 </script>
 </body>
 </html>
