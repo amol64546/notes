@@ -192,7 +192,7 @@ body.dark .fc-bar button.fc-known-on{color:#11202b}
 <header><b>AMOL NAKHATE &nbsp; / &nbsp; JAVA BACKEND &nbsp; / &nbsp; V3</b><h1>Complete Interview Guide</h1>In practice mode, click a blurred answer to reveal it. Click again to blur it. <a href="Resume_Amol_Nakhate.pdf">Resume ↗</a></header>
 <nav><div class="nav-top"><button aria-controls="toc-drawer" aria-expanded="false" aria-label="Open topics menu" class="toc-toggle" id="toc-toggle" type="button">&#9776;</button><input aria-label="Search" placeholder="Search questions and answers" type="search"/><output></output></div><div class="nav-tools"><select aria-label="Difficulty"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option><option>Expert</option></select><button aria-pressed="false" id="practice">Practice mode</button><button id="expand">Collapse all</button><button id="theme">Dark mode</button><button onclick="print()">Print / PDF</button></div></nav>
 <main>
-<aside aria-label="Topics" id="toc-drawer"><div class="toc-head"><span>Topics</span><button aria-label="Close topics menu" id="toc-close" type="button">&times;</button></div><a href="#s2">01 &nbsp;Java collections</a><a href="#s3">02 &nbsp;Core Java</a><a href="#s4">03 &nbsp;Concurrency and JVM</a><a href="#s5">04 &nbsp;Spring Boot and JPA</a><a href="#s6">05 &nbsp;Distributed systems</a><a href="#s7">06 &nbsp;SQL and databases</a><a href="#s8">07 &nbsp;Redis and idempotency</a><a href="#s9">08 &nbsp;Security and APIs</a><a href="#s10">09 &nbsp;Delivery and testing</a><a href="#s11">10 &nbsp;Production scenarios</a><a href="#s12">11 &nbsp;System design</a><a href="#s13">12 &nbsp;Java coding</a><a href="#flashcards">Flashcards · Random Q&amp;A</a></aside><div class="toc-backdrop" hidden="" id="toc-backdrop"></div>
+<aside aria-label="Topics" id="toc-drawer"><div class="toc-head"><span>Topics</span><button aria-label="Close topics menu" id="toc-close" type="button">&times;</button></div><a href="#s2">01 &nbsp;Java collections</a><a href="#s3">02 &nbsp;Core Java</a><a href="#s4">03 &nbsp;Concurrency and JVM</a><a href="#s5">04 &nbsp;Spring Boot and JPA</a><a href="#s6">05 &nbsp;Distributed systems</a><a href="#s7">06 &nbsp;SQL and databases</a><a href="#s8">07 &nbsp;Redis and idempotency</a><a href="#s9">08 &nbsp;Security and APIs</a><a href="#s10">09 &nbsp;Delivery and testing</a><a href="#s11">10 &nbsp;Production scenarios</a><a href="#s14">11 &nbsp;Microservices</a><a href="#s15">12 &nbsp;Design patterns</a><a href="#flashcards">Flashcards · Random Q&amp;A</a></aside><div class="toc-backdrop" hidden="" id="toc-backdrop"></div>
 <div>
 <section id="s2"><h2>Java collections</h2><article data-level="Intermediate">
 <h3>001 &nbsp;How does HashMap work internally? <small>Intermediate</small></h3>
@@ -722,6 +722,51 @@ for (OrderRow row : rows) {
 <ul class="mask"><li><b>Lazy 10-slot start</b> — Default constructor allocates 10 slots on the first <code>add()</code>.</li><li><b>1.5x expansion</b> — Grows by <code>oldCapacity + (oldCapacity &gt;&gt; 1)</code> via <code>Arrays.copyOf</code>.</li><li><b>Amortized O(1) add</b> — Exponential growth keeps average append time constant.</li><li><b>Pre-size known batches</b> — Use <code>new ArrayList&lt;&gt;(n)</code> to skip intermediate copies.</li><li><b>No auto-shrink</b> — Removals keep capacity unless <code>trimToSize()</code> is called.</li></ul>
 </details>
 </div>
+</article>
+<article data-level="Beginner">
+<h3>108 &nbsp;Java Collections Framework hierarchy: List, Set, Queue, Map &amp; Hashtable? <small>Beginner</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>The Collections Framework splits into two roots: <code>Collection</code> (<code>List</code>, <code>Set</code>, <code>Queue</code>, <code>Deque</code>) for elements and <code>Map</code> for key-value pairs. Choose by ordering, uniqueness, null handling, and thread safety—for example, <code>HashMap</code> over legacy <code>Hashtable</code> and <code>ArrayList</code> over fixed-size arrays.</p></div>
+<details open="">
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p><strong>Start from the basics:</strong> Pick the right container by asking three questions: <i>Do I need key-value lookup? Are duplicates allowed? Does order matter?</i></p>
+<table class="mask"><tr><th>Interface</th><th>Duplicates?</th><th>Ordering</th><th>Common Implementations</th></tr>
+<tr><td><b>List</b></td><td>Yes</td><td>Insertion / index order</td><td><code>ArrayList</code>, <code>LinkedList</code>, <code>Vector</code></td></tr>
+<tr><td><b>Set</b></td><td>No</td><td>Hash (none) / Linked / Sorted</td><td><code>HashSet</code>, <code>LinkedHashSet</code>, <code>TreeSet</code></td></tr>
+<tr><td><b>Queue / Deque</b></td><td>Yes</td><td>FIFO or priority / both ends</td><td><code>ArrayDeque</code>, <code>PriorityQueue</code>, <code>LinkedList</code></td></tr>
+<tr><td><b>Map</b></td><td>Keys unique; values yes</td><td>Hash / Linked / Sorted</td><td><code>HashMap</code>, <code>LinkedHashMap</code>, <code>TreeMap</code>, <code>ConcurrentHashMap</code></td></tr></table>
+<p><b>Key comparisons from the notebook:</b></p>
+<table class="mask"><tr><th>Map Type</th><th>Order</th><th>Null Key</th><th>Lookup / Put</th><th>Thread-safe?</th></tr>
+<tr><td><code>HashMap</code></td><td>No guarantee</td><td>1 null key</td><td>O(1) avg</td><td>No</td></tr>
+<tr><td><code>LinkedHashMap</code></td><td>Insertion (or access)</td><td>1 null key</td><td>O(1) avg</td><td>No</td></tr>
+<tr><td><code>TreeMap</code></td><td>Sorted by key</td><td>No null key</td><td>O(log n)</td><td>No</td></tr>
+<tr><td><code>Hashtable</code></td><td>No guarantee</td><td>No null key/value</td><td>O(1) avg</td><td>Yes (legacy coarse lock)</td></tr>
+<tr><td><code>ConcurrentHashMap</code></td><td>No guarantee</td><td>No null key/value</td><td>O(1) avg</td><td>Yes (bin-level locking/CAS)</td></tr></table>
+<ul><li><b>Array vs ArrayList:</b> Arrays have fixed size and hold primitives directly; <code>ArrayList</code> resizes dynamically and stores objects (wrapper types).</li><li><b>HashMap vs HashSet:</b> <code>HashSet</code> internally wraps a <code>HashMap</code>, storing elements as keys with a dummy constant value.</li></ul></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Two roots</b> — <code>Map</code> does not extend <code>Collection</code>.</li><li><b>Prefer <code>ConcurrentHashMap</code></b> — Never use legacy <code>Hashtable</code> or <code>Vector</code> in new code.</li><li><b><code>ArrayDeque</code> over <code>Stack</code></b> — Faster, non-synchronized double-ended queue.</li></ul>
+</details>
+</div>
+</article>
+
+<article data-level="Intermediate">
+<h3>109 &nbsp;What are Iterable vs Iterator, fail-fast vs fail-safe, and Comparable vs Comparator? <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p><code>Iterable</code> represents a collection you can loop over (exposing <code>iterator()</code>), while <code>Iterator</code> is the cursor that steps through elements safely. <code>Comparable</code> defines a class’s single natural ordering inside the class, while <code>Comparator</code> defines custom external orderings.</p></div>
+<details open="">
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p><strong>Start from the basics:</strong> Imagine a book (<code>Iterable</code>) and a bookmark finger (<code>Iterator</code>). Enhanced for-each loops (<code>for (String s : list)</code>) actually compile down to using an <code>Iterator</code> behind the scenes.</p>
+<table class="mask"><tr><th>Pair</th><th>First</th><th>Second</th></tr>
+<tr><td><b>Iterable vs Iterator</b></td><td><code>Iterable&lt;T&gt;</code>: implements <code>iterator()</code>; allows for-each</td><td><code>Iterator&lt;T&gt;</code>: cursor with <code>hasNext()</code>, <code>next()</code>, <code>remove()</code></td></tr>
+<tr><td><b>fail-fast vs fail-safe</b></td><td>Throws <code>ConcurrentModificationException</code> on structural edit (<code>ArrayList</code>, <code>HashMap</code>)</td><td>Iterates a snapshot/weakly-consistent view without throwing (<code>CopyOnWriteArrayList</code>, <code>ConcurrentHashMap</code>)</td></tr>
+<tr><td><b>Comparable vs Comparator</b></td><td><code>compareTo(o)</code> inside class; one natural order (<code>String</code>, <code>Integer</code>)</td><td><code>compare(a, b)</code> external; many custom orders (by salary, date, name)</td></tr></table>
+<p><b>Tip:</b> Always use <code>iterator.remove()</code> (or <code>removeIf()</code>) when deleting items while iterating a list—calling <code>list.remove()</code> inside a for-each loop triggers <code>ConcurrentModificationException</code>.</p></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>for-each = Iterator</b> — Modifying the collection directly during iteration fails fast.</li><li><b><code>removeIf()</code> is cleanest</b> — Avoids manual iterator boilerplate in Java 8+.</li><li><b>Multiple sort rules</b> — Use <code>Comparator.comparing(...).thenComparing(...)</code>.</li></ul>
+</details>
+</div>
 </article></section>
 <section id="s3"><h2>Core Java</h2><article data-level="Beginner">
 <h3>011 &nbsp;Explain OOP with an example. <small>Beginner</small></h3>
@@ -1141,7 +1186,29 @@ String result = sb.toString();</code></pre></div>
 <li><b>Vertical, not horizontal flow:</b> Suppose <code>orders</code> has 1,000 items and you call <code>.filter(...).map(...).findFirst()</code>. Java does <b>not</b> filter all 1,000 items first and then map all survivors. Instead, Order #1 goes through <code>filter</code> -> if true, through <code>map</code> -> and <code>findFirst()</code> stops immediately after checking just 1 element!</li>
 <li><b>Three classic stream mistakes to avoid:</b> (a) Reusing a consumed stream throws <code>IllegalStateException</code>; (b) Mutating an external <code>ArrayList</code> inside <code>forEach</code> breaks parallel streams—use <code>.toList()</code> or <code>collect()</code>; (c) Using <code>parallelStream()</code> for blocking DB/HTTP calls hijacks the shared JVM <code>ForkJoinPool.commonPool()</code> and starves other tasks.</li>
 </ol></div>
-<h4>Key points to remember</h4>
+<p><b>Common Stream API interview patterns (from notebook):</b></p>
+<pre class="mask">// 1. Filter + map + collect
+List&lt;String&gt; names = users.stream()
+    .filter(u -&gt; u.active())
+    .map(User::name)
+    .toList();
+
+// 2. Frequency count with groupingBy
+Map&lt;String, Long&gt; counts = words.stream()
+    .collect(Collectors.groupingBy(w -&gt; w, Collectors.counting()));
+
+// 3. Second-highest distinct number
+Optional&lt;Integer&gt; second = nums.stream()
+    .distinct()
+    .sorted(Comparator.reverseOrder())
+    .skip(1)
+    .findFirst();
+
+// 4. map() vs flatMap() — flatten nested lists
+List&lt;String&gt; allTags = posts.stream()
+    .flatMap(p -&gt; p.tags().stream())
+    .distinct()
+    .toList();</pre><h4>Key points to remember</h4>
 <ul class="mask"><li><b>Functional interfaces</b> — Lambdas implement interfaces with one abstract method.</li><li><b>Lazy execution</b> — Intermediate steps don’t run until a terminal op executes.</li><li><b>Single-use pipeline</b> — Streams don’t store data and cannot be reused once consumed.</li><li><b>Effectively final</b> — Lambdas only read local variables that aren’t reassigned.</li><li><b>Keep parallel CPU-only</b> — Never run blocking I/O inside <code>parallelStream()</code>.</li></ul>
 </details>
 </div>
@@ -1183,6 +1250,122 @@ String displayName = userRepo.findByEmail(email)
 </ol></div>
 <h4>Key points to remember</h4>
 <ul class="mask"><li><b>Return type only</b> — Signals 'may be missing' without returning raw <code>null</code>.</li><li><b>Avoid fields &amp; params</b> — Don’t use <code>Optional</code> on DTO fields, parameters, or lists.</li><li><b>orElse is eager</b> — <code>orElse(fn())</code> runs <code>fn()</code> even when present; prefer <code>orElseGet</code>.</li><li><b>Never return null Optional</b> — Return <code>Optional.empty()</code>, or <code>List.of()</code> for collections.</li><li><b>Skip raw .get()</b> — Use <code>map</code>, <code>orElse</code>, <code>orElseGet</code>, or <code>orElseThrow</code>.</li></ul>
+</details>
+</div>
+</article>
+<article data-level="Beginner">
+<h3>110 &nbsp;What is the difference between JDK, JRE, and JVM? <small>Beginner</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>The <strong>JVM</strong> executes compiled bytecode, the <strong>JRE</strong> combines the JVM with standard core libraries needed to run Java apps, and the <strong>JDK</strong> wraps the JRE with developer tools like <code>javac</code>, debugger, and profiler needed to build Java apps.</p></div>
+<details open="">
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p><strong>Start from the basics:</strong> Think of nested boxes: <b>JVM ⊂ JRE ⊂ JDK</b>. Java achieves "Write Once, Run Anywhere" because <code>javac</code> compiles <code>.java</code> into platform-independent <code>.class</code> bytecode, and each OS has its own JVM to execute it.</p>
+<pre class="mask">[ JDK (Developer Kit: javac, javadoc, jdb, jar) ]
+   └── [ JRE (Runtime: core libs java.lang, java.util, ...) ]
+          └── [ JVM (Engine: ClassLoader, Memory, GC, JIT) ]</pre>
+<table class="mask"><tr><th>Component</th><th>Purpose</th><th>Platform-independent?</th></tr>
+<tr><td><b>JVM</b></td><td>Loads, verifies, and executes bytecode (with JIT)</td><td>No (OS-specific binary)</td></tr>
+<tr><td><b>JRE</b></td><td>JVM + runtime libraries to run apps</td><td>No</td></tr>
+<tr><td><b>JDK</b></td><td>JRE + compiler &amp; dev tools to write/build apps</td><td>No (bytecode it emits IS independent)</td></tr></table></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>JDK ⊃ JRE ⊃ JVM</b> — Developers install JDK; runtime needs JVM + libs (JRE).</li><li><b>Bytecode is portable</b> — JVM implementations are OS-specific.</li><li><b>Modern Java (11+)</b> — Separate standalone JRE installers are no longer shipped; use <code>jlink</code> or the JDK/JRE base image in Docker.</li></ul>
+</details>
+</div>
+</article>
+
+<article data-level="Beginner">
+<h3>111 &nbsp;Common main() method interview questions in Java <small>Beginner</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p><code>main()</code> is <code>public static void main(String[] args)</code> so the JVM can invoke it from anywhere without creating an object and expects no return value. You can overload it or mark it <code>synchronized</code>, but you cannot override it or change its signature for program startup.</p></div>
+<details open="">
+<summary>Detailed explanation</summary>
+<div class="basics mask"><table class="mask"><tr><th>Interview Question</th><th>Answer</th></tr>
+<tr><td><b>Why <code>public</code>?</b></td><td>So the JVM outside the package can access and invoke it.</td></tr>
+<tr><td><b>Why <code>static</code>?</b></td><td>So the JVM can call it without instantiating the class first.</td></tr>
+<tr><td><b>Can we overload <code>main()</code>?</b></td><td>Yes (e.g., <code>main(int x)</code>), but the JVM only starts from <code>main(String[] args)</code>.</td></tr>
+<tr><td><b>Can we override <code>main()</code>?</b></td><td>No; <code>static</code> methods are hidden (resolved at compile time), not overridden.</td></tr>
+<tr><td><b>Can we mark it <code>synchronized</code>?</b></td><td>Yes, valid syntax; locks on the class monitor (<code>MyClass.class</code>).</td></tr>
+<tr><td><b>Can we change return type / make it <code>private</code>?</b></td><td>Compiles fine, but JVM won’t launch it as an entry point (throws error at runtime).</td></tr>
+<tr><td><b>How to call non-static method from <code>main</code>?</b></td><td>Create an instance of the class (<code>new App().run()</code>) and invoke it.</td></tr>
+<tr><td><b>Other arg forms?</b></td><td><code>String... args</code> (varargs) or <code>final String[] args</code> work for startup; other types won’t.</td></tr></table></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Overload = Yes, Override = No</b> — Static methods belong to the class, not objects.</li><li><b>Startup signature</b> — JVM looks specifically for <code>public static void main(String[])</code> (or varargs).</li><li><b>Java 21+ preview / 25</b> — Instance/compact main exists in newer simplified source features, though classic signature remains standard.</li></ul>
+</details>
+</div>
+</article>
+
+<article data-level="Beginner">
+<h3>112 &nbsp;What is the difference between final, finally, and finalize? <small>Beginner</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p><code>final</code> is a keyword restricting reassignment, overriding, or inheritance. <code>finally</code> is a block in exception handling that always runs for cleanup (prefer try-with-resources). <code>finalize()</code> is a deprecated <code>Object</code> hook previously run before GC—never rely on it.</p></div>
+<details open="">
+<summary>Detailed explanation</summary>
+<div class="basics mask"><table class="mask"><tr><th>Term</th><th>Kind</th><th>What it does</th></tr>
+<tr><td><b><code>final</code></b></td><td>Keyword</td><td><b>Variable:</b> constant reference (can’t reassign). <b>Method:</b> can’t override. <b>Class:</b> can’t extend (e.g., <code>String</code>).</td></tr>
+<tr><td><b><code>finally</code></b></td><td>Block</td><td>Always executes after <code>try</code>/<code>catch</code> (except <code>System.exit()</code> or JVM crash). Used to release resources.</td></tr>
+<tr><td><b><code>finalize()</code></b></td><td>Method</td><td>Deprecated since Java 9 (scheduled for removal). Unpredictable timing; slows GC.</td></tr></table>
+<p><b>Modern best practice:</b> For closing files, streams, or DB connections, use <b>try-with-resources</b> (<code>try (var in = ...) {}</code>) on <code>AutoCloseable</code> resources instead of manual <code>finally</code> blocks.</p>
+<p><b>Error vs Exception recap:</b> <code>Exception</code>s are app-level problems you can often handle/recover from (checked or unchecked). <code>Error</code>s (<code>OutOfMemoryError</code>, <code>StackOverflowError</code>) indicate serious JVM/environment failures you shouldn’t try to swallow.</p></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b><code>final</code> ≠ immutable</b> — A <code>final List</code> can’t point to a new list, but items inside can still change.</li><li><b>Prefer try-with-resources</b> — Safer and automatically handles suppressed exceptions.</li><li><b>Never use <code>finalize()</code></b> — Use <code>AutoCloseable</code> or <code>Cleaner</code> if strictly needed.</li></ul>
+</details>
+</div>
+</article>
+
+<article data-level="Intermediate">
+<h3>113 &nbsp;Explain variable types, constructors, constructor chaining &amp; static members <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>Java has local (stack), instance (heap per object), and static (shared per class) variables. Constructors initialize new objects and can chain with <code>this()</code> (same class) or <code>super()</code> (parent class) as the very first line. Static blocks run once when the class loads.</p></div>
+<details open="">
+<summary>Detailed explanation</summary>
+<div class="basics mask"><table class="mask"><tr><th>Variable Type</th><th>Where stored</th><th>Lifetime &amp; default value</th></tr>
+<tr><td><b>Local</b></td><td>Thread stack</td><td>Method scope; <b>no default</b> (must initialize before use)</td></tr>
+<tr><td><b>Instance</b></td><td>Heap (inside object)</td><td>Lives with object; gets default (<code>0</code>, <code>false</code>, <code>null</code>)</td></tr>
+<tr><td><b>Static (class)</b></td><td>Metaspace / class metadata</td><td>One shared copy per classloader; initialized on class load</td></tr></table>
+<ul><li><b>Constructor rules:</b> Same name as class, no return type, not inherited. If you write a parameterized constructor, Java stops generating the default no-arg constructor.</li><li><b>Constructor chaining:</b> Use <code>this(...)</code> to reuse another constructor in the same class, or <code>super(...)</code> to call the parent constructor. Must be the first statement.</li><li><b>Initialization order:</b> Static blocks (once on class load) → Instance initializer blocks → Constructor body.</li><li><b>No destructor in Java:</b> Garbage Collection automatically reclaims unreachable heap objects.</li></ul></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Local variables have no default</b> — Instance and static fields do.</li><li><b><code>this()</code> vs <code>super()</code></b> — Cannot both appear as the first line in the same constructor.</li><li><b>Static context</b> — Cannot directly access instance variables/methods without an object reference.</li></ul>
+</details>
+</div>
+</article>
+
+<article data-level="Intermediate">
+<h3>114 &nbsp;What are Enums, Marker Interfaces, and interface default/static methods? <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>An <strong>enum</strong> defines a fixed, type-safe set of constants (and can hold fields/methods). A <strong>marker interface</strong> has no methods and tags a class with metadata (like <code>Serializable</code>). Java 8 <strong>default/static</strong> interface methods let interfaces evolve without breaking existing implementations.</p></div>
+<details open="">
+<summary>Detailed explanation</summary>
+<div class="basics mask"><ul>
+<li><b>Enums:</b> Implicitly extend <code>java.lang.Enum</code> (so they cannot extend another class, though they can implement interfaces). Great for statuses (<code>PENDING</code>, <code>PAID</code>, <code>CANCELLED</code>) and even thread-safe Singletons.</li>
+<li><b>Marker interfaces:</b> Empty interfaces such as <code>Serializable</code> and <code>Cloneable</code>. In modern Java, custom annotations often replace new marker interfaces because annotations carry structured metadata.</li>
+<li><b>Default methods in interfaces:</b> Allow adding new methods (like <code>List.sort()</code> or <code>Collection.stream()</code>) without breaking existing classes. Implementations <b>can override</b> default methods; if two interfaces provide the same default method, the class must override it to resolve the diamond conflict.</li>
+<li><b>Static methods in interfaces:</b> Utility helpers called on the interface name (e.g., <code>Comparator.comparing(...)</code>); they are not inherited by implementing classes.</li>
+</ul></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Enums are classes</b> — Can have private constructors, fields, and abstract methods.</li><li><b>Default methods</b> — Can be overridden; resolve two-interface conflicts explicitly.</li><li><b>Annotations vs Markers</b> — Prefer annotations for new metadata tags.</li></ul>
+</details>
+</div>
+</article>
+
+<article data-level="Intermediate">
+<h3>116 &nbsp;Key Java 8 to Java 21 features for interviews <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p><strong>Java 8</strong> introduced lambdas, functional interfaces, Stream API, <code>Optional</code>, and default/static interface methods. <strong>Java 11–17</strong> added <code>var</code>, HTTP Client, text blocks, records, switch expressions, and sealed classes. <strong>Java 21</strong> delivered <strong>Virtual Threads</strong> and pattern matching for switch.</p></div>
+<details open="">
+<summary>Detailed explanation</summary>
+<div class="basics mask"><table class="mask"><tr><th>Version</th><th>Must-Know Features</th><th>Why it matters</th></tr>
+<tr><td><b>Java 8 (LTS)</b></td><td>Lambdas, Functional Interfaces, Streams, <code>Optional</code>, <code>java.time</code>, Default/Static interface methods</td><td>Foundation of modern functional-style Java</td></tr>
+<tr><td><b>Java 11 (LTS)</b></td><td><code>var</code> (10), standard <code>HttpClient</code>, <code>String.isBlank()/strip()</code></td><td>Cleaner code &amp; built-in HTTP/2 client</td></tr>
+<tr><td><b>Java 17 (LTS)</b></td><td><code>record</code>s, sealed classes, switch expressions, text blocks (<code>"""</code>), pattern matching for <code>instanceof</code></td><td>Concise immutable DTOs &amp; safer domain modeling</td></tr>
+<tr><td><b>Java 21 (LTS)</b></td><td>Virtual Threads (Project Loom), Sequenced Collections, Pattern Matching for <code>switch</code>, Record Patterns</td><td>Massive I/O concurrency with simple blocking code</td></tr></table></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Records</b> — Concise immutable data carriers (auto-generates constructor, getters, <code>equals</code>, <code>hashCode</code>, <code>toString</code>).</li><li><b>Virtual Threads (Java 21)</b> — Lightweight threads ideal for I/O-bound workloads (REST/gRPC/DB calls), not CPU-bound math.</li><li><b>Functional Interface</b> — Exactly one abstract method (<code>@FunctionalInterface</code>).</li></ul>
 </details>
 </div>
 </article></section>
@@ -1717,6 +1900,25 @@ public void handleRequest(TenantContext ctx) {
 </ol></div>
 <h4>Key points to remember</h4>
 <ul class="mask"><li><b>Reachability from GC roots</b> — Traces from stacks/statics; unreachable cycles are still collected.</li><li><b>Most objects die young</b> — Young GC cleans short-lived request objects quickly.</li><li><b>G1GC vs ZGC</b> — G1GC balances throughput/pauses; ZGC targets sub-millisecond pauses.</li><li><b>GC can’t fix retained leaks</b> — Unbounded static maps/caches keep objects reachable and cause OOM.</li></ul>
+</details>
+</div>
+</article>
+<article data-level="Intermediate">
+<h3>117 &nbsp;How to create threads, Thread lifecycle, Daemon threads &amp; wait() vs sleep()? <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>Create tasks using <code>Runnable</code> (no return) or <code>Callable</code> (returns value/throws checked exception) submitted to an <code>ExecutorService</code> rather than extending <code>Thread</code>. <code>sleep()</code> pauses the current thread while keeping locks; <code>wait()</code> releases the monitor lock until <code>notify()</code>/<code>notifyAll()</code> wakes it.</p></div>
+<details open="">
+<summary>Detailed explanation</summary>
+<div class="basics mask"><table class="mask"><tr><th>Comparison</th><th>Option A</th><th>Option B</th></tr>
+<tr><td><b>Runnable vs Callable</b></td><td><code>void run()</code>; no checked exceptions</td><td><code>V call() throws Exception</code>; returns <code>Future&lt;V&gt;</code></td></tr>
+<tr><td><b>start() vs run()</b></td><td><code>start()</code> spawns a new OS/JVM thread &amp; calls <code>run()</code></td><td><code>run()</code> directly executes on the <b>current</b> thread</td></tr>
+<tr><td><b>sleep() vs wait()</b></td><td><code>Thread.sleep(ms)</code>: keeps locks, wakes after timer</td><td><code>obj.wait()</code>: releases lock, must be inside <code>synchronized</code></td></tr>
+<tr><td><b>notify() vs notifyAll()</b></td><td>Wakes one arbitrary waiting thread</td><td>Wakes all waiting threads (safer—avoids lost wakeups)</td></tr></table>
+<p><b>Thread lifecycle states:</b> <code>NEW</code> → <code>RUNNABLE</code> → (<code>BLOCKED</code> / <code>WAITING</code> / <code>TIMED_WAITING</code>) → <code>TERMINATED</code>.</p>
+<p><b>Daemon threads:</b> Background helper threads (like Garbage Collector). The JVM exits automatically once only daemon threads remain—never do critical durable writes on a daemon thread.</p></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Prefer <code>ExecutorService</code></b> — Reuses threads instead of creating/destroying per request.</li><li><b>Always call <code>wait()</code> in a <code>while</code> loop</b> — Protects against spurious wakeups.</li><li><b><code>Runnable</code> over extending <code>Thread</code></b> — Leaves your class free to extend another class.</li></ul>
 </details>
 </div>
 </article></section>
@@ -2261,6 +2463,26 @@ public List&lt;OrderSummary&gt; listRecent() {
 </ol></div>
 <h4>Key points to remember</h4>
 <ul class="mask"><li><b>Snapshot diff on flush</b> — Compares managed entities against load-time snapshots automatically.</li><li><b>No explicit save() needed</b> — Mutating a managed entity inside <code>@Transactional</code> persists on commit.</li><li><b>Detached entities ignored</b> — Edits outside an active transaction aren’t tracked unless merged.</li><li><b>readOnly=true optimization</b> — Skips snapshot storage and flush checks on read queries.</li></ul>
+</details>
+</div>
+</article>
+<article data-level="Beginner">
+<h3>118 &nbsp;Most-asked Spring Boot annotations &amp; Dependency Injection types <small>Beginner</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>Use <strong>constructor injection</strong> (immutable, testable, fails fast on missing beans) over field or setter injection. Know the stereotype annotations (<code>@Component</code>, <code>@Service</code>, <code>@Repository</code>, <code>@RestController</code>), auto-config (<code>@SpringBootApplication</code>), and binding annotations (<code>@PathVariable</code>, <code>@RequestParam</code>, <code>@RequestBody</code>).</p></div>
+<details open="">
+<summary>Detailed explanation</summary>
+<div class="basics mask"><table class="mask"><tr><th>Annotation</th><th>Purpose</th></tr>
+<tr><td><code>@SpringBootApplication</code></td><td>Combines <code>@Configuration</code> + <code>@EnableAutoConfiguration</code> + <code>@ComponentScan</code></td></tr>
+<tr><td><code>@Component</code> / <code>@Service</code> / <code>@Repository</code></td><td>Registers Spring beans; <code>@Repository</code> also translates persistence exceptions</td></tr>
+<tr><td><code>@Controller</code> vs <code>@RestController</code></td><td><code>@RestController</code> = <code>@Controller</code> + <code>@ResponseBody</code> (writes JSON directly)</td></tr>
+<tr><td><code>@Qualifier</code> / <code>@Primary</code></td><td>Resolves ambiguity when multiple beans implement the same interface</td></tr>
+<tr><td><code>@PathVariable</code> / <code>@RequestParam</code> / <code>@RequestBody</code></td><td>Binds URI path segments, query parameters, and JSON HTTP body</td></tr>
+<tr><td><code>@RestControllerAdvice</code> + <code>@ExceptionHandler</code></td><td>Centralized global API exception handling</td></tr></table>
+<p><b>DI types:</b> <b>Constructor</b> (recommended—supports <code>final</code> fields and easy unit tests without Spring), <b>Setter</b> (for optional mutable dependencies), <b>Field</b> (avoid—hides dependencies and complicates testing).</p></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Single constructor = no <code>@Autowired</code> needed</b> — Spring Boot injects automatically since Spring 4.3.</li><li><b>Spring Boot key perks</b> — Auto-configuration, starters, embedded Tomcat, and Actuator health/metrics.</li><li><b>Avoid field injection</b> — Prefer constructor injection for immutability and clean testing.</li></ul>
 </details>
 </div>
 </article></section>
@@ -2930,6 +3152,67 @@ WHERE rnk = 2;</code></pre></div>
 </ol></div>
 <h4>Key points to remember</h4>
 <ul class="mask"><li><b>Handle duplicate top ties</b> — <code>[100, 100, 80]</code> has second-highest distinct salary <code>80</code>.</li><li><b>MAX &lt; MAX is simplest</b> — Handles ties and returns <code>NULL</code> cleanly when &lt; 2 salaries exist.</li><li><b>DENSE_RANK for N-th</b> — Ranks distinct ties without gaps unlike <code>RANK()</code>.</li><li><b>Index speeds lookup</b> — A descending index on <code>salary</code> avoids full table sorts.</li></ul>
+</details>
+</div>
+</article>
+<article data-level="Intermediate">
+<h3>107 &nbsp;SQL vs NoSQL: which one to use when, advantages, and limitations? <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>Use <strong>SQL</strong> (relational) when you need structured schemas, complex joins, and strong ACID transactions (e.g., orders, banking, ERP). Use <strong>NoSQL</strong> when you need flexible schemas, massive horizontal write scaling, or specialized access patterns like key-value caching, documents, wide-column time series, or graphs.</p></div>
+<details open="">
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p><strong>Start from the basics:</strong> Think of <b>SQL</b> like a strict Excel workbook with linked sheets (every row follows the same columns, and relationships are enforced by foreign keys). Think of <b>NoSQL</b> like a collection of flexible JSON folders, sticky notes, or connected index cards tailored for speed and scale rather than strict joins.</p>
+
+<table class="mask"><tr><th>Aspect</th><th>SQL (Relational)</th><th>NoSQL (Non-Relational)</th></tr>
+<tr><td><b>Data model</b></td><td>Tables with fixed rows &amp; columns</td><td>Document (JSON), Key-Value, Wide-Column, or Graph</td></tr>
+<tr><td><b>Schema</b></td><td>Strict / predefined (migrations required)</td><td>Flexible / schema-less (easy to evolve fields)</td></tr>
+<tr><td><b>Transactions</b></td><td>Strong ACID guarantees by default</td><td>Traditionally BASE / eventual consistency (some now offer scoped ACID)</td></tr>
+<tr><td><b>Relationships &amp; joins</b></td><td>Normalized data; rich SQL joins &amp; aggregations</td><td>Denormalized/embedded data; limited or no joins</td></tr>
+<tr><td><b>Scaling</b></td><td>Primarily vertical (bigger box) + read replicas / sharding</td><td>Built for horizontal sharding across many nodes</td></tr>
+<tr><td><b>Examples</b></td><td>PostgreSQL, MySQL, Oracle, SQL Server</td><td>MongoDB, Redis, Cassandra, DynamoDB, Neo4j</td></tr></table>
+
+<p><b>The 4 main NoSQL families (know these for interviews):</b></p>
+<table class="mask"><tr><th>Type</th><th>Examples</th><th>Best fit</th></tr>
+<tr><td><b>Key-Value</b></td><td>Redis, DynamoDB</td><td>Caching, sessions, rate limiting, shopping carts</td></tr>
+<tr><td><b>Document</b></td><td>MongoDB, Couchbase</td><td>Product catalogs, CMS articles, nested user profiles</td></tr>
+<tr><td><b>Wide-Column</b></td><td>Cassandra, ScyllaDB, HBase</td><td>Massive write-heavy logs, IoT, metrics, time series</td></tr>
+<tr><td><b>Graph</b></td><td>Neo4j, Amazon Neptune</td><td>Social networks, fraud rings, permission/ACL graphs</td></tr></table>
+
+<p><b>Advantages &amp; limitations:</b></p>
+<table class="mask"><tr><th>Database</th><th>Key Advantages</th><th>Key Limitations</th></tr>
+<tr><td><b>SQL</b></td><td>Data integrity (constraints/FKs), strong ACID transactions, mature query optimizer &amp; ad-hoc reporting, standard SQL language</td><td>Rigid schema changes on huge tables, harder horizontal write scaling (sharding adds complexity), impedance mismatch with deeply nested objects</td></tr>
+<tr><td><b>NoSQL</b></td><td>Easy horizontal scaling &amp; high throughput, flexible schema for rapid iteration, matches nested/aggregate data directly</td><td>Limited joins &amp; ad-hoc queries (must model data by access pattern), data duplication on updates, eventual consistency complexity, no universal query language</td></tr></table>
+
+<p><b>Which one to use when (e-commerce example):</b> Modern systems use <b>polyglot persistence</b>—picking the right tool per job:</p>
+<ul><li><b>PostgreSQL (SQL):</b> Orders, Payments, Ledger, Inventory—where money and ACID correctness are non-negotiable.</li><li><b>MongoDB (Document):</b> Product Catalog—a laptop has RAM/CPU fields, a shirt has size/color fields.</li><li><b>Redis (Key-Value):</b> Sessions, API caching, rate-limit counters—sub-millisecond lookups.</li><li><b>Cassandra (Wide-Column):</b> Clickstream/audit logs—huge append-only write volume across regions.</li></ul>
+<p><i>Interview tip:</i> Don’t say "NoSQL is faster than SQL" or "SQL can’t scale." Modern Postgres handles billions of rows cleanly, and MongoDB/DynamoDB support multi-document transactions with trade-offs. Always justify your choice by <b>access pattern, consistency requirement, and scale</b>.</p></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>SQL = ACID &amp; relations</b> — Best for structured data, joins, reporting, and financial correctness.</li><li><b>NoSQL = scale &amp; flexibility</b> — Pick by type: Key-Value, Document, Wide-Column, or Graph.</li><li><b>Model by query in NoSQL</b> — Avoid joins by embedding/duplicating data for known read paths.</li><li><b>Polyglot persistence</b> — Real architectures often combine Postgres + Redis + MongoDB/Cassandra.</li></ul>
+</details>
+</div>
+</article>
+<article data-level="Beginner">
+<h3>119 &nbsp;SQL command types (DDL/DML/DQL/DCL/TCL) &amp; DELETE vs TRUNCATE vs DROP <small>Beginner</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>SQL splits into DDL (schema), DML (rows), DQL (<code>SELECT</code>), DCL (permissions), and TCL (transactions). <code>DELETE</code> removes selected rows and can be rolled back; <code>TRUNCATE</code> quickly empties all rows keeping the structure; <code>DROP</code> removes the table structure and data permanently.</p></div>
+<details open="">
+<summary>Detailed explanation</summary>
+<div class="basics mask"><table class="mask"><tr><th>Category</th><th>Commands</th><th>Purpose</th></tr>
+<tr><td><b>DDL</b> (Definition)</td><td><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, <code>TRUNCATE</code></td><td>Define or change table schema/structure</td></tr>
+<tr><td><b>DML</b> (Manipulation)</td><td><code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code></td><td>Insert, modify, or delete table rows</td></tr>
+<tr><td><b>DQL</b> (Query)</td><td><code>SELECT</code></td><td>Retrieve data from tables</td></tr>
+<tr><td><b>DCL</b> (Control)</td><td><code>GRANT</code>, <code>REVOKE</code></td><td>Manage user access permissions</td></tr>
+<tr><td><b>TCL</b> (Transaction)</td><td><code>COMMIT</code>, <code>ROLLBACK</code>, <code>SAVEPOINT</code></td><td>Control transaction boundaries</td></tr></table>
+<table class="mask"><tr><th>Command</th><th>Type</th><th><code>WHERE</code> clause?</th><th>Rollback?</th><th>Table Structure</th></tr>
+<tr><td><code>DELETE</code></td><td>DML</td><td>Yes</td><td>Yes (in txn)</td><td>Kept</td></tr>
+<tr><td><code>TRUNCATE</code></td><td>DDL</td><td>No (all rows)</td><td>No in MySQL/Oracle*</td><td>Kept</td></tr>
+<tr><td><code>DROP</code></td><td>DDL</td><td>No</td><td>No in MySQL/Oracle*</td><td>Deleted</td></tr></table>
+<p><i>*PostgreSQL uniquely supports transactional DDL, so even <code>TRUNCATE</code>/<code>DROP</code> can roll back inside a Postgres transaction.</i></p>
+<p><b>Primary Key vs Foreign Key &amp; Self Join:</b> A Primary Key uniquely identifies each row (non-null). A Foreign Key references another table’s Primary Key to enforce referential integrity. A <b>Self Join</b> joins a table to itself (e.g., matching each employee row to their manager’s row).</p></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>DELETE = row-by-row DML</b> — Fires triggers and allows <code>WHERE</code>.</li><li><b>TRUNCATE = fast reset</b> — Empties table pages without row-by-row logging.</li><li><b>DROP = gone completely</b> — Removes data, indexes, and table definition.</li></ul>
 </details>
 </div>
 </article></section>
@@ -4236,554 +4519,415 @@ jcmd &lt;pid&gt; VM.native_memory summary          # check off-heap/Direct buffe
 </details>
 </div>
 </article></section>
-<section id="s12"><h2>System design</h2><article data-level="Expert">
-<h3>091 &nbsp;Design an idempotent payment API. <small>Expert</small></h3>
+
+
+<section id="s14"><h2>Microservices</h2>
+
+<article data-level="Beginner">
+<h3>095 &nbsp;What is microservices architecture vs a monolith? <small>Beginner</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
-<div class="ir mask"><p>Require a caller-scoped <code>Idempotency-Key</code> paired with a SHA-256 request fingerprint, claim it atomically in an ACID database table before calling the payment provider with the same key, and replay or reconcile outcomes safely across crashes and retries.</p></div>
+<div class="ir mask"><p>A monolith packages the entire application and database into one deployable unit, while microservices split it into small, independently deployable services organized around business capabilities—each owning its own data and scaling independently.</p></div>
 <details open="">
 <summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> Why is payment idempotency tricky? Because a charge touches <b>two</b> systems: your PostgreSQL database and an external bank/PSP over the internet! If the mobile app times out, or your server crashes <em>right after</em> the bank charges the card but <em>before</em> saving the response, blindly retrying creates a double charge. You need end-to-end idempotency across <b>client -&gt; your DB -&gt; external PSP</b>.</p>
-<figure class="diagram"><figcaption>Diagram: End-to-End Idempotent Payment State Flow</figcaption>
-<svg viewBox="0 0 760 190" role="img" aria-label="Client sends Idempotency-Key, Server inserts UNIQUE record in Postgres with fingerprint, calls PSP with same key, handles concurrent retry and crash reconciliation">
-  <rect x="14" y="48" width="125" height="72" class="svg-box" rx="8"/>
-  <text x="76" y="75" text-anchor="middle" class="svg-title">Client</text>
-  <text x="76" y="95" text-anchor="middle" class="svg-mono">Key: k-99</text>
-  <text x="76" y="112" text-anchor="middle" class="svg-sub">POST /payments</text>
-
-  <line x1="139" y1="84" x2="178" y2="84" class="svg-arrow" marker-end="url(#arr)"/>
-
-  <rect x="182" y="18" width="250" height="145" class="svg-box-ok" rx="8"/>
-  <text x="307" y="40" text-anchor="middle" class="svg-title">1. PostgreSQL Atomic Gate</text>
-  <text x="307" y="61" text-anchor="middle" class="svg-mono">UNIQUE(tenant, key)</text>
-  <text x="307" y="83" text-anchor="middle" class="svg-sub">New -&gt; INSERT IN_PROGRESS + SHA-256</text>
-  <text x="307" y="103" text-anchor="middle" class="svg-sub">Exists + diff hash -&gt; 422 Mismatch</text>
-  <text x="307" y="123" text-anchor="middle" class="svg-sub">Exists + IN_PROGRESS -&gt; 409 Retry</text>
-  <text x="307" y="143" text-anchor="middle" class="svg-sub">Exists + COMPLETED -&gt; Replay 201!</text>
-
-  <line x1="432" y1="84" x2="480" y2="84" class="svg-arrow" marker-end="url(#arr)"/>
-
-  <rect x="484" y="26" width="260" height="128" class="svg-box-alt" rx="8"/>
-  <text x="614" y="50" text-anchor="middle" class="svg-title">2. Call PSP (NO DB Lock Held!)</text>
-  <text x="614" y="72" text-anchor="middle" class="svg-sub">Forward Idempotency-Key to PSP too!</text>
-  <text x="614" y="94" text-anchor="middle" class="svg-sub">Save response + status COMPLETED</text>
-  <text x="614" y="114" text-anchor="middle" class="svg-sub">Crash mid-call? Stale IN_PROGRESS</text>
-  <text x="614" y="132" text-anchor="middle" class="svg-sub">reconciled via PSP GET / webhook!</text>
-</svg>
-</figure>
-<pre data-lang="SQL"><code>CREATE TABLE payment_idempotency (
-    tenant_id        BIGINT NOT NULL,
-    idempotency_key  VARCHAR(128) NOT NULL,
-    request_hash     CHAR(64) NOT NULL,      -- SHA-256 of canonical request
-    status           VARCHAR(20) NOT NULL,   -- IN_PROGRESS | COMPLETED | FAILED_TERMINAL
-    http_status      INT,
-    response_body    JSONB,
-    locked_until     TIMESTAMPTZ NOT NULL,   -- lease expiry for crash recovery
-    PRIMARY KEY (tenant_id, idempotency_key)
-);</code></pre></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Handling concurrency, payload changes, and mid-flight crashes</h4>
-<ol>
-<li><b>Step 1 — Atomic claim in PostgreSQL (short TX, ~2 ms):</b> Request arrives with <code>Idempotency-Key: k-99</code>. Run <code>INSERT ... ON CONFLICT DO NOTHING</code> inside a short DB transaction and commit immediately (do <b>not</b> hold a DB lock/connection while calling Stripe over HTTP!). If insert succeeded, we own execution!</li>
-<li><b>Step 2 — Concurrent duplicate while Step 2 is still calling Stripe:</b> User double-clicks Pay 100 ms later. The second request sees existing row <code>status = 'IN_PROGRESS'</code> and <code>request_hash</code> matches. Return <code>409 Conflict</code> (with <code>Retry-After: 1</code>) so the second request never triggers a parallel charge.</li>
-<li><b>Step 3 — External PSP call with same key:</b> Call Stripe with <code>Idempotency-Key: merchant1_k-99</code>. Even if our pod dies after Stripe charges the card and before we save <code>COMPLETED</code>, when the client retries after <code>locked_until</code> expires (or our reconciliation job polls Stripe), sending the same key to Stripe returns Stripe’s original charge result rather than charging twice!</li>
-<li><b>Step 4 — Storing final outcome + Outbox:</b> Once Stripe responds, update <code>payment_idempotency</code> to <code>COMPLETED</code>, write the <code>payments</code> row and an <code>outbox_events</code> row in one ACID transaction, and return <code>201 Created</code>. Retain keys for 24–72 hours (or forever in an audit ledger).</li>
-</ol></div>
+<div class="basics mask"><p><strong>Start from the basics:</strong> Imagine a restaurant where one giant chef cooks, serves, cleans, and handles billing (<b>monolith</b>). When it’s small, that’s simple and fast. As orders explode, one bottleneck slows everything down. With <b>microservices</b>, you split into focused stations—Kitchen, Billing, Delivery—each operating and scaling independently.</p>
+<table class="mask"><tr><th>Aspect</th><th>Monolith</th><th>Microservices</th></tr>
+<tr><td><b>Deployment</b></td><td>One build &amp; deploy for everything</td><td>Each service deploys independently</td></tr>
+<tr><td><b>Database</b></td><td>Usually one shared database</td><td>Database-per-service (loose coupling)</td></tr>
+<tr><td><b>Scaling</b></td><td>Scale the whole app even if only 1 feature is busy</td><td>Scale only hot services (e.g., Search or Orders)</td></tr>
+<tr><td><b>Complexity</b></td><td>Simple local debugging &amp; ACID transactions</td><td>Network latency, partial failures, distributed tracing</td></tr></table>
+<p><b>When to use a modular monolith first:</b> Early-stage teams often move faster with a well-structured modular monolith and extract microservices only when team size, deployment bottlenecks, or scaling requirements justify the operational cost.</p></div>
 <h4>Key points to remember</h4>
-<ul class="mask"><li><b>Atomic DB unique gate</b> — Key <code>(tenant_id, key)</code> in Postgres survives restarts and races.</li><li><b>Verify SHA-256 fingerprint</b> — Reject key reuse with modified payloads using <code>422</code>/<code>409</code>.</li><li><b>No DB lock during PSP HTTP</b> — Commit <code>IN_PROGRESS</code> first, call PSP, then commit result.</li><li><b>Forward key to PSP</b> — Prevents double charges even on mid-flight server crashes.</li><li><b>Reconcile stale pending rows</b> — Use lease expiry, webhooks, and PSP status queries.</li></ul>
+<ul class="mask"><li><b>Business boundaries</b> — Split by domain capability (Orders, Payments, Inventory), not technical layers.</li><li><b>Independent lifecycle</b> — Deploy, scale, and fail independently.</li><li><b>Data ownership</b> — Each service owns its database schema to avoid tight coupling.</li><li><b>Trade-off</b> — Gains agility and scaling at the cost of network and ops complexity.</li></ul>
 </details>
 </div>
-</article><article data-level="Expert">
-<h3>092 &nbsp;Design a reliable event pipeline. <small>Expert</small></h3>
+</article>
+
+<article data-level="Beginner">
+<h3>096 &nbsp;How do microservices communicate (sync vs async)? <small>Beginner</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
-<div class="ir mask"><p>Combine at-least-once delivery with idempotent consumers: write domain state and an outbox row in one ACID transaction, publish via relay/CDC to Kafka (<code>acks=all</code>, keyed by entity ID), commit offsets only after durable processing, and deduplicate by <code>event_id</code> with DLTs for poison messages.</p></div>
+<div class="ir mask"><p>Use synchronous communication (REST, gRPC) when the caller needs an immediate response. Use asynchronous event-driven messaging (Kafka, RabbitMQ) when services should be decoupled, tolerate downtime, or handle traffic bursts reliably.</p></div>
 <details open="">
 <summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> Every hop in an event pipeline can fail or repeat: a producer can crash right after committing its DB, Kafka brokers can have network retries, and a consumer pod can crash right after updating its DB <em>before</em> committing its Kafka offset! Instead of chasing fragile distributed transactions, reliable pipelines make every single hop <b>durable</b> and <b>idempotent</b>.</p>
-<figure class="diagram"><figcaption>Diagram: End-to-End Reliable Kafka Event Pipeline</figcaption>
-<svg viewBox="0 0 760 175" role="img" aria-label="Producer DB + Outbox -&gt; Relay -&gt; Kafka acks=all -&gt; Consumer manual commit + processed_events -&gt; Retry/DLT">
-  <rect x="12" y="34" width="145" height="82" class="svg-box-ok" rx="8"/>
-  <text x="84" y="58" text-anchor="middle" class="svg-title">1. Producer DB</text>
-  <text x="84" y="78" text-anchor="middle" class="svg-sub">Business + Outbox</text>
-  <text x="84" y="97" text-anchor="middle" class="svg-sub">1 ACID Commit</text>
-  <line x1="157" y1="75" x2="188" y2="75" class="svg-arrow" marker-end="url(#arr)"/>
-
-  <rect x="192" y="34" width="136" height="82" class="svg-box" rx="8"/>
-  <text x="260" y="58" text-anchor="middle" class="svg-title">2. Relay / CDC</text>
-  <text x="260" y="78" text-anchor="middle" class="svg-sub">Debezium / Poller</text>
-  <text x="260" y="97" text-anchor="middle" class="svg-sub">Key = aggregateId</text>
-  <line x1="328" y1="75" x2="359" y2="75" class="svg-arrow" marker-end="url(#arr)"/>
-
-  <rect x="363" y="34" width="140" height="82" class="svg-box-alt" rx="8"/>
-  <text x="433" y="58" text-anchor="middle" class="svg-title">3. Kafka Topic</text>
-  <text x="433" y="78" text-anchor="middle" class="svg-mono">acks=all, min.isr=2</text>
-  <text x="433" y="97" text-anchor="middle" class="svg-sub">idempotent producer</text>
-  <line x1="503" y1="75" x2="534" y2="75" class="svg-arrow" marker-end="url(#arr)"/>
-
-  <rect x="538" y="20" width="208" height="108" class="svg-box-ok" rx="8"/>
-  <text x="642" y="42" text-anchor="middle" class="svg-title">4. Idempotent Consumer</text>
-  <text x="642" y="63" text-anchor="middle" class="svg-sub">Tx: insert processed_events</text>
-  <text x="642" y="81" text-anchor="middle" class="svg-sub">+ apply change; THEN commit offset</text>
-  <text x="642" y="103" text-anchor="middle" class="svg-mono">Poison msg -&gt; Retry -&gt; DLT</text>
-
-  <text x="380" y="152" text-anchor="middle" class="svg-sub">Never commit Kafka offset BEFORE processing finishes; never skip schema versioning (Schema Registry / Protobuf)!</text>
-</svg>
-</figure>
-<table class="ref">
-<thead><tr><th>Stage</th><th>Key Setting / Guarantee</th><th>Failure Prevented</th></tr></thead>
-<tbody>
-<tr><td>Producer DB</td><td>Transactional Outbox (<code>event_id</code> UUID, payload, schema version)</td><td>Lost events on crash between DB commit and Kafka send.</td></tr>
-<tr><td>Kafka Producer</td><td><code>acks=all</code>, <code>enable.idempotence=true</code>, <code>min.insync.replicas=2</code></td><td>Broker leader crash losing un-replicated events or duplicate broker retries.</td></tr>
-<tr><td>Ordering</td><td>Partition key = <code>orderId</code> / <code>accountId</code></td><td>Guarantees events for the same entity stay ordered inside one partition!</td></tr>
-<tr><td>Consumer</td><td><code>enable.auto.commit=false</code> + <code>processed_events(event_id PK)</code> + DLT</td><td>Duplicate processing on rebalance/crash; poison pill stalling a partition forever.</td></tr>
-</tbody>
-</table></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Tracing a consumer crash AND a poison-pill message</h4>
-<ol>
-<li><b>Crash before offset commit:</b> Consumer reads <code>evt-101</code> (offset 50), inserts <code>evt-101</code> into <code>processed_events</code> and credits loyalty points in one SQL transaction, and crashes right before telling Kafka "commit offset 51". Kafka rebalances and delivers offset 50 to another pod. That pod tries <code>INSERT INTO processed_events(event_id) VALUES ('evt-101') ON CONFLICT DO NOTHING</code>, sees 0 rows inserted, skips crediting points a second time, and commits offset 51!</li>
-<li><b>Handling poison-pill messages without stalling the whole partition:</b> Suppose offset 52 has malformed JSON or triggers a bug that fails 100% of the time. If the consumer retries infinitely in-place, offsets 53..5,000 behind it on that partition freeze! Instead, use Spring Kafka’s non-blocking retry topics (<code>@RetryableTopic</code>: 1s -&gt; 10s -&gt; 60s) or bounded local retries followed by a <b>Dead Letter Topic (DLT)</b>, alert on-call via Prometheus/PagerDuty, fix the bug, and replay from DLT!</li>
-<li><b>Schema evolution:</b> Register Avro/Protobuf/JSON schemas in Schema Registry with <code>BACKWARD</code>/<code>FULL</code> compatibility so new producers never break old consumers during rolling updates.</li>
-</ol></div>
+<div class="basics mask"><p><strong>Start from the basics:</strong> Calling a colleague on the phone is <b>synchronous</b>—you wait until they answer. Sending an email or WhatsApp message is <b>asynchronous</b>—you send it and move on while they process it later.</p>
+<table class="mask"><tr><th>Style</th><th>Protocol</th><th>Best for</th><th>Risk</th></tr>
+<tr><td><b>Sync</b></td><td>REST (JSON/HTTP), gRPC (Protobuf/HTTP2)</td><td>Immediate queries (e.g., check balance, get user profile)</td><td>Temporal coupling &amp; cascading timeouts if downstream is slow</td></tr>
+<tr><td><b>Async</b></td><td>Kafka (event log), RabbitMQ (task queue)</td><td>Order events, emails, notifications, audit logs, workflows</td><td>Eventual consistency, duplicate delivery, harder debugging</td></tr></table>
+<pre class="mask">Sync:  Order ──(HTTP/gRPC)──▶ Payment (waits for response)
+Async: Order ──▶ [Kafka: orders] ──┬─▶ Inventory
+                                   └─▶ Notification</pre>
+<p><b>Rule of thumb:</b> Keep synchronous call chains short (ideally 1–2 hops) and always set strict timeouts to avoid thread pool exhaustion.</p></div>
 <h4>Key points to remember</h4>
-<ul class="mask"><li><b>Transactional outbox</b> — Eliminates lost events between DB commits and Kafka sends.</li><li><b>Kafka durability + ordering</b> — Use <code>acks=all</code>, <code>enable.idempotence</code>, and entity-ID partition keys.</li><li><b>Manual commit + dedupe</b> — Store <code>event_id</code> in <code>processed_events</code> before committing offsets.</li><li><b>Non-blocking retries + DLT</b> — Move poison messages to a Dead Letter Topic to keep partitions flowing.</li></ul>
+<ul class="mask"><li><b>REST vs gRPC</b> — REST is human-readable &amp; web-friendly; gRPC is compact, strongly typed, and faster for internal calls.</li><li><b>Async decouples</b> — Producers don’t wait for or know about downstream consumers.</li><li><b>Avoid deep sync chains</b> — A → B → C → D multiplies latency and failure probability.</li></ul>
 </details>
 </div>
-</article><article data-level="Expert">
-<h3>093 &nbsp;Design a streaming service for slow clients. <small>Expert</small></h3>
+</article>
+
+<article data-level="Intermediate">
+<h3>097 &nbsp;What is an API Gateway and why do we use it? <small>Intermediate</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
-<div class="ir mask"><p>Isolate each subscriber behind a bounded per-client buffer so slow consumers never exhaust heap or block fast peers, applying coalesce/keep-latest for state updates or disconnect-plus-cursor-replay (<code>Last-Event-ID</code>) for ordered streams.</p></div>
+<div class="ir mask"><p>An API Gateway is the single entry point for external clients into a microservices system. It handles cross-cutting concerns—routing, authentication, rate limiting, TLS termination, and response aggregation—so individual services stay focused on business logic.</p></div>
 <details open="">
 <summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> Suppose 1 server pushes 500 events/sec to 1,000 clients. 999 clients on fast fiber read everything instantly. Client #1000 is on a 1-bar subway connection and only reads 2 events/sec! If your server uses an unbounded queue or a synchronous loop calling <code>send()</code> on each client, Client #1000 either bloats your JVM heap until <code>OutOfMemoryError</code> OR freezes the broadcaster loop for the other 999 healthy clients!</p>
-<figure class="diagram"><figcaption>Diagram: Bounded Per-Client Buffer Isolating Fast vs Slow Subscribers</figcaption>
-<svg viewBox="0 0 760 185" role="img" aria-label="Shared event producer fans out non-blockingly into separate bounded per-client queues with drop/coalesce/disconnect policies">
-  <rect x="14" y="56" width="150" height="72" class="svg-box" rx="8"/>
-  <text x="89" y="83" text-anchor="middle" class="svg-title">Event Broadcaster</text>
-  <text x="89" y="103" text-anchor="middle" class="svg-sub">Non-blocking fan-out</text>
-  <text x="89" y="119" text-anchor="middle" class="svg-sub">(never blocks on I/O!)</text>
-
-  <line x1="164" y1="74" x2="225" y2="42" class="svg-arrow" marker-end="url(#arr)"/>
-  <line x1="164" y1="108" x2="225" y2="140" class="svg-arrow" marker-end="url(#arr)"/>
-
-  <rect x="229" y="14" width="235" height="68" class="svg-box-ok" rx="8"/>
-  <text x="346" y="38" text-anchor="middle" class="svg-title">Fast Client A (Bounded Q: 2/100)</text>
-  <text x="346" y="58" text-anchor="middle" class="svg-sub">Drains immediately -&gt; smooth stream</text>
-
-  <rect x="229" y="102" width="235" height="70" class="svg-box-warn" rx="8"/>
-  <text x="346" y="124" text-anchor="middle" class="svg-title">Slow Client B (Buffer 100/100 FULL!)</text>
-  <text x="346" y="144" text-anchor="middle" class="svg-sub">Does NOT block Client A or grow heap!</text>
-  <text x="346" y="162" text-anchor="middle" class="svg-mono">offer() returns false -&gt; policy runs</text>
-
-  <line x1="464" y1="137" x2="508" y2="137" class="svg-arrow" marker-end="url(#arr)"/>
-
-  <rect x="512" y="88" width="232" height="84" class="svg-box-alt" rx="8"/>
-  <text x="628" y="110" text-anchor="middle" class="svg-title">Explicit Overflow Policy</text>
-  <text x="628" y="130" text-anchor="middle" class="svg-sub">1. State/Progress: Keep-Latest (coalesce)</text>
-  <text x="628" y="148" text-anchor="middle" class="svg-sub">2. Ordered log: Close + client replays</text>
-  <text x="628" y="164" text-anchor="middle" class="svg-sub">   from Last-Event-ID / cursor!</text>
-</svg>
-</figure>
-<table class="ref">
-<thead><tr><th>Stream Data Type</th><th>Best Overflow Policy</th><th>How Client Recovers</th></tr></thead>
-<tbody>
-<tr><td><b>Progress / Live price / Dashboard gauge</b></td><td><b>Coalesce / Keep-Latest</b> (drop intermediate old updates)</td><td>Client only needs latest 85% progress or current price—intermediate ticks don’t matter!</td></tr>
-<tr><td><b>Ordered audit / Chat / Job events</b></td><td><b>Disconnect slow client</b> or send <code>RESYNC_REQUIRED</code> when buffer hits cap</td><td>Client reconnects with <code>Last-Event-ID</code> / offset and catches up via paginated REST or Redis Stream!</td></tr>
-<tr><td><b>Batch export over gRPC</b></td><td><b>True Backpressure</b> (<code>isReady()</code> / <code>onReadyHandler</code>)</td><td>Producer pauses DB cursor reads until client’s HTTP/2 window opens up!</td></tr>
-</tbody>
-</table></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Protecting a live SSE/gRPC stream from memory bloat</h4>
-<ol>
-<li><b>Non-blocking fan-out:</b> Each connected subscriber registers a bounded <code>ArrayBlockingQueue&lt;Event&gt;(100)</code> (or Reactor <code>Sinks.Many</code> with bounded backpressure/latest buffer). The broadcaster only calls <code>queue.offer(event)</code> (0 ms, never blocks).</li>
-<li><b>Handling a stalled subway client:</b> Client B stops reading ACKs. TCP send buffer fills, Client B’s writer stops draining its 100-slot queue, and the 101st event returns <code>offer() == false</code>.</li>
-<li><b>Choosing the right reaction:</b>
-  <ul>
-    <li>If streaming <b>progress percentages</b>, atomically swap a single <code>AtomicReference&lt;ProgressSnapshot&gt; latest</code> per client—memory per client stays constant at <b>1 object</b>!</li>
-    <li>If streaming <b>ordered events</b> where gaps are unacceptable, close Client B’s emitter with a clean resync/timeout signal, freeing its buffer immediately. When Client B regains signal 10 seconds later, its <code>EventSource</code> sends <code>Last-Event-ID: 420</code>, your server pages missed events <code>421..500</code> from Redis Streams/DB, and resumes live streaming!</li>
-  </ul>
-</li>
-<li><b>Always add heartbeats + max stream duration:</b> Send SSE comment pings (<code>: ping
-
-</code>) every 15–30 seconds to detect silently half-open dead sockets and keep load balancers from killing healthy idle streams.</li>
-</ol></div>
+<div class="basics mask"><p><strong>Start from the basics:</strong> Instead of making your mobile app remember 20 different backend service URLs, handle 20 CORS policies, and validate auth everywhere, you put a smart reception desk in front: the <b>API Gateway</b> (e.g., Spring Cloud Gateway, Kong, Envoy, AWS API Gateway).</p>
+<pre class="mask">Mobile / Web Client
+        │
+  [ API Gateway ]  (AuthN, Rate limit, TLS, Routing, Logging)
+   ├── /orders/**   ──▶ Order Service
+   ├── /payments/** ──▶ Payment Service
+   └── /users/**    ──▶ User Service</pre>
+<p><b>Common responsibilities:</b></p>
+<ul><li><b>Routing &amp; versioning:</b> Forward <code>/api/v1/orders</code> to the right service cluster.</li><li><b>Security:</b> Verify JWTs, terminate TLS, enforce CORS and WAF rules.</li><li><b>Traffic control:</b> Per-user/IP rate limiting, request size caps, timeouts.</li><li><b>BFF (Backend for Frontend):</b> Optional separate gateways tailored for mobile vs web payloads.</li></ul>
+<p><b>Watch out:</b> Don’t put heavy business logic in the gateway, and always deploy it redundantly so it isn’t a single point of failure.</p></div>
 <h4>Key points to remember</h4>
-<ul class="mask"><li><b>Bounded per-client buffers</b> — One slow socket never bloats RAM or stalls fast clients.</li><li><b>Policy fits data type</b> — Coalesce latest state ticks; disconnect + replay ordered logs.</li><li><b>Support cursor resume</b> — Use <code>Last-Event-ID</code> / sequence offsets to catch up cleanly.</li><li><b>Heartbeats + write timeouts</b> — Detect half-open dead sockets and reclaim memory promptly.</li></ul>
+<ul class="mask"><li><b>Single entry point</b> — Hides internal service topology from clients.</li><li><b>Cross-cutting edge logic</b> — Centralizes auth, rate limits, TLS, and correlation IDs.</li><li><b>No business logic</b> — Keep gateways thin and horizontally scaled.</li></ul>
 </details>
 </div>
-</article><article data-level="Expert">
-<h3>094 &nbsp;Design a bulk permission check. <small>Expert</small></h3>
+</article>
+
+<article data-level="Intermediate">
+<h3>098 &nbsp;What is Service Discovery? <small>Intermediate</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
-<div class="ir mask"><p>Replace N individual permission RPCs with one batch endpoint that validates the caller once, caps batch size, deduplicates repeated checks, evaluates items concurrently under a deadline, and returns explicit fail-closed decisions mapped by <code>item_id</code>.</p></div>
+<div class="ir mask"><p>Service Discovery lets microservices dynamically find each other’s live network addresses without hardcoding IP addresses. Services register on startup, send health heartbeats, and callers look them up via a registry or platform DNS (like Kubernetes Services).</p></div>
 <details open="">
 <summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> Imagine loading a dashboard of 100 documents where the UI needs to know which documents the user can <code>edit</code> or <code>delete</code>. Making 100 individual gRPC calls burns 100× network overhead, JWT checks, and DB queries! A <b>bulk permission check</b> collapses 100 network calls into 1 fast batch RPC—while making sure 1 bad item doesn’t break the other 99 or accidentally grant access by shifting list positions!</p>
-<figure class="diagram"><figcaption>Diagram: Bulk Permission Check Pipeline (Validate Once -&gt; Dedupe -&gt; Bounded Fan-Out -&gt; Map by Item ID)</figcaption>
-<svg viewBox="0 0 760 175" role="img" aria-label="Request with up to 100 items validates caller once, deduplicates keys, evaluates in parallel with SpiceDB/cache under deadline, returns Map keyed by item_id">
-  <rect x="12" y="34" width="148" height="82" class="svg-box" rx="8"/>
-  <text x="86" y="58" text-anchor="middle" class="svg-title">1. Validate Once</text>
-  <text x="86" y="78" text-anchor="middle" class="svg-sub">AuthN JWT once,</text>
-  <text x="86" y="96" text-anchor="middle" class="svg-sub">cap batch &lt;= 100,</text>
-  <text x="86" y="112" text-anchor="middle" class="svg-sub">dedupe pairs</text>
-  <line x1="160" y1="75" x2="192" y2="75" class="svg-arrow" marker-end="url(#arr)"/>
-
-  <rect x="196" y="34" width="175" height="82" class="svg-box-alt" rx="8"/>
-  <text x="283" y="58" text-anchor="middle" class="svg-title">2. Epoch Cache Check</text>
-  <text x="283" y="78" text-anchor="middle" class="svg-mono">(subj, rel, res, epoch)</text>
-  <text x="283" y="98" text-anchor="middle" class="svg-sub">Hits skip DB/SpiceDB;</text>
-  <text x="283" y="113" text-anchor="middle" class="svg-sub">group remaining misses</text>
-  <line x1="371" y1="75" x2="403" y2="75" class="svg-arrow" marker-end="url(#arr)"/>
-
-  <rect x="407" y="34" width="168" height="82" class="svg-box-ok" rx="8"/>
-  <text x="491" y="58" text-anchor="middle" class="svg-title">3. Bounded Eval</text>
-  <text x="491" y="78" text-anchor="middle" class="svg-sub">Batch SQL / SpiceDB</text>
-  <text x="491" y="96" text-anchor="middle" class="svg-sub">CheckBulkPermission</text>
-  <text x="491" y="112" text-anchor="middle" class="svg-sub">under tight Deadline</text>
-  <line x1="575" y1="75" x2="607" y2="75" class="svg-arrow" marker-end="url(#arr)"/>
-
-  <rect x="611" y="34" width="136" height="82" class="svg-box-warn" rx="8"/>
-  <text x="679" y="58" text-anchor="middle" class="svg-title">4. Keyed Result</text>
-  <text x="679" y="78" text-anchor="middle" class="svg-mono">map[item_id]</text>
-  <text x="679" y="98" text-anchor="middle" class="svg-sub">Errors/timeouts =&gt;</text>
-  <text x="679" y="113" text-anchor="middle" class="svg-sub">fail-closed DENY!</text>
-
-  <text x="380" y="148" text-anchor="middle" class="svg-sub">Never return bare boolean[] positional arrays — always pair every decision with its explicit item_id!</text>
-</svg>
-</figure>
-<pre data-lang="Protobuf"><code>message BulkCheckRequest {
-  repeated CheckItem items = 1; // enforce max e.g. 100 items -&gt; INVALID_ARGUMENT if exceeded!
-}
-message CheckItem { string item_id = 1; string resource_type = 2; string resource_id = 3; string action = 4; }
-message ItemDecision { bool allowed = 1; string reason_code = 2; } // map&lt;string, ItemDecision&gt; keyed by item_id!</code></pre></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Why positional arrays cause security bugs &amp; how policy epochs keep caches fresh</h4>
-<ol>
-<li><b>Why returning <code>boolean[]</code> by array index is dangerous:</b> Suppose the client sends <code>[doc-1, doc-2, doc-3]</code>. If an internal helper deduplicates <code>doc-1</code> or filters out an invalid ID and returns <code>[true, false]</code>, the client reads index 1 thinking <code>doc-2</code> is <code>false</code>—or worse, shifts a <code>true</code> onto the wrong document! Mapping results in <code>map&lt;item_id, ItemDecision&gt;</code> guarantees zero misalignment.</li>
-<li><b>Handling partial failure safely (Fail-Closed):</b> Suppose 99 items resolve in 15 ms, and <code>doc-88</code> times out or has a malformed ID. Don’t fail the entire page if partial responses are supported—instead mark <code>doc-88</code> as <code>allowed = false, reason = "EVAL_TIMEOUT"</code> (fail closed!) and return all 100 explicit decisions.</li>
-<li><b>Freshness without hurting throughput (Policy Epochs / ZedTokens):</b> Caching <code>(user, action, doc) -&gt; ALLOW</code> for 5 minutes risks serving stale access right after someone’s role is revoked. Including a fast-changing <b>policy epoch</b> or SpiceDB <code>ZedToken</code> in the cache key (incremented on policy/membership writes) gives instant invalidation on revocation while letting identical reads share cache safely!</li>
-</ol></div>
+<div class="basics mask"><p><strong>Start from the basics:</strong> In the cloud or containers, pods restart and get new IPs all the time. Hardcoding <code>10.0.1.42:8080</code> breaks within hours. Service Discovery acts like a live phonebook that always removes crashed instances and adds new healthy ones.</p>
+<table class="mask"><tr><th>Model</th><th>How it works</th><th>Examples</th></tr>
+<tr><td><b>Client-side discovery</b></td><td>Client queries registry, picks a healthy instance, and calls it directly</td><td>Eureka + Spring Cloud LoadBalancer, Consul</td></tr>
+<tr><td><b>Server-side discovery</b></td><td>Client calls a stable DNS/VIP; load balancer routes to a healthy pod</td><td>Kubernetes Service DNS + kube-proxy, AWS ALB</td></tr></table>
+<p><b>In modern cloud-native stacks:</b> Kubernetes provides DNS-based discovery out of the box (e.g., <code>http://order-service:8080</code> resolves directly to healthy pods via readiness probes), removing the need to operate a separate Eureka cluster.</p></div>
 <h4>Key points to remember</h4>
-<ul class="mask"><li><b>Validate once, cap batch</b> — Verify JWT once and bound max items (e.g. 100) per call.</li><li><b>Key results by item_id</b> — Never use positional boolean arrays that can shift on errors.</li><li><b>Deduplicate within batch</b> — Evaluate identical <code>(resource, action)</code> checks once.</li><li><b>Fail-closed per item</b> — Timeouts or item errors default safely to <code>DENY</code>.</li><li><b>Policy epoch in cache keys</b> — Invalidates cached decisions immediately on permission changes.</li></ul>
+<ul class="mask"><li><b>No hardcoded IPs</b> — Addresses change dynamically during scaling and restarts.</li><li><b>Health checks matter</b> — Only healthy/ready instances stay discoverable.</li><li><b>Client vs Server-side</b> — Eureka uses client-side lookup; Kubernetes uses server-side DNS routing.</li></ul>
 </details>
 </div>
-</article></section>
-<section id="s13"><h2>Java coding</h2><article data-level="Beginner">
-<h3>095 &nbsp;Find the first non-repeating character. <small>Beginner</small></h3>
+</article>
+
+<article data-level="Intermediate">
+<h3>099 &nbsp;What is the Circuit Breaker pattern? <small>Intermediate</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
-<div class="ir mask"><p>Count character frequencies in a <code>LinkedHashMap&lt;Character, Integer&gt;</code> (preserving first-seen order), then iterate the map entries and return the first character with count <code>1</code> in <b>O(n)</b> time.</p></div>
+<div class="ir mask"><p>A Circuit Breaker (e.g., Resilience4j) wraps remote calls and fails fast when a downstream service is repeatedly failing or timing out. It transitions between Closed, Open, and Half-Open states to prevent cascading failures and give the failing service time to recover.</p></div>
 <details open="">
 <summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> Why can’t we answer in a single pass as soon as we see a character? Because when you look at the first letter <code>'s'</code> of <code>"swiss"</code>, you don’t know yet whether another <code>'s'</code> appears at the end! You must count the entire string first, and <em>then</em> pick the earliest one whose final count is <code>1</code>.</p>
-<table class="ref">
-<thead><tr><th>Approach</th><th>Time</th><th>Space</th><th>When to Use</th></tr></thead>
-<tbody>
-<tr><td>Nested loops (brute force)</td><td>O(n²)</td><td>O(1)</td><td>Avoid—too slow on long strings.</td></tr>
-<tr><td><code>LinkedHashMap&lt;Character, Integer&gt;</code></td><td><b>O(n)</b></td><td>O(k) distinct chars</td><td><b>Best general Java solution</b> (handles full Unicode/mixed chars cleanly).</td></tr>
-<tr><td><code>int[26]</code> / <code>int[128]</code> array + scan <code>s</code></td><td><b>O(n)</b></td><td><b>O(1)</b> fixed array</td><td>Fastest zero-boxing option if guaranteed ASCII / <code>'a'..'z'</code>.</td></tr>
-</tbody>
-</table>
-<pre data-lang="Java"><code>static Character firstUnique(String s) {
-    if (s == null || s.isEmpty()) return null;
-    Map&lt;Character, Integer&gt; counts = new LinkedHashMap&lt;&gt;();
-    for (int i = 0; i &lt; s.length(); i++) {
-        char c = s.charAt(i);
-        counts.merge(c, 1, Integer::sum); // counts frequency while keeping first-seen order
+<div class="basics mask"><p><strong>Start from the basics:</strong> Just like an electrical breaker trips to protect your house from a short circuit, a software circuit breaker stops your Order Service from piling up hundreds of stuck threads waiting 30 seconds each for a dead Payment Service.</p>
+<pre class="mask">[CLOSED] ──(failure rate &gt; threshold, e.g. 50%)──▶ [OPEN] (fail fast / fallback)
+   ▲                                                   │
+   └──(trial calls succeed)── [HALF-OPEN] ◀──(wait duration elapses)</pre>
+<ul><li><b>Closed (normal):</b> Requests flow through; errors and slow calls are tracked in a sliding window.</li><li><b>Open (tripped):</b> Calls immediately fail fast (or return a safe fallback) without hitting the struggling service.</li><li><b>Half-Open (testing):</b> After a wait period, a small number of probe calls are allowed through. If they succeed, the breaker closes; if they fail, it opens again.</li></ul>
+<p><b>Important:</b> Combine a circuit breaker with realistic timeouts. Never blindly return a fake "success" fallback for critical writes like payments—fail clearly or queue for retry.</p></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Three states</b> — Closed (normal), Open (fail fast), Half-Open (probe recovery).</li><li><b>Stops cascades</b> — Frees caller threads and relieves load on a struggling dependency.</li><li><b>Safe fallbacks</b> — Good for cached reads/recommendations; never fake success on money writes.</li></ul>
+</details>
+</div>
+</article>
+
+<article data-level="Intermediate">
+<h3>100 &nbsp;What are Timeout, Retry, Rate Limiting, and Bulkhead patterns? <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>They are core resilience patterns: Timeouts bound waiting, Retries recover transient blips with backoff and jitter, Rate Limiting caps incoming request volume, and Bulkheads isolate thread/connection pools so one slow dependency cannot exhaust the entire service.</p></div>
+<details open="">
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p><strong>Start from the basics:</strong> In distributed systems, networks drop packets and services slow down. These four patterns keep one hiccup from taking down everything:</p>
+<table class="mask"><tr><th>Pattern</th><th>Problem it prevents</th><th>Best practice</th></tr>
+<tr><td><b>Timeout</b></td><td>Threads hanging forever on a silent network</td><td>Always set connect + read timeouts shorter than caller SLA</td></tr>
+<tr><td><b>Retry</b></td><td>Transient network glitches or brief restarts</td><td>Retry only idempotent ops, max 2–3 times, exponential backoff + jitter</td></tr>
+<tr><td><b>Rate Limiting</b></td><td>Traffic spikes/abuse overloading a service</td><td>Token bucket / sliding window (return HTTP <code>429</code>)</td></tr>
+<tr><td><b>Bulkhead</b></td><td>One slow downstream eating 100% of threads</td><td>Separate bounded thread/connection pools per dependency</td></tr></table>
+<p><b>Retry storm warning:</b> Retrying non-idempotent requests without an idempotency key causes duplicate payments. And retrying without jitter makes all clients hammer a recovering server at the exact same instant.</p></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Always set timeouts</b> — Never rely on infinite defaults.</li><li><b>Backoff + jitter</b> — Spreads retries out to avoid retry storms.</li><li><b>Idempotency required</b> — Only retry safe or idempotency-keyed operations.</li><li><b>Bulkhead isolates blast radius</b> — Like watertight compartments on a ship.</li></ul>
+</details>
+</div>
+</article>
+
+<article data-level="Advanced">
+<h3>101 &nbsp;How do you handle distributed transactions (Saga vs 2PC)? <small>Advanced</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>Because each microservice owns its own database, avoid Two-Phase Commit (2PC) due to locking and poor availability. Instead, use the Saga pattern: a chain of local transactions coordinated by events (choreography) or an orchestrator, with compensating transactions to undo completed steps on failure.</p></div>
+<details open="">
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p><strong>Start from the basics:</strong> In a monolith, creating an order, reserving inventory, and charging a card can run in one <code>@Transactional</code> DB commit. With microservices, those are 3 separate databases—so you can’t use a single SQL transaction.</p>
+<table class="mask"><tr><th>Approach</th><th>How it works</th><th>Pros / Cons</th></tr>
+<tr><td><b>2PC (Two-Phase Commit)</b></td><td>Coordinator locks all DBs, asks prepare, then commit</td><td>Strong consistency, but holds locks, hurts throughput, coordinator SPOF</td></tr>
+<tr><td><b>Saga — Choreography</b></td><td>Services publish events and react to each other</td><td>Decoupled, simple for 2–3 steps; harder to trace in complex flows</td></tr>
+<tr><td><b>Saga — Orchestration</b></td><td>A central orchestrator calls/commands each step and handles rollbacks</td><td>Easy to visualize, monitor &amp; debug; one workflow service to maintain</td></tr></table>
+<pre class="mask">Happy path:  Order(PENDING) ─▶ Reserve Stock ─▶ Charge Card ─▶ Order(CONFIRMED)
+On failure:  Payment FAILS  ─▶ Release Stock (compensation) ─▶ Order(CANCELLED)</pre>
+<p><b>Important:</b> Compensating actions are <i>business reversals</i> (e.g., refund payment, release stock), not database rollbacks—and they must be <b>idempotent</b> because retries happen.</p></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Avoid 2PC across services</b> — Poor scalability and availability under network faults.</li><li><b>Choreography vs Orchestration</b> — Events for small flows; orchestrator for complex multi-step workflows.</li><li><b>Idempotent compensations</b> — Undo actions must safely handle retries.</li><li><b>Eventual consistency</b> — Design UIs and statuses (<code>PENDING</code> → <code>CONFIRMED</code>) accordingly.</li></ul>
+</details>
+</div>
+</article>
+
+<article data-level="Advanced">
+<h3>102 &nbsp;What is the Transactional Outbox pattern? <small>Advanced</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>The Transactional Outbox pattern solves the dual-write problem by saving the business entity and an outbox event row inside the same local database transaction. A separate relay (polling publisher or Debezium CDC) reads the outbox table and publishes to Kafka/RabbitMQ with at-least-once delivery.</p></div>
+<details open="">
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p><strong>Start from the basics:</strong> If an Order Service writes an order to PostgreSQL and then calls <code>kafka.send()</code>, a crash between those two calls leaves the database updated with <b>no event published</b>. Writing directly to both systems is called a <b>dual write</b> and is never atomic.</p>
+<pre class="mask">1. Single DB Transaction:
+   BEGIN;
+     INSERT INTO orders ...;
+     INSERT INTO outbox_events (id, topic, payload, status) ...;
+   COMMIT;
+
+2. Outbox Relay (Polling worker or Debezium CDC):
+   Reads unpublished rows ─▶ Publishes to Kafka ─▶ Marks published
+
+3. Consumer:
+   Uses event ID for idempotent processing (handles duplicate publishes)</pre>
+<p><b>Polling vs CDC (Debezium):</b> Polling is simple to build with Spring scheduled tasks (watch DB load at high scale). Debezium reads the database WAL/binlog with low latency and zero polling overhead, though it adds Kafka Connect ops.</p></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Eliminates lost events</b> — DB state and outbox row commit or roll back atomically.</li><li><b>At-least-once relay</b> — Consumers must still deduplicate by unique event ID.</li><li><b>Housekeeping</b> — Archive or purge old published outbox rows periodically.</li></ul>
+</details>
+</div>
+</article>
+
+<article data-level="Advanced">
+<h3>103 &nbsp;How do you ensure data consistency across microservices? <small>Advanced</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>Accept eventual consistency across service boundaries and achieve reliability by combining Transactional Outbox, Saga workflows, idempotent consumers with unique event IDs, reconciliation jobs, and read models (CQRS) where cross-service queries are needed.</p></div>
+<details open="">
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p><strong>Start from the basics:</strong> You rarely get instant global consistency across separate databases without sacrificing uptime (CAP theorem). Instead, senior engineers guarantee <b>reliable eventual consistency</b> using layered defenses:</p>
+<ul><li><b>Atomic writes locally:</b> Keep strongly consistent invariants inside one service’s DB transaction.</li><li><b>Outbox + At-least-once messaging:</b> Ensure events are never lost between DB commit and broker publish.</li><li><b>Idempotency everywhere:</b> Use unique event/idempotency keys so retries never double-charge or double-create.</li><li><b>CQRS read models:</b> Project events from multiple services into a query DB/Elasticsearch for fast dashboard searches.</li><li><b>Reconciliation jobs:</b> Periodically compare critical states (e.g., payments vs orders ledger) and alert/auto-heal drift.</li></ul></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Strong inside, eventual across</b> — ACID within a service; events between services.</li><li><b>No cross-service DB joins</b> — Use APIs or CQRS read projections instead.</li><li><b>Verify drift</b> — Scheduled reconciliation catches silent mismatches in money/inventory systems.</li></ul>
+</details>
+</div>
+</article>
+
+<article data-level="Intermediate">
+<h3>104 &nbsp;How do you trace and debug requests across microservices? <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>Use the three pillars of observability—structured logs, metrics, and distributed tracing (OpenTelemetry). Propagate a correlation/trace ID (W3C <code>traceparent</code>) across HTTP headers and Kafka headers so you can reconstruct a request’s full timeline and pinpoint the slow or failing hop.</p></div>
+<details open="">
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p><strong>Start from the basics:</strong> When one checkout request touches 5 services and fails after 4 seconds, grepping 5 separate server logs is a nightmare. <b>Distributed tracing</b> attaches a unique passport stamp (<code>traceId</code>) at the API Gateway and gives each service call a <code>spanId</code>.</p>
+<pre class="mask">traceId=abc123
+ ├── span 1: API Gateway     (4200 ms)
+ ├── span 2: Order Service   ( 180 ms)
+ ├── span 3: Payment Service (3850 ms)  ◀── Root bottleneck found!
+ └── span 4: Kafka Producer  (  15 ms)</pre>
+<ul><li><b>Logs (structured JSON):</b> Include <code>traceId</code>, <code>spanId</code>, <code>userId</code>/<code>orderId</code> via MDC (ELK / Loki).</li><li><b>Metrics:</b> RED metrics—Rate, Errors, Duration (Prometheus + Grafana) with p95/p99 latency alerts.</li><li><b>Traces:</b> OpenTelemetry SDK exporting to Jaeger, Zipkin, Tempo, or Datadog.</li></ul></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Propagate context</b> — Pass <code>traceparent</code> through both HTTP and Kafka headers.</li><li><b>Correlate logs + traces</b> — Clicking a slow span jumps straight to that request’s logs.</li><li><b>Measure p95/p99</b> — Averages hide tail-latency outages.</li></ul>
+</details>
+</div>
+</article>
+
+<article data-level="Advanced">
+<h3>105 &nbsp;How do you decompose a monolith into microservices? <small>Advanced</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>Use the Strangler Fig pattern combined with Domain-Driven Design (DDD) bounded contexts. Extract one well-bounded, high-value module at a time behind an API Gateway, migrate its data safely, verify in production, and gradually retire the old monolith path—avoiding risky big-bang rewrites.</p></div>
+<details open="">
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p><strong>Start from the basics:</strong> A "big-bang rewrite" (freezing features for 12 months to rebuild everything) almost always fails. The <b>Strangler Fig pattern</b> wraps the old monolith behind a router and replaces one slice at a time while keeping the business running.</p>
+<pre class="mask">Step 1: Route 100% traffic ──▶ Monolith
+Step 2: Route /notifications ──▶ New Notification Service   (everything else ──▶ Monolith)
+Step 3: Route /orders        ──▶ New Order Service          (monolith shrinks over time)
+Step 4: Retire old monolith modules safely</pre>
+<p><b>How to pick what to extract first:</b> Start with low-coupling, frequently changing, or independently scaling modules (like Notifications, Search, or Reporting)—not the tangled core database tables.</p></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Strangler Fig</b> — Incremental replacement beats big-bang rewrites.</li><li><b>DDD bounded contexts</b> — Align service boundaries with business ownership and ubiquitous language.</li><li><b>Split data last/carefully</b> — Use views, CDC, or dual-read validation to split shared DB tables safely.</li></ul>
+</details>
+</div>
+</article>
+
+<article data-level="Advanced">
+<h3>106 &nbsp;How do you handle authentication and authorization in microservices? <small>Advanced</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>Authenticate users once at the API Gateway (OAuth2 / OIDC) and propagate signed JWTs containing identity claims downstream. Authorize close to business resources (RBAC/ABAC or a centralized policy/ACL service), and secure internal service-to-service traffic with mTLS or short-lived service tokens.</p></div>
+<details open="">
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p><strong>Start from the basics:</strong> <b>Authentication (AuthN)</b> answers <i>"Who are you?"</i>. <b>Authorization (AuthZ)</b> answers <i>"Are you allowed to do this?"</i>. In microservices, you want fast verification without calling an Auth DB on every single request.</p>
+<table class="mask"><tr><th>Layer</th><th>Mechanism</th><th>Purpose</th></tr>
+<tr><td><b>Edge (User → Gateway)</b></td><td>OAuth2 / OIDC + short-lived JWT + Refresh token</td><td>Central login &amp; token validation without sticky sessions</td></tr>
+<tr><td><b>Service → Service</b></td><td>mTLS (service mesh like Istio) or OAuth2 client-credentials</td><td>Ensures only trusted internal services can call private APIs</td></tr>
+<tr><td><b>Authorization</b></td><td>RBAC/ABAC claims, or centralized ACL service (e.g., SpiceDB/OPA)</td><td>Fine-grained permission checks on resources and actions</td></tr></table>
+<p><b>Watch out for JWT revocation:</b> Because JWTs are stateless, keep access tokens short-lived (e.g., 5–15 min) and use refresh tokens or a small deny-list/epoch in Redis when immediate logout or permission revocation is needed.</p></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Short-lived JWTs</b> — Limits blast radius if a token leaks.</li><li><b>Zero trust internally</b> — Don’t assume internal network = trusted; use mTLS or service tokens.</li><li><b>Validate AuthZ close to data</b> — Gateway checks identity; services enforce domain permissions.</li></ul>
+</details>
+</div>
+</article>
+
+</section><section id="s15"><h2>Design patterns</h2>
+
+<article data-level="Beginner">
+<h3>120 &nbsp;What are GoF Design Patterns (Creational, Structural, Behavioral)? <small>Beginner</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>Design patterns are reusable, proven solutions to recurring OOP design problems. Gang of Four (GoF) groups them into three families: <strong>Creational</strong> (how objects are created), <strong>Structural</strong> (how objects are composed), and <strong>Behavioral</strong> (how objects collaborate and communicate).</p></div>
+<details open="">
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p><strong>Start from the basics:</strong> Patterns aren’t code you copy-paste—they’re shared engineering vocabulary. Saying "use a Strategy here instead of a huge <code>if/else</code>" immediately communicates the design to your whole team.</p>
+<table class="mask"><tr><th>Category</th><th>Core Question</th><th>Must-Know Patterns</th></tr>
+<tr><td><b>Creational</b></td><td>How should objects be instantiated?</td><td>Singleton (see Q115), Factory Method, Abstract Factory, Builder, Prototype</td></tr>
+<tr><td><b>Structural</b></td><td>How should classes/objects connect?</td><td>Adapter, Decorator, Facade, Proxy</td></tr>
+<tr><td><b>Behavioral</b></td><td>How should objects share responsibility?</td><td>Strategy, Observer, Template Method, Chain of Responsibility</td></tr></table>
+<p><i>Tip:</i> Pair patterns with SOLID principles (see Q012). Don’t force a pattern where a simple function or <code>if</code> statement is clearer.</p></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>3 families</b> — Creational (birth), Structural (wiring), Behavioral (communication).</li><li><b>Avoid over-engineering</b> — Apply patterns only when they solve a real change/complexity problem.</li><li><b>See also</b> — SOLID (Q012) and Singleton implementations (Q115).</li></ul>
+</details>
+</div>
+</article>
+
+<article data-level="Intermediate">
+<h3>115 &nbsp;Singleton Design Pattern: all thread-safe implementations <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>The Singleton pattern ensures a class has only one instance with a global access point. In modern Java, prefer the <strong>Enum Singleton</strong> (immune to reflection and serialization bugs) or the <strong>Bill Pugh static holder</strong>; if using Double-Checked Locking, mark the instance <code>volatile</code>.</p></div>
+<details open="">
+<summary>Detailed explanation</summary>
+<div class="basics mask"><table class="mask"><tr><th>Implementation</th><th>Thread-safe?</th><th>Lazy?</th><th>Notes</th></tr>
+<tr><td><b>1. Eager</b></td><td>Yes</td><td>No</td><td>Created at class load; simple if lightweight</td></tr>
+<tr><td><b>2. Lazy (naive)</b></td><td>No</td><td>Yes</td><td>Broken under concurrent threads</td></tr>
+<tr><td><b>3. Synchronized method</b></td><td>Yes</td><td>Yes</td><td>Slow; locks on every <code>getInstance()</code> call</td></tr>
+<tr><td><b>4. Double-Checked Locking (DCL)</b></td><td>Yes</td><td>Yes</td><td>Needs <code>volatile</code> to prevent instruction reordering</td></tr>
+<tr><td><b>5. Bill Pugh (static inner class)</b></td><td>Yes</td><td>Yes</td><td>Clean, lock-free; JVM loads inner class lazily</td></tr>
+<tr><td><b>6. Enum Singleton</b></td><td>Yes</td><td>No*</td><td>Best overall—safe against reflection &amp; serialization</td></tr></table>
+<pre class="mask">// Double-Checked Locking (must use volatile!)
+public class Config {
+  private static volatile Config instance;
+  private Config() {}
+  public static Config getInstance() {
+    if (instance == null) {
+      synchronized (Config.class) {
+        if (instance == null) instance = new Config();
+      }
     }
-    for (var entry : counts.entrySet()) {
-        if (entry.getValue() == 1) return entry.getKey();
-    }
-    return null; // or Optional&lt;Character&gt;.empty() if caller prefers Optional
-}</code></pre></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Dry-run on <code>"swiss"</code> and <code>"aabb"</code></h4>
-<p>Let’s trace <code>firstUnique("swiss")</code> step by step:</p>
-<table class="ref">
-<thead><tr><th>Step / Index</th><th>Char</th><th><code>LinkedHashMap</code> State (in insertion order)</th></tr></thead>
-<tbody>
-<tr><td>i = 0</td><td><code>'s'</code></td><td><code>{'s': 1}</code></td></tr>
-<tr><td>i = 1</td><td><code>'w'</code></td><td><code>{'s': 1, 'w': 1}</code></td></tr>
-<tr><td>i = 2</td><td><code>'i'</code></td><td><code>{'s': 1, 'w': 1, 'i': 1}</code></td></tr>
-<tr><td>i = 3</td><td><code>'s'</code></td><td><code>{'s': 2, 'w': 1, 'i': 1}</code></td></tr>
-<tr><td>i = 4</td><td><code>'s'</code></td><td><code>{'s': 3, 'w': 1, 'i': 1}</code></td></tr>
-</tbody>
-</table>
-<ol>
-<li><b>Pass 2 over <code>counts.entrySet()</code>:</b> First entry is <code>'s' -&gt; 3</code> (not 1, skip). Second entry is <code>'w' -&gt; 1</code> (count == 1!). Immediately return <code>'w'</code> before even inspecting <code>'i'</code>!</li>
-<li><b>Edge cases:</b> For <code>"aabb"</code>, Pass 2 sees <code>'a' -&gt; 2</code> and <code>'b' -&gt; 2</code> and returns <code>null</code>. For <code>null</code> or <code>""</code>, the guard at the top immediately returns <code>null</code> safely without throwing.</li>
-</ol></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Two passes needed</b> — Count the full string before choosing the first count of <code>1</code>.</li><li><b>LinkedHashMap keeps order</b> — Tracks both frequencies and first-seen character order.</li><li><b>O(n) time, O(k) space</b> — Single linear scan plus at most distinct alphabet entries.</li><li><b>Handle edge cases</b> — Return <code>null</code>/empty cleanly for null, empty, or all-repeating strings.</li></ul>
-</details>
-</div>
-</article><article data-level="Intermediate">
-<h3>096 &nbsp;Solve Two Sum. <small>Intermediate</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>Scan the array once while keeping a <code>HashMap&lt;Integer, Integer&gt;</code> of seen values to indices; check if <code>target - nums[i]</code> is already in the map <b>before</b> inserting <code>nums[i]</code>, running in <b>O(n)</b> time and space.</p></div>
-<details open="">
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> The brute-force way checks every pair <code>(i, j)</code> using nested loops, taking <b>O(n²)</b> time. Why is that wasteful? When standing at <code>nums[i] = 7</code> with <code>target = 9</code>, you already know the exact partner you need: <code>9 - 7 = 2</code>! Instead of scanning forward through the rest of the array for <code>2</code>, keep a <code>HashMap</code> of numbers you already passed so you can ask "Have I seen <code>2</code> yet?" in <b>O(1)</b> time.</p>
-<table class="ref">
-<thead><tr><th>Approach</th><th>Time</th><th>Space</th><th>Notes</th></tr></thead>
-<tbody>
-<tr><td>Brute force nested loops</td><td>O(n²)</td><td>O(1)</td><td>Too slow for large arrays.</td></tr>
-<tr><td>Sort + two pointers</td><td>O(n log n)</td><td>O(n) to keep original indices</td><td>Sorting scrambles original indices unless wrapped; best only if array is already sorted!</td></tr>
-<tr><td><b>One-pass <code>HashMap</code></b></td><td><b>O(n)</b></td><td>O(n)</td><td><b>Optimal for unsorted arrays</b>—handles duplicates and negatives cleanly.</td></tr>
-</tbody>
-</table>
-<pre data-lang="Java"><code>static int[] twoSum(int[] nums, int target) {
-    Map&lt;Integer, Integer&gt; seen = new HashMap&lt;&gt;(); // value -&gt; index
-    for (int i = 0; i &lt; nums.length; i++) {
-        int need = target - nums[i];
-        Integer partnerIdx = seen.get(need);
-        if (partnerIdx != null) {
-            return new int[] { partnerIdx, i }; // found!
-        }
-        seen.put(nums[i], i); // insert AFTER checking so same index isn't reused!
-    }
-    return new int[0]; // or throw IllegalArgumentException if guaranteed solution
-}</code></pre></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Dry-run on <code>nums = [3, 2, 4]</code>, <code>target = 6</code></h4>
-<p>Notice why <code>3 + 3 = 6</code> is the classic bug if you pre-fill the map or insert before checking! Let’s trace:</p>
-<table class="ref">
-<thead><tr><th><code>i</code></th><th><code>nums[i]</code></th><th><code>need = 6 - nums[i]</code></th><th><code>seen.get(need)</code></th><th>Action / <code>seen</code> after step</th></tr></thead>
-<tbody>
-<tr><td>0</td><td><code>3</code></td><td><code>6 - 3 = 3</code></td><td><code>null</code> (3 isn’t in map yet!)</td><td><code>seen.put(3, 0)</code> -&gt; <code>{3: 0}</code></td></tr>
-<tr><td>1</td><td><code>2</code></td><td><code>6 - 2 = 4</code></td><td><code>null</code></td><td><code>seen.put(2, 1)</code> -&gt; <code>{3: 0, 2: 1}</code></td></tr>
-<tr><td>2</td><td><code>4</code></td><td><code>6 - 4 = 2</code></td><td><b><code>1</code> (Found!)</b></td><td>Return <code>[1, 2]</code> (<code>2 + 4 = 6</code>)!</td></tr>
-</tbody>
-</table>
-<ol>
-<li><b>What if duplicate values ARE the answer (<code>[3, 3]</code>, <code>target = 6</code>)?</b> At <code>i = 0</code>, <code>seen</code> is empty so <code>seen.put(3, 0)</code> runs. At <code>i = 1</code>, <code>need = 3</code> matches <code>seen.get(3) == 0</code> BEFORE overwriting key <code>3</code>, returning <code>[0, 1]</code> cleanly!</li>
-</ol></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Complement lookup</b> — Check <code>seen.get(target - nums[i])</code> in O(1) average time.</li><li><b>Check before insert</b> — Prevents an element from pairing with its own index.</li><li><b>Handles duplicates</b> — <code>[3, 3]</code> finds index <code>0</code> before index <code>1</code> overwrites it.</li><li><b>O(n) time &amp; space</b> — Single linear pass over the array.</li></ul>
-</details>
-</div>
-</article><article data-level="Beginner">
-<h3>097 &nbsp;Remove duplicates from a sorted array. <small>Beginner</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>Because the array is sorted, use an in-place slow write index: iterate through the array and copy each element to <code>nums[write++]</code> only when it differs from <code>nums[write - 1]</code>, taking <b>O(n)</b> time and <b>O(1)</b> space.</p></div>
-<details open="">
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> If the array were unsorted, you’d need a <code>HashSet</code> (O(n) extra memory). Because it’s <b>sorted</b>—like <code>[1, 1, 2, 2, 2, 5]</code>—every duplicate of <code>1</code> appears immediately after <code>1</code>! So you only ever need to compare the current element against the <b>most recently kept unique element</b>.</p>
-<figure class="diagram"><figcaption>Diagram: Two-Pointer In-Place Compaction (Slow writeIndex vs Fast scan)</figcaption>
-<svg viewBox="0 0 760 135" role="img" aria-label="In-place two-pointer compaction on sorted array [1, 1, 2, 2, 5]">
-  <rect x="30" y="24" width="65" height="42" class="svg-box-ok"/><text x="62" y="50" text-anchor="middle" class="svg-mono">1</text>
-  <rect x="95" y="24" width="65" height="42" class="svg-box-ok"/><text x="127" y="50" text-anchor="middle" class="svg-mono">2</text>
-  <rect x="160" y="24" width="65" height="42" class="svg-box-ok"/><text x="192" y="50" text-anchor="middle" class="svg-mono">5</text>
-  <rect x="225" y="24" width="65" height="42" class="svg-box-alt"/><text x="257" y="50" text-anchor="middle" class="svg-sub">2</text>
-  <rect x="290" y="24" width="65" height="42" class="svg-box-alt"/><text x="322" y="50" text-anchor="middle" class="svg-sub">5</text>
-  <text x="257" y="88" text-anchor="middle" class="svg-title">^ write = 3 (returns 3)</text>
-  <text x="545" y="50" text-anchor="middle" class="svg-sub">First 'write' slots hold [1, 2, 5];</text>
-  <text x="545" y="70" text-anchor="middle" class="svg-sub">trailing slots beyond 'write' are ignored.</text>
-</svg>
-</figure>
-<pre data-lang="Java"><code>static int removeDuplicates(int[] sorted) {
-    if (sorted == null || sorted.length == 0) return 0;
-    int write = 0;
-    for (int n : sorted) {
-        if (write == 0 || sorted[write - 1] != n) {
-            sorted[write++] = n;
-        }
-    }
-    return write;
-}</code></pre></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Tracing <code>[1, 1, 2, 2, 5]</code></h4>
-<table class="ref">
-<thead><tr><th>Read <code>n</code></th><th>Condition <code>write == 0 || sorted[write-1] != n</code></th><th>Action</th><th>Array &amp; <code>write</code></th></tr></thead>
-<tbody>
-<tr><td><code>1</code></td><td><code>write == 0</code> (True)</td><td><code>sorted[0] = 1; write = 1</code></td><td><code>[1, 1, 2, 2, 5]</code>, <code>write=1</code></td></tr>
-<tr><td><code>1</code></td><td><code>sorted[0] != 1</code> (False)</td><td>Skip duplicate</td><td><code>[1, 1, 2, 2, 5]</code>, <code>write=1</code></td></tr>
-<tr><td><code>2</code></td><td><code>sorted[0] (1) != 2</code> (True)</td><td><code>sorted[1] = 2; write = 2</code></td><td><code>[1, 2, 2, 2, 5]</code>, <code>write=2</code></td></tr>
-<tr><td><code>2</code></td><td><code>sorted[1] (2) != 2</code> (False)</td><td>Skip duplicate</td><td><code>[1, 2, 2, 2, 5]</code>, <code>write=2</code></td></tr>
-<tr><td><code>5</code></td><td><code>sorted[1] (2) != 5</code> (True)</td><td><code>sorted[2] = 5; write = 3</code></td><td><code>[1, 2, 5, 2, 5]</code>, <code>write=3</code></td></tr>
-</tbody>
-</table>
-<p>Returns <code>3</code>; the caller reads <code>sorted[0..2]</code> -&gt; <code>[1, 2, 5]</code>. Notice also how cleanly the condition generalizes to "allow at most K duplicates": just compare <code>write &lt; k || sorted[write - k] != n</code>!</p></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Sorted = adjacent dupes</b> — Only compare against the last written element <code>sorted[write - 1]</code>.</li><li><b>In-place O(1) space</b> — Overwrites prefix directly without extra sets or lists.</li><li><b>O(n) single pass</b> — Reads each element once and returns unique count <code>write</code>.</li><li><b>Generalizes to K dupes</b> — Compare against <code>sorted[write - k]</code> to allow up to <code>k</code> copies.</li></ul>
-</details>
-</div>
-</article><article data-level="Beginner">
-<h3>098 &nbsp;Find the second-largest distinct number. <small>Beginner</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>Track nullable <code>first</code> and <code>second</code> distinct values in a single <b>O(n)</b> pass: promote new maximums while demoting <code>first</code> to <code>second</code>, ignore ties equal to <code>first</code>, and return <code>OptionalInt</code>.</p></div>
-<details open="">
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> Why shouldn’t you just sort the array and grab index <code>len - 2</code>? Two reasons: sorting takes <b>O(n log n)</b> instead of <b>O(n)</b>, and if the array is <code>[10, 10, 4]</code>, index <code>len - 2</code> gives <code>10</code> instead of the second-largest <em>distinct</em> value <code>4</code>! Also, initializing <code>second = Integer.MIN_VALUE</code> breaks on arrays like <code>[-5, -2147483648]</code> because you can’t tell "no second distinct element" apart from <code>MIN_VALUE</code>.</p>
-<pre data-lang="Java"><code>static OptionalInt secondLargest(int[] values) {
-    if (values == null || values.length &lt; 2) return OptionalInt.empty();
-    Integer first = null, second = null;
-    for (int n : values) {
-        if (first == null || n &gt; first) {
-            second = first;
-            first = n;
-        } else if (n &lt; first &amp;&amp; (second == null || n &gt; second)) {
-            second = n;
-        }
-        // Notice: if n == first, do NOTHING so duplicates of the max don't wipe out second!
-    }
-    return second == null ? OptionalInt.empty() : OptionalInt.of(second);
-}</code></pre></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Tracing ties, negatives, and single-distinct arrays</h4>
-<p>Trace <code>values = [9, 9, 3, 12, 10]</code>:</p>
-<table class="ref">
-<thead><tr><th><code>n</code></th><th>Branch Taken</th><th><code>first</code></th><th><code>second</code></th></tr></thead>
-<tbody>
-<tr><td><code>9</code></td><td><code>first == null</code> -&gt; demote null, set first=9</td><td><code>9</code></td><td><code>null</code></td></tr>
-<tr><td><code>9</code></td><td><code>n == first</code> -&gt; <b>skip tie!</b></td><td><code>9</code></td><td><code>null</code></td></tr>
-<tr><td><code>3</code></td><td><code>3 &lt; 9 &amp;&amp; second == null</code> -&gt; set second=3</td><td><code>9</code></td><td><code>3</code></td></tr>
-<tr><td><code>12</code></td><td><code>12 &gt; 9</code> -&gt; demote 9 to second, first=12</td><td><code>12</code></td><td><code>9</code></td></tr>
-<tr><td><code>10</code></td><td><code>10 &lt; 12 &amp;&amp; 10 &gt; 9</code> -&gt; update second=10</td><td><code>12</code></td><td><code>10</code></td></tr>
-</tbody>
-</table>
-<ol>
-<li><b>Result:</b> Returns <code>OptionalInt.of(10)</code>.</li>
-<li><b>All-equal edge case <code>[7, 7, 7]</code>:</b> Every element after the first hits <code>n == first</code> and skips. At the end, <code>second == null</code>, so it cleanly returns <code>OptionalInt.empty()</code>!</li>
-<li><b>Negative + <code>MIN_VALUE</code> edge case <code>[-5, Integer.MIN_VALUE]</code>:</b> <code>first = -5, second = -2147483648</code> -> returns <code>OptionalInt.of(-2147483648)</code> accurately!</li>
-</ol></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>One pass, O(1) space</b> — No sorting needed; tracks top two distinct values.</li><li><b>Ignore ties on max</b> — Check <code>n &lt; first</code> so duplicate maximums don’t overwrite <code>second</code>.</li><li><b>Null beats MIN_VALUE</b> — Nullable <code>Integer</code> handles negative values and <code>Integer.MIN_VALUE</code>.</li><li><b>OptionalInt return</b> — Cleanly signals when fewer than two distinct numbers exist.</li></ul>
-</details>
-</div>
-</article><article data-level="Intermediate">
-<h3>099 &nbsp;Reverse a linked list. <small>Intermediate</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>Walk the list iteratively with <code>previous</code> and <code>current</code> pointers: save <code>next = current.next</code> first, flip <code>current.next = previous</code>, and advance both pointers until <code>current</code> is <code>null</code> in <b>O(n)</b> time and <b>O(1)</b> space.</p></div>
-<details open="">
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> A singly linked list only has forward arrows (<code>1 -&gt; 2 -&gt; 3 -&gt; null</code>). If you simply overwrite <code>1.next = null</code> without saving <code>2</code> first, nodes <code>2 -&gt; 3</code> float away unreachable in memory! Saving <code>next</code> before flipping each arrow lets you turn every link backwards safely in one pass—using zero recursion stack (so even a 1,000,000-node list never triggers <code>StackOverflowError</code>).</p>
-<figure class="diagram"><figcaption>Diagram: Three-Pointer Iterative Reversal Step</figcaption>
-<svg viewBox="0 0 760 140" role="img" aria-label="Save next, flip current.next to previous, advance previous and current">
-  <rect x="20" y="34" width="110" height="46" class="svg-box-alt" rx="6"/><text x="75" y="62" text-anchor="middle" class="svg-mono">null &lt;- 1</text>
-  <text x="75" y="102" text-anchor="middle" class="svg-title">previous</text>
-
-  <line x1="190" y1="57" x2="134" y2="57" class="svg-arrow" marker-end="url(#arr)"/>
-  <text x="162" y="47" text-anchor="middle" class="svg-sub">2. flip!</text>
-
-  <rect x="194" y="34" width="90" height="46" class="svg-box-ok" rx="6"/><text x="239" y="62" text-anchor="middle" class="svg-mono">2</text>
-  <text x="239" y="102" text-anchor="middle" class="svg-title">current</text>
-
-  <line x1="284" y1="57" x2="352" y2="57" class="svg-arrow-m" marker-end="url(#arr-m)"/>
-  <text x="318" y="47" text-anchor="middle" class="svg-sub">1. saved</text>
-
-  <rect x="356" y="34" width="110" height="46" class="svg-box" rx="6"/><text x="411" y="62" text-anchor="middle" class="svg-mono">3 -&gt; null</text>
-  <text x="411" y="102" text-anchor="middle" class="svg-title">next</text>
-
-  <text x="615" y="54" text-anchor="middle" class="svg-sub">3. Advance both:</text>
-  <text x="615" y="74" text-anchor="middle" class="svg-mono">previous = current;</text>
-  <text x="615" y="94" text-anchor="middle" class="svg-mono">current = next;</text>
-</svg>
-</figure>
-<pre data-lang="Java"><code>static class Node {
-    int value;
-    Node next;
-    Node(int value, Node next) { this.value = value; this.next = next; }
+    return instance;
+  }
 }
 
-static Node reverse(Node head) {
-    Node previous = null;
-    Node current = head;
-    while (current != null) {
-        Node next = current.next; // 1. save rest of list
-        current.next = previous;  // 2. reverse pointer backwards
-        previous = current;       // 3. shift previous forward
-        current = next;           // 4. shift current forward
-    }
-    return previous; // new head (or null if input was empty)
-}</code></pre></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Step-by-step trace on <code>1 -&gt; 2 -&gt; 3 -&gt; null</code></h4>
-<table class="ref">
-<thead><tr><th>Iteration</th><th>Before Step</th><th>Action</th><th>After Step</th></tr></thead>
-<tbody>
-<tr><td>Start</td><td><code>prev=null, curr=1</code></td><td>Enter loop (<code>curr != null</code>)</td><td>Reversed part: <code>null</code>; Remaining: <code>1-&gt;2-&gt;3</code></td></tr>
-<tr><td>1</td><td><code>prev=null, curr=1</code></td><td><code>next=2; 1.next=null; prev=1; curr=2</code></td><td>Reversed: <code>1-&gt;null</code>; Remaining: <code>2-&gt;3</code></td></tr>
-<tr><td>2</td><td><code>prev=1, curr=2</code></td><td><code>next=3; 2.next=1; prev=2; curr=3</code></td><td>Reversed: <code>2-&gt;1-&gt;null</code>; Remaining: <code>3</code></td></tr>
-<tr><td>3</td><td><code>prev=2, curr=3</code></td><td><code>next=null; 3.next=2; prev=3; curr=null</code></td><td>Reversed: <code>3-&gt;2-&gt;1-&gt;null</code>; Loop exits!</td></tr>
-</tbody>
-</table>
-<p><b>Edge cases:</b> Empty list (<code>head == null</code>) skips the loop and returns <code>previous = null</code>. Single-node list (<code>1 -&gt; null</code>) sets <code>1.next = null</code> and returns <code>1</code>. Prefer iterative over recursive (recursive takes O(n) call-stack space and can overflow on huge lists).</p></div>
+// Bill Pugh Holder (cleanest class-based lazy singleton)
+public class HolderSingleton {
+  private HolderSingleton() {}
+  private static class Holder { static final HolderSingleton INST = new HolderSingleton(); }
+  public static HolderSingleton getInstance() { return Holder.INST; }
+}</pre></div>
 <h4>Key points to remember</h4>
-<ul class="mask"><li><b>Save next before flip</b> — Storing <code>current.next</code> prevents losing the rest of the list.</li><li><b>Iterative = O(1) space</b> — Avoids O(n) recursion stack frames on long lists.</li><li><b>Return previous as head</b> — When <code>current</code> hits <code>null</code>, <code>previous</code> points to the reversed head.</li><li><b>Empty &amp; 1-node safe</b> — Starting <code>previous = null</code> handles 0 or 1 nodes naturally.</li></ul>
+<ul class="mask"><li><b>Why <code>volatile</code> in DCL?</b> — Prevents another thread from seeing a half-constructed object due to reordering.</li><li><b>Enum Singleton</b> — Protects against reflection and serialization creating a second instance.</li><li><b>Spring context note</b> — Spring manages singleton beans per container without manual Singleton boilerplate.</li></ul>
 </details>
 </div>
-</article><article data-level="Advanced">
-<h3>100 &nbsp;Implement an LRU cache. <small>Advanced</small></h3>
+</article>
+
+<article data-level="Intermediate">
+<h3>121 &nbsp;Creational patterns: Factory Method, Abstract Factory, Builder &amp; Prototype <small>Intermediate</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
-<div class="ir mask"><p>Pair a hash map (for O(1) lookup) with a doubly-linked list (for O(1) recency reordering and eviction). In Java, extend <code>LinkedHashMap</code> with <code>accessOrder = true</code> and override <code>removeEldestEntry</code> when <code>size() &gt; capacity</code>.</p></div>
+<div class="ir mask"><p><strong>Factory Method</strong> hides object creation behind a method so callers depend on interfaces. <strong>Abstract Factory</strong> creates families of related objects. <strong>Builder</strong> constructs complex objects with many optional fields cleanly. <strong>Prototype</strong> creates new objects by cloning an existing template.</p></div>
 <details open="">
 <summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> Why isn’t a plain <code>HashMap</code> enough for an LRU cache? A <code>HashMap</code> finds keys in O(1), but it has no idea which key sat untouched the longest! Why isn’t a list alone enough? A list tracks order, but finding a key inside it takes O(n). Combining <b>HashMap + Doubly-Linked List</b> (which Java’s <code>LinkedHashMap</code> already builds for you when passing <code>accessOrder = true</code>!) gives <b>O(1)</b> for both <code>get</code> and <code>put</code>.</p>
-<figure class="diagram"><figcaption>Diagram: LRU Cache (HashMap + Doubly-Linked List in Access Order)</figcaption>
-<svg viewBox="0 0 760 155" role="img" aria-label="HashMap points to doubly linked nodes; eldest at head gets evicted when size exceeds capacity, accessed node moves to tail">
-  <rect x="16" y="24" width="170" height="106" class="svg-box-alt" rx="8"/>
-  <text x="101" y="48" text-anchor="middle" class="svg-title">HashMap Bucket Index</text>
-  <text x="101" y="72" text-anchor="middle" class="svg-mono">key "A" -&gt; Node A</text>
-  <text x="101" y="92" text-anchor="middle" class="svg-mono">key "B" -&gt; Node B</text>
-  <text x="101" y="112" text-anchor="middle" class="svg-mono">key "C" -&gt; Node C</text>
+<div class="basics mask"><table class="mask"><tr><th>Pattern</th><th>Problem it solves</th><th>Real Java/Spring Example</th></tr>
+<tr><td><b>Factory Method</b></td><td>Decouple caller from concrete <code>new</code> classes</td><td><code>BeanFactory.getBean()</code>, <code>Calendar.getInstance()</code>, <code>List.of()</code></td></tr>
+<tr><td><b>Abstract Factory</b></td><td>Create matching families of objects (e.g., AWS vs GCP clients)</td><td><code>DocumentBuilderFactory</code>, UI theme widget kits</td></tr>
+<tr><td><b>Builder</b></td><td>Avoid telescoping constructors with many optional params</td><td><code>StringBuilder</code>, Lombok <code>@Builder</code>, <code>UriComponentsBuilder</code></td></tr>
+<tr><td><b>Prototype</b></td><td>Copy expensive-to-build objects cheaply</td><td>Spring <code>@Scope("prototype")</code> beans, <code>clone()</code>/copy constructors</td></tr></table>
+<pre class="mask">// Factory Method — caller only knows Notification interface
+Notification n = NotificationFactory.create("EMAIL"); // or "SMS"
+n.send("Order shipped!");
 
-  <line x1="186" y1="76" x2="225" y2="76" class="svg-arrow" marker-end="url(#arr)"/>
-
-  <rect x="229" y="24" width="515" height="106" class="svg-box" rx="8"/>
-  <text x="486" y="46" text-anchor="middle" class="svg-title">Doubly-Linked List (Capacity = 2)</text>
-
-  <rect x="248" y="62" width="140" height="46" class="svg-box-warn" rx="6"/>
-  <text x="318" y="82" text-anchor="middle" class="svg-mono">HEAD (LRU): B</text>
-  <text x="318" y="99" text-anchor="middle" class="svg-sub">Evicted next!</text>
-
-  <line x1="388" y1="85" x2="424" y2="85" class="svg-arrow" marker-end="url(#arr)"/>
-
-  <rect x="428" y="62" width="135" height="46" class="svg-box-ok" rx="6"/>
-  <text x="495" y="82" text-anchor="middle" class="svg-mono">A (just read!)</text>
-  <text x="495" y="99" text-anchor="middle" class="svg-sub">Moved toward tail</text>
-
-  <line x1="563" y1="85" x2="599" y2="85" class="svg-arrow" marker-end="url(#arr)"/>
-
-  <rect x="603" y="62" width="125" height="46" class="svg-box-ok" rx="6"/>
-  <text x="665" y="82" text-anchor="middle" class="svg-mono">TAIL (MRU): C</text>
-  <text x="665" y="99" text-anchor="middle" class="svg-sub">Newest insert</text>
-</svg>
-</figure>
-<pre data-lang="Java"><code>// Idiomatic Java LRU Cache using LinkedHashMap(initialCap, loadFactor, accessOrder=true)
-static class LruCache&lt;K, V&gt; extends LinkedHashMap&lt;K, V&gt; {
-    private final int capacity;
-
-    LruCache(int capacity) {
-        super(16, 0.75f, true); // true = access-order (reads &amp; updates move entry to tail!)
-        if (capacity &lt; 1) throw new IllegalArgumentException("capacity must be &gt;= 1");
-        this.capacity = capacity;
-    }
-
-    @Override
-    protected boolean removeEldestEntry(Map.Entry&lt;K, V&gt; eldest) {
-        return size() &gt; capacity; // runs automatically right after put() inserts a new key!
-    }
-}</code></pre>
-<p><strong>Interview follow-up tip:</strong> If the interviewer says <em>"Implement it from scratch without <code>LinkedHashMap</code>"</em>, build a <code>HashMap&lt;K, Node&lt;K,V&gt;&gt;</code> plus a doubly-linked list with dummy sentinel <code>head</code> and <code>tail</code> nodes (dummy sentinels eliminate all null checks on insert/remove!), plus <code>remove(node)</code> and <code>addLast(node)</code> helpers.</p></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Tracing Capacity = 2 across inserts and reads</h4>
-<table class="ref">
-<thead><tr><th>Operation</th><th>Order (Head/LRU -&gt; Tail/MRU)</th><th>Evicted?</th></tr></thead>
-<tbody>
-<tr><td><code>put("A", 1)</code></td><td><code>[A:1]</code></td><td>No (size 1 &lt;= 2)</td></tr>
-<tr><td><code>put("B", 2)</code></td><td><code>[A:1, B:2]</code></td><td>No (size 2 &lt;= 2)</td></tr>
-<tr><td><code>get("A")</code> -&gt; <code>1</code></td><td><code>[B:2, A:1]</code> (reading <code>A</code> moves it to tail!)</td><td>No (<code>B</code> is now LRU!)</td></tr>
-<tr><td><code>put("C", 3)</code></td><td>Insert <code>C</code> -&gt; size is 3 &gt; 2 -&gt; evict head -&gt; <code>[A:1, C:3]</code></td><td><b>Yes: <code>B</code> evicted!</b></td></tr>
-<tr><td><code>put("A", 99)</code></td><td>Update <code>A</code> -&gt; moves to tail: <code>[C:3, A:99]</code></td><td>No (size stays 2)</td></tr>
-</tbody>
-</table>
-<ol>
-<li><b>Thread safety note:</b> <code>LinkedHashMap</code> is <b>not</b> thread-safe—especially with <code>accessOrder = true</code>, where even <code>get()</code> mutates linked pointers! Wrap with <code>Collections.synchronizedMap</code> / <code>ReentrantLock</code> for small caches, or use <b>Caffeine</b> in Spring Boot for high-concurrency W-TinyLFU eviction.</li>
-</ol></div>
+// Builder — readable, immutable construction
+Order order = Order.builder()
+    .id("o-42")
+    .amount(1500)
+    .currency("INR")
+    .express(true)
+    .build();</pre></div>
 <h4>Key points to remember</h4>
-<ul class="mask"><li><b>Map + Doubly-Linked List</b> — Gives O(1) average time for both <code>get</code> and <code>put</code>.</li><li><b>accessOrder = true</b> — Moves accessed and updated entries to the MRU tail automatically.</li><li><b>removeEldestEntry hook</b> — Evicts the LRU head entry whenever <code>size() &gt; capacity</code>.</li><li><b>Not thread-safe alone</b> — Synchronize externally (since <code>get()</code> mutates pointers) or use Caffeine.</li></ul>
+<ul class="mask"><li><b>Factory vs Abstract Factory</b> — One product vs a family of compatible products.</li><li><b>Builder shines for immutability</b> — Replaces messy multi-arg constructors cleanly.</li><li><b>Singleton</b> — Covered with all 6 thread-safe variants in Q115.</li></ul>
 </details>
 </div>
-</article></section>
-<section class="extra" id="flashcards"><h2>Flashcards · Quick recall</h2><p class="prose">Short random questions and answers built from every topic in this guide. Tap the card (or press Space/Enter) to flip between question and answer.</p><div class="fc-wrap"><div class="fc-meta"><span id="fc-count">Card 1 / 1</span><span id="fc-score">Known: 0 / 1</span></div><div aria-label="Flashcard. Press Enter or Space to flip." class="fc-stage" id="fc-stage" role="button" tabindex="0"><div class="fc-card" id="fc-card"><div class="fc-face fc-front"><span class="fc-tag" id="fc-cat-q">Concept</span><div class="fc-text" id="fc-q">Loading flashcards...</div><span class="fc-hint">Tap card to reveal answer</span></div><div class="fc-face fc-back"><span class="fc-tag" id="fc-cat-a">Answer</span><div class="fc-text" id="fc-a"></div><span class="fc-hint">Tap card to see question</span></div></div></div><div class="fc-bar"><button id="fc-prev" type="button">← Prev</button><button id="fc-flip" type="button">Flip</button><button id="fc-next" type="button">Next →</button><button id="fc-shuffle" type="button">Shuffle</button><button id="fc-know" type="button">Got it ✓</button><button id="fc-reset" type="button">Reset</button></div><div class="fc-progress"><i id="fc-fill"></i></div></div></section></div>
+</article>
+
+<article data-level="Intermediate">
+<h3>122 &nbsp;Structural patterns: Adapter, Decorator, Facade &amp; Proxy <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p><strong>Adapter</strong> converts one interface to another. <strong>Decorator</strong> wraps an object to add behavior dynamically. <strong>Facade</strong> provides a simple interface over a complex subsystem. <strong>Proxy</strong> stands in front of an object to control access, caching, logging, or transactions.</p></div>
+<details open="">
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p><strong>Quick interview distinction:</strong> All four wrap another object—what differs is their <b>intent</b>:</p>
+<table class="mask"><tr><th>Pattern</th><th>Intent</th><th>Java / Spring Example</th></tr>
+<tr><td><b>Adapter</b></td><td>Make incompatible interfaces work together</td><td><code>Arrays.asList()</code>, <code>InputStreamReader</code>, Spring <code>HandlerAdapter</code></td></tr>
+<tr><td><b>Decorator</b></td><td>Layer extra behavior without subclass explosion</td><td><code>BufferedReader(new FileReader(...))</code>, <code>Collections.unmodifiableList()</code></td></tr>
+<tr><td><b>Facade</b></td><td>Hide multi-step complexity behind one simple API</td><td><code>JdbcTemplate</code>, SLF4J logging facade, CheckoutService</td></tr>
+<tr><td><b>Proxy</b></td><td>Control access / add cross-cutting logic transparently</td><td>Spring AOP proxies for <code>@Transactional</code>, <code>@Cacheable</code>, <code>@Async</code></td></tr></table>
+<p><i>Classic trap:</i> <b>Decorator vs Proxy</b> — Decorator is usually stacked intentionally by the caller to add features (like buffering + compression). Proxy keeps the exact same interface to control access or apply invisible concerns (like transactions or lazy loading).</p></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Adapter</b> — Changes the interface (plug converter).</li><li><b>Decorator</b> — Adds behavior dynamically (stackable wrappers).</li><li><b>Facade</b> — Simplifies a complex subsystem (one front door).</li><li><b>Proxy</b> — Controls access &amp; powers Spring <code>@Transactional</code> / AOP.</li></ul>
+</details>
+</div>
+</article>
+
+<article data-level="Intermediate">
+<h3>123 &nbsp;Behavioral patterns: Strategy, Observer, Template Method &amp; Chain of Responsibility <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p><strong>Strategy</strong> swaps algorithms at runtime without branching. <strong>Observer</strong> notifies subscribers when an event happens. <strong>Template Method</strong> fixes an algorithm’s skeleton in a base class while letting subclasses customize steps. <strong>Chain of Responsibility</strong> passes a request through a sequence of handlers.</p></div>
+<details open="">
+<summary>Detailed explanation</summary>
+<div class="basics mask"><table class="mask"><tr><th>Pattern</th><th>Problem it solves</th><th>Java / Spring Example</th></tr>
+<tr><td><b>Strategy</b></td><td>Eliminate giant <code>if/else</code> or <code>switch</code> blocks</td><td><code>Comparator</code>, payment gateways (UPI/Card/NetBanking), <code>Resource</code></td></tr>
+<tr><td><b>Observer</b></td><td>Loose pub-sub notifications when state changes</td><td>Spring <code>ApplicationEventPublisher</code> + <code>@EventListener</code>, Kafka pub-sub</td></tr>
+<tr><td><b>Template Method</b></td><td>Reuse boilerplate flow, customize only variable steps</td><td><code>JdbcTemplate</code>, <code>RestTemplate</code>, <code>AbstractList</code></td></tr>
+<tr><td><b>Chain of Responsibility</b></td><td>Apply ordered checks/transformations to a request</td><td>Servlet <code>FilterChain</code>, Spring Security filter chain, logging handlers</td></tr></table>
+<pre class="mask">// Strategy — inject Map&lt;String, PaymentStrategy&gt; in Spring!
+@Service
+class PaymentService {
+  private final Map&lt;String, PaymentStrategy&gt; strategies;
+  PaymentService(Map&lt;String, PaymentStrategy&gt; strategies) {
+    this.strategies = strategies;
+  }
+  void pay(String method, BigDecimal amount) {
+    strategies.get(method).pay(amount);
+  }
+}</pre></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Strategy + Spring</b> — Injecting <code>Map&lt;String, Strategy&gt;</code> removes <code>if/else</code> cleanly.</li><li><b>Template Method vs Strategy</b> — Inheritance (fixed skeleton) vs Composition (swappable algorithm).</li><li><b>Chain of Responsibility</b> — Every HTTP request in Spring Security flows through a filter chain.</li></ul>
+</details>
+</div>
+</article>
+
+<article data-level="Intermediate">
+<h3>124 &nbsp;Which Design Patterns does Spring Boot use under the hood? <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>Spring Boot heavily uses <strong>Singleton</strong> (default bean scope), <strong>Factory</strong> (<code>BeanFactory</code>/<code>ApplicationContext</code>), <strong>Proxy</strong> (AOP &amp; <code>@Transactional</code>), <strong>Template Method</strong> (<code>JdbcTemplate</code>, <code>RestTemplate</code>), <strong>Front Controller</strong> (<code>DispatcherServlet</code>), <strong>Adapter</strong> (<code>HandlerAdapter</code>), and <strong>Observer</strong> (<code>ApplicationEvent</code>).</p></div>
+<details open="">
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p><strong>Why interviewers ask this:</strong> Memorizing textbook definitions is easy; spotting patterns inside the framework you use every day proves real production experience.</p>
+<table class="mask"><tr><th>Pattern</th><th>Where Spring Boot uses it</th></tr>
+<tr><td><b>Singleton</b></td><td>Default bean scope (one shared instance per IoC container)</td></tr>
+<tr><td><b>Factory Method</b></td><td><code>BeanFactory</code> &amp; <code>ApplicationContext</code> instantiate beans by config</td></tr>
+<tr><td><b>Proxy</b></td><td>JDK dynamic proxy / CGLIB for <code>@Transactional</code>, <code>@Async</code>, <code>@Cacheable</code>, AOP</td></tr>
+<tr><td><b>Template Method</b></td><td><code>JdbcTemplate</code>, <code>TransactionTemplate</code>, <code>RestTemplate</code>, <code>RedisTemplate</code></td></tr>
+<tr><td><b>Front Controller</b></td><td><code>DispatcherServlet</code> receives every HTTP request and delegates</td></tr>
+<tr><td><b>Adapter</b></td><td><code>HandlerAdapter</code> lets Spring MVC invoke different controller styles</td></tr>
+<tr><td><b>Observer</b></td><td><code>ApplicationEventPublisher</code> + <code>@EventListener</code></td></tr>
+<tr><td><b>Chain of Responsibility</b></td><td>Spring Security filter chain &amp; Servlet filters</td></tr>
+<tr><td><b>Builder</b></td><td><code>RestClient.builder()</code>, <code>WebClient.builder()</code>, <code>UriComponentsBuilder</code></td></tr></table></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Lead with examples you actually use</b> — Singleton, Factory, Proxy, and Template Method are the top 4.</li><li><b>Proxy gotcha</b> — Self-invocation inside the same bean bypasses <code>@Transactional</code> proxy interception.</li></ul>
+</details>
+</div>
+</article>
+
+</section><section class="extra" id="flashcards"><h2>Flashcards · Quick recall</h2><p class="prose">Short random questions and answers built from every topic in this guide. Tap the card (or press Space/Enter) to flip between question and answer.</p><div class="fc-wrap"><div class="fc-meta"><span id="fc-count">Card 1 / 1</span><span id="fc-score">Known: 0 / 1</span></div><div aria-label="Flashcard. Press Enter or Space to flip." class="fc-stage" id="fc-stage" role="button" tabindex="0"><div class="fc-card" id="fc-card"><div class="fc-face fc-front"><span class="fc-tag" id="fc-cat-q">Concept</span><div class="fc-text" id="fc-q">Loading flashcards...</div><span class="fc-hint">Tap card to reveal answer</span></div><div class="fc-face fc-back"><span class="fc-tag" id="fc-cat-a">Answer</span><div class="fc-text" id="fc-a"></div><span class="fc-hint">Tap card to see question</span></div></div></div><div class="fc-bar"><button id="fc-prev" type="button">← Prev</button><button id="fc-flip" type="button">Flip</button><button id="fc-next" type="button">Next →</button><button id="fc-shuffle" type="button">Shuffle</button><button id="fc-know" type="button">Got it ✓</button><button id="fc-reset" type="button">Reset</button></div><div class="fc-progress"><i id="fc-fill"></i></div></div></section></div>
 </main>
 <script>
 const all=s=>Array.from(document.querySelectorAll(s)),one=s=>document.querySelector(s),cards=all('article'),parts=all('details')
