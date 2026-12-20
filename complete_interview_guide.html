@@ -304,6 +304,21 @@ body.dark .lib-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.35)}
 @media(max-width:830px){#sec-toc details.proj-nav{margin:8px 12px}}
 .ir,.answer>p{border-left:3.5px solid var(--accent);padding:10px 14px;margin:8px 0 14px;background:var(--accent-soft);border-radius:0 8px 8px 0}
 .ir>p{border-left:0;padding-left:0;background:none;border-radius:0}
+@media(max-width:830px){
+  nav{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:6px!important;padding:7px 8px!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  .nav-top{width:auto!important;flex:0 0 auto;display:flex;align-items:center;gap:5px}
+  .nav-tools{width:auto!important;flex:0 0 auto;margin-left:auto;display:flex;align-items:center;gap:5px;padding-bottom:0;overflow:visible}
+  .toc-toggle{width:34px!important;height:34px!important;font-size:18px!important}
+  #btn-home,.nav-tools button{padding:6px 8px!important;font-size:12px!important;line-height:1.2;white-space:nowrap;flex:0 0 auto}
+  nav output{font-size:11.5px!important;padding:0 2px!important;white-space:nowrap}
+}
+#practice[aria-pressed="false"]{background:var(--paper)!important;color:var(--ink)!important;border-color:var(--line)!important}
+#practice[aria-pressed="true"]{background:var(--accent)!important;color:#181917!important;border-color:var(--accent)!important}
+#expand{background:var(--paper)!important;color:var(--ink)!important;border-color:var(--line)!important}
+@media(hover:hover) and (pointer:fine){
+  #practice[aria-pressed="false"]:hover,#expand:hover{border-color:var(--accent)!important;color:var(--accent)!important}
+}
 </style>
 </head>
 <body class="dark">
@@ -336,7 +351,6 @@ body.dark .lib-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.35)}
 </div><main>
 <aside aria-label="Topics" id="toc-drawer"><div class="toc-head"><span>Topics</span><button aria-label="Close topics menu" id="toc-close" type="button">&times;</button></div><div id="sec-toc"></div><a href="#s2">01 &nbsp;Java collections</a><a href="#s3">02 &nbsp;Core Java</a><a href="#s4">03 &nbsp;Concurrency and JVM</a><a href="#s5">04 &nbsp;Spring Boot and JPA</a><a href="#s6">05 &nbsp;Distributed systems</a><a href="#s7">06 &nbsp;SQL and databases</a><a href="#s8">07 &nbsp;Redis and idempotency</a><a href="#s9">08 &nbsp;Security and APIs</a><a href="#s10">09 &nbsp;Delivery and testing</a><a href="#s11">10 &nbsp;Production scenarios</a><a href="#s14">11 &nbsp;Microservices</a><a href="#s15">12 &nbsp;Design patterns</a><a href="#s16">13 &nbsp;Kafka</a><a href="#s17">14 &nbsp;JavaScript</a><a href="#s18">15 &nbsp;React</a><a href="#s19">16 &nbsp;Go (Golang)</a><a href="#s20">17 &nbsp;Python</a><a href="#s21">18 &nbsp;Projects</a><a href="#flashcards">Flashcards · Random Q&amp;A</a></aside><div class="toc-backdrop" hidden="" id="toc-backdrop"></div>
 <div>
-<div class="sec-topbar" id="sec-topbar"><span class="sec-status" id="sec-status"></span></div>
 <section id="s2"><h2>Java collections</h2><article data-level="Intermediate">
 <h3>001 &nbsp;How does HashMap work internally? <small>Intermediate</small></h3>
 <div class="answer">
@@ -9153,11 +9167,6 @@ function filter(){
  })
  const visibleCount=cards.filter(c=>{const sec=c.closest('section');return !c.hidden&&sec&&!sec.hidden}).length
  one('output').textContent=activeSectionId==='flashcards'?('FC · '+cards.length):(visibleCount+' / '+cards.length)
- const st=one('#sec-status')
- if(st&&activeSectionId){
-  const cur=document.getElementById(activeSectionId)
-  st.textContent=cur?.querySelector('h2')?.textContent?.trim()||''
- }
  if(activeSectionId)renderSectionToc(activeSectionId)
  setModeClass()
 }
@@ -9166,6 +9175,7 @@ const masks=all('.mask')
 one('#practice').onclick=function(){
  const active=document.body.classList.toggle('practice')
  this.setAttribute('aria-pressed',active)
+ if(!active)this.blur()
  masks.forEach(m=>{m.classList.remove('revealed');if(active){m.tabIndex=0;m.title='Click or press Enter to reveal or blur'}else{m.removeAttribute('tabindex');m.removeAttribute('title')}})
 }
 masks.forEach(m=>{
@@ -9173,7 +9183,7 @@ masks.forEach(m=>{
  m.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();m.click()}}
 })
 parts.forEach(d=>d.ontoggle=()=>one('#expand').textContent=parts.every(x=>x.open)?'Collapse all':'Expand all')
-one('#expand').onclick=function(){const open=this.textContent==='Expand all';parts.forEach(d=>d.open=open);this.textContent=open?'Collapse all':'Expand all'}
+one('#expand').onclick=function(){const open=this.textContent==='Expand all';parts.forEach(d=>d.open=open);this.textContent=open?'Collapse all':'Expand all';this.blur()}
 document.body.classList.add('dark')
 let saved;onbeforeprint=()=>{saved=parts.map(d=>d.open);parts.forEach(d=>d.open=true)};onafterprint=()=>parts.forEach((d,i)=>d.open=saved[i])
 
