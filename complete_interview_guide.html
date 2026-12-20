@@ -4,6 +4,9 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Java Interview Guide V2 · Library · Amol Nakhate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap" rel="stylesheet"/>
 <style>
 [hidden]{display:none!important}
 *{box-sizing:border-box}
@@ -305,13 +308,15 @@ body.dark .lib-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .ir,.answer>p{border-left:3.5px solid var(--accent);padding:10px 14px;margin:8px 0 14px;background:var(--accent-soft);border-radius:0 8px 8px 0}
 .ir>p{border-left:0;padding-left:0;background:none;border-radius:0}
 @media(max-width:830px){
-  nav{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;gap:6px!important;padding:7px 8px!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  nav::-webkit-scrollbar{display:none}
-  .nav-top{width:auto!important;flex:0 0 auto;display:flex;align-items:center;gap:5px}
-  .nav-tools{width:auto!important;flex:0 0 auto;margin-left:auto;display:flex;align-items:center;gap:5px;padding-bottom:0;overflow:visible}
+  nav{transition:transform .22s ease;will-change:transform}
+  nav.nav-hide{transform:translateY(-110%)}
+  nav{flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:6px!important;padding:7px 8px!important;overflow:visible!important}
+  .nav-top{width:100%!important;flex:0 0 auto;display:flex;align-items:center;gap:6px}
+  .nav-tools{width:100%!important;flex:0 0 auto;margin-left:0!important;display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding-bottom:0;overflow:visible}
   .toc-toggle{width:34px!important;height:34px!important;font-size:18px!important}
-  #btn-home,.nav-tools button{padding:6px 8px!important;font-size:12px!important;line-height:1.2;white-space:nowrap;flex:0 0 auto}
-  nav output{font-size:11.5px!important;padding:0 2px!important;white-space:nowrap}
+  #btn-home{padding:6px 10px!important;font-size:12.5px!important;line-height:1.2;white-space:nowrap;flex:0 0 auto}
+  .nav-tools button{padding:6px 8px!important;font-size:11.5px!important;line-height:1.2;white-space:nowrap;flex:1 1 auto;text-align:center}
+  nav output{margin-left:auto;font-size:12px!important;padding:0 2px!important;white-space:nowrap}
 }
 #practice[aria-pressed="false"]{background:var(--paper)!important;color:var(--ink)!important;border-color:var(--line)!important}
 #practice[aria-pressed="true"]{background:var(--accent)!important;color:#181917!important;border-color:var(--accent)!important}
@@ -319,9 +324,22 @@ body.dark .lib-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.35)}
 @media(hover:hover) and (pointer:fine){
   #practice[aria-pressed="false"]:hover,#expand:hover{border-color:var(--accent)!important;color:var(--accent)!important}
 }
+
+/* Handwritten notes font inside card answers only (keep labels & code clean) */
+body.hand-font .answer,body.hand-font .answer p,body.hand-font .answer li,body.hand-font .answer td,body.hand-font .answer th,body.hand-font .answer .ir,body.hand-font .answer .basics,body.hand-font .answer .walk p,body.hand-font .answer .walk li{font-family:"Kalam","Segoe Print","Bradley Hand","Chalkboard SE","Comic Neue",cursive;font-size:1.04em;line-height:1.8em;letter-spacing:.01em}
+body.hand-font .answer{background-image:none;padding:0}
+body.hand-font .answer p,body.hand-font .answer li,body.hand-font .answer .ir>p{background-image:linear-gradient(to bottom,transparent calc(100% - 1px),rgba(74,118,168,.2) calc(100% - 1px));background-size:100% 1.8em;background-repeat:repeat-y;background-position:0 0;background-origin:content-box;background-clip:content-box}
+body.dark.hand-font .answer p,body.dark.hand-font .answer li,body.dark.hand-font .answer .ir>p{background-image:linear-gradient(to bottom,transparent calc(100% - 1px),rgba(241,239,233,.12) calc(100% - 1px))}
+body.hand-font .answer>p{background-color:var(--accent-soft);background-origin:content-box;background-clip:content-box;padding:0 14px;border-top:10px solid var(--accent-soft);border-bottom:10px solid var(--accent-soft)}
+body.hand-font .answer pre,body.hand-font .answer table,body.hand-font .answer pre *,body.hand-font .answer table *{background-image:none!important}
+body.hand-font .answer h4,body.hand-font .answer summary{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;letter-spacing:normal;line-height:1.4}
+body.hand-font .answer code,body.hand-font .answer pre,body.hand-font .answer pre code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;letter-spacing:0}
+#font-toggle,#theme-toggle{background:var(--paper)!important;color:var(--ink)!important;border-color:var(--line)!important}
+@media(hover:hover) and (pointer:fine){#font-toggle:hover,#theme-toggle:hover{border-color:var(--accent)!important;color:var(--accent)!important}}
+body:not(.dark) #practice[aria-pressed="true"]{color:#fff!important}
 </style>
 </head>
-<body class="dark">
+<body class="dark hand-font">
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -332,7 +350,7 @@ body.dark .lib-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.35)}
     </marker>
   </defs>
 </svg>
-<nav><div class="nav-top"><button aria-controls="toc-drawer" aria-expanded="false" aria-label="Open topics menu" class="toc-toggle" id="toc-toggle" type="button">&#9776;</button><button id="btn-home" type="button">Home</button><output></output></div><div class="nav-tools"><button aria-pressed="false" id="practice">Practice mode</button><button id="expand">Collapse all</button></div></nav>
+<nav><div class="nav-top"><button aria-controls="toc-drawer" aria-expanded="false" aria-label="Open topics menu" class="toc-toggle" id="toc-toggle" type="button">&#9776;</button><button id="btn-home" type="button">Home</button><output></output></div><div class="nav-tools"><button aria-pressed="false" id="practice">Practice mode</button><button id="expand">Collapse all</button><button id="font-toggle" title="Switch answer font" type="button">Normal font</button><button id="theme-toggle" title="Switch light or dark mode" type="button">Light mode</button></div></nav>
 <div id="home-view">
   <div class="lib-hero">
     <h2>Complete Interview Guide</h2>
@@ -9184,7 +9202,42 @@ masks.forEach(m=>{
 })
 parts.forEach(d=>d.ontoggle=()=>one('#expand').textContent=parts.every(x=>x.open)?'Collapse all':'Expand all')
 one('#expand').onclick=function(){const open=this.textContent==='Expand all';parts.forEach(d=>d.open=open);this.textContent=open?'Collapse all':'Expand all';this.blur()}
-document.body.classList.add('dark')
+;(function(){
+ const btn=one('#theme-toggle'),key='guide_v2_theme'
+ if(!btn)return
+ function apply(dark){
+  document.body.classList.toggle('dark',dark)
+  btn.textContent=dark?'Light mode':'Dark mode'
+  btn.setAttribute('aria-pressed',String(!dark))
+ }
+ let useDark=true
+ try{const v=localStorage.getItem(key);if(v==='light')useDark=false}catch{}
+ apply(useDark)
+ btn.onclick=()=>{
+  useDark=!useDark
+  try{localStorage.setItem(key,useDark?'dark':'light')}catch{}
+  apply(useDark)
+  btn.blur()
+ }
+})()
+;(function(){
+ const btn=one('#font-toggle'),key='guide_v2_font_mode'
+ if(!btn)return
+ function apply(hand){
+  document.body.classList.toggle('hand-font',hand)
+  btn.textContent=hand?'Normal font':'Hand font'
+  btn.setAttribute('aria-pressed',String(hand))
+ }
+ let useHand=true
+ try{const v=localStorage.getItem(key);if(v==='normal')useHand=false}catch{}
+ apply(useHand)
+ btn.onclick=()=>{
+  useHand=!useHand
+  try{localStorage.setItem(key,useHand?'hand':'normal')}catch{}
+  apply(useHand)
+  btn.blur()
+ }
+})()
 let saved;onbeforeprint=()=>{saved=parts.map(d=>d.open);parts.forEach(d=>d.open=true)};onafterprint=()=>parts.forEach((d,i)=>d.open=saved[i])
 
 const tocToggle=one('#toc-toggle'),tocDrawer=one('#toc-drawer'),tocClose=one('#toc-close'),tocBackdrop=one('#toc-backdrop'),topNav=one('nav')
@@ -9202,6 +9255,22 @@ all('aside a').forEach(a=>a.addEventListener('click',()=>{if(window.innerWidth<=
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tocDrawer.classList.contains('open'))setToc(false)})
 window.addEventListener('resize',()=>{syncNavHeight();if(window.innerWidth>830&&tocDrawer.classList.contains('open'))setToc(false)})
 syncNavHeight()
+;(function(){
+ let lastY=window.scrollY||0,ticking=false
+ function onScroll(){
+  ticking=false
+  const y=Math.max(0,window.scrollY||0)
+  if(window.innerWidth>830||document.body.classList.contains('toc-open')||y<=60){
+   topNav.classList.remove('nav-hide')
+   lastY=y
+   return
+  }
+  const dy=y-lastY
+  if(dy>8){topNav.classList.add('nav-hide');lastY=y}
+  else if(dy<-6){topNav.classList.remove('nav-hide');lastY=y}
+ }
+ window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true})
+})()
 if('speechSynthesis' in window){
  const synth=window.speechSynthesis
  const icons={
