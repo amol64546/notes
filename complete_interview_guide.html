@@ -47,6 +47,8 @@ input{flex:1;min-width:140px}
 select{padding:9px}
 button,summary{cursor:pointer;font-weight:600;font-size:14px}
 button:hover,button[aria-pressed=true]{background:#c85322;color:#fff}
+nav output{margin-left:auto;font-size:13px;font-weight:600;white-space:nowrap}
+nav output:empty{display:none}
 aside{top:74px;align-self:start;max-height:82vh;overflow:auto}
 a,summary,output{color:var(--accent)}
 aside a{display:block;font-size:14px;padding:8px 6px;text-decoration:none;border-bottom:1px solid var(--line)}
@@ -420,7 +422,7 @@ body.theme-kafka.dark .lib-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.4)}
     </marker>
   </defs>
 </svg>
-<nav><div class="nav-top"><button aria-controls="toc-drawer" aria-expanded="false" aria-label="Open topics menu" class="toc-toggle" id="toc-toggle" type="button">&#9776;</button><button id="btn-home" type="button">Home</button><button aria-pressed="false" id="practice">Practice mode</button><button id="expand">Expand all</button><output></output></div><div class="nav-tools"><button id="font-toggle" title="Switch answer font" type="button">Hand font</button><button id="palette-toggle" title="Switch between Theme 1 and Theme 2" type="button">Theme 2</button><button id="theme-toggle" title="Switch light or dark mode" type="button">Light mode</button></div></nav>
+<nav><div class="nav-top"><button aria-controls="toc-drawer" aria-expanded="false" aria-label="Open topics menu" class="toc-toggle" id="toc-toggle" type="button">&#9776;</button><button id="btn-home" type="button">Home</button><button aria-pressed="false" id="practice">Practice mode</button><button id="expand">Expand all</button></div><div class="nav-tools"><button id="font-toggle" title="Switch answer font" type="button">Hand font</button><button id="palette-toggle" title="Switch between Theme 1 and Theme 2" type="button">Theme 2</button><button id="theme-toggle" title="Switch light or dark mode" type="button">Light mode</button><output></output></div></nav>
 <div id="home-view">
   <div class="lib-hero">
     <h2>Complete Interview Guide</h2>
