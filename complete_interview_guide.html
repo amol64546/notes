@@ -196,6 +196,9 @@ body.dark .fc-bar button.fc-known-on{color:#181917}
 .lib-btn:hover{filter:brightness(1.08)}
 .lib-stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:#b8ded9}
 .lib-stats b{color:white}
+.home-theme-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.home-theme-tools button{padding:7px 13px;font-size:13px;border-radius:8px;border:1px solid var(--line);background:var(--paper)!important;color:var(--ink)!important}
+@media(hover:hover) and (pointer:fine){.home-theme-tools button:hover{border-color:var(--accent)!important;color:var(--accent)!important}}
 .lib-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px}
 .lib-row h3{font:bold 24px Georgia;margin:0;color:var(--ink)}
 .lib-tabs{display:inline-flex;gap:6px;background:var(--paper);padding:4px;border:1px solid var(--line);border-radius:10px}
@@ -312,12 +315,11 @@ body.dark .lib-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.35)}
   nav{transition:transform .22s ease;will-change:transform}
   nav.nav-hide{transform:translateY(-110%)}
   nav{flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:6px!important;padding:7px 8px!important;overflow:visible!important}
-  .nav-top{width:100%!important;flex:0 0 auto;display:flex;align-items:center;gap:6px}
-  .nav-tools{width:100%!important;flex:0 0 auto;margin-left:0!important;display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding-bottom:0;overflow:visible}
-  .toc-toggle{width:34px!important;height:34px!important;font-size:18px!important}
-  #btn-home{padding:6px 10px!important;font-size:12.5px!important;line-height:1.2;white-space:nowrap;flex:0 0 auto}
-  .nav-tools button{padding:6px 8px!important;font-size:11.5px!important;line-height:1.2;white-space:nowrap;flex:1 1 auto;text-align:center}
-  nav output{margin-left:auto;font-size:12px!important;padding:0 2px!important;white-space:nowrap}
+  .nav-top,.nav-tools{width:100%!important;flex:0 0 auto;margin-left:0!important;display:flex;align-items:center;flex-wrap:nowrap;gap:5px;padding-bottom:0;overflow:visible}
+  .toc-toggle{width:34px!important;height:34px!important;font-size:18px!important;flex:0 0 auto}
+  #btn-home,.nav-top button:not(.toc-toggle),.nav-tools button{padding:6px 6px!important;font-size:11.5px!important;line-height:1.2;white-space:nowrap;flex:1 1 0;min-width:0;text-align:center}
+  nav output{margin-left:auto;font-size:11.5px!important;padding:0 2px!important;white-space:nowrap;flex:0 0 auto}
+  nav output:empty{display:none}
 }
 #practice[aria-pressed="false"]{background:var(--paper)!important;color:var(--ink)!important;border-color:var(--line)!important}
 #practice[aria-pressed="true"]{background:var(--accent)!important;color:#181917!important;border-color:var(--accent)!important}
@@ -335,9 +337,70 @@ body.hand-font .answer>p{background-color:var(--accent-soft);background-origin:c
 body.hand-font .answer pre,body.hand-font .answer table,body.hand-font .answer pre *,body.hand-font .answer table *{background-image:none!important}
 body.hand-font .answer h4,body.hand-font .answer summary{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;letter-spacing:normal;line-height:1.4}
 body.hand-font .answer code,body.hand-font .answer pre,body.hand-font .answer pre code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;letter-spacing:0}
-#font-toggle,#theme-toggle{background:var(--paper)!important;color:var(--ink)!important;border-color:var(--line)!important}
-@media(hover:hover) and (pointer:fine){#font-toggle:hover,#theme-toggle:hover{border-color:var(--accent)!important;color:var(--accent)!important}}
+#font-toggle,#theme-toggle,#palette-toggle{background:var(--paper)!important;color:var(--ink)!important;border-color:var(--line)!important}
+@media(hover:hover) and (pointer:fine){#font-toggle:hover,#theme-toggle:hover,#palette-toggle:hover{border-color:var(--accent)!important;color:var(--accent)!important}}
 body:not(.dark) #practice[aria-pressed="true"]{color:#fff!important}
+
+/* === Kafka Theme (from kafka.html) === */
+body.theme-kafka{
+  --bg:#f2f5f5;
+  --paper:#ffffff;
+  --ink:#192e43;
+  --muted:#4b6276;
+  --accent:#006857;
+  --accent-soft:#e8f1f0;
+  --line:#d6e1e1;
+  --code-bg:#e8f1f0;
+  --code-ink:#0e3d35;
+}
+body.theme-kafka.dark{
+  --bg:#11202b;
+  --paper:#192e40;
+  --ink:#e7eff9;
+  --muted:#9eb5c8;
+  --accent:#80e1cf;
+  --accent-soft:#1d3548;
+  --line:#385364;
+  --code-bg:#223a4d;
+  --code-ink:#a7f3e4;
+}
+body.theme-kafka header{background:#132f45;color:#fff;border-bottom:5px solid #29b59c}
+body.theme-kafka header a,body.theme-kafka header b{color:#91e6d6}
+body.theme-kafka.dark header{background:#132f45;color:#e7eff9;border-bottom:5px solid #29b59c}
+body.theme-kafka.dark header a,body.theme-kafka.dark header b{color:#80e1cf}
+body.theme-kafka button:hover,body.theme-kafka button[aria-pressed=true]{background:#006857;color:#fff}
+body.theme-kafka.dark button:hover,body.theme-kafka.dark button[aria-pressed=true]{background:var(--accent);color:#11202b}
+body.theme-kafka .ir,body.theme-kafka .answer>p{border-left-color:#21a990}
+body.theme-kafka pre{background:#12293d;color:#e8fbff}
+body.theme-kafka.dark pre{background:#0d1a24;color:#e8fbff}
+body.theme-kafka .svg-box-ok{fill:#e8f1f0;stroke:#006857}
+body.theme-kafka.dark .svg-box-ok{fill:#223a4d;stroke:#80e1cf}
+body.theme-kafka .lib-hero{background:#e8f1f0;color:#192e43;border-color:#cde0de;border-bottom:1px solid #cde0de}
+body.theme-kafka .lib-hero small{background:#d6f4e9;color:#006857}
+body.theme-kafka .lib-hero h2{color:#192e43}
+body.theme-kafka .lib-hero p,body.theme-kafka .lib-stats{color:#4b6276}
+body.theme-kafka .lib-stats b{color:#192e43}
+body.theme-kafka .lib-btn{border-color:#b8cecc;background:#fff;color:#192e43}
+body.theme-kafka .lib-btn.primary{background:#132f45;border-color:#132f45;color:#fff}
+body.theme-kafka .lib-icon{background:#e8f1f0;color:#006857}
+body.theme-kafka.dark .lib-hero{background:#192e40;color:#e7eff9;border-color:#385364}
+body.theme-kafka.dark .lib-hero small{background:#1d3c44;color:#80e1cf}
+body.theme-kafka.dark .lib-hero h2{color:#e7eff9}
+body.theme-kafka.dark .lib-hero p,body.theme-kafka.dark .lib-stats{color:#9eb5c8}
+body.theme-kafka.dark .lib-stats b{color:#e7eff9}
+body.theme-kafka.dark .lib-btn{border-color:#385364;background:#11202b;color:#e7eff9}
+body.theme-kafka.dark .lib-btn.primary{background:#29b59c;border-color:#29b59c;color:#11202b}
+body.theme-kafka.dark .lib-icon{background:#223a4d;color:#80e1cf}
+body.theme-kafka.dark .speak-btn:hover,
+body.theme-kafka.dark .speak-btn.active,
+body.theme-kafka.dark .fc-back .fc-tag,
+body.theme-kafka.dark .fc-bar button.fc-known-on,
+body.theme-kafka.dark .lib-tabs button.on,
+body.theme-kafka.dark .lib-tabs button:hover,
+body.theme-kafka.dark .sec-back:hover,
+body.theme-kafka.dark #practice[aria-pressed="true"]{color:#11202b!important}
+body.theme-kafka:not(.dark) #practice[aria-pressed="true"]{color:#fff!important}
+body.theme-kafka.dark .lib-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.4)}
 #back-to-top{position:fixed;right:20px;bottom:20px;z-index:30;width:44px;height:44px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;border:1px solid transparent;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s ease,transform .2s ease,visibility .2s ease}
 #back-to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
 #back-to-top:hover{filter:brightness(1.08);background:var(--accent);color:#fff}
@@ -357,12 +420,13 @@ body:not(.dark) #practice[aria-pressed="true"]{color:#fff!important}
     </marker>
   </defs>
 </svg>
-<nav><div class="nav-top"><button aria-controls="toc-drawer" aria-expanded="false" aria-label="Open topics menu" class="toc-toggle" id="toc-toggle" type="button">&#9776;</button><button id="btn-home" type="button">Home</button><output></output></div><div class="nav-tools"><button aria-pressed="false" id="practice">Practice mode</button><button id="expand">Expand all</button><button id="font-toggle" title="Switch answer font" type="button">Hand font</button><button id="theme-toggle" title="Switch light or dark mode" type="button">Light mode</button></div></nav>
+<nav><div class="nav-top"><button aria-controls="toc-drawer" aria-expanded="false" aria-label="Open topics menu" class="toc-toggle" id="toc-toggle" type="button">&#9776;</button><button id="btn-home" type="button">Home</button><button aria-pressed="false" id="practice">Practice mode</button><button id="expand">Expand all</button><output></output></div><div class="nav-tools"><button id="font-toggle" title="Switch answer font" type="button">Hand font</button><button id="palette-toggle" title="Switch between Theme 1 and Theme 2" type="button">Theme 2</button><button id="theme-toggle" title="Switch light or dark mode" type="button">Light mode</button></div></nav>
 <div id="home-view">
   <div class="lib-hero">
     <h2>Complete Interview Guide</h2>
     <p>Pick a section card below to focus purely on that topic’s questions—complete with voice playback, practice blur mode, search across all topics, and random flashcards.</p>
     <div class="lib-stats" id="lib-stats"></div>
+    <div class="home-theme-tools"><button id="home-palette-toggle" title="Switch between Theme 1 and Theme 2" type="button">Theme 2</button><button id="home-theme-toggle" title="Switch light or dark mode" type="button">Light mode</button></div>
   </div>
   <div class="lib-row">
     <h3>Sections</h3>
@@ -9210,22 +9274,48 @@ masks.forEach(m=>{
 parts.forEach(d=>d.ontoggle=()=>one('#expand').textContent=parts.every(x=>x.open)?'Collapse all':'Expand all')
 one('#expand').onclick=function(){const open=this.textContent==='Expand all';parts.forEach(d=>d.open=open);this.textContent=open?'Collapse all':'Expand all';this.blur()}
 ;(function(){
- const btn=one('#theme-toggle'),key='guide_v2_theme'
- if(!btn)return
+ const btns=[one('#theme-toggle'),one('#home-theme-toggle')].filter(Boolean),key='guide_v2_theme'
+ if(!btns.length)return
  function apply(dark){
   document.body.classList.toggle('dark',dark)
-  btn.textContent=dark?'Light mode':'Dark mode'
-  btn.setAttribute('aria-pressed',String(!dark))
+  btns.forEach(btn=>{
+   btn.textContent=dark?'Light mode':'Dark mode'
+   btn.setAttribute('aria-pressed',String(!dark))
+  })
  }
  let useDark=true
  try{const v=localStorage.getItem(key);if(v==='light')useDark=false}catch{}
  apply(useDark)
- btn.onclick=()=>{
-  useDark=!useDark
-  try{localStorage.setItem(key,useDark?'dark':'light')}catch{}
-  apply(useDark)
-  btn.blur()
+ btns.forEach(btn=>{
+  btn.onclick=()=>{
+   useDark=!useDark
+   try{localStorage.setItem(key,useDark?'dark':'light')}catch{}
+   apply(useDark)
+   btn.blur()
+  }
+ })
+})()
+;(function(){
+ const btns=[one('#palette-toggle'),one('#home-palette-toggle')].filter(Boolean),key='guide_v2_palette'
+ if(!btns.length)return
+ function apply(kafka){
+  document.body.classList.toggle('theme-kafka',kafka)
+  btns.forEach(btn=>{
+   btn.textContent=kafka?'Theme 1':'Theme 2'
+   btn.setAttribute('aria-pressed',String(kafka))
+  })
  }
+ let useKafka=false
+ try{const v=localStorage.getItem(key);if(v==='kafka')useKafka=true}catch{}
+ apply(useKafka)
+ btns.forEach(btn=>{
+  btn.onclick=()=>{
+   useKafka=!useKafka
+   try{localStorage.setItem(key,useKafka?'kafka':'paper')}catch{}
+   apply(useKafka)
+   btn.blur()
+  }
+ })
 })()
 ;(function(){
  const btn=one('#font-toggle'),key='guide_v2_font_mode'
