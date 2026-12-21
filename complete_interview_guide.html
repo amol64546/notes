@@ -440,7 +440,7 @@ body.theme-kafka.dark .lib-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.4)}
   <div class="lib-grid" id="lib-grid"></div>
   <div class="lib-empty" id="lib-empty">No saved topics yet. Open any section and tap the ☆ button on a question card to bookmark it.</div>
 </div><main>
-<aside aria-label="Topics" id="toc-drawer"><div class="toc-head"><span>Topics</span><button aria-label="Close topics menu" id="toc-close" type="button">&times;</button></div><div id="sec-toc"></div><a href="#s2">01 &nbsp;Java collections</a><a href="#s3">02 &nbsp;Core Java</a><a href="#s4">03 &nbsp;Concurrency and JVM</a><a href="#s5">04 &nbsp;Spring Boot and JPA</a><a href="#s6">05 &nbsp;Distributed systems</a><a href="#s7">06 &nbsp;SQL and databases</a><a href="#s8">07 &nbsp;Redis and idempotency</a><a href="#s9">08 &nbsp;Security and APIs</a><a href="#s10">09 &nbsp;Delivery and testing</a><a href="#s11">10 &nbsp;Production scenarios</a><a href="#s14">11 &nbsp;Microservices</a><a href="#s15">12 &nbsp;Design patterns</a><a href="#s16">13 &nbsp;Kafka</a><a href="#s17">14 &nbsp;JavaScript</a><a href="#s18">15 &nbsp;React</a><a href="#s19">16 &nbsp;Go (Golang)</a><a href="#s20">17 &nbsp;Python</a><a href="#s21">18 &nbsp;Projects</a><a href="#flashcards">Flashcards · Random Q&amp;A</a></aside><div class="toc-backdrop" hidden="" id="toc-backdrop"></div>
+<aside aria-label="Topics" id="toc-drawer"><div class="toc-head"><span>Topics</span><button aria-label="Close topics menu" id="toc-close" type="button">&times;</button></div><div id="sec-toc"></div><a href="#s2">01 &nbsp;Java collections</a><a href="#s3">02 &nbsp;Core Java</a><a href="#s4">03 &nbsp;Concurrency and JVM</a><a href="#s5">04 &nbsp;Spring Boot and JPA</a><a href="#s6">05 &nbsp;Distributed systems</a><a href="#s7">06 &nbsp;SQL and databases</a><a href="#s8">07 &nbsp;Redis and idempotency</a><a href="#s9">08 &nbsp;Security and APIs</a><a href="#s10">09 &nbsp;Delivery and testing</a><a href="#s11">10 &nbsp;Production scenarios</a><a href="#s14">11 &nbsp;Microservices</a><a href="#s15">12 &nbsp;Design patterns</a><a href="#s16">13 &nbsp;Kafka</a><a href="#s17">14 &nbsp;JavaScript</a><a href="#s18">15 &nbsp;React</a><a href="#s19">16 &nbsp;Go (Golang)</a><a href="#s20">17 &nbsp;Python</a><a href="#s21">18 &nbsp;Projects</a><a href="#s22">19 &nbsp;Stream API code problems</a><a href="#s23">20 &nbsp;SQL interview queries</a><a href="#flashcards">Flashcards · Random Q&amp;A</a></aside><div class="toc-backdrop" hidden="" id="toc-backdrop"></div>
 <div>
 <section id="s2"><h2>Java collections</h2><article data-level="Intermediate">
 <h3>001 &nbsp;How does HashMap work internally? <small>Intermediate</small></h3>
@@ -8995,10 +8995,385 @@ After (zero-trust contract):
         </div>
       </article>
 </section>
+<section id="s22" data-no-flashcards="true"><h2>Stream API code problems</h2>
+<p class="prose">Most-asked Java 8+ Stream API coding problems in backend interviews. Excluded from flashcards so random recall stays focused on theory cards.</p>
+
+<article data-level="Beginner"><h3>1. Count frequency of each element, word, or character <small>Beginner</small></h3><div class="answer"><h4>Interview-ready solution</h4><div class="ir mask"><p>Use <code>Collectors.groupingBy(Function.identity(), Collectors.counting())</code> to build a frequency map in one pass. For characters in a string, convert via <code>chars().mapToObj(c -&gt; (char) c)</code>.</p></div><details open=""><summary>Code &amp; explanation</summary><pre class="mask" data-lang="Java"><code>List&lt;String&gt; words = List.of("java", "spring", "java", "kafka", "spring", "java");
+
+Map&lt;String, Long&gt; wordFreq = words.stream()
+    .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
+// {java=3, spring=2, kafka=1}
+
+String s = "banana";
+Map&lt;Character, Long&gt; charFreq = s.chars()
+    .mapToObj(c -&gt; (char) c)
+    .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
+// {a=3, b=1, n=2}</code></pre><ul class="mask"><li><b>Case-insensitive words:</b> map with <code>String::toLowerCase</code> before grouping.</li><li><b>Preserve insertion order:</b> pass <code>LinkedHashMap::new</code> as the second argument to <code>groupingBy</code>.</li><li><b>Time / Space:</b> O(n) / O(k) where k is distinct elements.</li></ul></details></div></article>
+
+<article data-level="Intermediate"><h3>2. Find the first non-repeating character in a String <small>Intermediate</small></h3><div class="answer"><h4>Interview-ready solution</h4><div class="ir mask"><p>Group characters into a <code>LinkedHashMap</code> to preserve order, then filter entries with count <code>1L</code> and take <code>findFirst()</code>.</p></div><details open=""><summary>Code &amp; explanation</summary><pre class="mask" data-lang="Java"><code>String input = "swiss";
+
+Optional&lt;Character&gt; firstUnique = input.chars()
+    .mapToObj(c -&gt; (char) c)
+    .collect(Collectors.groupingBy(
+        Function.identity(),
+        LinkedHashMap::new,
+        Collectors.counting()))
+    .entrySet().stream()
+    .filter(e -&gt; e.getValue() == 1L)
+    .map(Map.Entry::getKey)
+    .findFirst();
+// Optional['w']</code></pre><ul class="mask"><li><b>Why <code>LinkedHashMap</code>?</b> A plain <code>HashMap</code> loses character order, so the first entry with count 1 might not be the first in the string.</li><li><b>Edge case:</b> If all characters repeat (e.g., <code>"aabb"</code>), returns <code>Optional.empty()</code>.</li><li><b>Unicode surrogate pairs:</b> Use <code>input.codePoints()</code> instead of <code>chars()</code> if emojis/non-BMP characters matter.</li></ul></details></div></article>
+
+<article data-level="Beginner"><h3>3. Find duplicate elements in a List <small>Beginner</small></h3><div class="answer"><h4>Interview-ready solution</h4><div class="ir mask"><p>Either use a <code>HashSet</code> with <code>!seen.add(x)</code> (O(n) and concise), or group by identity and filter entries whose count is greater than 1 (pure functional style).</p></div><details open=""><summary>Code &amp; explanation</summary><pre class="mask" data-lang="Java"><code>List&lt;Integer&gt; nums = List.of(1, 2, 3, 2, 4, 5, 3, 3);
+
+// Approach 1: Stateful HashSet (sequential streams only)
+Set&lt;Integer&gt; seen = new HashSet&lt;&gt;();
+Set&lt;Integer&gt; dups1 = nums.stream()
+    .filter(n -&gt; !seen.add(n))
+    .collect(Collectors.toSet());
+// [2, 3]
+
+// Approach 2: Pure functional (safe for parallel streams)
+List&lt;Integer&gt; dups2 = nums.stream()
+    .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
+    .entrySet().stream()
+    .filter(e -&gt; e.getValue() &gt; 1)
+    .map(Map.Entry::getKey)
+    .toList();</code></pre><ul class="mask"><li><b>Interview follow-up:</b> Mention that Approach 1 mutates external state and breaks under <code>parallelStream()</code>, whereas Approach 2 is stateless/safe.</li></ul></details></div></article>
+
+<article data-level="Beginner"><h3>4. Find the second highest number (or Nth highest salary) <small>Beginner</small></h3><div class="answer"><h4>Interview-ready solution</h4><div class="ir mask"><p>Use <code>distinct()</code>, sort descending with <code>Comparator.reverseOrder()</code>, <code>skip(1)</code>, and <code>findFirst()</code> to handle duplicates safely.</p></div><details open=""><summary>Code &amp; explanation</summary><pre class="mask" data-lang="Java"><code>List&lt;Integer&gt; nums = List.of(10, 40, 40, 20, 30);
+
+Optional&lt;Integer&gt; secondHighest = nums.stream()
+    .distinct()
+    .sorted(Comparator.reverseOrder())
+    .skip(1)
+    .findFirst();
+// Optional[30]
+
+// Nth highest distinct salary from employees
+int n = 3;
+Optional&lt;Double&gt; nthSalary = employees.stream()
+    .map(Employee::salary)
+    .distinct()
+    .sorted(Comparator.reverseOrder())
+    .skip(n - 1)
+    .findFirst();</code></pre><ul class="mask"><li><b>Without <code>distinct()</code>:</b> <code>[40, 40, 30]</code> would return <code>40</code> instead of <code>30</code>.</li><li><b>Edge case:</b> Returns <code>Optional.empty()</code> when fewer than <code>n</code> distinct values exist.</li></ul></details></div></article>
+
+<article data-level="Intermediate"><h3>5. Group employees by department (count, average &amp; max salary) <small>Intermediate</small></h3><div class="answer"><h4>Interview-ready solution</h4><div class="ir mask"><p>Combine <code>Collectors.groupingBy(Employee::dept, downstreamCollector)</code> with <code>counting()</code>, <code>averagingDouble()</code>, or <code>maxBy()</code> to compute per-department aggregates in one pass.</p></div><details open=""><summary>Code &amp; explanation</summary><pre class="mask" data-lang="Java"><code>record Employee(String name, String dept, double salary) {}
+
+// Employees grouped by department
+Map&lt;String, List&lt;Employee&gt;&gt; byDept = employees.stream()
+    .collect(Collectors.groupingBy(Employee::dept));
+
+// Average salary per department
+Map&lt;String, Double&gt; avgSalaryByDept = employees.stream()
+    .collect(Collectors.groupingBy(
+        Employee::dept,
+        Collectors.averagingDouble(Employee::salary)));
+
+// Highest-paid employee per department
+Map&lt;String, Optional&lt;Employee&gt;&gt; topByDept = employees.stream()
+    .collect(Collectors.groupingBy(
+        Employee::dept,
+        Collectors.maxBy(Comparator.comparingDouble(Employee::salary))));
+
+// Unwrap Optional using collectingAndThen
+Map&lt;String, Employee&gt; topEmpByDept = employees.stream()
+    .collect(Collectors.groupingBy(
+        Employee::dept,
+        Collectors.collectingAndThen(
+            Collectors.maxBy(Comparator.comparingDouble(Employee::salary)),
+            opt -&gt; opt.orElse(null))));</code></pre></details></div></article>
+
+<article data-level="Beginner"><h3>6. Partition numbers into even and odd <small>Beginner</small></h3><div class="answer"><h4>Interview-ready solution</h4><div class="ir mask"><p>Use <code>Collectors.partitioningBy(predicate)</code> when splitting into exactly two groups (<code>true</code> and <code>false</code>)—it always contains both keys even if one group is empty.</p></div><details open=""><summary>Code &amp; explanation</summary><pre class="mask" data-lang="Java"><code>List&lt;Integer&gt; nums = List.of(1, 2, 3, 4, 5, 6);
+
+Map&lt;Boolean, List&lt;Integer&gt;&gt; partitioned = nums.stream()
+    .collect(Collectors.partitioningBy(n -&gt; n % 2 == 0));
+// {false=[1, 3, 5], true=[2, 4, 6]}
+
+// With downstream collector (e.g., sum of evens vs odds)
+Map&lt;Boolean, Integer&gt; sumByParity = nums.stream()
+    .collect(Collectors.partitioningBy(
+        n -&gt; n % 2 == 0,
+        Collectors.summingInt(Integer::intValue)));
+// {false=9, true=12}</code></pre></details></div></article>
+
+<article data-level="Beginner"><h3>7. Find the longest string in a List <small>Beginner</small></h3><div class="answer"><h4>Interview-ready solution</h4><div class="ir mask"><p>Use <code>max(Comparator.comparingInt(String::length))</code> to find the longest string in O(n) without sorting the entire list.</p></div><details open=""><summary>Code &amp; explanation</summary><pre class="mask" data-lang="Java"><code>List&lt;String&gt; words = List.of("go", "java", "kubernetes", "spring");
+
+Optional&lt;String&gt; longest = words.stream()
+    .filter(Objects::nonNull)
+    .max(Comparator.comparingInt(String::length));
+// Optional["kubernetes"]</code></pre><ul class="mask"><li><b>Using <code>reduce</code>:</b> <code>.reduce((a, b) -&gt; a.length() &gt;= b.length() ? a : b)</code> also works and keeps the first match on ties.</li></ul></details></div></article>
+
+<article data-level="Intermediate"><h3>8. Sort objects by multiple fields <small>Intermediate</small></h3><div class="answer"><h4>Interview-ready solution</h4><div class="ir mask"><p>Chain <code>Comparator.comparing(...).thenComparing(...)</code> to sort by a primary key and break ties with secondary keys cleanly.</p></div><details open=""><summary>Code &amp; explanation</summary><pre class="mask" data-lang="Java"><code>List&lt;Employee&gt; sorted = employees.stream()
+    .sorted(Comparator.comparingDouble(Employee::salary).reversed()
+        .thenComparing(Employee::name, String.CASE_INSENSITIVE_ORDER))
+    .toList();
+
+// Null-safe sorting on nullable field
+List&lt;Employee&gt; nullSafe = employees.stream()
+    .sorted(Comparator.comparing(
+        Employee::name,
+        Comparator.nullsLast(String::compareToIgnoreCase)))
+    .toList();</code></pre></details></div></article>
+
+<article data-level="Intermediate"><h3>9. Flatten nested collections with <code>flatMap</code> <small>Intermediate</small></h3><div class="answer"><h4>Interview-ready solution</h4><div class="ir mask"><p>Use <code>flatMap(Collection::stream)</code> to collapse a stream of lists into a single flat stream of elements, optionally followed by <code>distinct()</code> and <code>sorted()</code>.</p></div><details open=""><summary>Code &amp; explanation</summary><pre class="mask" data-lang="Java"><code>List&lt;List&lt;Integer&gt;&gt; nested = List.of(List.of(1, 2), List.of(2, 3), List.of(4));
+
+List&lt;Integer&gt; flatUnique = nested.stream()
+    .flatMap(List::stream)
+    .distinct()
+    .sorted()
+    .toList();
+// [1, 2, 3, 4]
+
+// Extract unique skills across all employees
+List&lt;String&gt; allSkills = employeesWithSkills.stream()
+    .flatMap(e -&gt; e.skills().stream())
+    .map(String::toLowerCase)
+    .distinct()
+    .sorted()
+    .toList();</code></pre></details></div></article>
+
+<article data-level="Intermediate"><h3>10. Convert a List to a Map (handling duplicate keys) <small>Intermediate</small></h3><div class="answer"><h4>Interview-ready solution</h4><div class="ir mask"><p>Always pass a merge function <code>(oldVal, newVal) -&gt; newVal</code> to <code>Collectors.toMap()</code> when duplicate keys are possible, otherwise it throws <code>IllegalStateException</code>.</p></div><details open=""><summary>Code &amp; explanation</summary><pre class="mask" data-lang="Java"><code>Map&lt;String, Double&gt; salaryByName = employees.stream()
+    .collect(Collectors.toMap(
+        Employee::name,
+        Employee::salary,
+        (existing, replacement) -&gt; Math.max(existing, replacement),
+        LinkedHashMap::new));</code></pre><ul class="mask"><li><b>Null value gotcha:</b> <code>Collectors.toMap()</code> throws <code>NullPointerException</code> if any mapped value is <code>null</code>. Filter nulls or collect with <code>HashMap::new</code> + <code>forEach</code> if nulls are valid.</li></ul></details></div></article>
+
+<article data-level="Beginner"><h3>11. Join strings with delimiter, prefix, and suffix <small>Beginner</small></h3><div class="answer"><h4>Interview-ready solution</h4><div class="ir mask"><p>Use <code>Collectors.joining(", ", "[", "]")</code> to concatenate strings cleanly without trailing-comma bugs.</p></div><details open=""><summary>Code &amp; explanation</summary><pre class="mask" data-lang="Java"><code>List&lt;String&gt; names = List.of("Alice", "Bob", "Charlie");
+
+String formatted = names.stream()
+    .map(String::toUpperCase)
+    .collect(Collectors.joining(", ", "[", "]"));
+// "[ALICE, BOB, CHARLIE]"</code></pre></details></div></article>
+
+<article data-level="Beginner"><h3>12. Compute sum, min, max, count &amp; average in one pass <small>Beginner</small></h3><div class="answer"><h4>Interview-ready solution</h4><div class="ir mask"><p>Use primitive streams (<code>mapToInt</code> / <code>mapToDouble</code>) and <code>summaryStatistics()</code> to avoid boxing overhead and compute all five metrics in a single traversal.</p></div><details open=""><summary>Code &amp; explanation</summary><pre class="mask" data-lang="Java"><code>List&lt;Integer&gt; nums = List.of(5, 10, 15, 20);
+
+IntSummaryStatistics stats = nums.stream()
+    .mapToInt(Integer::intValue)
+    .summaryStatistics();
+
+stats.getCount();   // 4
+stats.getSum();     // 50
+stats.getMin();     // 5
+stats.getMax();     // 20
+stats.getAverage(); // 12.5</code></pre></details></div></article>
+
+<article data-level="Beginner"><h3>13. Remove nulls, blanks, and duplicates keeping order <small>Beginner</small></h3><div class="answer"><h4>Interview-ready solution</h4><div class="ir mask"><p>Filter with <code>Objects::nonNull</code> and <code>!s.isBlank()</code>, trim, and call <code>distinct()</code>—which preserves encounter order for ordered streams like <code>List</code>.</p></div><details open=""><summary>Code &amp; explanation</summary><pre class="mask" data-lang="Java"><code>List&lt;String&gt; raw = Arrays.asList("java", null, "  ", " kafka ", "java", "redis");
+
+List&lt;String&gt; cleaned = raw.stream()
+    .filter(Objects::nonNull)
+    .map(String::trim)
+    .filter(s -&gt; !s.isEmpty())
+    .distinct()
+    .toList();
+// ["java", "kafka", "redis"]</code></pre></details></div></article>
+
+<article data-level="Intermediate"><h3>14. Find the Top K most frequent elements <small>Intermediate</small></h3><div class="answer"><h4>Interview-ready solution</h4><div class="ir mask"><p>Build a frequency map with <code>groupingBy(..., counting())</code>, sort entries by value descending (tie-break by key), <code>limit(k)</code>, and map to keys.</p></div><details open=""><summary>Code &amp; explanation</summary><pre class="mask" data-lang="Java"><code>List&lt;String&gt; logs = List.of("err", "ok", "err", "warn", "err", "ok", "info");
+int k = 2;
+
+List&lt;String&gt; topK = logs.stream()
+    .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
+    .entrySet().stream()
+    .sorted(Map.Entry.&lt;String, Long&gt;comparingByValue(Comparator.reverseOrder())
+        .thenComparing(Map.Entry.comparingByKey()))
+    .limit(k)
+    .map(Map.Entry::getKey)
+    .toList();
+// ["err", "ok"]</code></pre></details></div></article>
+
+<article data-level="Intermediate"><h3>15. Group anagrams together using Streams <small>Intermediate</small></h3><div class="answer"><h4>Interview-ready solution</h4><div class="ir mask"><p>Normalize each word into its sorted character signature and pass that as the classifier function to <code>Collectors.groupingBy()</code>.</p></div><details open=""><summary>Code &amp; explanation</summary><pre class="mask" data-lang="Java"><code>List&lt;String&gt; words = List.of("eat", "tea", "tan", "ate", "nat", "bat");
+
+Collection&lt;List&lt;String&gt;&gt; groups = words.stream()
+    .collect(Collectors.groupingBy(w -&gt; {
+        char[] chars = w.toLowerCase().toCharArray();
+        Arrays.sort(chars);
+        return new String(chars);
+    }))
+    .values();
+// [[eat, tea, ate], [tan, nat], [bat]]</code></pre></details></div></article>
+</section>
+
+<section id="s23" data-no-flashcards="true"><h2>SQL interview queries</h2>
+<p class="prose">Most-asked SQL coding questions using standard ANSI SQL (PostgreSQL / MySQL 8+). Excluded from flashcards so random recall stays focused on theory cards.</p>
+
+<article data-level="Beginner"><h3>1. Find the second highest salary (handle ties &amp; NULL) <small>Beginner</small></h3><div class="answer"><h4>Interview-ready solution</h4><div class="ir mask"><p>Use <code>MAX(salary)</code> with a subquery filter <code>salary &lt; (SELECT MAX(salary) FROM employees)</code> so it safely returns <code>NULL</code> when no second distinct salary exists.</p></div><details open=""><summary>Query &amp; explanation</summary><pre class="mask" data-lang="SQL"><code>-- Clean &amp; portable (returns NULL if only 1 distinct salary)
+SELECT MAX(salary) AS second_highest_salary
+FROM employees
+WHERE salary &lt; (SELECT MAX(salary) FROM employees);
+
+-- Alternative with OFFSET (wrap in outer SELECT to return NULL instead of 0 rows)
+SELECT (
+  SELECT DISTINCT salary
+  FROM employees
+  ORDER BY salary DESC
+  LIMIT 1 OFFSET 1
+) AS second_highest_salary;</code></pre><ul class="mask"><li><b>Why mention ties?</b> Two employees tied at the top salary should still return the next lower distinct salary.</li></ul></details></div></article>
+
+<article data-level="Intermediate"><h3>2. Find the Nth highest salary using <code>DENSE_RANK()</code> <small>Intermediate</small></h3><div class="answer"><h4>Interview-ready solution</h4><div class="ir mask"><p>Rank distinct salaries descending with <code>DENSE_RANK()</code> in a CTE and filter <code>rnk = N</code>. Unlike <code>RANK()</code>, <code>DENSE_RANK()</code> never skips numbers on ties.</p></div><details open=""><summary>Query &amp; explanation</summary><pre class="mask" data-lang="SQL"><code>WITH ranked AS (
+  SELECT salary,
+         DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk
+  FROM employees
+)
+SELECT DISTINCT salary AS nth_highest_salary
+FROM ranked
+WHERE rnk = 3;  -- replace 3 with N</code></pre><ul class="mask"><li><b><code>ROW_NUMBER</code> vs <code>RANK</code> vs <code>DENSE_RANK</code>:</b> For <code>[100, 100, 90]</code>, <code>ROW_NUMBER</code> gives <code>1,2,3</code>; <code>RANK</code> gives <code>1,1,3</code>; <code>DENSE_RANK</code> gives <code>1,1,2</code>.</li></ul></details></div></article>
+
+<article data-level="Beginner"><h3>3. Find duplicate emails / rows <small>Beginner</small></h3><div class="answer"><h4>Interview-ready solution</h4><div class="ir mask"><p>Group by the unique column(s) and filter with <code>HAVING COUNT(*) &gt; 1</code>.</p></div><details open=""><summary>Query &amp; explanation</summary><pre class="mask" data-lang="SQL"><code>SELECT email, COUNT(*) AS dup_count
+FROM users
+GROUP BY email
+HAVING COUNT(*) &gt; 1;</code></pre><ul class="mask"><li><b>Why <code>HAVING</code> and not <code>WHERE</code>?</b> <code>WHERE</code> filters individual rows before grouping; <code>HAVING</code> filters aggregated groups.</li></ul></details></div></article>
+
+<article data-level="Intermediate"><h3>4. Delete duplicate rows keeping the lowest <code>id</code> <small>Intermediate</small></h3><div class="answer"><h4>Interview-ready solution</h4><div class="ir mask"><p>Use a CTE with <code>ROW_NUMBER() OVER (PARTITION BY email ORDER BY id)</code> to mark duplicates (<code>rn &gt; 1</code>) and delete them cleanly—or a self-join delete in MySQL.</p></div><details open=""><summary>Query &amp; explanation</summary><pre class="mask" data-lang="SQL"><code>-- PostgreSQL / ANSI style
+DELETE FROM users
+WHERE id IN (
+  SELECT id FROM (
+    SELECT id,
+           ROW_NUMBER() OVER (PARTITION BY email ORDER BY id ASC) AS rn
+    FROM users
+  ) t
+  WHERE t.rn &gt; 1
+);
+
+-- MySQL self-join alternative
+DELETE u1
+FROM users u1
+JOIN users u2
+  ON u1.email = u2.email
+ AND u1.id &gt; u2.id;</code></pre></details></div></article>
+
+<article data-level="Beginner"><h3>5. Find employees earning more than their manager <small>Beginner</small></h3><div class="answer"><h4>Interview-ready solution</h4><div class="ir mask"><p>Self-join <code>employees e</code> to <code>employees m</code> on <code>e.manager_id = m.id</code> and filter <code>e.salary &gt; m.salary</code>.</p></div><details open=""><summary>Query &amp; explanation</summary><pre class="mask" data-lang="SQL"><code>SELECT e.id, e.name AS employee, e.salary AS emp_salary,
+       m.name AS manager, m.salary AS mgr_salary
+FROM employees e
+JOIN employees m
+  ON e.manager_id = m.id
+WHERE e.salary &gt; m.salary;</code></pre></details></div></article>
+
+<article data-level="Intermediate"><h3>6. Find the highest-paid employee in each department (with ties) <small>Intermediate</small></h3><div class="answer"><h4>Interview-ready solution</h4><div class="ir mask"><p>Partition by <code>department_id</code> and rank by <code>salary DESC</code> using <code>DENSE_RANK()</code>, then return rows where <code>rnk = 1</code> so tied top earners are all included.</p></div><details open=""><summary>Query &amp; explanation</summary><pre class="mask" data-lang="SQL"><code>WITH ranked AS (
+  SELECT d.name AS department,
+         e.name AS employee,
+         e.salary,
+         DENSE_RANK() OVER (
+           PARTITION BY e.department_id
+           ORDER BY e.salary DESC
+         ) AS rnk
+  FROM employees e
+  JOIN departments d ON d.id = e.department_id
+)
+SELECT department, employee, salary
+FROM ranked
+WHERE rnk = 1;</code></pre></details></div></article>
+
+<article data-level="Intermediate"><h3>7. Find the top 3 earners in each department <small>Intermediate</small></h3><div class="answer"><h4>Interview-ready solution</h4><div class="ir mask"><p>Use the same <code>DENSE_RANK() OVER (PARTITION BY department_id ORDER BY salary DESC)</code> pattern with <code>WHERE rnk &lt;= 3</code>.</p></div><details open=""><summary>Query &amp; explanation</summary><pre class="mask" data-lang="SQL"><code>WITH ranked AS (
+  SELECT department_id, name, salary,
+         DENSE_RANK() OVER (
+           PARTITION BY department_id
+           ORDER BY salary DESC
+         ) AS rnk
+  FROM employees
+)
+SELECT department_id, name, salary, rnk
+FROM ranked
+WHERE rnk &lt;= 3
+ORDER BY department_id, rnk, salary DESC;</code></pre></details></div></article>
+
+<article data-level="Beginner"><h3>8. Find customers who never placed an order <small>Beginner</small></h3><div class="answer"><h4>Interview-ready solution</h4><div class="ir mask"><p>Use <code>LEFT JOIN ... WHERE o.id IS NULL</code> or <code>NOT EXISTS</code>. Avoid <code>NOT IN</code> because a single <code>NULL</code> in the subquery makes the whole filter return zero rows.</p></div><details open=""><summary>Query &amp; explanation</summary><pre class="mask" data-lang="SQL"><code>-- Option 1: LEFT JOIN anti-join
+SELECT c.id, c.name
+FROM customers c
+LEFT JOIN orders o ON o.customer_id = c.id
+WHERE o.id IS NULL;
+
+-- Option 2: NOT EXISTS (NULL-safe &amp; optimizer-friendly)
+SELECT c.id, c.name
+FROM customers c
+WHERE NOT EXISTS (
+  SELECT 1 FROM orders o WHERE o.customer_id = c.id
+);</code></pre></details></div></article>
+
+<article data-level="Intermediate"><h3>9. Calculate a running total (cumulative sum) <small>Intermediate</small></h3><div class="answer"><h4>Interview-ready solution</h4><div class="ir mask"><p>Use <code>SUM(amount) OVER (ORDER BY order_date, id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)</code> to avoid tie-merging bugs with default <code>RANGE</code> framing.</p></div><details open=""><summary>Query &amp; explanation</summary><pre class="mask" data-lang="SQL"><code>SELECT order_date, id, amount,
+       SUM(amount) OVER (
+         ORDER BY order_date, id
+         ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+       ) AS running_total
+FROM orders
+ORDER BY order_date, id;</code></pre></details></div></article>
+
+<article data-level="Intermediate"><h3>10. Month-over-month (MoM) revenue growth using <code>LAG()</code> <small>Intermediate</small></h3><div class="answer"><h4>Interview-ready solution</h4><div class="ir mask"><p>Aggregate revenue per month in a CTE, fetch the prior month with <code>LAG(revenue) OVER (ORDER BY month)</code>, and guard division with <code>NULLIF(prev_rev, 0)</code>.</p></div><details open=""><summary>Query &amp; explanation</summary><pre class="mask" data-lang="SQL"><code>WITH monthly AS (
+  SELECT DATE_TRUNC('month', order_date) AS month,
+         SUM(amount) AS revenue
+  FROM orders
+  GROUP BY DATE_TRUNC('month', order_date)
+)
+SELECT month,
+       revenue,
+       LAG(revenue) OVER (ORDER BY month) AS prev_revenue,
+       ROUND(
+         100.0 * (revenue - LAG(revenue) OVER (ORDER BY month))
+         / NULLIF(LAG(revenue) OVER (ORDER BY month), 0),
+         2
+       ) AS mom_growth_pct
+FROM monthly
+ORDER BY month;</code></pre></details></div></article>
+
+<article data-level="Advanced"><h3>11. Find 3+ consecutive login days (gaps &amp; islands) <small>Advanced</small></h3><div class="answer"><h4>Interview-ready solution</h4><div class="ir mask"><p>Deduplicate <code>(user_id, login_date)</code>, subtract <code>ROW_NUMBER()</code> days from <code>login_date</code> to create a constant group key for consecutive days, then filter <code>HAVING COUNT(*) &gt;= 3</code>.</p></div><details open=""><summary>Query &amp; explanation</summary><pre class="mask" data-lang="SQL"><code>WITH distinct_logins AS (
+  SELECT DISTINCT user_id, CAST(login_at AS DATE) AS login_date
+  FROM user_logins
+),
+grouped AS (
+  SELECT user_id, login_date,
+         login_date - (ROW_NUMBER() OVER (
+           PARTITION BY user_id ORDER BY login_date
+         ))::int AS grp
+  FROM distinct_logins
+)
+SELECT user_id,
+       MIN(login_date) AS streak_start,
+       MAX(login_date) AS streak_end,
+       COUNT(*) AS streak_days
+FROM grouped
+GROUP BY user_id, grp
+HAVING COUNT(*) &gt;= 3;</code></pre></details></div></article>
+
+<article data-level="Beginner"><h3>12. Find orphaned rows (employees with invalid/missing department) <small>Beginner</small></h3><div class="answer"><h4>Interview-ready solution</h4><div class="ir mask"><p><code>LEFT JOIN</code> child to parent and filter <code>WHERE d.id IS NULL</code> to catch both <code>NULL</code> foreign keys and dangling IDs.</p></div><details open=""><summary>Query &amp; explanation</summary><pre class="mask" data-lang="SQL"><code>SELECT e.id, e.name, e.department_id
+FROM employees e
+LEFT JOIN departments d ON d.id = e.department_id
+WHERE d.id IS NULL;</code></pre></details></div></article>
+
+<article data-level="Intermediate"><h3>13. Pivot rows into columns with conditional aggregation <small>Intermediate</small></h3><div class="answer"><h4>Interview-ready solution</h4><div class="ir mask"><p>Use <code>SUM(CASE WHEN ... THEN amount ELSE 0 END)</code> grouped by the row dimension to turn status/category values into columns portably across all SQL engines.</p></div><details open=""><summary>Query &amp; explanation</summary><pre class="mask" data-lang="SQL"><code>SELECT customer_id,
+       SUM(CASE WHEN status = 'PAID'     THEN amount ELSE 0 END) AS paid_total,
+       SUM(CASE WHEN status = 'PENDING'  THEN amount ELSE 0 END) AS pending_total,
+       SUM(CASE WHEN status = 'REFUNDED' THEN amount ELSE 0 END) AS refunded_total
+FROM orders
+GROUP BY customer_id;</code></pre></details></div></article>
+
+<article data-level="Intermediate"><h3>14. Get the latest order per customer <small>Intermediate</small></h3><div class="answer"><h4>Interview-ready solution</h4><div class="ir mask"><p>Assign <code>ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY created_at DESC, id DESC)</code> and filter <code>rn = 1</code> to return exactly one deterministic latest row per customer.</p></div><details open=""><summary>Query &amp; explanation</summary><pre class="mask" data-lang="SQL"><code>WITH ranked AS (
+  SELECT *,
+         ROW_NUMBER() OVER (
+           PARTITION BY customer_id
+           ORDER BY created_at DESC, id DESC
+         ) AS rn
+  FROM orders
+)
+SELECT id, customer_id, amount, created_at
+FROM ranked
+WHERE rn = 1;</code></pre></details></div></article>
+
+<article data-level="Advanced"><h3>15. Find the median salary in SQL <small>Advanced</small></h3><div class="answer"><h4>Interview-ready solution</h4><div class="ir mask"><p>Order rows with <code>ROW_NUMBER()</code> and count total rows with <code>COUNT(*) OVER ()</code>, then average the 1 middle row (odd count) or 2 middle rows (even count).</p></div><details open=""><summary>Query &amp; explanation</summary><pre class="mask" data-lang="SQL"><code>WITH ordered AS (
+  SELECT salary,
+         ROW_NUMBER() OVER (ORDER BY salary) AS rn,
+         COUNT(*) OVER () AS total_cnt
+  FROM employees
+)
+SELECT AVG(salary) AS median_salary
+FROM ordered
+WHERE rn IN (FLOOR((total_cnt + 1) / 2.0), CEIL((total_cnt + 1) / 2.0));</code></pre><ul class="mask"><li><b>PostgreSQL shortcut:</b> <code>SELECT PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY salary) FROM employees;</code></li></ul></details></div></article>
+</section>
+
 <section class="extra" id="flashcards"><h2>Flashcards · Quick recall</h2><p class="prose">Short random questions and answers built from every topic in this guide. Tap the card (or press Space/Enter) to flip between question and answer.</p><div class="fc-wrap"><div class="fc-meta"><span id="fc-count">Card 1 / 1</span><span id="fc-score">Known: 0 / 1</span></div><div aria-label="Flashcard. Press Enter or Space to flip." class="fc-stage" id="fc-stage" role="button" tabindex="0"><div class="fc-card" id="fc-card"><div class="fc-face fc-front"><span class="fc-tag" id="fc-cat-q">Concept</span><div class="fc-text" id="fc-q">Loading flashcards...</div><span class="fc-hint">Tap card to reveal answer</span></div><div class="fc-face fc-back"><span class="fc-tag" id="fc-cat-a">Answer</span><div class="fc-text" id="fc-a"></div><span class="fc-hint">Tap card to see question</span></div></div></div><div class="fc-bar"><button id="fc-prev" type="button">← Prev</button><button id="fc-flip" type="button">Flip</button><button id="fc-next" type="button">Next →</button><button id="fc-shuffle" type="button">Shuffle</button><button id="fc-know" type="button">Got it ✓</button><button id="fc-reset" type="button">Reset</button></div><div class="fc-progress"><i id="fc-fill"></i></div></div></section></div>
 </main>
 <script>
-const all=s=>Array.from(document.querySelectorAll(s)),one=s=>document.querySelector(s),cards=all('article'),parts=all('details')
+const all=s=>Array.from(document.querySelectorAll(s)),one=s=>document.querySelector(s),cards=all('article'),fcEligibleCards=cards.filter(c=>!c.closest('section')?.hasAttribute('data-no-flashcards')),parts=all('details')
 const secMeta={
  s2:{num:'01',desc:'HashMap, ConcurrentHashMap, ArrayList, List/Set/Queue/Map, Comparable & Iterator.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/></svg>'},
  s3:{num:'02',desc:'OOP, SOLID, JDK/JRE/JVM, main(), String, final/finally/finalize, Streams & Java 8–21.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>'},
@@ -9018,7 +9393,9 @@ const secMeta={
  s19:{num:'16',desc:'Goroutines, channels, slices, maps, interfaces, structs, defer & error handling.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>'},
  s20:{num:'17',desc:'Lists/tuples/dicts, GIL, decorators, generators, comprehensions & OOP basics.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-4 0-4 2-4 4v2h8V7c0-2 0-4-4-4z"/><path d="M12 21c4 0 4-2 4-4v-2H8v2c0 2 0 4 4 4z"/><path d="M8 9H6a3 3 0 0 0-3 3v0a3 3 0 0 0 3 3h2"/><path d="M16 9h2a3 3 0 0 1 3 3v0a3 3 0 0 1-3 3h-2"/></svg>'},
  s21:{num:'18',desc:'ACL, Event Streaming, Idempotency Lib, MSF, ETL Orchestration & Universal AI Job Autofill.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>'},
- flashcards:{num:'FC',desc:'Shuffle short random Q&A flip cards built from every topic in this guide.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="16" height="14" rx="2"/><path d="M6 6V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2"/></svg>'}
+ s22:{num:'19',desc:'15 most-asked Java Stream API coding problems: groupingBy, flatMap, duplicates, Top K & anagrams.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>'},
+ s23:{num:'20',desc:'15 most-asked SQL queries: Nth salary, window functions, duplicates, MoM growth & gaps-and-islands.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>'},
+ flashcards:{num:'FC',desc:'Shuffle short random Q&A flip cards built from theory topics (excludes Stream API & SQL code sections).',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="16" height="14" rx="2"/><path d="M6 6V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2"/></svg>'}
 }
 const allSections=all('section'),asideLinks=all('aside>a')
 // Assign stable per-section IDs & renumber visible question headings starting from 1
@@ -9051,7 +9428,7 @@ function renderSectionToc(secId){
  head.textContent=title
  toc.appendChild(head)
  if(sec.classList.contains('extra')){
-  const studySecs=allSections.filter(s=>!s.classList.contains('extra'))
+  const studySecs=allSections.filter(s=>!s.classList.contains('extra')&&!s.hasAttribute('data-no-flashcards'))
   const addItem=(filterId,label,cnt)=>{
    const btn=document.createElement('button')
    btn.type='button'
@@ -9065,7 +9442,7 @@ function renderSectionToc(secId){
    }
    toc.appendChild(btn)
   }
-  addItem('all','All sections',cards.length)
+  addItem('all','All sections',fcEligibleCards.length)
   studySecs.forEach((s,idx)=>{
    const st=s.querySelector('h2')?.textContent?.trim()||s.id
    const cnt=s.querySelectorAll('article').length
@@ -9211,7 +9588,7 @@ function renderLibrary(){
   shown++
   const meta=secMeta[id]||{num:'•',desc:'Study questions for this section.',icon:''}
   const title=s.querySelector('h2')?.textContent?.trim()||id
-  const count=s.classList.contains('extra')?(cards.length+' flashcards'):(s.querySelectorAll('article').length+' questions')
+  const count=s.classList.contains('extra')?(fcEligibleCards.length+' flashcards'):(s.querySelectorAll('article').length+' questions')
   const card=document.createElement('div')
   card.className='lib-card'
   card.tabIndex=0
@@ -9257,7 +9634,7 @@ function filter(){
   }
  })
  const visibleCount=cards.filter(c=>{const sec=c.closest('section');return !c.hidden&&sec&&!sec.hidden}).length
- one('output').textContent=activeSectionId==='flashcards'?('FC · '+cards.length):(visibleCount+' / '+cards.length)
+ one('output').textContent=activeSectionId==='flashcards'?('FC · '+fcEligibleCards.length):(visibleCount+' / '+cards.length)
  if(activeSectionId)renderSectionToc(activeSectionId)
  setModeClass()
 }
@@ -9567,7 +9944,7 @@ if('speechSynthesis' in window){
   const cut=clean.lastIndexOf(' ',185)
   return (cut>80?clean.slice(0,cut):clean.slice(0,185)).trim()+'…'
  }
- const fcData=cards.map(c=>{
+ const fcData=fcEligibleCards.map(c=>{
   const sec=c.closest('section')
   const secId=sec?.id||''
   let cat=sec?.querySelector('h2')?.textContent?.replace(/^Part\s*\d+\s*[·•\-]\s*/i,'').trim()||'Concept'
