@@ -477,7 +477,7 @@ body.theme-kafka.dark .lib-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.4)}
   <div class="lib-grid" id="lib-grid"></div>
   <div class="lib-empty" id="lib-empty">No saved topics yet. Open any section and tap the <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> bookmark button on a question card to bookmark it.</div>
 </div><main>
-<aside aria-label="Topics" id="toc-drawer"><div class="toc-head"><span>Topics</span><button aria-label="Close topics menu" id="toc-close" type="button">&times;</button></div><div id="sec-toc"></div><a href="#s3">01 &nbsp;Core Java</a><a href="#s2">02 &nbsp;Java collections</a><a href="#s4">03 &nbsp;Concurrency and JVM</a><a href="#s5">04 &nbsp;Spring Boot and JPA</a><a href="#s6">05 &nbsp;Distributed systems</a><a href="#s7">06 &nbsp;SQL and databases</a><a href="#s8">07 &nbsp;Redis and idempotency</a><a href="#s9">08 &nbsp;Security and APIs</a><a href="#s10">09 &nbsp;Delivery and testing</a><a href="#s11">10 &nbsp;Production scenarios</a><a href="#s14">11 &nbsp;Microservices</a><a href="#s15">12 &nbsp;Design patterns</a><a href="#s16">13 &nbsp;Kafka</a><a href="#s17">14 &nbsp;JavaScript</a><a href="#s18">15 &nbsp;React</a><a href="#s19">16 &nbsp;Go (Golang)</a><a href="#s20">17 &nbsp;Python</a><a href="#s21">18 &nbsp;Projects</a><a href="#s24">19 &nbsp;AI fundamentals</a><a href="#flashcards">Flashcards · Random Q&amp;A</a></aside><div class="toc-backdrop" hidden="" id="toc-backdrop"></div>
+<aside aria-label="Topics" id="toc-drawer"><div class="toc-head"><span>Topics</span><button aria-label="Close topics menu" id="toc-close" type="button">&times;</button></div><div id="sec-toc"></div><a href="#s3">01 &nbsp;Core Java</a><a href="#s2">02 &nbsp;Java collections</a><a href="#s4">03 &nbsp;Concurrency and JVM</a><a href="#s5">04 &nbsp;Spring Boot and JPA</a><a href="#s6">05 &nbsp;Microservices &amp; Distributed Systems</a><a href="#s7">06 &nbsp;SQL and databases</a><a href="#s9">07 &nbsp;Security and APIs</a><a href="#s10">08 &nbsp;Delivery and testing</a><a href="#s11">09 &nbsp;Production scenarios</a><a href="#s15">10 &nbsp;System Design</a><a href="#s16">11 &nbsp;Kafka</a><a href="#s17">12 &nbsp;JavaScript</a><a href="#s18">13 &nbsp;React</a><a href="#s19">14 &nbsp;Go (Golang)</a><a href="#s20">15 &nbsp;Python</a><a href="#s21">16 &nbsp;Projects</a><a href="#s24">17 &nbsp;AI fundamentals</a><a href="#flashcards">Flashcards · Random Q&amp;A</a></aside><div class="toc-backdrop" hidden="" id="toc-backdrop"></div>
 <div>
 <section id="s3"><h2>Core Java</h2><article data-level="Beginner">
 <h3>011 &nbsp;Explain OOP with an example. <small>Beginner</small></h3>
@@ -2977,7 +2977,28 @@ public List&lt;OrderSummary&gt; listRecent() {
 </details>
 </div>
 </article></section>
-<section id="s6"><h2>Distributed systems</h2><article data-level="Intermediate">
+<section id="s6"><h2>Microservices &amp; Distributed Systems</h2>
+<div class="subhead" id="s6-arch">Architecture &amp; Discovery</div>
+<article data-level="Beginner">
+<h3>095 &nbsp;What is microservices architecture vs a monolith? <small>Beginner</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>A monolith packages the entire application and database into one deployable unit, while microservices split it into small, independently deployable services organized around business capabilities—each owning its own data and scaling independently.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p><strong>Start from the basics:</strong> Imagine a restaurant where one giant chef cooks, serves, cleans, and handles billing (<b>monolith</b>). When it’s small, that’s simple and fast. As orders explode, one bottleneck slows everything down. With <b>microservices</b>, you split into focused stations—Kitchen, Billing, Delivery—each operating and scaling independently.</p>
+<table class="mask"><tr><th>Aspect</th><th>Monolith</th><th>Microservices</th></tr>
+<tr><td><b>Deployment</b></td><td>One build &amp; deploy for everything</td><td>Each service deploys independently</td></tr>
+<tr><td><b>Database</b></td><td>Usually one shared database</td><td>Database-per-service (loose coupling)</td></tr>
+<tr><td><b>Scaling</b></td><td>Scale the whole app even if only 1 feature is busy</td><td>Scale only hot services (e.g., Search or Orders)</td></tr>
+<tr><td><b>Complexity</b></td><td>Simple local debugging &amp; ACID transactions</td><td>Network latency, partial failures, distributed tracing</td></tr></table>
+<p><b>When to use a modular monolith first:</b> Early-stage teams often move faster with a well-structured modular monolith and extract microservices only when team size, deployment bottlenecks, or scaling requirements justify the operational cost.</p></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Business boundaries</b> — Split by domain capability (Orders, Payments, Inventory), not technical layers.</li><li><b>Independent lifecycle</b> — Deploy, scale, and fail independently.</li><li><b>Data ownership</b> — Each service owns its database schema to avoid tight coupling.</li><li><b>Trade-off</b> — Gains agility and scaling at the cost of network and ops complexity.</li></ul>
+</details>
+</div>
+</article>
+<article data-level="Intermediate">
 <h3>043 &nbsp;When would you split a service? <small>Intermediate</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -3020,7 +3041,26 @@ public List&lt;OrderSummary&gt; listRecent() {
 <ul class="mask"><li><b>Start with modular monolith</b> — Keep clean module boundaries before paying distributed complexity.</li><li><b>Valid split drivers</b> — Different scaling curves, independent team deploys, or security isolation.</li><li><b>Avoid distributed monoliths</b> — If two services deploy together and share tables, keep them unified.</li><li><b>Own private data</b> — Split services should never share direct writes to the same tables.</li></ul>
 </details>
 </div>
-</article><article data-level="Beginner">
+</article>
+<article data-level="Advanced">
+<h3>105 &nbsp;How do you decompose a monolith into microservices? <small>Advanced</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>Use the Strangler Fig pattern combined with Domain-Driven Design (DDD) bounded contexts. Extract one well-bounded, high-value module at a time behind an API Gateway, migrate its data safely, verify in production, and gradually retire the old monolith path—avoiding risky big-bang rewrites.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p><strong>Start from the basics:</strong> A "big-bang rewrite" (freezing features for 12 months to rebuild everything) almost always fails. The <b>Strangler Fig pattern</b> wraps the old monolith behind a router and replaces one slice at a time while keeping the business running.</p>
+<pre class="mask">Step 1: Route 100% traffic ──▶ Monolith
+Step 2: Route /notifications ──▶ New Notification Service   (everything else ──▶ Monolith)
+Step 3: Route /orders        ──▶ New Order Service          (monolith shrinks over time)
+Step 4: Retire old monolith modules safely</pre>
+<p><b>How to pick what to extract first:</b> Start with low-coupling, frequently changing, or independently scaling modules (like Notifications, Search, or Reporting)—not the tangled core database tables.</p></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Strangler Fig</b> — Incremental replacement beats big-bang rewrites.</li><li><b>DDD bounded contexts</b> — Align service boundaries with business ownership and ubiquitous language.</li><li><b>Split data last/carefully</b> — Use views, CDC, or dual-read validation to split shared DB tables safely.</li></ul>
+</details>
+</div>
+</article>
+<article data-level="Beginner">
 <h3>044 &nbsp;Synchronous or asynchronous calls? <small>Beginner</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -3047,7 +3087,48 @@ public List&lt;OrderSummary&gt; listRecent() {
 <ul class="mask"><li><b>Sync = immediate result</b> — Needed for live checks like permissions or payment authorization.</li><li><b>Async = decoupled &amp; buffered</b> — Returns <code>202 Accepted</code> fast and absorbs traffic spikes.</li><li><b>Async needs reliability guards</b> — Requires idempotent consumers, DLQs, and job-status tracking.</li><li><b>Never block HTTP on batches</b> — Offload slow exports/imports to queues and workers.</li></ul>
 </details>
 </div>
-</article><article data-level="Advanced">
+</article>
+<article data-level="Intermediate">
+<h3>097 &nbsp;What is an API Gateway and why do we use it? <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>An API Gateway is the single entry point for external clients into a microservices system. It handles cross-cutting concerns—routing, authentication, rate limiting, TLS termination, and response aggregation—so individual services stay focused on business logic.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p><strong>Start from the basics:</strong> Instead of making your mobile app remember 20 different backend service URLs, handle 20 CORS policies, and validate auth everywhere, you put a smart reception desk in front: the <b>API Gateway</b> (e.g., Spring Cloud Gateway, Kong, Envoy, AWS API Gateway).</p>
+<pre class="mask">Mobile / Web Client
+        │
+  [ API Gateway ]  (AuthN, Rate limit, TLS, Routing, Logging)
+   ├── /orders/**   ──▶ Order Service
+   ├── /payments/** ──▶ Payment Service
+   └── /users/**    ──▶ User Service</pre>
+<p><b>Common responsibilities:</b></p>
+<ul><li><b>Routing &amp; versioning:</b> Forward <code>/api/v1/orders</code> to the right service cluster.</li><li><b>Security:</b> Verify JWTs, terminate TLS, enforce CORS and WAF rules.</li><li><b>Traffic control:</b> Per-user/IP rate limiting, request size caps, timeouts.</li><li><b>BFF (Backend for Frontend):</b> Optional separate gateways tailored for mobile vs web payloads.</li></ul>
+<p><b>Watch out:</b> Don’t put heavy business logic in the gateway, and always deploy it redundantly so it isn’t a single point of failure.</p></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Single entry point</b> — Hides internal service topology from clients.</li><li><b>Cross-cutting edge logic</b> — Centralizes auth, rate limits, TLS, and correlation IDs.</li><li><b>No business logic</b> — Keep gateways thin and horizontally scaled.</li></ul>
+</details>
+</div>
+</article>
+<article data-level="Intermediate">
+<h3>098 &nbsp;What is Service Discovery? <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>Service Discovery lets microservices dynamically find each other’s live network addresses without hardcoding IP addresses. Services register on startup, send health heartbeats, and callers look them up via a registry or platform DNS (like Kubernetes Services).</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p><strong>Start from the basics:</strong> In the cloud or containers, pods restart and get new IPs all the time. Hardcoding <code>10.0.1.42:8080</code> breaks within hours. Service Discovery acts like a live phonebook that always removes crashed instances and adds new healthy ones.</p>
+<table class="mask"><tr><th>Model</th><th>How it works</th><th>Examples</th></tr>
+<tr><td><b>Client-side discovery</b></td><td>Client queries registry, picks a healthy instance, and calls it directly</td><td>Eureka + Spring Cloud LoadBalancer, Consul</td></tr>
+<tr><td><b>Server-side discovery</b></td><td>Client calls a stable DNS/VIP; load balancer routes to a healthy pod</td><td>Kubernetes Service DNS + kube-proxy, AWS ALB</td></tr></table>
+<p><b>In modern cloud-native stacks:</b> Kubernetes provides DNS-based discovery out of the box (e.g., <code>http://order-service:8080</code> resolves directly to healthy pods via readiness probes), removing the need to operate a separate Eureka cluster.</p></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>No hardcoded IPs</b> — Addresses change dynamically during scaling and restarts.</li><li><b>Health checks matter</b> — Only healthy/ready instances stay discoverable.</li><li><b>Client vs Server-side</b> — Eureka uses client-side lookup; Kubernetes uses server-side DNS routing.</li></ul>
+</details>
+</div>
+</article>
+<div class="subhead" id="s6-resilience">Resilience Patterns</div>
+<article data-level="Advanced">
 <h3>045 &nbsp;How do timeouts, retries and circuit breakers fit together? <small>Advanced</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -3094,7 +3175,8 @@ public List&lt;OrderSummary&gt; listRecent() {
 <ul class="mask"><li><b>Timeouts bound waiting</b> — Always set connect and read timeouts—never wait indefinitely.</li><li><b>Retry safely only</b> — Retry transient faults only on idempotent operations.</li><li><b>Backoff + jitter</b> — Randomize retry delays to prevent synchronized thundering herds.</li><li><b>Circuit breaker fails fast</b> — Trips OPEN on high failure rates and probes recovery in HALF-OPEN.</li></ul>
 </details>
 </div>
-</article><article data-level="Intermediate">
+</article>
+<article data-level="Intermediate">
 <h3>046 &nbsp;What is a bulkhead? <small>Intermediate</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -3138,33 +3220,9 @@ resilience4j.bulkhead:
 <ul class="mask"><li><b>Blast-radius isolation</b> — Caps concurrency per dependency so unrelated features stay up.</li><li><b>Semaphore vs ThreadPool</b> — Use Semaphores for lightweight caps; pools for strict thread isolation.</li><li><b>Pair with fast fallback</b> — Return cached/default data or <code>503</code> immediately when slots fill.</li><li><b>Works at DB/pod level</b> — Separate pools or deployments isolate batch jobs from live APIs.</li></ul>
 </details>
 </div>
-</article><article data-level="Intermediate">
-<h3>047 &nbsp;What is eventual consistency? <small>Intermediate</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p><b>Eventual consistency</b> means replicas or downstream views may temporarily hold slightly older data right after a write, but all copies converge to the same latest state once updates finish propagating.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> Imagine updating your profile picture on a social app. Your own screen shows the new photo immediately, while a friend in another country might still see your old photo for 2 seconds until CDN caches and read replicas catch up. That brief window of disagreement—followed by automatic convergence—is <b>eventual consistency</b>.</p>
-<table class="ref">
-<thead><tr><th>Consistency Need</th><th>Good Fit For</th><th>How to Handle User Expectations</th></tr></thead>
-<tbody>
-<tr><td><b>Strong / Immediate</b></td><td>Account balances, seat inventory, permission revocation</td><td>Read/write primary DB (or sync Raft/Paxos consensus).</td></tr>
-<tr><td><b>Eventual (ms to seconds)</b></td><td>Search indexes (Elasticsearch), analytics dashboards, read replicas, social feeds</td><td>Use Outbox + Kafka; show optimistic UI or return updated DTO directly from POST/PUT.</td></tr>
-<tr><td><b>Read-your-own-writes</b></td><td>User just created/edited an item and refreshes the page</td><td>Route that user’s reads to primary DB (or Redis) for a few seconds after a write.</td></tr>
-</tbody>
-</table></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Fixing "I saved my product, why isn’t it in search?!"</h4>
-<ol>
-<li><b>The architecture:</b> Product edits write into PostgreSQL (source of truth) and emit a Debezium/Outbox event to Kafka, which updates Elasticsearch ~150 ms later.</li>
-<li><b>What eventual consistency looks like:</b> At <code>t = 0 ms</code>, an admin saves a price change from $50 to $40 in PostgreSQL. At <code>t = 40 ms</code>, a shopper searches catalog -> Elasticsearch still shows $50 (acceptable lag). At <code>t = 150 ms</code>, the Kafka consumer indexes $40 -> now PostgreSQL and Elasticsearch agree.</li>
-<li><b>Handling the admin’s own edit:</b> If the admin’s browser immediately redirects to the detail page at <code>t = 20 ms</code>, read the detail page directly from PostgreSQL (or return the saved JSON from the <code>PUT</code> response) instead of querying the lagging Elasticsearch index—so the admin always sees their own update!</li>
-</ol></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Brief lag, guaranteed convergence</b> — Trades instant sync for lower latency and decoupled scaling.</li><li><b>Good fit</b> — Search indexes, read replicas, analytics, and notifications.</li><li><b>Poor fit</b> — Account balances, seat inventory, and strict security revocations.</li><li><b>Read-your-own-writes</b> — Return updated DTOs directly or read primary briefly after edits.</li></ul>
-</details>
-</div>
-</article><article data-level="Advanced">
+</article>
+<div class="subhead" id="s6-consistency">Data Consistency &amp; Transactions</div>
+<article data-level="Advanced">
 <h3>048 &nbsp;Explain CAP with an example. <small>Advanced</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -3209,7 +3267,49 @@ resilience4j.bulkhead:
 <ul class="mask"><li><b>Partitions force CP vs AP</b> — Networks can split, so <b>P</b> isn’t optional.</li><li><b>CP = safety over uptime</b> — Reject requests when quorum is lost (auth, ledgers, locks).</li><li><b>AP = uptime over freshness</b> — Serve slightly stale data and reconcile later (catalogs, feeds).</li><li><b>PACELC in normal times</b> — Without partitions, replication still trades latency vs consistency.</li></ul>
 </details>
 </div>
-</article><article data-level="Advanced">
+</article>
+<article data-level="Intermediate">
+<h3>047 &nbsp;What is eventual consistency? <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p><b>Eventual consistency</b> means replicas or downstream views may temporarily hold slightly older data right after a write, but all copies converge to the same latest state once updates finish propagating.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p><strong>Start from the basics:</strong> Imagine updating your profile picture on a social app. Your own screen shows the new photo immediately, while a friend in another country might still see your old photo for 2 seconds until CDN caches and read replicas catch up. That brief window of disagreement—followed by automatic convergence—is <b>eventual consistency</b>.</p>
+<table class="ref">
+<thead><tr><th>Consistency Need</th><th>Good Fit For</th><th>How to Handle User Expectations</th></tr></thead>
+<tbody>
+<tr><td><b>Strong / Immediate</b></td><td>Account balances, seat inventory, permission revocation</td><td>Read/write primary DB (or sync Raft/Paxos consensus).</td></tr>
+<tr><td><b>Eventual (ms to seconds)</b></td><td>Search indexes (Elasticsearch), analytics dashboards, read replicas, social feeds</td><td>Use Outbox + Kafka; show optimistic UI or return updated DTO directly from POST/PUT.</td></tr>
+<tr><td><b>Read-your-own-writes</b></td><td>User just created/edited an item and refreshes the page</td><td>Route that user’s reads to primary DB (or Redis) for a few seconds after a write.</td></tr>
+</tbody>
+</table></div>
+<div class="walk mask"><h4>Detailed example walkthrough · Fixing "I saved my product, why isn’t it in search?!"</h4>
+<ol>
+<li><b>The architecture:</b> Product edits write into PostgreSQL (source of truth) and emit a Debezium/Outbox event to Kafka, which updates Elasticsearch ~150 ms later.</li>
+<li><b>What eventual consistency looks like:</b> At <code>t = 0 ms</code>, an admin saves a price change from $50 to $40 in PostgreSQL. At <code>t = 40 ms</code>, a shopper searches catalog -> Elasticsearch still shows $50 (acceptable lag). At <code>t = 150 ms</code>, the Kafka consumer indexes $40 -> now PostgreSQL and Elasticsearch agree.</li>
+<li><b>Handling the admin’s own edit:</b> If the admin’s browser immediately redirects to the detail page at <code>t = 20 ms</code>, read the detail page directly from PostgreSQL (or return the saved JSON from the <code>PUT</code> response) instead of querying the lagging Elasticsearch index—so the admin always sees their own update!</li>
+</ol></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Brief lag, guaranteed convergence</b> — Trades instant sync for lower latency and decoupled scaling.</li><li><b>Good fit</b> — Search indexes, read replicas, analytics, and notifications.</li><li><b>Poor fit</b> — Account balances, seat inventory, and strict security revocations.</li><li><b>Read-your-own-writes</b> — Return updated DTOs directly or read primary briefly after edits.</li></ul>
+</details>
+</div>
+</article>
+<article data-level="Advanced">
+<h3>103 &nbsp;How do you ensure data consistency across microservices? <small>Advanced</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>Accept eventual consistency across service boundaries and achieve reliability by combining Transactional Outbox, Saga workflows, idempotent consumers with unique event IDs, reconciliation jobs, and read models (CQRS) where cross-service queries are needed.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p><strong>Start from the basics:</strong> You rarely get instant global consistency across separate databases without sacrificing uptime (CAP theorem). Instead, senior engineers guarantee <b>reliable eventual consistency</b> using layered defenses:</p>
+<ul><li><b>Atomic writes locally:</b> Keep strongly consistent invariants inside one service’s DB transaction.</li><li><b>Outbox + At-least-once messaging:</b> Ensure events are never lost between DB commit and broker publish.</li><li><b>Idempotency everywhere:</b> Use unique event/idempotency keys so retries never double-charge or double-create.</li><li><b>CQRS read models:</b> Project events from multiple services into a query DB/Elasticsearch for fast dashboard searches.</li><li><b>Reconciliation jobs:</b> Periodically compare critical states (e.g., payments vs orders ledger) and alert/auto-heal drift.</li></ul></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Strong inside, eventual across</b> — ACID within a service; events between services.</li><li><b>No cross-service DB joins</b> — Use APIs or CQRS read projections instead.</li><li><b>Verify drift</b> — Scheduled reconciliation catches silent mismatches in money/inventory systems.</li></ul>
+</details>
+</div>
+</article>
+<article data-level="Advanced">
 <h3>049 &nbsp;How does a saga work? <small>Advanced</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -3259,7 +3359,8 @@ resilience4j.bulkhead:
 <ul class="mask"><li><b>Local TXs + compensations</b> — Replaces 2PC locks with local commits and business undo steps.</li><li><b>Choreography vs Orchestration</b> — Events suit small flows; a central orchestrator suits complex workflows.</li><li><b>Intermediate states visible</b> — Sagas lack full isolation—design around <code>PENDING</code> states.</li><li><b>Idempotent steps required</b> — Both forward and compensating actions must tolerate retries.</li></ul>
 </details>
 </div>
-</article><article data-level="Advanced">
+</article>
+<article data-level="Advanced">
 <h3>050 &nbsp;Why use a transactional outbox? <small>Advanced</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -3314,7 +3415,46 @@ COMMIT;</code></pre></div>
 <ul class="mask"><li><b>Fixes dual-write races</b> — Crash between DB commit and Kafka send can’t lose events.</li><li><b>Atomic local commit</b> — Business table and <code>outbox_events</code> commit together.</li><li><b>Relay or CDC</b> — Poll with <code>SKIP LOCKED</code> or stream WAL with Debezium.</li><li><b>Deduplicate at consumer</b> — At-least-once relay requires consumers to track <code>event_id</code>.</li></ul>
 </details>
 </div>
-</article></section>
+</article>
+<div class="subhead" id="s6-crosscutting">Security &amp; Observability</div>
+<article data-level="Advanced">
+<h3>106 &nbsp;How do you handle authentication and authorization in microservices? <small>Advanced</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>Authenticate users once at the API Gateway (OAuth2 / OIDC) and propagate signed JWTs containing identity claims downstream. Authorize close to business resources (RBAC/ABAC or a centralized policy/ACL service), and secure internal service-to-service traffic with mTLS or short-lived service tokens.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p><strong>Start from the basics:</strong> <b>Authentication (AuthN)</b> answers <i>"Who are you?"</i>. <b>Authorization (AuthZ)</b> answers <i>"Are you allowed to do this?"</i>. In microservices, you want fast verification without calling an Auth DB on every single request.</p>
+<table class="mask"><tr><th>Layer</th><th>Mechanism</th><th>Purpose</th></tr>
+<tr><td><b>Edge (User → Gateway)</b></td><td>OAuth2 / OIDC + short-lived JWT + Refresh token</td><td>Central login &amp; token validation without sticky sessions</td></tr>
+<tr><td><b>Service → Service</b></td><td>mTLS (service mesh like Istio) or OAuth2 client-credentials</td><td>Ensures only trusted internal services can call private APIs</td></tr>
+<tr><td><b>Authorization</b></td><td>RBAC/ABAC claims, or centralized ACL service (e.g., SpiceDB/OPA)</td><td>Fine-grained permission checks on resources and actions</td></tr></table>
+<p><b>Watch out for JWT revocation:</b> Because JWTs are stateless, keep access tokens short-lived (e.g., 5–15 min) and use refresh tokens or a small deny-list/epoch in Redis when immediate logout or permission revocation is needed.</p></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Short-lived JWTs</b> — Limits blast radius if a token leaks.</li><li><b>Zero trust internally</b> — Don’t assume internal network = trusted; use mTLS or service tokens.</li><li><b>Validate AuthZ close to data</b> — Gateway checks identity; services enforce domain permissions.</li></ul>
+</details>
+</div>
+</article>
+<article data-level="Intermediate">
+<h3>104 &nbsp;How do you trace and debug requests across microservices? <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>Use the three pillars of observability—structured logs, metrics, and distributed tracing (OpenTelemetry). Propagate a correlation/trace ID (W3C <code>traceparent</code>) across HTTP headers and Kafka headers so you can reconstruct a request’s full timeline and pinpoint the slow or failing hop.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p><strong>Start from the basics:</strong> When one checkout request touches 5 services and fails after 4 seconds, grepping 5 separate server logs is a nightmare. <b>Distributed tracing</b> attaches a unique passport stamp (<code>traceId</code>) at the API Gateway and gives each service call a <code>spanId</code>.</p>
+<pre class="mask">traceId=abc123
+ ├── span 1: API Gateway     (4200 ms)
+ ├── span 2: Order Service   ( 180 ms)
+ ├── span 3: Payment Service (3850 ms)  ◀── Root bottleneck found!
+ └── span 4: Kafka Producer  (  15 ms)</pre>
+<ul><li><b>Logs (structured JSON):</b> Include <code>traceId</code>, <code>spanId</code>, <code>userId</code>/<code>orderId</code> via MDC (ELK / Loki).</li><li><b>Metrics:</b> RED metrics—Rate, Errors, Duration (Prometheus + Grafana) with p95/p99 latency alerts.</li><li><b>Traces:</b> OpenTelemetry SDK exporting to Jaeger, Zipkin, Tempo, or Datadog.</li></ul></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Propagate context</b> — Pass <code>traceparent</code> through both HTTP and Kafka headers.</li><li><b>Correlate logs + traces</b> — Clicking a slow span jumps straight to that request’s logs.</li><li><b>Measure p95/p99</b> — Averages hide tail-latency outages.</li></ul>
+</details>
+</div>
+</article>
+</section>
 <section id="s7"><h2>SQL and databases</h2><article data-level="Beginner">
 <h3>051 &nbsp;How does an index speed up a query? <small>Beginner</small></h3>
 <div class="answer">
@@ -3704,227 +3844,6 @@ WHERE rnk = 2;</code></pre></div>
 <p><b>Primary Key vs Foreign Key &amp; Self Join:</b> A Primary Key uniquely identifies each row (non-null). A Foreign Key references another table’s Primary Key to enforce referential integrity. A <b>Self Join</b> joins a table to itself (e.g., matching each employee row to their manager’s row).</p></div>
 <h4>Key points to remember</h4>
 <ul class="mask"><li><b>DELETE = row-by-row DML</b> — Fires triggers and allows <code>WHERE</code>.</li><li><b>TRUNCATE = fast reset</b> — Empties table pages without row-by-row logging.</li><li><b>DROP = gone completely</b> — Removes data, indexes, and table definition.</li></ul>
-</details>
-</div>
-</article></section>
-<section id="s8"><h2>Redis and idempotency</h2><article data-level="Beginner">
-<h3>060 &nbsp;How does cache-aside work? <small>Beginner</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>In <b>cache-aside</b>, the app checks Redis first on reads—returning hits immediately, or loading from the DB and populating Redis with a TTL on misses—and deletes the cache key after database writes.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> Think of your database as a distant library archive and Redis as a small sticky-note pad on your desk. Whenever someone asks for User #42, you check your desk first (<b>Cache Hit</b> -&gt; ~1 ms). If it’s not on your desk (<b>Cache Miss</b>), you walk to the archive (PostgreSQL -&gt; ~15 ms), write the answer on a sticky note with an expiration time (<b>TTL</b>), and hand it back. Notice that Redis never talks directly to PostgreSQL—your application code orchestrates both.</p>
-<figure class="diagram"><figcaption>Diagram: Cache-Aside Read Path &amp; Write Invalidation</figcaption>
-<svg viewBox="0 0 760 175" role="img" aria-label="App checks Redis first; on miss queries DB and populates Redis with TTL; on write updates DB and deletes key">
-  <rect x="16" y="48" width="120" height="72" class="svg-box" rx="8"/>
-  <text x="76" y="78" text-anchor="middle" class="svg-title">App Service</text>
-  <text x="76" y="99" text-anchor="middle" class="svg-sub">Read / Write</text>
-
-  <line x1="136" y1="66" x2="218" y2="38" class="svg-arrow" marker-end="url(#arr)"/>
-  <text x="175" y="42" text-anchor="middle" class="svg-sub">1. GET key</text>
-  <rect x="222" y="14" width="215" height="58" class="svg-box-ok" rx="8"/>
-  <text x="329" y="37" text-anchor="middle" class="svg-title">Redis (In-Memory)</text>
-  <text x="329" y="56" text-anchor="middle" class="svg-sub">Hit -&gt; return in ~1ms! (Write -&gt; DEL)</text>
-
-  <line x1="136" y1="104" x2="218" y2="134" class="svg-arrow" marker-end="url(#arr)"/>
-  <text x="172" y="135" text-anchor="middle" class="svg-sub">2. On miss: SQL</text>
-  <rect x="222" y="102" width="215" height="58" class="svg-box-alt" rx="8"/>
-  <text x="329" y="125" text-anchor="middle" class="svg-title">PostgreSQL (Source of Truth)</text>
-  <text x="329" y="144" text-anchor="middle" class="svg-sub">Write updates DB first, then DEL cache</text>
-
-  <path d="M 437 131 L 478 131 L 478 43 L 439 43" class="svg-arrow-m" marker-end="url(#arr-m)"/>
-  <rect x="495" y="44" width="248" height="86" class="svg-box-alt" rx="8"/>
-  <text x="619" y="69" text-anchor="middle" class="svg-title">3. Populate with TTL</text>
-  <text x="619" y="90" text-anchor="middle" class="svg-mono">SET user:42 "{...}" EX 300</text>
-  <text x="619" y="112" text-anchor="middle" class="svg-sub">Always set TTL as stale-data safety net!</text>
-</svg>
-</figure>
-<pre data-lang="Java"><code>public UserDto getUser(long id) {
-    String key = "user:" + id;
-    UserDto cached = redis.get(key);
-    if (cached != null) return cached;                  // 1. Cache Hit
-
-    UserDto fresh = userRepo.findDtoById(id).orElseThrow(); // 2. Cache Miss -&gt; DB
-    redis.set(key, fresh, Duration.ofMinutes(5));        // 3. Populate with TTL
-    return fresh;
-}
-
-@Transactional
-public void updateUser(long id, UpdateReq req) {
-    userRepo.updateEmail(id, req.email());               // Update DB first (after commit!)
-    // Delete cache AFTER DB commit (e.g. via TransactionSynchronization / Outbox)
-    redis.delete("user:" + id);
-}</code></pre></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Why write-then-DELETE beats write-then-SET</h4>
-<ol>
-<li><b>The concurrent stale-write race:</b> Suppose Writer 1 updates User #42’s email to <code>v1</code>, and Writer 2 updates it 1 ms later to <code>v2</code>. If both try to call <code>SET user:42</code> in Redis after committing to Postgres, network jitter can make Writer 1’s slower Redis <code>SET(v1)</code> arrive <em>after</em> Writer 2’s <code>SET(v2)</code>—leaving Postgres at <code>v2</code> and Redis stuck at stale <code>v1</code>!</li>
-<li><b>Why <code>DEL</code> is safer:</b> Deleting the key (ideally <em>after</em> the DB transaction commits so concurrent readers don’t re-populate old pre-commit data!) forces the next reader to load the latest truth from Postgres and cache it cleanly.</li>
-<li><b>Always keep a TTL:</b> Even if a pod crashes right after DB commit and fails to run <code>redis.delete()</code>, a bounded TTL (say 5 minutes) guarantees stale data heals automatically instead of staying wrong forever.</li>
-</ol></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>App orchestrates both</b> — Redis never talks directly to the database.</li><li><b>Lazy population</b> — Only requested hot keys consume Redis memory.</li><li><b>Invalidate via DEL</b> — Delete keys after DB commit instead of racing overwrites.</li><li><b>Always set a TTL</b> — Caps stale data window if an invalidation call fails.</li></ul>
-</details>
-</div>
-</article><article data-level="Intermediate">
-<h3>061 &nbsp;TTL or eviction? <small>Intermediate</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p><b>TTL</b> is a per-key expiration timer used for data freshness, while <b>eviction</b> runs only when Redis hits <code>maxmemory</code> and must drop keys early (e.g. <code>allkeys-lru</code>) to accept new writes.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> Imagine a refrigerator vs a moving truck. <b>TTL</b> is the "Best By" expiration date printed on milk—you throw it out after 5 days so it stays fresh, even if the fridge is half empty. <b>Eviction</b> is what happens when the fridge is 100% stuffed full and you buy groceries today—you have to throw something out <em>right now</em> to fit the new bag, even if its expiration date hasn’t arrived yet!</p>
-<table class="ref">
-<thead><tr><th>Redis <code>maxmemory-policy</code></th><th>What Gets Evicted When Full</th><th>Best Use Case</th></tr></thead>
-<tbody>
-<tr><td><code>allkeys-lru</code></td><td>Least Recently Used keys across all keys (approximated)</td><td>General cache where hot items are accessed repeatedly.</td></tr>
-<tr><td><code>allkeys-lfu</code></td><td>Least Frequently Used keys (tracks access frequency!)</td><td>Skewed workloads where some items are massively hotter than scans.</td></tr>
-<tr><td><code>volatile-lru</code> / <code>volatile-ttl</code></td><td>Only keys that have a TTL set (keeps permanent keys safe!)</td><td>Mixed cache + permanent config keys (if enough TTL keys exist).</td></tr>
-<tr><td><code>noeviction</code> (Redis default!)</td><td><b>Evicts nothing!</b> Returns <code>OOM command not allowed</code> error on writes!</td><td>Sessions, queues, distributed locks, idempotency keys (never silently drop!).</td></tr>
-</tbody>
-</table>
-<pre data-lang="Shell"><code># Check Redis memory policy and set cache eviction via redis-cli / redis.conf
-CONFIG GET maxmemory-policy
-CONFIG SET maxmemory 2gb
-CONFIG SET maxmemory-policy allkeys-lfu</code></pre></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Why mixing cache and idempotency in one <code>allkeys-lru</code> Redis breaks payments</h4>
-<ol>
-<li><b>Incident setup:</b> A team shares a single Redis instance configured with <code>maxmemory 1gb</code> and <code>allkeys-lru</code> for both (a) product catalog caching (with 1-hour TTL) and (b) 24-hour payment idempotency keys.</li>
-<li><b>Traffic spike hits catalog:</b> A flash sale fills the 1 GB Redis completely with millions of product pages. Redis hits <code>maxmemory</code> and starts running <code>allkeys-lru</code> eviction.</li>
-<li><b>Silent failure:</b> To make space for new product cache entries, Redis evicts a payment’s idempotency key that was only 10 minutes old (well before its 24h TTL!). When the client retries that payment, Redis forgets it ever happened—risking a duplicate charge!</li>
-<li><b>Clean architecture:</b> Keep cache Redis on <code>allkeys-lru</code> / <code>allkeys-lfu</code> (safe to lose, DB is source of truth), and put idempotency/locks/sessions in PostgreSQL or a separate <code>noeviction</code> Redis with monitoring alerts at 75% memory!</li>
-</ol></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>TTL = freshness timer</b> — Automatically expires stale entries after a fixed duration.</li><li><b>Eviction = memory guard</b> — Drops keys early only when Redis reaches <code>maxmemory</code>.</li><li><b>Default is noeviction</b> — Full Redis errors on writes unless an eviction policy is set.</li><li><b>Separate critical state</b> — Never store idempotency keys or locks in an evicting cache.</li></ul>
-</details>
-</div>
-</article><article data-level="Advanced">
-<h3>062 &nbsp;What are common cache failures? <small>Advanced</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>The three common cache failures are <b>stampede</b> (one hot key expires and concurrent misses flood the DB), <b>penetration</b> (repeated queries for missing IDs bypass cache), and <b>avalanche</b> (mass keys expire together or cache fails).</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> Caches normally absorb 95%+ of read traffic so a small PostgreSQL instance can handle huge scale. The danger is that when caching fails—even for a few seconds—that hidden 95% traffic slams straight into PostgreSQL all at once and knocks it over! Here are the three classic failure patterns and their exact fixes:</p>
-<table class="ref">
-<thead><tr><th>Failure Mode</th><th>What Triggers It</th><th>Database Impact</th><th>How to Prevent It</th></tr></thead>
-<tbody>
-<tr><td><b>1. Cache Stampede</b><br/>(Dogpile)</td><td>One ultra-hot key (e.g., homepage config) expires; 500 concurrent requests miss at the exact same millisecond.</td><td>500 identical expensive DB queries run simultaneously.</td><td><b>Singleflight / Mutex lock</b> (1 request rebuilds, others wait briefly or read stale) or <b>probabilistic early refresh</b> before TTL ends.</td></tr>
-<tr><td><b>2. Cache Penetration</b></td><td>Clients or attackers request missing IDs (e.g., <code>user:-999</code>) that exist in neither Redis nor DB.</td><td>Every request bypasses Redis and hits DB forever!</td><td><b>Cache negative/null markers</b> with short TTL (e.g. 30–60s) + input validation + <b>Bloom Filter</b> before DB.</td></tr>
-<tr><td><b>3. Cache Avalanche</b></td><td>100,000 keys warmed at startup with exact <code>EX 3600</code> all expire at 13:00:00 (or Redis restarts).</td><td>Massive simultaneous wave of misses overwhelms DB CPU.</td><td><b>TTL Jitter</b> (<code>3600 + random(0..300)</code>) + multi-tier local cache + DB rate-limit/circuit breaker.</td></tr>
-</tbody>
-</table>
-<pre data-lang="Java"><code>// Adding random jitter prevents synchronized Cache Avalanches
-long baseSeconds = 300;
-long jitter = ThreadLocalRandom.current().nextLong(0, 60); // 300..359s spread
-redis.set(key, val, Duration.ofSeconds(baseSeconds + jitter));</code></pre></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Surviving a flash-sale Cache Stampede + Penetration attack</h4>
-<ol>
-<li><b>Stampede during a flash sale:</b> 2,000 users refresh the homepage promo banner every second. Its Redis key <code>promo:banner</code> expires at 12:00:00. Without protection, all 2,000 requests see <code>nil</code> and fire 2,000 heavy join queries at Postgres simultaneously. <b>Fix:</b> Only the winner of <code>SET lock:promo:banner 1 NX PX 2000</code> queries Postgres and updates Redis; the other requests wait 20 ms and re-read Redis (or read a soft-expired cached copy while 1 background thread refreshes!).</li>
-<li><b>Penetration from bad bots:</b> A bot scrapes <code>GET /products/99900001..99999999</code>. Every ID returns "not found" from Postgres, so nothing ever gets written to Redis! <b>Fix:</b> Store a sentinel <code>"__NULL__"</code> value in Redis with a 30-second TTL (and validate ID format/range or check a fast Bloom filter), stopping repeated misses cold at Redis.</li>
-<li><b>Avalanche after cache warm-up:</b> A nightly batch job preloads 50,000 product keys all with <code>TTL = 3600s</code>. Adding <code>random(0..300s)</code> jitter spreads expirations smoothly over 5 minutes instead of one cliff.</li>
-</ol></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Stampede = hot key dogpile</b> — Prevent with singleflight/mutex locks or early background refresh.</li><li><b>Penetration = missing IDs</b> — Cache short-TTL null markers or use a Bloom filter.</li><li><b>Avalanche = mass expiry</b> — Add random jitter to TTLs so keys expire smoothly.</li><li><b>Bulkhead DB fallback</b> — Rate-limit or circuit-break cache-miss DB traffic.</li></ul>
-</details>
-</div>
-</article><article data-level="Advanced">
-<h3>063 &nbsp;What if Redis goes down? <small>Advanced</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>When Redis goes down, fail fast using tight Redis timeouts and a circuit breaker so worker threads don’t hang, protect the database fallback with a bulkhead, and apply fail-open vs fail-closed rules depending on whether Redis holds caches or critical locks/idempotency.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> The worst Redis outage isn’t usually Redis throwing errors—it’s <b>slow timeouts</b>! If your app waits 5 seconds per Redis command before giving up, every single API request stalls for 5 seconds and exhausts all Tomcat threads. The second danger is blindly dumping 100% of cached traffic onto PostgreSQL (a cache avalanche!) and knocking down PostgreSQL too.</p>
-<figure class="diagram"><figcaption>Diagram: Protecting both App Threads and PostgreSQL when Redis fails</figcaption>
-<svg viewBox="0 0 760 165" role="img" aria-label="App uses 50ms timeout and Circuit Breaker on Redis, local Caffeine L1 for hot read, Bulkhead protecting Postgres">
-  <rect x="16" y="46" width="130" height="68" class="svg-box" rx="8"/>
-  <text x="81" y="74" text-anchor="middle" class="svg-title">App Service</text>
-  <text x="81" y="94" text-anchor="middle" class="svg-sub">50ms Redis timeout</text>
-
-  <line x1="146" y1="64" x2="215" y2="38" class="svg-arrow-m" marker-end="url(#arr-m)"/>
-  <rect x="219" y="14" width="235" height="54" class="svg-box-warn" rx="8"/>
-  <text x="336" y="37" text-anchor="middle" class="svg-title">Redis Down -&gt; Circuit Breaker OPEN</text>
-  <text x="336" y="55" text-anchor="middle" class="svg-sub">Skips dead Redis in 0ms (no 5s hangs!)</text>
-
-  <line x1="146" y1="96" x2="215" y2="122" class="svg-arrow" marker-end="url(#arr)"/>
-  <rect x="219" y="92" width="235" height="58" class="svg-box-ok" rx="8"/>
-  <text x="336" y="115" text-anchor="middle" class="svg-title">Protected Fallback Path</text>
-  <text x="336" y="135" text-anchor="middle" class="svg-sub">L1 Caffeine (hot keys) + DB Bulkhead</text>
-
-  <line x1="454" y1="121" x2="508" y2="121" class="svg-arrow" marker-end="url(#arr)"/>
-  <rect x="512" y="88" width="230" height="62" class="svg-box-alt" rx="8"/>
-  <text x="627" y="112" text-anchor="middle" class="svg-title">PostgreSQL Survives!</text>
-  <text x="627" y="132" text-anchor="middle" class="svg-sub">Sheds excess load (429/503) if needed</text>
-</svg>
-</figure>
-<table class="ref">
-<thead><tr><th>What Redis Stores</th><th>Failure Strategy</th><th>Why</th></tr></thead>
-<tbody>
-<tr><td><b>Read-through cache</b></td><td>Fast timeout + Circuit Breaker + DB Bulkhead (+ optional L1 Caffeine)</td><td>DB stays healthy; hot reads survive via L1; excess load sheds cleanly with 503.</td></tr>
-<tr><td><b>Rate limiter</b></td><td>Usually <b>Fail-open</b> for standard APIs (allow + alert); <b>Fail-closed</b> for sensitive auth/OTP endpoints</td><td>Don’t lock out all legitimate shoppers on a Redis blip; protect login/OTP from brute force.</td></tr>
-<tr><td><b>Idempotency / Distributed lock</b></td><td><b>Fail-closed</b> (or fall back to Postgres unique constraint!)</td><td>Never risk double-charging a payment because Redis was unreachable!</td></tr>
-</tbody>
-</table></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Why Circuit Breaker + DB Bulkhead + Postgres Idempotency saves an outage</h4>
-<ol>
-<li><b>Step 1 — Stop thread hangs immediately:</b> Configure Lettuce/Jedis command timeouts tightly (e.g., <code>50–100 ms</code>) and wrap Redis cache calls in a Resilience4j circuit breaker. As soon as Redis fails, the circuit opens so requests skip waiting on dead Redis TCP connections in 0 ms.</li>
-<li><b>Step 2 — Don’t let fallback kill Postgres:</b> Suppose Redis normally handles 10,000 req/s and Postgres can handle 1,500 req/s. Putting a <b>Semaphore Bulkhead</b> (or rate limiter) on the DB fallback ensures Postgres handles its safe 1,500 req/s while shedding excess traffic with <code>503 Service Unavailable + Retry-After</code> instead of crashing the whole database!</li>
-<li><b>Step 3 — Critical state stays durable:</b> For payment idempotency, storing the authoritative idempotency table in PostgreSQL (or Redis HA + Postgres fallback) guarantees that even if Redis crashes, a retried payment never double-charges.</li>
-</ol></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Fast timeouts + circuit breaker</b> — Stop dead Redis sockets from stalling request threads.</li><li><b>Protect Postgres fallback</b> — Guard DB reads with a bulkhead/rate limiter against avalanches.</li><li><b>L1 Caffeine cushion</b> — Optional short-TTL local cache absorbs ultra-hot read keys.</li><li><b>Fail-open vs fail-closed</b> — Degrade caches/non-critical limits; fail closed on payments/locks.</li></ul>
-</details>
-</div>
-</article><article data-level="Advanced">
-<h3>064 &nbsp;Why use a request fingerprint as well as a key? <small>Advanced</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>An <code>Idempotency-Key</code> prevents duplicate execution on identical retries, while a <b>request fingerprint</b> (a SHA-256 hash of method, path, and body) detects accidental key reuse with a different payload and rejects it with <code>422</code>/<code>409</code>.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> Imagine a waiter giving you receipt #88 for "1 Coffee — $5". Five minutes later, your friend walks up shouting "Order #88: 10 Pizzas — $150!" If the kitchen only checked the order number <code>#88</code>, they’d say "Oh, #88 is already done, here’s your receipt for $5!" and completely ignore that the order contents changed! A <b>request fingerprint</b> checks that the <em>contents</em> of a retry match the original request.</p>
-<figure class="diagram"><figcaption>Diagram: Idempotency-Key + SHA-256 Request Fingerprint Verification</figcaption>
-<svg viewBox="0 0 760 185" role="img" aria-label="Incoming request with Idempotency-Key computes SHA-256 fingerprint, matches stored fingerprint to replay or rejects mismatch with 422/409">
-  <rect x="14" y="42" width="175" height="88" class="svg-box" rx="8"/>
-  <text x="101" y="65" text-anchor="middle" class="svg-title">Incoming Request</text>
-  <text x="101" y="86" text-anchor="middle" class="svg-mono">Key: "pay-abc-123"</text>
-  <text x="101" y="105" text-anchor="middle" class="svg-mono">Body: {amt: 500}</text>
-  <text x="101" y="122" text-anchor="middle" class="svg-sub">-&gt; SHA-256(method+path+body)</text>
-
-  <line x1="189" y1="86" x2="230" y2="86" class="svg-arrow" marker-end="url(#arr)"/>
-
-  <rect x="234" y="34" width="215" height="104" class="svg-box-alt" rx="8"/>
-  <text x="341" y="58" text-anchor="middle" class="svg-title">Lookup Key in DB/Store</text>
-  <text x="341" y="80" text-anchor="middle" class="svg-sub">1. Not found -&gt; store IN_PROGRESS</text>
-  <text x="341" y="99" text-anchor="middle" class="svg-sub">+ fingerprint, execute, save reply</text>
-  <text x="341" y="122" text-anchor="middle" class="svg-sub">2. Found -&gt; compare fingerprints!</text>
-
-  <line x1="449" y1="64" x2="508" y2="42" class="svg-arrow" marker-end="url(#arr)"/>
-  <line x1="449" y1="108" x2="508" y2="132" class="svg-arrow" marker-end="url(#arr)"/>
-
-  <rect x="512" y="14" width="232" height="62" class="svg-box-ok" rx="8"/>
-  <text x="628" y="38" text-anchor="middle" class="svg-title">Fingerprint MATCHES</text>
-  <text x="628" y="58" text-anchor="middle" class="svg-sub">Genuine retry! Replay saved 201 JSON</text>
-
-  <rect x="512" y="98" width="232" height="68" class="svg-box-warn" rx="8"/>
-  <text x="628" y="122" text-anchor="middle" class="svg-title">Fingerprint MISMATCH!</text>
-  <text x="628" y="141" text-anchor="middle" class="svg-sub">Key reused for different payload!</text>
-  <text x="628" y="158" text-anchor="middle" class="svg-mono">Reject 422 / 409 Conflict</text>
-</svg>
-</figure>
-<pre data-lang="Java"><code>// Scope idempotency record by (principal/tenant, endpoint, key) + canonical SHA-256 fingerprint
-String fingerprint = sha256(req.method() + "|" + req.path() + "|" + canonicalJson(req.body()));
-// If stored record exists &amp;&amp; !stored.fingerprint().equals(fingerprint) -&gt; throw IdempotencyMismatchException (422/409)</code></pre></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Catching a client key-reuse bug in a payment API</h4>
-<ol>
-<li><b>First call (legitimate):</b> Mobile app sends <code>POST /payments</code> with <code>Idempotency-Key: k-77</code> and <code>{"orderId": "O1", "amount": 500}</code>. Server computes canonical SHA-256 hash <code>h1 = a94f...</code>, reserves the key in PostgreSQL (<code>UNIQUE(tenant_id, idempotency_key)</code>) with status <code>IN_PROGRESS</code> and <code>fingerprint = h1</code>, charges $5.00, saves status <code>COMPLETED</code> + response JSON, and returns <code>201 Created</code>.</li>
-<li><b>Network drop &amp; safe retry:</b> The phone lost Wi-Fi before receiving <code>201</code>, so it retries the exact same request with <code>k-77</code>. Server computes hash <code>h1</code>, sees <code>h1 == stored.fingerprint</code>, and immediately replays the stored <code>201 Created</code> JSON without charging the card again!</li>
-<li><b>Client bug caught by fingerprint:</b> A buggy client script reuses variable <code>k-77</code> inside a loop to pay a <em>second</em> order <code>{"orderId": "O2", "amount": 1200}</code>. Server computes <code>h2 = 7c12...</code>, sees <code>h2 != h1</code>, and immediately rejects with <code>422 Unprocessable Content</code> ("Idempotency-Key reused with different request parameters"). Without the fingerprint, the client would have received <code>201 Created</code> for <code>O1</code> and mistakenly believed <code>O2</code> was paid!</li>
-<li><b>Canonicalization detail:</b> Normalize JSON (sorted keys, stripped whitespace, or hash exact raw bytes) and scope the key per authenticated caller/tenant so one tenant’s key can never collide with or probe another tenant’s key!</li>
-</ol></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Catches key reuse bugs</b> — Stops returning an old receipt when payload parameters changed.</li><li><b>Canonical SHA-256 hash</b> — Hash method, route, and normalized request body.</li><li><b>Scope keys per caller</b> — Key uniqueness by <code>(tenant_id, endpoint, key)</code>.</li><li><b>Reject mismatch loudly</b> — Return <code>422</code> or <code>409</code> instead of silently replaying old output.</li></ul>
 </details>
 </div>
 </article></section>
@@ -5012,250 +4931,8 @@ jcmd &lt;pid&gt; VM.native_memory summary          # check off-heap/Direct buffe
 </article></section>
 
 
-<section id="s14"><h2>Microservices</h2>
-
-<article data-level="Beginner">
-<h3>095 &nbsp;What is microservices architecture vs a monolith? <small>Beginner</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>A monolith packages the entire application and database into one deployable unit, while microservices split it into small, independently deployable services organized around business capabilities—each owning its own data and scaling independently.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> Imagine a restaurant where one giant chef cooks, serves, cleans, and handles billing (<b>monolith</b>). When it’s small, that’s simple and fast. As orders explode, one bottleneck slows everything down. With <b>microservices</b>, you split into focused stations—Kitchen, Billing, Delivery—each operating and scaling independently.</p>
-<table class="mask"><tr><th>Aspect</th><th>Monolith</th><th>Microservices</th></tr>
-<tr><td><b>Deployment</b></td><td>One build &amp; deploy for everything</td><td>Each service deploys independently</td></tr>
-<tr><td><b>Database</b></td><td>Usually one shared database</td><td>Database-per-service (loose coupling)</td></tr>
-<tr><td><b>Scaling</b></td><td>Scale the whole app even if only 1 feature is busy</td><td>Scale only hot services (e.g., Search or Orders)</td></tr>
-<tr><td><b>Complexity</b></td><td>Simple local debugging &amp; ACID transactions</td><td>Network latency, partial failures, distributed tracing</td></tr></table>
-<p><b>When to use a modular monolith first:</b> Early-stage teams often move faster with a well-structured modular monolith and extract microservices only when team size, deployment bottlenecks, or scaling requirements justify the operational cost.</p></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Business boundaries</b> — Split by domain capability (Orders, Payments, Inventory), not technical layers.</li><li><b>Independent lifecycle</b> — Deploy, scale, and fail independently.</li><li><b>Data ownership</b> — Each service owns its database schema to avoid tight coupling.</li><li><b>Trade-off</b> — Gains agility and scaling at the cost of network and ops complexity.</li></ul>
-</details>
-</div>
-</article>
-
-<article data-level="Beginner">
-<h3>096 &nbsp;How do microservices communicate (sync vs async)? <small>Beginner</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>Use synchronous communication (REST, gRPC) when the caller needs an immediate response. Use asynchronous event-driven messaging (Kafka, RabbitMQ) when services should be decoupled, tolerate downtime, or handle traffic bursts reliably.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> Calling a colleague on the phone is <b>synchronous</b>—you wait until they answer. Sending an email or WhatsApp message is <b>asynchronous</b>—you send it and move on while they process it later.</p>
-<table class="mask"><tr><th>Style</th><th>Protocol</th><th>Best for</th><th>Risk</th></tr>
-<tr><td><b>Sync</b></td><td>REST (JSON/HTTP), gRPC (Protobuf/HTTP2)</td><td>Immediate queries (e.g., check balance, get user profile)</td><td>Temporal coupling &amp; cascading timeouts if downstream is slow</td></tr>
-<tr><td><b>Async</b></td><td>Kafka (event log), RabbitMQ (task queue)</td><td>Order events, emails, notifications, audit logs, workflows</td><td>Eventual consistency, duplicate delivery, harder debugging</td></tr></table>
-<pre class="mask">Sync:  Order ──(HTTP/gRPC)──▶ Payment (waits for response)
-Async: Order ──▶ [Kafka: orders] ──┬─▶ Inventory
-                                   └─▶ Notification</pre>
-<p><b>Rule of thumb:</b> Keep synchronous call chains short (ideally 1–2 hops) and always set strict timeouts to avoid thread pool exhaustion.</p></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>REST vs gRPC</b> — REST is human-readable &amp; web-friendly; gRPC is compact, strongly typed, and faster for internal calls.</li><li><b>Async decouples</b> — Producers don’t wait for or know about downstream consumers.</li><li><b>Avoid deep sync chains</b> — A → B → C → D multiplies latency and failure probability.</li></ul>
-</details>
-</div>
-</article>
-
-<article data-level="Intermediate">
-<h3>097 &nbsp;What is an API Gateway and why do we use it? <small>Intermediate</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>An API Gateway is the single entry point for external clients into a microservices system. It handles cross-cutting concerns—routing, authentication, rate limiting, TLS termination, and response aggregation—so individual services stay focused on business logic.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> Instead of making your mobile app remember 20 different backend service URLs, handle 20 CORS policies, and validate auth everywhere, you put a smart reception desk in front: the <b>API Gateway</b> (e.g., Spring Cloud Gateway, Kong, Envoy, AWS API Gateway).</p>
-<pre class="mask">Mobile / Web Client
-        │
-  [ API Gateway ]  (AuthN, Rate limit, TLS, Routing, Logging)
-   ├── /orders/**   ──▶ Order Service
-   ├── /payments/** ──▶ Payment Service
-   └── /users/**    ──▶ User Service</pre>
-<p><b>Common responsibilities:</b></p>
-<ul><li><b>Routing &amp; versioning:</b> Forward <code>/api/v1/orders</code> to the right service cluster.</li><li><b>Security:</b> Verify JWTs, terminate TLS, enforce CORS and WAF rules.</li><li><b>Traffic control:</b> Per-user/IP rate limiting, request size caps, timeouts.</li><li><b>BFF (Backend for Frontend):</b> Optional separate gateways tailored for mobile vs web payloads.</li></ul>
-<p><b>Watch out:</b> Don’t put heavy business logic in the gateway, and always deploy it redundantly so it isn’t a single point of failure.</p></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Single entry point</b> — Hides internal service topology from clients.</li><li><b>Cross-cutting edge logic</b> — Centralizes auth, rate limits, TLS, and correlation IDs.</li><li><b>No business logic</b> — Keep gateways thin and horizontally scaled.</li></ul>
-</details>
-</div>
-</article>
-
-<article data-level="Intermediate">
-<h3>098 &nbsp;What is Service Discovery? <small>Intermediate</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>Service Discovery lets microservices dynamically find each other’s live network addresses without hardcoding IP addresses. Services register on startup, send health heartbeats, and callers look them up via a registry or platform DNS (like Kubernetes Services).</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> In the cloud or containers, pods restart and get new IPs all the time. Hardcoding <code>10.0.1.42:8080</code> breaks within hours. Service Discovery acts like a live phonebook that always removes crashed instances and adds new healthy ones.</p>
-<table class="mask"><tr><th>Model</th><th>How it works</th><th>Examples</th></tr>
-<tr><td><b>Client-side discovery</b></td><td>Client queries registry, picks a healthy instance, and calls it directly</td><td>Eureka + Spring Cloud LoadBalancer, Consul</td></tr>
-<tr><td><b>Server-side discovery</b></td><td>Client calls a stable DNS/VIP; load balancer routes to a healthy pod</td><td>Kubernetes Service DNS + kube-proxy, AWS ALB</td></tr></table>
-<p><b>In modern cloud-native stacks:</b> Kubernetes provides DNS-based discovery out of the box (e.g., <code>http://order-service:8080</code> resolves directly to healthy pods via readiness probes), removing the need to operate a separate Eureka cluster.</p></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>No hardcoded IPs</b> — Addresses change dynamically during scaling and restarts.</li><li><b>Health checks matter</b> — Only healthy/ready instances stay discoverable.</li><li><b>Client vs Server-side</b> — Eureka uses client-side lookup; Kubernetes uses server-side DNS routing.</li></ul>
-</details>
-</div>
-</article>
-
-<article data-level="Intermediate">
-<h3>099 &nbsp;What is the Circuit Breaker pattern? <small>Intermediate</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>A Circuit Breaker (e.g., Resilience4j) wraps remote calls and fails fast when a downstream service is repeatedly failing or timing out. It transitions between Closed, Open, and Half-Open states to prevent cascading failures and give the failing service time to recover.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> Just like an electrical breaker trips to protect your house from a short circuit, a software circuit breaker stops your Order Service from piling up hundreds of stuck threads waiting 30 seconds each for a dead Payment Service.</p>
-<pre class="mask">[CLOSED] ──(failure rate &gt; threshold, e.g. 50%)──▶ [OPEN] (fail fast / fallback)
-   ▲                                                   │
-   └──(trial calls succeed)── [HALF-OPEN] ◀──(wait duration elapses)</pre>
-<ul><li><b>Closed (normal):</b> Requests flow through; errors and slow calls are tracked in a sliding window.</li><li><b>Open (tripped):</b> Calls immediately fail fast (or return a safe fallback) without hitting the struggling service.</li><li><b>Half-Open (testing):</b> After a wait period, a small number of probe calls are allowed through. If they succeed, the breaker closes; if they fail, it opens again.</li></ul>
-<p><b>Important:</b> Combine a circuit breaker with realistic timeouts. Never blindly return a fake "success" fallback for critical writes like payments—fail clearly or queue for retry.</p></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Three states</b> — Closed (normal), Open (fail fast), Half-Open (probe recovery).</li><li><b>Stops cascades</b> — Frees caller threads and relieves load on a struggling dependency.</li><li><b>Safe fallbacks</b> — Good for cached reads/recommendations; never fake success on money writes.</li></ul>
-</details>
-</div>
-</article>
-
-<article data-level="Intermediate">
-<h3>100 &nbsp;What are Timeout, Retry, Rate Limiting, and Bulkhead patterns? <small>Intermediate</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>They are core resilience patterns: Timeouts bound waiting, Retries recover transient blips with backoff and jitter, Rate Limiting caps incoming request volume, and Bulkheads isolate thread/connection pools so one slow dependency cannot exhaust the entire service.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> In distributed systems, networks drop packets and services slow down. These four patterns keep one hiccup from taking down everything:</p>
-<table class="mask"><tr><th>Pattern</th><th>Problem it prevents</th><th>Best practice</th></tr>
-<tr><td><b>Timeout</b></td><td>Threads hanging forever on a silent network</td><td>Always set connect + read timeouts shorter than caller SLA</td></tr>
-<tr><td><b>Retry</b></td><td>Transient network glitches or brief restarts</td><td>Retry only idempotent ops, max 2–3 times, exponential backoff + jitter</td></tr>
-<tr><td><b>Rate Limiting</b></td><td>Traffic spikes/abuse overloading a service</td><td>Token bucket / sliding window (return HTTP <code>429</code>)</td></tr>
-<tr><td><b>Bulkhead</b></td><td>One slow downstream eating 100% of threads</td><td>Separate bounded thread/connection pools per dependency</td></tr></table>
-<p><b>Retry storm warning:</b> Retrying non-idempotent requests without an idempotency key causes duplicate payments. And retrying without jitter makes all clients hammer a recovering server at the exact same instant.</p></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Always set timeouts</b> — Never rely on infinite defaults.</li><li><b>Backoff + jitter</b> — Spreads retries out to avoid retry storms.</li><li><b>Idempotency required</b> — Only retry safe or idempotency-keyed operations.</li><li><b>Bulkhead isolates blast radius</b> — Like watertight compartments on a ship.</li></ul>
-</details>
-</div>
-</article>
-
-<article data-level="Advanced">
-<h3>101 &nbsp;How do you handle distributed transactions (Saga vs 2PC)? <small>Advanced</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>Because each microservice owns its own database, avoid Two-Phase Commit (2PC) due to locking and poor availability. Instead, use the Saga pattern: a chain of local transactions coordinated by events (choreography) or an orchestrator, with compensating transactions to undo completed steps on failure.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> In a monolith, creating an order, reserving inventory, and charging a card can run in one <code>@Transactional</code> DB commit. With microservices, those are 3 separate databases—so you can’t use a single SQL transaction.</p>
-<table class="mask"><tr><th>Approach</th><th>How it works</th><th>Pros / Cons</th></tr>
-<tr><td><b>2PC (Two-Phase Commit)</b></td><td>Coordinator locks all DBs, asks prepare, then commit</td><td>Strong consistency, but holds locks, hurts throughput, coordinator SPOF</td></tr>
-<tr><td><b>Saga — Choreography</b></td><td>Services publish events and react to each other</td><td>Decoupled, simple for 2–3 steps; harder to trace in complex flows</td></tr>
-<tr><td><b>Saga — Orchestration</b></td><td>A central orchestrator calls/commands each step and handles rollbacks</td><td>Easy to visualize, monitor &amp; debug; one workflow service to maintain</td></tr></table>
-<pre class="mask">Happy path:  Order(PENDING) ─▶ Reserve Stock ─▶ Charge Card ─▶ Order(CONFIRMED)
-On failure:  Payment FAILS  ─▶ Release Stock (compensation) ─▶ Order(CANCELLED)</pre>
-<p><b>Important:</b> Compensating actions are <i>business reversals</i> (e.g., refund payment, release stock), not database rollbacks—and they must be <b>idempotent</b> because retries happen.</p></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Avoid 2PC across services</b> — Poor scalability and availability under network faults.</li><li><b>Choreography vs Orchestration</b> — Events for small flows; orchestrator for complex multi-step workflows.</li><li><b>Idempotent compensations</b> — Undo actions must safely handle retries.</li><li><b>Eventual consistency</b> — Design UIs and statuses (<code>PENDING</code> → <code>CONFIRMED</code>) accordingly.</li></ul>
-</details>
-</div>
-</article>
-
-<article data-level="Advanced">
-<h3>102 &nbsp;What is the Transactional Outbox pattern? <small>Advanced</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>The Transactional Outbox pattern solves the dual-write problem by saving the business entity and an outbox event row inside the same local database transaction. A separate relay (polling publisher or Debezium CDC) reads the outbox table and publishes to Kafka/RabbitMQ with at-least-once delivery.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> If an Order Service writes an order to PostgreSQL and then calls <code>kafka.send()</code>, a crash between those two calls leaves the database updated with <b>no event published</b>. Writing directly to both systems is called a <b>dual write</b> and is never atomic.</p>
-<pre class="mask">1. Single DB Transaction:
-   BEGIN;
-     INSERT INTO orders ...;
-     INSERT INTO outbox_events (id, topic, payload, status) ...;
-   COMMIT;
-
-2. Outbox Relay (Polling worker or Debezium CDC):
-   Reads unpublished rows ─▶ Publishes to Kafka ─▶ Marks published
-
-3. Consumer:
-   Uses event ID for idempotent processing (handles duplicate publishes)</pre>
-<p><b>Polling vs CDC (Debezium):</b> Polling is simple to build with Spring scheduled tasks (watch DB load at high scale). Debezium reads the database WAL/binlog with low latency and zero polling overhead, though it adds Kafka Connect ops.</p></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Eliminates lost events</b> — DB state and outbox row commit or roll back atomically.</li><li><b>At-least-once relay</b> — Consumers must still deduplicate by unique event ID.</li><li><b>Housekeeping</b> — Archive or purge old published outbox rows periodically.</li></ul>
-</details>
-</div>
-</article>
-
-<article data-level="Advanced">
-<h3>103 &nbsp;How do you ensure data consistency across microservices? <small>Advanced</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>Accept eventual consistency across service boundaries and achieve reliability by combining Transactional Outbox, Saga workflows, idempotent consumers with unique event IDs, reconciliation jobs, and read models (CQRS) where cross-service queries are needed.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> You rarely get instant global consistency across separate databases without sacrificing uptime (CAP theorem). Instead, senior engineers guarantee <b>reliable eventual consistency</b> using layered defenses:</p>
-<ul><li><b>Atomic writes locally:</b> Keep strongly consistent invariants inside one service’s DB transaction.</li><li><b>Outbox + At-least-once messaging:</b> Ensure events are never lost between DB commit and broker publish.</li><li><b>Idempotency everywhere:</b> Use unique event/idempotency keys so retries never double-charge or double-create.</li><li><b>CQRS read models:</b> Project events from multiple services into a query DB/Elasticsearch for fast dashboard searches.</li><li><b>Reconciliation jobs:</b> Periodically compare critical states (e.g., payments vs orders ledger) and alert/auto-heal drift.</li></ul></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Strong inside, eventual across</b> — ACID within a service; events between services.</li><li><b>No cross-service DB joins</b> — Use APIs or CQRS read projections instead.</li><li><b>Verify drift</b> — Scheduled reconciliation catches silent mismatches in money/inventory systems.</li></ul>
-</details>
-</div>
-</article>
-
-<article data-level="Intermediate">
-<h3>104 &nbsp;How do you trace and debug requests across microservices? <small>Intermediate</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>Use the three pillars of observability—structured logs, metrics, and distributed tracing (OpenTelemetry). Propagate a correlation/trace ID (W3C <code>traceparent</code>) across HTTP headers and Kafka headers so you can reconstruct a request’s full timeline and pinpoint the slow or failing hop.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> When one checkout request touches 5 services and fails after 4 seconds, grepping 5 separate server logs is a nightmare. <b>Distributed tracing</b> attaches a unique passport stamp (<code>traceId</code>) at the API Gateway and gives each service call a <code>spanId</code>.</p>
-<pre class="mask">traceId=abc123
- ├── span 1: API Gateway     (4200 ms)
- ├── span 2: Order Service   ( 180 ms)
- ├── span 3: Payment Service (3850 ms)  ◀── Root bottleneck found!
- └── span 4: Kafka Producer  (  15 ms)</pre>
-<ul><li><b>Logs (structured JSON):</b> Include <code>traceId</code>, <code>spanId</code>, <code>userId</code>/<code>orderId</code> via MDC (ELK / Loki).</li><li><b>Metrics:</b> RED metrics—Rate, Errors, Duration (Prometheus + Grafana) with p95/p99 latency alerts.</li><li><b>Traces:</b> OpenTelemetry SDK exporting to Jaeger, Zipkin, Tempo, or Datadog.</li></ul></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Propagate context</b> — Pass <code>traceparent</code> through both HTTP and Kafka headers.</li><li><b>Correlate logs + traces</b> — Clicking a slow span jumps straight to that request’s logs.</li><li><b>Measure p95/p99</b> — Averages hide tail-latency outages.</li></ul>
-</details>
-</div>
-</article>
-
-<article data-level="Advanced">
-<h3>105 &nbsp;How do you decompose a monolith into microservices? <small>Advanced</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>Use the Strangler Fig pattern combined with Domain-Driven Design (DDD) bounded contexts. Extract one well-bounded, high-value module at a time behind an API Gateway, migrate its data safely, verify in production, and gradually retire the old monolith path—avoiding risky big-bang rewrites.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> A "big-bang rewrite" (freezing features for 12 months to rebuild everything) almost always fails. The <b>Strangler Fig pattern</b> wraps the old monolith behind a router and replaces one slice at a time while keeping the business running.</p>
-<pre class="mask">Step 1: Route 100% traffic ──▶ Monolith
-Step 2: Route /notifications ──▶ New Notification Service   (everything else ──▶ Monolith)
-Step 3: Route /orders        ──▶ New Order Service          (monolith shrinks over time)
-Step 4: Retire old monolith modules safely</pre>
-<p><b>How to pick what to extract first:</b> Start with low-coupling, frequently changing, or independently scaling modules (like Notifications, Search, or Reporting)—not the tangled core database tables.</p></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Strangler Fig</b> — Incremental replacement beats big-bang rewrites.</li><li><b>DDD bounded contexts</b> — Align service boundaries with business ownership and ubiquitous language.</li><li><b>Split data last/carefully</b> — Use views, CDC, or dual-read validation to split shared DB tables safely.</li></ul>
-</details>
-</div>
-</article>
-
-<article data-level="Advanced">
-<h3>106 &nbsp;How do you handle authentication and authorization in microservices? <small>Advanced</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>Authenticate users once at the API Gateway (OAuth2 / OIDC) and propagate signed JWTs containing identity claims downstream. Authorize close to business resources (RBAC/ABAC or a centralized policy/ACL service), and secure internal service-to-service traffic with mTLS or short-lived service tokens.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> <b>Authentication (AuthN)</b> answers <i>"Who are you?"</i>. <b>Authorization (AuthZ)</b> answers <i>"Are you allowed to do this?"</i>. In microservices, you want fast verification without calling an Auth DB on every single request.</p>
-<table class="mask"><tr><th>Layer</th><th>Mechanism</th><th>Purpose</th></tr>
-<tr><td><b>Edge (User → Gateway)</b></td><td>OAuth2 / OIDC + short-lived JWT + Refresh token</td><td>Central login &amp; token validation without sticky sessions</td></tr>
-<tr><td><b>Service → Service</b></td><td>mTLS (service mesh like Istio) or OAuth2 client-credentials</td><td>Ensures only trusted internal services can call private APIs</td></tr>
-<tr><td><b>Authorization</b></td><td>RBAC/ABAC claims, or centralized ACL service (e.g., SpiceDB/OPA)</td><td>Fine-grained permission checks on resources and actions</td></tr></table>
-<p><b>Watch out for JWT revocation:</b> Because JWTs are stateless, keep access tokens short-lived (e.g., 5–15 min) and use refresh tokens or a small deny-list/epoch in Redis when immediate logout or permission revocation is needed.</p></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Short-lived JWTs</b> — Limits blast radius if a token leaks.</li><li><b>Zero trust internally</b> — Don’t assume internal network = trusted; use mTLS or service tokens.</li><li><b>Validate AuthZ close to data</b> — Gateway checks identity; services enforce domain permissions.</li></ul>
-</details>
-</div>
-</article>
-
-</section><section id="s15"><h2>Design patterns</h2>
+<section id="s15"><h2>System Design</h2>
+<div class="subhead" id="s15-design-patterns">Design Patterns</div>
 
 <article data-level="Beginner">
 <h3>120 &nbsp;What are GoF Design Patterns (Creational, Structural, Behavioral)? <small>Beginner</small></h3>
@@ -9298,21 +8975,19 @@ const secMeta={
  s2:{num:'02',desc:'HashMap, ConcurrentHashMap, ArrayList, List/Set/Queue/Map, Comparable & Iterator.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/></svg>'},
  s4:{num:'03',desc:'Threads, Runnable/Callable, JMM, volatile, deadlocks, pools, Virtual Threads & GC.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>'},
  s5:{num:'04',desc:'IoC/DI, bean lifecycle, annotations, AOP, @Transactional, MVC flow & JPA N+1.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>'},
- s6:{num:'05',desc:'Service splitting, sync vs async, retries, bulkheads, CAP, Saga & Outbox.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>'},
+ s6:{num:'05',desc:'Monolith vs microservices, Strangler Fig, API Gateway, discovery, resilience, CAP, Saga, outbox & tracing.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>'},
  s7:{num:'06',desc:'Indexes, ACID, isolation levels, HikariCP, joins, SQL vs NoSQL & DDL/DML/DROP.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>'},
- s8:{num:'07',desc:'Cache-aside, TTL vs eviction, cache failures, Redis outages & idempotency keys.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>'},
- s9:{num:'08',desc:'AuthN/AuthZ, JWT, passwords, REST vs gRPC, Protobuf, deadlines & SSE/WebSockets.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'},
- s10:{num:'09',desc:'Docker, Kubernetes pods/probes/HPA, CI/CD, JUnit/Mockito, Sonar, OTel & AWS.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>'},
- s11:{num:'10',desc:'Slow APIs, DB CPU spikes, memory leaks, failing dependencies & 10x traffic.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>'},
- s14:{num:'11',desc:'Monolith vs microservices, API Gateway, discovery, circuit breaker, Saga & tracing.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>'},
- s15:{num:'12',desc:'GoF overview, Singleton (6 variants), Factory, Builder, Proxy, Strategy & Spring.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>'},
- s16:{num:'13',desc:'Brokers, partitions, replication, ISR, producers, consumer groups, offsets, Spring Kafka & troubleshooting.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M8.3 7.2L15.7 10.8M8.3 16.8L15.7 13.2"/></svg>'},
- s17:{num:'14',desc:'var/let/const, closures, hoisting, event loop, promises, async/await & ES6+.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 15c0 1.2.8 2 2 2s2-.8 2-2V9"/><path d="M17 11a1.5 1.5 0 0 0-3 0c0 1.5 3 1.5 3 3a1.5 1.5 0 0 1-3 0"/></svg>'},
- s18:{num:'15',desc:'Virtual DOM, JSX, hooks (useState/useEffect/useMemo), props, state & rendering.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>'},
- s19:{num:'16',desc:'Goroutines, channels, slices, maps, interfaces, structs, defer & error handling.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>'},
- s20:{num:'17',desc:'Lists/tuples/dicts, GIL, decorators, generators, comprehensions & OOP basics.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-4 0-4 2-4 4v2h8V7c0-2 0-4-4-4z"/><path d="M12 21c4 0 4-2 4-4v-2H8v2c0 2 0 4 4 4z"/><path d="M8 9H6a3 3 0 0 0-3 3v0a3 3 0 0 0 3 3h2"/><path d="M16 9h2a3 3 0 0 1 3 3v0a3 3 0 0 1-3 3h-2"/></svg>'},
- s21:{num:'18',desc:'ACL, Event Streaming, Idempotency Lib, MSF, ETL Orchestration & Universal AI Job Autofill.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>'},
- s24:{num:'19',desc:'18 beginner AI, ML & GenAI questions: RAG, Knowledge Graphs, MCP, embeddings, agents & prod basics.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v1h1a3 3 0 0 1 3 3v1a3 3 0 0 1-3 3h-1v1a4 4 0 0 1-8 0v-1H7a3 3 0 0 1-3-3v-1a3 3 0 0 1 3-3h1V6a4 4 0 0 1 4-4z"/><circle cx="9.5" cy="10.5" r="1"/><circle cx="14.5" cy="10.5" r="1"/></svg>'},
+ s9:{num:'07',desc:'AuthN/AuthZ, JWT, passwords, REST vs gRPC, Protobuf, deadlines & SSE/WebSockets.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'},
+ s10:{num:'08',desc:'Docker, Kubernetes pods/probes/HPA, CI/CD, JUnit/Mockito, Sonar, OTel & AWS.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>'},
+ s11:{num:'09',desc:'Slow APIs, DB CPU spikes, memory leaks, failing dependencies & 10x traffic.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>'},
+ s15:{num:'10',desc:'GoF overview, Singleton (6 variants), Factory, Builder, Proxy, Strategy & Spring.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>'},
+ s16:{num:'11',desc:'Brokers, partitions, replication, ISR, producers, consumer groups, offsets, Spring Kafka & troubleshooting.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M8.3 7.2L15.7 10.8M8.3 16.8L15.7 13.2"/></svg>'},
+ s17:{num:'12',desc:'var/let/const, closures, hoisting, event loop, promises, async/await & ES6+.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 15c0 1.2.8 2 2 2s2-.8 2-2V9"/><path d="M17 11a1.5 1.5 0 0 0-3 0c0 1.5 3 1.5 3 3a1.5 1.5 0 0 1-3 0"/></svg>'},
+ s18:{num:'13',desc:'Virtual DOM, JSX, hooks (useState/useEffect/useMemo), props, state & rendering.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg>'},
+ s19:{num:'14',desc:'Goroutines, channels, slices, maps, interfaces, structs, defer & error handling.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>'},
+ s20:{num:'15',desc:'Lists/tuples/dicts, GIL, decorators, generators, comprehensions & OOP basics.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-4 0-4 2-4 4v2h8V7c0-2 0-4-4-4z"/><path d="M12 21c4 0 4-2 4-4v-2H8v2c0 2 0 4 4 4z"/><path d="M8 9H6a3 3 0 0 0-3 3v0a3 3 0 0 0 3 3h2"/><path d="M16 9h2a3 3 0 0 1 3 3v0a3 3 0 0 1-3 3h-2"/></svg>'},
+ s21:{num:'16',desc:'ACL, Event Streaming, Idempotency Lib, MSF, ETL Orchestration & Universal AI Job Autofill.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>'},
+ s24:{num:'17',desc:'18 beginner AI, ML & GenAI questions: RAG, Knowledge Graphs, MCP, embeddings, agents & prod basics.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v1h1a3 3 0 0 1 3 3v1a3 3 0 0 1-3 3h-1v1a4 4 0 0 1-8 0v-1H7a3 3 0 0 1-3-3v-1a3 3 0 0 1 3-3h1V6a4 4 0 0 1 4-4z"/><circle cx="9.5" cy="10.5" r="1"/><circle cx="14.5" cy="10.5" r="1"/></svg>'},
  flashcards:{num:'FC',desc:'Shuffle short random Q&A flip cards built from every topic in this guide.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="16" height="14" rx="2"/><path d="M6 6V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2"/></svg>'}
 }
 const allSections=all('section'),asideLinks=all('aside>a')
