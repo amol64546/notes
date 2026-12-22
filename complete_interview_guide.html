@@ -150,20 +150,16 @@ table.ref th,.walk th{color:var(--accent);font-weight:700}
 }
 @media print{.toc-toggle,.toc-head,.toc-backdrop,.voice-ctrl{display:none!important}}
 article{position:relative}
-article>h3{padding-right:88px}
-article.voice-active>h3{padding-right:164px}
+article>h3{padding-right:48px}
 .voice-ctrl{position:absolute;top:14px;right:14px;display:inline-flex;align-items:center;gap:4px}
 .speak-btn{width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--accent);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
 .speak-btn svg{width:16px;height:16px;display:block;pointer-events:none}
 .speak-btn:hover,.speak-btn.active{background:var(--accent);color:white;border-color:var(--accent)}
-.speak-btn.paused{background:var(--paper);color:var(--accent);border-color:var(--accent)}
 .bm-btn{font-size:17px;line-height:1}
 .bm-btn.saved{color:#d88a00;border-color:#d88a00;background:#fff8e6}
 body.dark .bm-btn.saved{color:#ffd166;border-color:#ffd166;background:rgba(255,209,102,.12)}
 body.dark .speak-btn:hover,body.dark .speak-btn.active{color:#181917}
-.voice-ctrl .sub-btn{display:none}
-article.voice-active .voice-ctrl .sub-btn{display:inline-flex}
-@media(max-width:830px){.voice-ctrl{top:12px;right:12px}.speak-btn{width:34px;height:34px}article>h3{padding-right:84px}article.voice-active>h3{padding-right:160px}}
+@media(max-width:830px){.voice-ctrl{top:12px;right:12px}.speak-btn{width:34px;height:34px}article>h3{padding-right:46px}}
 .fc-wrap{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;max-width:100%}
 .fc-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13.5px;color:var(--accent);font-weight:600;margin-bottom:12px}
 .fc-stage{perspective:1000px;width:100%;max-width:100%;cursor:pointer;outline:none}
@@ -215,6 +211,7 @@ body.dark .lib-card:hover{box-shadow:0 8px 22px rgba(0,0,0,.35)}
 .lib-icon{width:40px;height:40px;border-radius:10px;background:var(--code-bg);color:var(--accent);display:grid;place-items:center;flex:0 0 auto}
 .lib-icon svg{width:21px;height:21px}
 .lib-num{font:700 12px system-ui;color:var(--accent);background:var(--bg);border:1px solid var(--line);padding:2px 7px;border-radius:6px}
+.lib-time{margin-left:auto;font:600 11.5px system-ui;color:var(--muted);background:var(--bg);border:1px solid var(--line);padding:2px 8px;border-radius:99px;white-space:nowrap}
 .lib-save{margin-left:auto;width:32px;height:32px;padding:0;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--line);display:grid;place-items:center;position:relative;z-index:2;font-size:18px;line-height:1}
 .lib-save svg{width:16px;height:16px;display:block;pointer-events:none}
 .lib-save:hover{background:var(--bg);color:var(--accent)}
@@ -454,13 +451,13 @@ body.theme-kafka.dark .lib-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.4)}
     </marker>
   </defs>
 </svg>
-<nav><div class="nav-top"><button aria-controls="toc-drawer" aria-expanded="false" aria-label="Open topics menu" class="toc-toggle" id="toc-toggle" type="button">&#9776;</button><button id="btn-home" type="button">Home</button><button aria-pressed="false" id="practice">Practice mode</button><button id="expand">Expand all</button></div><div class="nav-tools"><button id="font-toggle" title="Switch answer font" type="button">Hand font</button><button id="palette-toggle" title="Switch between Theme 1 and Theme 2" type="button">Theme 2</button><button id="theme-toggle" title="Switch light or dark mode" type="button">Light mode</button><output></output></div></nav>
+<nav><div class="nav-top"><button aria-controls="toc-drawer" aria-expanded="false" aria-label="Open topics menu" class="toc-toggle" id="toc-toggle" type="button">&#9776;</button><button id="btn-home" type="button">Home</button><button aria-pressed="false" id="practice">Practice mode</button><button id="expand">Expand all</button></div><div class="nav-tools"><button id="font-toggle" title="Switch answer font" type="button">Hand font</button><button id="palette-toggle" title="Switch between Brown Theme and Blue Theme" type="button">Blue Theme</button><button id="theme-toggle" title="Switch light or dark mode" type="button">Light mode</button><output></output></div></nav>
 <div id="home-view">
   <div class="lib-hero">
     <h2>Complete Interview Guide</h2>
-    <p>Pick a section card below to focus purely on that topic’s questions—complete with voice playback, practice blur mode, search across all topics, and random flashcards.</p>
+    <p>Pick a section card below to focus purely on that topic’s questions—complete with practice blur mode, search across all topics, and random flashcards.</p>
     <div class="lib-stats" id="lib-stats"></div>
-    <div class="home-theme-tools"><button id="home-palette-toggle" title="Switch between Theme 1 and Theme 2" type="button">Theme 2</button><button id="home-theme-toggle" title="Switch light or dark mode" type="button">Light mode</button></div>
+    <div class="home-theme-tools"><button id="home-palette-toggle" title="Switch between Brown Theme and Blue Theme" type="button">Blue Theme</button><button id="home-theme-toggle" title="Switch light or dark mode" type="button">Light mode</button></div>
   </div>
   <div class="lib-row">
     <h3>Sections</h3>
@@ -1840,7 +1837,7 @@ private static final Map&lt;String, String&gt; COUNTRY_CODES = Map.of("IN", "Ind
 </details>
 </div>
 </article>
-<div class="subhead" id="s3-concurrency-jvm">Concurrency &amp; JVM</div>
+<div class="subhead" id="s3-concurrency">Concurrency</div>
 <article data-level="Beginner">
 <h3>021 &nbsp;Process or thread? <small>Beginner</small></h3>
 <div class="answer">
@@ -1898,7 +1895,8 @@ private static final Map&lt;String, String&gt; COUNTRY_CODES = Map.of("IN", "Ind
 <ul class="mask"><li><b>Process = isolated memory</b> — Strong fault isolation; communicates via sockets or IPC.</li><li><b>Thread = shared heap</b> — Private call stack per thread, shared heap across threads.</li><li><b>Local vars are safe</b> — Stack primitives/references never leak across threads.</li><li><b>Shared state needs sync</b> — Concurrent heap writes require locks, atomics, or immutability.</li><li><b>Virtual threads</b> — Lightweight JVM-managed threads that scale blocking I/O cheaply.</li></ul>
 </details>
 </div>
-</article><article data-level="Advanced">
+</article>
+<article data-level="Advanced">
 <h3>022 &nbsp;What does the Java Memory Model explain? <small>Advanced</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -1944,7 +1942,8 @@ private static final Map&lt;String, String&gt; COUNTRY_CODES = Map.of("IN", "Ind
 <ul class="mask"><li><b>Solves cache &amp; reordering</b> — Defines visibility across CPU cores and JIT optimizations.</li><li><b>Happens-before guarantee</b> — Ensures earlier writes are visible to later dependent reads.</li><li><b>Volatile piggybacking</b> — Writing a <code>volatile</code> flag publishes earlier writes too.</li><li><b>Lock release -&gt; acquire</b> — Exiting <code>synchronized</code> flushes changes to the next lock acquirer.</li><li><b>Safe final fields</b> — <code>final</code> fields are safely visible if <code>this</code> doesn’t escape constructor.</li></ul>
 </details>
 </div>
-</article><article data-level="Intermediate">
+</article>
+<article data-level="Intermediate">
 <h3>023 &nbsp;volatile or synchronized? <small>Intermediate</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -1980,7 +1979,8 @@ public synchronized void increment() { count++; }</code></pre></div>
 <ul class="mask"><li><b>volatile = visibility only</b> — Every thread sees the latest write; no mutual exclusion.</li><li><b>volatile fails on count++</b> — Read-modify-write still loses updates without atomicity.</li><li><b>synchronized = lock + visibility</b> — Use when multiple steps must execute together atomically.</li><li><b>Flags vs invariants</b> — <code>volatile</code> fits status flags; <code>synchronized</code> fits multi-step checks.</li></ul>
 </details>
 </div>
-</article><article data-level="Intermediate">
+</article>
+<article data-level="Intermediate">
 <h3>024 &nbsp;How does AtomicInteger work? <small>Intermediate</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -2044,7 +2044,8 @@ public boolean tryAcquireSlot(int maxSlots) {
 <ul class="mask"><li><b>Lock-free CAS loop</b> — Reads expected value, computes next, swaps atomically if unchanged.</li><li><b>Optimistic retries</b> — Threads retry in nanoseconds without OS blocking.</li><li><b>Atomic conditionals</b> — Supports <code>compareAndSet</code> and <code>updateAndGet</code> cleanly.</li><li><b>LongAdder for hot keys</b> — Stripes contention across cells when many threads hammer one counter.</li></ul>
 </details>
 </div>
-</article><article data-level="Intermediate">
+</article>
+<article data-level="Intermediate">
 <h3>025 &nbsp;How do you prevent deadlocks? <small>Intermediate</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -2095,7 +2096,8 @@ void transfer(Account from, Account to, long amount) {
 <ul class="mask"><li><b>Global lock ordering</b> — Lock resources (e.g. account IDs) in ascending order to kill cycles.</li><li><b>Use timed tryLock</b> — <code>ReentrantLock.tryLock(timeout)</code> backs off instead of hanging.</li><li><b>Keep lock scope tiny</b> — Never perform network I/O or unknown callbacks under a lock.</li><li><b>Watch pool deadlocks</b> — Holding one pool slot while waiting for another deadlocks under load.</li><li><b>Inspect with jcmd</b> — <code>jcmd &lt;pid&gt; Thread.print</code> reports Java deadlocks directly.</li></ul>
 </details>
 </div>
-</article><article data-level="Advanced">
+</article>
+<article data-level="Advanced">
 <h3>026 &nbsp;How do you size a thread pool? <small>Advanced</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -2127,7 +2129,8 @@ void transfer(Account from, Account to, long amount) {
 <ul class="mask"><li><b>CPU-bound = ~cores</b> — Extra threads beyond cores only add context-switching overhead.</li><li><b>I/O-bound = higher concurrency</b> — Threads waiting on I/O leave CPUs idle for other tasks.</li><li><b>Always bound queues</b> — Unbounded queues (<code>newFixedThreadPool</code>) risk OOM under slowdowns.</li><li><b>Cap to downstream limits</b> — Never size threads far above database pool capacity.</li><li><b>Fail fast on overload</b> — Use <code>AbortPolicy</code> or backpressure to shed excess traffic.</li></ul>
 </details>
 </div>
-</article><article data-level="Advanced">
+</article>
+<article data-level="Advanced">
 <h3>027 &nbsp;How do you use CompletableFuture? <small>Advanced</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -2165,7 +2168,8 @@ DashboardDto dto = userF.thenCombine(ordersF, DashboardDto::new).join();</code><
 <ul class="mask"><li><b>Pass custom Executor</b> — Avoid blocking shared <code>ForkJoinPool.commonPool()</code> on I/O.</li><li><b>thenApply vs thenCompose</b> — <code>thenApply</code> maps values; <code>thenCompose</code> flattens chained futures.</li><li><b>Parallel fan-out</b> — Use <code>thenCombine</code> or <code>allOf</code> to run independent calls together.</li><li><b>Set explicit timeouts</b> — Use <code>orTimeout</code> or <code>completeOnTimeout</code> to prevent hangs.</li><li><b>Graceful fallbacks</b> — Use <code>exceptionally</code> or <code>handle</code> on non-critical branches.</li></ul>
 </details>
 </div>
-</article><article data-level="Intermediate">
+</article>
+<article data-level="Intermediate">
 <h3>029 &nbsp;Why can ThreadLocal cause a leak? <small>Intermediate</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -2218,7 +2222,28 @@ public void handleRequest(TenantContext ctx) {
 <ul class="mask"><li><b>Thread owns the map</b> — Values stay alive as long as the pooled worker thread lives.</li><li><b>Weak key, strong value</b> — GC’d keys leave stale entries whose values still leak RAM.</li><li><b>Always remove() in finally</b> — Clear context even when exceptions occur.</li><li><b>Prevents data leaks</b> — Stops one user’s tenant/auth context from bleeding into the next request.</li><li><b>ScopedValue alternative</b> — Prefer Java’s <code>ScopedValue</code> for automatic scope cleanup.</li></ul>
 </details>
 </div>
-</article><article data-level="Beginner">
+</article>
+<article data-level="Intermediate">
+<h3>117 &nbsp;How to create threads, Thread lifecycle, Daemon threads &amp; wait() vs sleep()? <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>Create tasks using <code>Runnable</code> (no return) or <code>Callable</code> (returns value/throws checked exception) submitted to an <code>ExecutorService</code> rather than extending <code>Thread</code>. <code>sleep()</code> pauses the current thread while keeping locks; <code>wait()</code> releases the monitor lock until <code>notify()</code>/<code>notifyAll()</code> wakes it.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><table class="mask"><tr><th>Comparison</th><th>Option A</th><th>Option B</th></tr>
+<tr><td><b>Runnable vs Callable</b></td><td><code>void run()</code>; no checked exceptions</td><td><code>V call() throws Exception</code>; returns <code>Future&lt;V&gt;</code></td></tr>
+<tr><td><b>start() vs run()</b></td><td><code>start()</code> spawns a new OS/JVM thread &amp; calls <code>run()</code></td><td><code>run()</code> directly executes on the <b>current</b> thread</td></tr>
+<tr><td><b>sleep() vs wait()</b></td><td><code>Thread.sleep(ms)</code>: keeps locks, wakes after timer</td><td><code>obj.wait()</code>: releases lock, must be inside <code>synchronized</code></td></tr>
+<tr><td><b>notify() vs notifyAll()</b></td><td>Wakes one arbitrary waiting thread</td><td>Wakes all waiting threads (safer—avoids lost wakeups)</td></tr></table>
+<p><b>Thread lifecycle states:</b> <code>NEW</code> → <code>RUNNABLE</code> → (<code>BLOCKED</code> / <code>WAITING</code> / <code>TIMED_WAITING</code>) → <code>TERMINATED</code>.</p>
+<p><b>Daemon threads:</b> Background helper threads (like Garbage Collector). The JVM exits automatically once only daemon threads remain—never do critical durable writes on a daemon thread.</p></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Prefer <code>ExecutorService</code></b> — Reuses threads instead of creating/destroying per request.</li><li><b>Always call <code>wait()</code> in a <code>while</code> loop</b> — Protects against spurious wakeups.</li><li><b><code>Runnable</code> over extending <code>Thread</code></b> — Leaves your class free to extend another class.</li></ul>
+</details>
+</div>
+</article>
+<div class="subhead" id="s3-jvm">JVM</div>
+<article data-level="Beginner">
 <h3>030 &nbsp;Where does the JVM store data? <small>Beginner</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -2267,7 +2292,8 @@ public void handleRequest(TenantContext ctx) {
 <ul class="mask"><li><b>Heap = shared objects</b> — All <code>new</code> objects live here and are cleaned by GC.</li><li><b>Stack = per-thread frames</b> — Stores local variables, parameters, and references; overflows give <code>StackOverflowError</code>.</li><li><b>Metaspace = native classes</b> — Holds loaded class metadata outside the Java heap.</li><li><b>Off-heap / Direct RAM</b> — Netty/gRPC direct buffers and thread stacks live outside <code>-Xmx</code>.</li><li><b>Leave container headroom</b> — Never set <code>-Xmx</code> to 100% of container memory.</li></ul>
 </details>
 </div>
-</article><article data-level="Intermediate">
+</article>
+<article data-level="Intermediate">
 <h3>031 &nbsp;How does garbage collection work? <small>Intermediate</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -2318,25 +2344,6 @@ public void handleRequest(TenantContext ctx) {
 </ol></div>
 <h4>Key points to remember</h4>
 <ul class="mask"><li><b>Reachability from GC roots</b> — Traces from stacks/statics; unreachable cycles are still collected.</li><li><b>Most objects die young</b> — Young GC cleans short-lived request objects quickly.</li><li><b>G1GC vs ZGC</b> — G1GC balances throughput/pauses; ZGC targets sub-millisecond pauses.</li><li><b>GC can’t fix retained leaks</b> — Unbounded static maps/caches keep objects reachable and cause OOM.</li></ul>
-</details>
-</div>
-</article>
-<article data-level="Intermediate">
-<h3>117 &nbsp;How to create threads, Thread lifecycle, Daemon threads &amp; wait() vs sleep()? <small>Intermediate</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>Create tasks using <code>Runnable</code> (no return) or <code>Callable</code> (returns value/throws checked exception) submitted to an <code>ExecutorService</code> rather than extending <code>Thread</code>. <code>sleep()</code> pauses the current thread while keeping locks; <code>wait()</code> releases the monitor lock until <code>notify()</code>/<code>notifyAll()</code> wakes it.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><table class="mask"><tr><th>Comparison</th><th>Option A</th><th>Option B</th></tr>
-<tr><td><b>Runnable vs Callable</b></td><td><code>void run()</code>; no checked exceptions</td><td><code>V call() throws Exception</code>; returns <code>Future&lt;V&gt;</code></td></tr>
-<tr><td><b>start() vs run()</b></td><td><code>start()</code> spawns a new OS/JVM thread &amp; calls <code>run()</code></td><td><code>run()</code> directly executes on the <b>current</b> thread</td></tr>
-<tr><td><b>sleep() vs wait()</b></td><td><code>Thread.sleep(ms)</code>: keeps locks, wakes after timer</td><td><code>obj.wait()</code>: releases lock, must be inside <code>synchronized</code></td></tr>
-<tr><td><b>notify() vs notifyAll()</b></td><td>Wakes one arbitrary waiting thread</td><td>Wakes all waiting threads (safer—avoids lost wakeups)</td></tr></table>
-<p><b>Thread lifecycle states:</b> <code>NEW</code> → <code>RUNNABLE</code> → (<code>BLOCKED</code> / <code>WAITING</code> / <code>TIMED_WAITING</code>) → <code>TERMINATED</code>.</p>
-<p><b>Daemon threads:</b> Background helper threads (like Garbage Collector). The JVM exits automatically once only daemon threads remain—never do critical durable writes on a daemon thread.</p></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Prefer <code>ExecutorService</code></b> — Reuses threads instead of creating/destroying per request.</li><li><b>Always call <code>wait()</code> in a <code>while</code> loop</b> — Protects against spurious wakeups.</li><li><b><code>Runnable</code> over extending <code>Thread</code></b> — Leaves your class free to extend another class.</li></ul>
 </details>
 </div>
 </article>
@@ -4428,7 +4435,9 @@ WHERE rnk = 2;</code></pre></div>
 </details>
 </div>
 </article></section>
-<section id="s10"><h2>DevOps &amp; Testing</h2><article data-level="Beginner">
+<section id="s10"><h2>DevOps &amp; Testing</h2>
+<div class="subhead" id="s10-docker">Docker</div>
+<article data-level="Beginner">
 <h3>075 &nbsp;How do you package a Spring Boot app? <small>Beginner</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -4490,7 +4499,42 @@ ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75.0", "org.springframework.boot.loade
 <ul class="mask"><li><b>Runnable fat JAR</b> — Bundles classes, <code>BOOT-INF/lib</code>, and Tomcat via <code>JarLauncher</code>.</li><li><b>Layered Docker images</b> — Extract dependencies first and app classes last for fast builds.</li><li><b>Container-aware heap</b> — Use <code>-XX:MaxRAMPercentage=75.0</code> instead of 100% RAM.</li><li><b>Run non-root JRE</b> — Keep build tools out and drop root privileges in runtime images.</li></ul>
 </details>
 </div>
-</article><article data-level="Beginner">
+</article>
+<article data-level="Intermediate">
+<h3>136 &nbsp;What is a multi-stage build in Docker? <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>A <b>multi-stage build</b> uses multiple <code>FROM</code> statements inside a single <code>Dockerfile</code>: an earlier stage builds and compiles the app (with Maven/JDK/build tools), and the final stage copies <b>only the built artifact</b> (like the JAR) into a small runtime image. This makes the final Docker image much <b>smaller, faster to pull, and more secure</b>.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask">
+<p><strong>Start from the basics:</strong> When you build a Java app inside Docker, you need heavy tools like Maven and the full JDK. If you ship those same build tools inside your production image, the image becomes huge and has unnecessary tools that increase security risk.</p>
+<p>With a <b>multi-stage build</b>, you split the <code>Dockerfile</code> into separate stages:</p>
+<ol>
+<li><b>Build stage:</b> Uses a full image (e.g., Maven + JDK) to download dependencies and compile your app into a JAR file.</li>
+<li><b>Runtime stage:</b> Starts fresh from a tiny image (e.g., JRE-only or Alpine/slim) and copies <b>only</b> the compiled JAR from the build stage using <code>COPY --from=build</code>.</li>
+</ol>
+<pre data-lang="Dockerfile"><code># Stage 1: Build the app
+FROM maven:3.9-eclipse-temurin-21 AS build
+WORKDIR /app
+COPY pom.xml .
+COPY src ./src
+RUN mvn clean package -DskipTests
+
+# Stage 2: Run the app (small final image)
+FROM eclipse-temurin:21-jre-alpine
+WORKDIR /app
+COPY --from=build /app/target/app.jar app.jar
+ENTRYPOINT ["java", "-jar", "app.jar"]</code></pre>
+<p><b>Why it helps:</b> Everything from the build stage (source code, Maven cache, compiler, temporary files) is left behind and <b>not</b> included in the final image.</p>
+</div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Multiple <code>FROM</code> stages</b> — Build in a heavy stage, run in a lightweight stage.</li><li><b><code>COPY --from=build</code></b> — Copies only the final artifact (e.g., JAR) into the runtime image.</li><li><b>Smaller &amp; faster</b> — Cuts image size dramatically, speeding up CI/CD pushes and pod startups.</li><li><b>More secure</b> — No source code, compiler, or build tools left in the production image.</li></ul>
+</details>
+</div>
+</article>
+<div class="subhead" id="s10-kubernetes">Kubernetes</div>
+<article data-level="Beginner">
 <h3>076 &nbsp;Pod, Deployment or Service? <small>Beginner</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -4539,7 +4583,8 @@ ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75.0", "org.springframework.boot.loade
 <ul class="mask"><li><b>Pod = ephemeral runtime unit</b> — Gets a temporary IP and isn’t recreated alone if deleted.</li><li><b>Deployment = replica manager</b> — Heals crashed pods and runs zero-downtime rolling updates/rollbacks.</li><li><b>Service = stable DNS &amp; LB</b> — Routes traffic only to pods passing readiness probes.</li><li><b>ClusterIP internally</b> — Keep internal microservices on <code>ClusterIP</code> behind a gateway.</li></ul>
 </details>
 </div>
-</article><article data-level="Intermediate">
+</article>
+<article data-level="Intermediate">
 <h3>077 &nbsp;Readiness or liveness? <small>Intermediate</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -4577,7 +4622,8 @@ livenessProbe:
 <ul class="mask"><li><b>Readiness = traffic gate</b> — Temporarily stops routing requests without restarting the pod.</li><li><b>Liveness = restart trigger</b> — Restarts containers stuck in deadlocks or unrecoverable hangs.</li><li><b>Exclude external DBs from liveness</b> — Prevent restarting all pods during a brief database blip.</li><li><b>Use startupProbe</b> — Protects slow JVM/migration boots from premature liveness kills.</li></ul>
 </details>
 </div>
-</article><article data-level="Intermediate">
+</article>
+<article data-level="Intermediate">
 <h3>078 &nbsp;What does HPA do? <small>Intermediate</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -4630,7 +4676,9 @@ spec:
 <ul class="mask"><li><b>Scales replicas dynamically</b> — Adjusts pods between <code>minReplicas</code> and <code>maxReplicas</code>.</li><li><b>Needs resource requests</b> — Utilization percentages require <code>resources.requests</code> on containers.</li><li><b>Scale on custom metrics for I/O</b> — I/O-bound apps saturate latency before CPU; scale on RPS or lag.</li><li><b>Watch DB pool math</b> — Check <code>maxReplicas * HikariCP poolSize</code> against DB limits.</li></ul>
 </details>
 </div>
-</article><article data-level="Beginner">
+</article>
+<div class="subhead" id="s10-cicd-cloud">CI/CD &amp; Cloud</div>
+<article data-level="Beginner">
 <h3>079 &nbsp;Describe a CI/CD pipeline. <small>Beginner</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -4677,65 +4725,8 @@ spec:
 <ul class="mask"><li><b>CI gates every PR</b> — Runs unit tests, Testcontainers, Sonar, and vulnerability scans.</li><li><b>Build once, promote by SHA</b> — Deploy the exact tested image digest—never rebuild per env.</li><li><b>Safe progressive rollouts</b> — Use canary/rolling deploys with health checks and fast rollback.</li><li><b>Expand-contract DB migrations</b> — Keep schema changes backward-compatible across rollouts.</li></ul>
 </details>
 </div>
-</article><article data-level="Beginner">
-<h3>080 &nbsp;How do you use JUnit and Mockito? <small>Beginner</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>Use <b>JUnit 5</b> to structure fast unit tests and assertions, and <b>Mockito</b> to stub external dependencies and verify interactions—pairing them with focused Spring slice and Testcontainers integration tests to verify real SQL and wiring.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> Why use Mockito instead of starting Spring Boot and PostgreSQL for every single test? Because starting Spring + Postgres takes 10+ seconds per suite, and you can’t easily simulate a rare payment-gateway timeout on a real bank sandbox! Unit tests with JUnit 5 + Mockito test your pure Java business logic in milliseconds, while a smaller layer of Testcontainers integration tests prove your SQL and HTTP wiring actually work against real engines.</p>
-<pre data-lang="Java"><code>@ExtendWith(MockitoExtension.class) // fast: no Spring context started!
-class OrderServiceTest {
-    @Mock PaymentGateway gateway;
-    @Mock OrderRepository orderRepo;
-    @InjectMocks OrderService service; // constructor-injects mocks!
-
-    @Test
-    void rejectsOrderWhenPaymentDeclined() {
-        // Arrange
-        when(gateway.charge("ord-1", 500)).thenReturn(ChargeResult.DECLINED);
-        // Act &amp; Assert
-        assertThrows(PaymentDeclinedException.class, () -&gt; service.checkout("ord-1", 500));
-        verify(orderRepo, never()).markPaid(any()); // verify side-effect did NOT happen!
-    }
-}</code></pre></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Balancing Unit Tests (Mockito) vs Integration Tests (Testcontainers)</h4>
-<ol>
-<li><b>What Mockito tests brilliantly:</b> Testing edge cases in <code>OrderService.checkout()</code>—card declined, gateway throws timeout exception, discount rounding, idempotency conflict—in 50 milliseconds total using <code>when(...).thenThrow(...)</code> and <code>ArgumentCaptor</code> to inspect exact payloads passed to collaborators.</li>
-<li><b>What Mockito CANNOT prove:</b> If you mock <code>OrderRepository</code>, Mockito will happily return whatever dummy list you told it to—even if your JPQL query has a syntax typo, triggers N+1 queries, or misses a PostgreSQL unique constraint!</li>
-<li><b>The balanced testing pyramid:</b> Put 70–80% fast JUnit + Mockito unit tests on business rules, add Spring slices (<code>@WebMvcTest</code> for JSON/validation/security rules) + <b>Testcontainers</b> (real PostgreSQL/Redis/Kafka containers) for repositories and critical end-to-end flows. Also prefer mocking <em>boundaries</em> (network/time via <code>Clock</code>) rather than mocking simple DTOs or value objects.</li>
-</ol></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>JUnit 5 runs tests</b> — Structure tests cleanly with Arrange-Act-Assert and parameterized cases.</li><li><b>Mockito isolates collaborators</b> — Stub external clients with <code>when/thenReturn</code> and verify side effects.</li><li><b>Test SQL with Testcontainers</b> — Mocking repositories hides query syntax, N+1, and constraint bugs.</li><li><b>Inject Clock</b> — Pass <code>Clock</code> instead of <code>Instant.now()</code> for deterministic time tests.</li></ul>
-</details>
-</div>
-</article><article data-level="Beginner">
-<h3>081 &nbsp;What do Sonar and JaCoCo tell you? <small>Beginner</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p><b>JaCoCo</b> measures which lines and branches executed during tests, while <b>Sonar</b> statically scans code for likely bugs, security hotspots, duplication, and complexity to enforce CI Quality Gates.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> Think of <b>JaCoCo</b> as a highlighter pen showing which lines of your book were actually read during testing, and <b>Sonar</b> as an automated senior code reviewer checking grammar, safety hazards, and repeated paragraphs—even on lines that <em>were</em> covered!</p>
-<table class="ref">
-<thead><tr><th>Tool</th><th>When It Runs</th><th>What It Reports</th><th>Blind Spot to Watch</th></tr></thead>
-<tbody>
-<tr><td><b>JaCoCo</b></td><td>During test execution (Java agent instruments bytecode)</td><td>Line coverage %, <b>Branch coverage %</b> (both <code>true</code> and <code>false</code> paths of every <code>if</code>!)</td><td>Doesn’t know if your test had real <code>assert*</code> checks! (A test calling a method with 0 assertions still gives 100% coverage!)</td></tr>
-<tr><td><b>SonarQube</b></td><td>Static AST/bytecode scan + imports JaCoCo XML</td><td>Bugs, Security Hotspots/Vulnerabilities, Code Smells, Tech Debt, Duplication, Quality Gate pass/fail</td><td>Rules need sensible tuning; shouldn’t distract from genuine architecture/logic reviews.</td></tr>
-</tbody>
-</table></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Why "Branch Coverage" + "New Code Quality Gate" beats chasing 100% overall coverage</h4>
-<ol>
-<li><b>Line vs Branch coverage trap:</b> Consider <code>if (amount &gt; 0 &amp;&amp; isVip) applyDiscount();</code>. One test with <code>amount = 100, isVip = true</code> hits 100% of the lines—yet <b>only 50% of branches</b>! JaCoCo’s branch metric catches that you never tested negative amounts or non-VIP users.</li>
-<li><b>Sonar catches bugs tests missed:</b> Even if tests pass, Sonar flags a forgotten <code>InputStream</code> not inside try-with-resources, a hardcoded secret string, SQL string concatenation, or a 90-line method with cognitive complexity 35.</li>
-<li><b>Enforcing Quality Gates on New Code:</b> Rather than blocking teams on a 10-year-old legacy module, configure Sonar’s Quality Gate on <b>New Code</b> (e.g., &gt;=80% coverage on new/changed lines, 0 new bugs/vulnerabilities, 0 critical security hotspots) and exclude pure boilerplate (DTOs/generated Protobuf classes) from JaCoCo noise.</li>
-</ol></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>JaCoCo = execution coverage</b> — Tracks line and especially <b>branch coverage</b> during tests.</li><li><b>Sonar = static analysis</b> — Finds potential bugs, vulnerabilities, duplication, and complexity.</li><li><b>Coverage != quality</b> — Tests still need strong assertions—never chase coverage blindly.</li><li><b>Gate on New Code</b> — Require high coverage and zero new bugs on new PR code.</li></ul>
-</details>
-</div>
-</article><article data-level="Intermediate">
+</article>
+<article data-level="Intermediate">
 <h3>082 &nbsp;How does OpenTelemetry help? <small>Intermediate</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -4783,7 +4774,8 @@ class OrderServiceTest {
 <ul class="mask"><li><b>Vendor-neutral telemetry</b> — Exports OTLP to Prometheus, Jaeger, Tempo, or Datadog.</li><li><b>Correlates all 3 signals</b> — Links latency metrics straight to trace spans and matching logs.</li><li><b>W3C traceparent</b> — Propagates trace context automatically across HTTP, gRPC, and Kafka.</li><li><b>Smart trace sampling</b> — Keep 100% metrics; sample healthy traces, keep all errors/slow traces.</li></ul>
 </details>
 </div>
-</article><article data-level="Intermediate">
+</article>
+<article data-level="Intermediate">
 <h3>083 &nbsp;What is Vault used for? <small>Intermediate</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -4832,7 +4824,8 @@ spring.cloud.vault:
 <ul class="mask"><li><b>No hardcoded secrets</b> — Keeps passwords and keys out of Git and container images.</li><li><b>Dynamic leased DB users</b> — Creates temporary per-pod credentials that auto-expire or revoke.</li><li><b>Platform identity auth</b> — Authenticates via Kubernetes ServiceAccount or IAM instead of static keys.</li><li><b>Least-privilege + audit log</b> — Restricts each service’s secret paths and logs every read.</li></ul>
 </details>
 </div>
-</article><article data-level="Beginner">
+</article>
+<article data-level="Beginner">
 <h3>084 &nbsp;How would you explain common AWS services? <small>Beginner</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -4888,7 +4881,69 @@ spring.cloud.vault:
 <ul class="mask"><li><b>Compute options</b> — EC2 (VMs), ECS/EKS (containers), Lambda (serverless functions).</li><li><b>Managed data &amp; files</b> — S3 for blobs/files, RDS for SQL, ElastiCache for Redis.</li><li><b>Async messaging</b> — SQS for durable queues (+ DLQ); SNS for pub/sub fan-out.</li><li><b>Private VPC + IAM roles</b> — Keep apps/DBs in private subnets and authenticate via IAM roles.</li></ul>
 </details>
 </div>
-</article></section>
+</article>
+<div class="subhead" id="s10-testing">Testing</div>
+<article data-level="Beginner">
+<h3>080 &nbsp;How do you use JUnit and Mockito? <small>Beginner</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>Use <b>JUnit 5</b> to structure fast unit tests and assertions, and <b>Mockito</b> to stub external dependencies and verify interactions—pairing them with focused Spring slice and Testcontainers integration tests to verify real SQL and wiring.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p><strong>Start from the basics:</strong> Why use Mockito instead of starting Spring Boot and PostgreSQL for every single test? Because starting Spring + Postgres takes 10+ seconds per suite, and you can’t easily simulate a rare payment-gateway timeout on a real bank sandbox! Unit tests with JUnit 5 + Mockito test your pure Java business logic in milliseconds, while a smaller layer of Testcontainers integration tests prove your SQL and HTTP wiring actually work against real engines.</p>
+<pre data-lang="Java"><code>@ExtendWith(MockitoExtension.class) // fast: no Spring context started!
+class OrderServiceTest {
+    @Mock PaymentGateway gateway;
+    @Mock OrderRepository orderRepo;
+    @InjectMocks OrderService service; // constructor-injects mocks!
+
+    @Test
+    void rejectsOrderWhenPaymentDeclined() {
+        // Arrange
+        when(gateway.charge("ord-1", 500)).thenReturn(ChargeResult.DECLINED);
+        // Act &amp; Assert
+        assertThrows(PaymentDeclinedException.class, () -&gt; service.checkout("ord-1", 500));
+        verify(orderRepo, never()).markPaid(any()); // verify side-effect did NOT happen!
+    }
+}</code></pre></div>
+<div class="walk mask"><h4>Detailed example walkthrough · Balancing Unit Tests (Mockito) vs Integration Tests (Testcontainers)</h4>
+<ol>
+<li><b>What Mockito tests brilliantly:</b> Testing edge cases in <code>OrderService.checkout()</code>—card declined, gateway throws timeout exception, discount rounding, idempotency conflict—in 50 milliseconds total using <code>when(...).thenThrow(...)</code> and <code>ArgumentCaptor</code> to inspect exact payloads passed to collaborators.</li>
+<li><b>What Mockito CANNOT prove:</b> If you mock <code>OrderRepository</code>, Mockito will happily return whatever dummy list you told it to—even if your JPQL query has a syntax typo, triggers N+1 queries, or misses a PostgreSQL unique constraint!</li>
+<li><b>The balanced testing pyramid:</b> Put 70–80% fast JUnit + Mockito unit tests on business rules, add Spring slices (<code>@WebMvcTest</code> for JSON/validation/security rules) + <b>Testcontainers</b> (real PostgreSQL/Redis/Kafka containers) for repositories and critical end-to-end flows. Also prefer mocking <em>boundaries</em> (network/time via <code>Clock</code>) rather than mocking simple DTOs or value objects.</li>
+</ol></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>JUnit 5 runs tests</b> — Structure tests cleanly with Arrange-Act-Assert and parameterized cases.</li><li><b>Mockito isolates collaborators</b> — Stub external clients with <code>when/thenReturn</code> and verify side effects.</li><li><b>Test SQL with Testcontainers</b> — Mocking repositories hides query syntax, N+1, and constraint bugs.</li><li><b>Inject Clock</b> — Pass <code>Clock</code> instead of <code>Instant.now()</code> for deterministic time tests.</li></ul>
+</details>
+</div>
+</article>
+<article data-level="Beginner">
+<h3>081 &nbsp;What do Sonar and JaCoCo tell you? <small>Beginner</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p><b>JaCoCo</b> measures which lines and branches executed during tests, while <b>Sonar</b> statically scans code for likely bugs, security hotspots, duplication, and complexity to enforce CI Quality Gates.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p><strong>Start from the basics:</strong> Think of <b>JaCoCo</b> as a highlighter pen showing which lines of your book were actually read during testing, and <b>Sonar</b> as an automated senior code reviewer checking grammar, safety hazards, and repeated paragraphs—even on lines that <em>were</em> covered!</p>
+<table class="ref">
+<thead><tr><th>Tool</th><th>When It Runs</th><th>What It Reports</th><th>Blind Spot to Watch</th></tr></thead>
+<tbody>
+<tr><td><b>JaCoCo</b></td><td>During test execution (Java agent instruments bytecode)</td><td>Line coverage %, <b>Branch coverage %</b> (both <code>true</code> and <code>false</code> paths of every <code>if</code>!)</td><td>Doesn’t know if your test had real <code>assert*</code> checks! (A test calling a method with 0 assertions still gives 100% coverage!)</td></tr>
+<tr><td><b>SonarQube</b></td><td>Static AST/bytecode scan + imports JaCoCo XML</td><td>Bugs, Security Hotspots/Vulnerabilities, Code Smells, Tech Debt, Duplication, Quality Gate pass/fail</td><td>Rules need sensible tuning; shouldn’t distract from genuine architecture/logic reviews.</td></tr>
+</tbody>
+</table></div>
+<div class="walk mask"><h4>Detailed example walkthrough · Why "Branch Coverage" + "New Code Quality Gate" beats chasing 100% overall coverage</h4>
+<ol>
+<li><b>Line vs Branch coverage trap:</b> Consider <code>if (amount &gt; 0 &amp;&amp; isVip) applyDiscount();</code>. One test with <code>amount = 100, isVip = true</code> hits 100% of the lines—yet <b>only 50% of branches</b>! JaCoCo’s branch metric catches that you never tested negative amounts or non-VIP users.</li>
+<li><b>Sonar catches bugs tests missed:</b> Even if tests pass, Sonar flags a forgotten <code>InputStream</code> not inside try-with-resources, a hardcoded secret string, SQL string concatenation, or a 90-line method with cognitive complexity 35.</li>
+<li><b>Enforcing Quality Gates on New Code:</b> Rather than blocking teams on a 10-year-old legacy module, configure Sonar’s Quality Gate on <b>New Code</b> (e.g., &gt;=80% coverage on new/changed lines, 0 new bugs/vulnerabilities, 0 critical security hotspots) and exclude pure boilerplate (DTOs/generated Protobuf classes) from JaCoCo noise.</li>
+</ol></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>JaCoCo = execution coverage</b> — Tracks line and especially <b>branch coverage</b> during tests.</li><li><b>Sonar = static analysis</b> — Finds potential bugs, vulnerabilities, duplication, and complexity.</li><li><b>Coverage != quality</b> — Tests still need strong assertions—never chase coverage blindly.</li><li><b>Gate on New Code</b> — Require high coverage and zero new bugs on new PR code.</li></ul>
+</details>
+</div>
+</article>
+</section>
 <section id="s15"><h2>System Design</h2>
 <div class="subhead" id="s15-design-patterns">Design Patterns</div>
 
@@ -9102,6 +9157,20 @@ function renderSectionToc(secId){
  })
 }
 let activeSectionId=null,libTab='all'
+const readTimeCache=new Map()
+function getSectionMinutes(sec){
+ if(readTimeCache.has(sec.id))return readTimeCache.get(sec.id)
+ let mins
+ if(sec.classList.contains('extra')){mins=Math.max(1,Math.round(cards.length*0.25))}
+ else{
+  const cl=sec.cloneNode(true)
+  cl.querySelectorAll('svg,button,.voice-ctrl').forEach(el=>el.remove())
+  const words=(cl.textContent||'').trim().split(/\s+/).filter(Boolean).length
+  mins=Math.max(1,Math.ceil(words/200))
+ }
+ readTimeCache.set(sec.id,mins)
+ return mins
+}
 const savedKey='java_v2_saved_topics'
 let savedSet=new Set()
 try{savedSet=new Set(JSON.parse(localStorage.getItem(savedKey)||'[]'))}catch{}
@@ -9145,13 +9214,13 @@ function makeBookmarkBtn(topicId){
  bmBtn.addEventListener('click',e=>{e.stopPropagation();toggleSavedTopic(topicId)})
  return bmBtn
 }
-let stopSpeechIfDetached=()=>{}
-let attachCardControls=(card,topicId)=>{
+function attachCardControls(card,topicId){
  const wrap=document.createElement('div')
  wrap.className='voice-ctrl'
  wrap.append(makeBookmarkBtn(topicId))
  card.appendChild(wrap)
 }
+cards.forEach(card=>attachCardControls(card,card.id))
 let savedSecFilter='all'
 function renderLibrary(){
  const grid=one('#lib-grid'),empty=one('#lib-empty'),stats=one('#lib-stats')
@@ -9159,7 +9228,6 @@ function renderLibrary(){
  const studySecs=allSections.filter(s=>!s.classList.contains('extra'))
  if(stats)stats.innerHTML=`<span><b>${studySecs.length}</b> sections</span><span><b>${cards.length}</b> questions</span><span><b>${savedSet.size}</b> saved topics</span>`
  grid.innerHTML=''
- stopSpeechIfDetached()
  grid.classList.toggle('saved-layout',libTab==='saved')
  grid.classList.remove('is-empty')
  const savedTools=one('#saved-tools')
@@ -9274,8 +9342,9 @@ function renderLibrary(){
   card.tabIndex=0
   card.setAttribute('role','button')
   card.setAttribute('aria-label','Open '+title)
+  const timeBadge=s.classList.contains('extra')?'':`<span class="lib-time" title="Estimated reading time at ~200 words/min">~${getSectionMinutes(s)} min</span>`
   card.innerHTML=
-   `<div class="lib-card-top"><span class="lib-icon">${meta.icon}</span><span class="lib-num">${meta.num}</span></div>`+
+   `<div class="lib-card-top"><span class="lib-icon">${meta.icon}</span>${timeBadge}</div>`+
    `<h4>${title}</h4><p>${meta.desc}</p>`+
    `<div class="lib-card-foot"><span>${count}</span><span>Open →</span></div>`
   card.onclick=()=>openSection(id)
@@ -9408,7 +9477,7 @@ one('#expand').onclick=function(){const open=this.textContent==='Expand all';par
  function apply(kafka){
   document.body.classList.toggle('theme-kafka',kafka)
   btns.forEach(btn=>{
-   btn.textContent=kafka?'Theme 1':'Theme 2'
+   btn.textContent=kafka?'Brown Theme':'Blue Theme'
    btn.setAttribute('aria-pressed',String(kafka))
   })
  }
@@ -9480,179 +9549,6 @@ syncNavHeight()
  }
  window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true})
 })()
-if('speechSynthesis' in window){
- const synth=window.speechSynthesis
- const icons={
-  listen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
-  pause:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4.5" height="14" rx="1"/><rect x="13.5" y="5" width="4.5" height="14" rx="1"/></svg>',
-  play:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 5 19 12 7 19 7 5"/></svg>',
-  restart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>',
-  stop:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/></svg>'
- }
- let active=null,speakToken=0
- function updateCardUI(state){
-  if(!state)return
-  const isPlaying=state.mode==='playing',isPaused=state.mode==='paused'
-  state.card.classList.toggle('voice-active',isPlaying||isPaused)
-  state.mainBtn.classList.toggle('active',isPlaying)
-  state.mainBtn.classList.toggle('paused',isPaused)
-  if(isPlaying){
-   state.mainBtn.innerHTML=icons.pause
-   state.mainBtn.title='Pause'
-   state.mainBtn.setAttribute('aria-label','Pause voice')
-   state.mainBtn.setAttribute('aria-pressed','true')
-  }else if(isPaused){
-   state.mainBtn.innerHTML=icons.play
-   state.mainBtn.title='Resume'
-   state.mainBtn.setAttribute('aria-label','Resume voice')
-   state.mainBtn.setAttribute('aria-pressed','false')
-  }else{
-   state.mainBtn.innerHTML=icons.listen
-   state.mainBtn.title='Listen to answer'
-   state.mainBtn.setAttribute('aria-label','Play answer voice')
-   state.mainBtn.setAttribute('aria-pressed','false')
-  }
- }
- function stopSpeech(){
-  speakToken++
-  synth.cancel()
-  if(active){active.mode='idle';updateCardUI(active);active=null}
- }
- function extractAnswerText(card){
-  const parts=[]
-  const h3=card.querySelector('h3')
-  if(h3){const c=h3.cloneNode(true);c.querySelectorAll('small').forEach(el=>el.remove());parts.push(c.textContent.trim())}
-  const ans=card.querySelector('.answer')
-  if(ans){
-   const clone=ans.cloneNode(true)
-   clone.querySelectorAll('pre,summary').forEach(el=>el.remove())
-   const det=clone.querySelector('details')
-   if(det&&!ans.querySelector('details')?.open)det.remove()
-   clone.querySelectorAll('h4,p,li,tr').forEach(el=>el.append(' . '))
-   parts.push(clone.textContent)
-  }
-  return parts.join('. ').replace(/[─│┌┐└┘├┤┬┴┼▶◀►◄·]/g,' ').replace(/\s*\.\s*(\.\s*)+/g,'. ').replace(/\s+/g,' ').trim()
- }
- function chunkText(text,maxLen=200){
-  const chunks=[]
-  const sentences=text.match(/[^.!?]+[.!?]*/g)||[text]
-  let cur=''
-  for(const raw of sentences){
-   const s=raw.trim()
-   if(!s)continue
-   if((cur+' '+s).trim().length<=maxLen){cur=(cur+' '+s).trim()}
-   else{
-    if(cur)chunks.push(cur)
-    if(s.length<=maxLen){cur=s}
-    else{
-     let i=0
-     while(i<s.length){chunks.push(s.slice(i,i+maxLen));i+=maxLen}
-     cur=''
-    }
-   }
-  }
-  if(cur)chunks.push(cur)
-  return chunks
- }
- function speakFrom(state,startIdx,startChar=0){
-  speakToken++
-  const token=speakToken
-  synth.cancel()
-  if(!state.chunks.length){stopSpeech();return}
-  state.idx=Math.max(0,Math.min(startIdx,state.chunks.length-1))
-  state.resumeChar=Math.max(0,startChar)
-  state.mode='playing'
-  active=state
-  updateCardUI(state)
-  function next(){
-   if(token!==speakToken||active!==state||state.mode!=='playing')return
-   if(state.idx>=state.chunks.length){stopSpeech();return}
-   const full=state.chunks[state.idx]
-   const baseChar=Math.min(state.resumeChar,full.length)
-   const slice=full.slice(baseChar).trimStart()
-   const trimShift=full.length-baseChar-slice.length
-   const offset=baseChar+trimShift
-   if(!slice){state.idx++;state.resumeChar=0;next();return}
-   state.resumeChar=offset
-   state.boundaryFired=false
-   state.chunkStartTime=Date.now()
-   state.chunkOffset=offset
-   const u=new SpeechSynthesisUtterance(slice)
-   u.rate=1
-   u.onboundary=e=>{
-    if(token!==speakToken||active!==state||state.mode!=='playing')return
-    if(typeof e.charIndex==='number'&&e.charIndex>=0){
-     state.boundaryFired=true
-     state.resumeChar=offset+e.charIndex
-    }
-   }
-   u.onend=()=>{
-    if(token!==speakToken||active!==state||state.mode!=='playing')return
-    state.idx++
-    state.resumeChar=0
-    next()
-   }
-   u.onerror=e=>{if(token===speakToken&&e.error!=='interrupted'&&e.error!=='canceled')stopSpeech()}
-   synth.speak(u)
-  }
-  next()
- }
- function pauseSpeech(){
-  if(!active||active.mode!=='playing')return
-  if(!active.boundaryFired&&active.chunkStartTime){
-   const elapsed=(Date.now()-active.chunkStartTime)/1000
-   const full=active.chunks[active.idx]||''
-   const est=Math.min(full.length,active.chunkOffset+Math.floor(elapsed*14))
-   const spaceIdx=full.lastIndexOf(' ',est)
-   if(spaceIdx>active.chunkOffset)active.resumeChar=spaceIdx+1
-  }
-  speakToken++
-  synth.cancel()
-  active.mode='paused'
-  updateCardUI(active)
- }
- stopSpeechIfDetached=()=>{if(active&&!active.card.isConnected)stopSpeech()}
- attachCardControls=(card,topicId)=>{
-  const wrap=document.createElement('div')
-  wrap.className='voice-ctrl'
-  const mainBtn=document.createElement('button')
-  mainBtn.type='button'
-  mainBtn.className='speak-btn'
-  const restartBtn=document.createElement('button')
-  restartBtn.type='button'
-  restartBtn.className='speak-btn sub-btn'
-  restartBtn.innerHTML=icons.restart
-  restartBtn.title='Restart from beginning'
-  restartBtn.setAttribute('aria-label','Restart voice from beginning')
-  const stopBtn=document.createElement('button')
-  stopBtn.type='button'
-  stopBtn.className='speak-btn sub-btn'
-  stopBtn.innerHTML=icons.stop
-  stopBtn.title='Stop'
-  stopBtn.setAttribute('aria-label','Stop voice')
-  const state={card,mainBtn,chunks:[],idx:0,resumeChar:0,chunkOffset:0,boundaryFired:false,chunkStartTime:0,mode:'idle'}
-  updateCardUI(state)
-  mainBtn.addEventListener('click',e=>{
-   e.stopPropagation()
-   if(active===state&&state.mode==='playing'){pauseSpeech();return}
-   if(active===state&&state.mode==='paused'){speakFrom(state,state.idx,state.resumeChar);return}
-   stopSpeech()
-   state.chunks=chunkText(extractAnswerText(card))
-   speakFrom(state,0,0)
-  })
-  restartBtn.addEventListener('click',e=>{
-   e.stopPropagation()
-   state.chunks=chunkText(extractAnswerText(card))
-   speakFrom(state,0,0)
-  })
-  stopBtn.addEventListener('click',e=>{e.stopPropagation();stopSpeech()})
-  wrap.append(makeBookmarkBtn(topicId),mainBtn,restartBtn,stopBtn)
-  card.appendChild(wrap)
- }
- cards.forEach(card=>attachCardControls(card,card.id))
- window.addEventListener('pagehide',stopSpeech)
- window.addEventListener('beforeunload',stopSpeech)
-}
 
 ;(function(){
  const card=one('#fc-card'),stage=one('#fc-stage'),qEl=one('#fc-q'),aEl=one('#fc-a')
