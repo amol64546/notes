@@ -27,12 +27,12 @@ body{
 }
 body.dark{
   color-scheme:dark;
-  --bg:#181917;
+  --bg:rgb(29, 25, 16);
   --ink:#f1efe9;
   --muted:#b8b4aa;
   --accent:#f08a5d;
   --accent-soft:#312620;
-  --paper:#232421;
+  --paper:rgb(24, 26, 27);
   --line:#393a35;
 }
 header{background:#212725;color:#fff;padding:30px 4%;border-bottom:5px solid #d85924}
@@ -761,6 +761,39 @@ String result = sb.toString();</code></pre></div>
 </details>
 </div>
 </article>
+<article data-level="Beginner">
+<h3>137 &nbsp;What is the String Pool (String Constant Pool) in Java? <small>Beginner</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>The <b>String Pool</b> is a special memory area inside the <b>Heap</b> where Java stores unique <code>String</code> literals. When you create the same literal again, Java <b>reuses</b> the existing pooled object instead of creating a duplicate—saving memory. Using <code>new String("...")</code> creates a separate object outside the pool, while <code>intern()</code> returns the pooled reference.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask">
+<p><strong>Start from the basics:</strong> Strings are used everywhere in Java programs. If every <code>"hello"</code> created a brand-new object in memory, a lot of memory would be wasted. Because <code>String</code> is <b>immutable</b>, Java can safely share the exact same <code>"hello"</code> object across your program using the <b>String Pool</b> (also called the String Constant Pool).</p>
+<p><b>Where it lives:</b> Since <b>Java 7</b>, the String Pool is stored inside the main <b>Heap</b> memory (before Java 7, it lived in PermGen), so unused pooled strings can be garbage collected.</p>
+<pre data-lang="Java"><code>String a = "hello";              // Stored in String Pool
+String b = "hello";              // Reuses the same pooled object
+String c = new String("hello");  // Creates a NEW object in Heap (outside pool)
+String d = c.intern();           // Returns the pooled "hello" reference
+
+System.out.println(a == b);       // true  (same pooled reference)
+System.out.println(a == c);       // false (different objects)
+System.out.println(a.equals(c));  // true  (same text content)
+System.out.println(a == d);       // true  (intern() points to pool)</code></pre>
+<table class="ref">
+<thead><tr><th>Way to create</th><th>Where it is stored</th><th>Reuses pooled object?</th></tr></thead>
+<tbody>
+<tr><td><code>String s = "hello";</code></td><td>String Pool (inside Heap)</td><td><b>Yes</b> — reuses if already present</td></tr>
+<tr><td><code>String s = new String("hello");</code></td><td>Regular Heap (outside pool)</td><td>No — always creates a new object</td></tr>
+<tr><td><code>s.intern()</code></td><td>String Pool (inside Heap)</td><td><b>Yes</b> — returns existing pooled copy or adds it</td></tr>
+</tbody>
+</table>
+</div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Lives in the Heap</b> — Moved from PermGen to the Heap in Java 7.</li><li><b>Saves memory</b> — Identical string literals share one object in the pool.</li><li><b>Needs immutability</b> — Sharing one string safely only works because <code>String</code> cannot be modified.</li><li><b><code>new String()</code> vs literal</b> — Literal uses the pool; <code>new String()</code> always allocates a new Heap object.</li><li><b><code>intern()</code></b> — Returns the pooled reference (adding the string to the pool if not already there).</li></ul>
+</details>
+</div>
+</article>
 <article data-level="Intermediate">
 <h3>017 &nbsp;How would you make a class immutable? <small>Intermediate</small></h3>
 <div class="answer">
@@ -1087,7 +1120,7 @@ String displayName = userRepo.findByEmail(email)
 </article>
 <div class="subhead" id="s2-collections-framework">Collections Framework</div>
 <article data-level="Beginner">
-<h3>108 &nbsp;Java Collections Framework hierarchy: List, Set, Queue, Map &amp; Hashtable? <small>Beginner</small></h3>
+<h3>108 &nbsp;Collections Framework hierarchy <small>Beginner</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
 <div class="ir mask"><p>The Collections Framework splits into two roots: <code>Collection</code> (<code>List</code>, <code>Set</code>, <code>Queue</code>, <code>Deque</code>) for elements and <code>Map</code> for key-value pairs. Choose by ordering, uniqueness, null handling, and thread safety—for example, <code>HashMap</code> over legacy <code>Hashtable</code> and <code>ArrayList</code> over fixed-size arrays.</p></div>
@@ -1126,6 +1159,34 @@ String displayName = userRepo.findByEmail(email)
 </details>
 </div>
 </article>
+<div class="cheatsheet" id="s2-cheatsheet">
+<h3><span class="q-num-badge">2.</span>Data structures and collections</h3>
+<table class="ref">
+<thead><tr><th>Name</th><th>What it is</th><th>When to use</th></tr></thead>
+<tbody>
+<tr><td><code>Array</code></td><td>Fixed-size contiguous collection of same-type elements.</td><td>When size is known and you want fast index access with low memory overhead.</td></tr>
+<tr><td><code>ArrayList</code></td><td>Resizable array implementation of <code>List</code> (allows duplicates, ordered).</td><td>When you do frequent reads/index lookups and add mostly at the end.</td></tr>
+<tr><td><code>LinkedList</code></td><td>Doubly linked list implementing <code>List</code> and <code>Deque</code>.</td><td>When you do frequent inserts/removes at the ends or via an iterator.</td></tr>
+<tr><td><code>HashMap</code></td><td>Unordered key-value map (one <code>null</code> key, multiple <code>null</code> values, not thread-safe).</td><td>When you need fast key-value lookups in single-threaded code.</td></tr>
+<tr><td><code>HashSet</code></td><td>Unordered set of unique elements backed by a <code>HashMap</code>.</td><td>When you need unique elements and fast membership checks without ordering.</td></tr>
+<tr><td><code>Stack</code></td><td>Legacy synchronized LIFO (last-in, first-out) stack extending <code>Vector</code>.</td><td>Avoid for new code; use <code>ArrayDeque</code> instead for stack behavior.</td></tr>
+<tr><td><code>Queue</code></td><td>Interface for processing elements in order (FIFO by default).</td><td>When items should be processed in the order they arrive.</td></tr>
+<tr><td><code>ArrayDeque</code></td><td>Resizable array double-ended queue (faster than <code>Stack</code> and <code>LinkedList</code>).</td><td>When you need a stack (LIFO) or queue (FIFO) in single-threaded code.</td></tr>
+<tr><td><code>LinkedHashMap</code></td><td><code>HashMap</code> that maintains insertion or access order.</td><td>When you need key-value lookups with predictable order (e.g., LRU cache).</td></tr>
+<tr><td><code>LinkedHashSet</code></td><td><code>HashSet</code> that maintains insertion order.</td><td>When you need unique elements in the exact order they were added.</td></tr>
+<tr><td><code>TreeMap</code></td><td>Sorted key-value map backed by a Red-Black tree.</td><td>When you need keys sorted or range queries on keys.</td></tr>
+<tr><td><code>TreeSet</code></td><td>Sorted set of unique elements backed by a <code>TreeMap</code>.</td><td>When you need unique elements kept in sorted order.</td></tr>
+<tr><td><code>Hashtable</code></td><td>Legacy synchronized key-value map (no <code>null</code> keys or values).</td><td>Avoid for new code; use <code>ConcurrentHashMap</code> for thread safety.</td></tr>
+<tr><td><code>ConcurrentHashMap</code></td><td>Thread-safe map using CAS and fine-grained locking (no <code>null</code> keys/values).</td><td>When multiple threads read and write a map concurrently.</td></tr>
+<tr><td><code>Vector</code></td><td>Legacy synchronized resizable array implementing <code>List</code>.</td><td>Avoid for new code; use <code>CopyOnWriteArrayList</code> or synchronized wrappers instead.</td></tr>
+<tr><td><code>PriorityQueue</code></td><td>Heap-based queue ordered by natural order or a custom comparator.</td><td>When you always need to process the smallest or highest-priority item first.</td></tr>
+<tr><td><code>ConcurrentLinkedDeque</code></td><td>Lock-free thread-safe double-ended queue using CAS.</td><td>When multiple threads insert/remove from both ends concurrently.</td></tr>
+<tr><td><code>CopyOnWriteArrayList</code></td><td>Thread-safe list that copies its array on every write.</td><td>When reads heavily outnumber writes across multiple threads.</td></tr>
+<tr><td><code>Collections.synchronizedMap</code></td><td>Thread-safe wrapper around a <code>Map</code> using a single lock on all operations.</td><td>When you need quick thread safety for a <code>Map</code> (e.g., <code>LinkedHashMap</code>) with low contention; prefer <code>ConcurrentHashMap</code> for high concurrency.</td></tr>
+<tr><td><code>Collections.synchronizedList</code></td><td>Thread-safe wrapper around a <code>List</code> using a single lock on all operations.</td><td>When you need a simple synchronized <code>List</code> (must still synchronize manually during iteration).</td></tr>
+</tbody>
+</table>
+</div>
 <div class="subhead" id="s2-lists-sets">ArrayList &amp; LinkedList</div>
 <article data-level="Beginner">
 <h3>133 &nbsp;Array vs ArrayList? <small>Beginner</small></h3>
@@ -2347,34 +2408,6 @@ public void handleRequest(TenantContext ctx) {
 </details>
 </div>
 </article>
-<div class="cheatsheet" id="s2-cheatsheet">
-<h3>Cheat sheet: Java data structures and collections</h3>
-<table class="ref">
-<thead><tr><th>Name</th><th>What it is</th><th>When to use</th></tr></thead>
-<tbody>
-<tr><td><code>Array</code></td><td>Fixed-size contiguous collection of same-type elements.</td><td>When size is known and you want fast index access with low memory overhead.</td></tr>
-<tr><td><code>ArrayList</code></td><td>Resizable array implementation of <code>List</code> (allows duplicates, ordered).</td><td>When you do frequent reads/index lookups and add mostly at the end.</td></tr>
-<tr><td><code>LinkedList</code></td><td>Doubly linked list implementing <code>List</code> and <code>Deque</code>.</td><td>When you do frequent inserts/removes at the ends or via an iterator.</td></tr>
-<tr><td><code>HashMap</code></td><td>Unordered key-value map (one <code>null</code> key, multiple <code>null</code> values, not thread-safe).</td><td>When you need fast key-value lookups in single-threaded code.</td></tr>
-<tr><td><code>HashSet</code></td><td>Unordered set of unique elements backed by a <code>HashMap</code>.</td><td>When you need unique elements and fast membership checks without ordering.</td></tr>
-<tr><td><code>Stack</code></td><td>Legacy synchronized LIFO (last-in, first-out) stack extending <code>Vector</code>.</td><td>Avoid for new code; use <code>ArrayDeque</code> instead for stack behavior.</td></tr>
-<tr><td><code>Queue</code></td><td>Interface for processing elements in order (FIFO by default).</td><td>When items should be processed in the order they arrive.</td></tr>
-<tr><td><code>ArrayDeque</code></td><td>Resizable array double-ended queue (faster than <code>Stack</code> and <code>LinkedList</code>).</td><td>When you need a stack (LIFO) or queue (FIFO) in single-threaded code.</td></tr>
-<tr><td><code>LinkedHashMap</code></td><td><code>HashMap</code> that maintains insertion or access order.</td><td>When you need key-value lookups with predictable order (e.g., LRU cache).</td></tr>
-<tr><td><code>LinkedHashSet</code></td><td><code>HashSet</code> that maintains insertion order.</td><td>When you need unique elements in the exact order they were added.</td></tr>
-<tr><td><code>TreeMap</code></td><td>Sorted key-value map backed by a Red-Black tree.</td><td>When you need keys sorted or range queries on keys.</td></tr>
-<tr><td><code>TreeSet</code></td><td>Sorted set of unique elements backed by a <code>TreeMap</code>.</td><td>When you need unique elements kept in sorted order.</td></tr>
-<tr><td><code>Hashtable</code></td><td>Legacy synchronized key-value map (no <code>null</code> keys or values).</td><td>Avoid for new code; use <code>ConcurrentHashMap</code> for thread safety.</td></tr>
-<tr><td><code>ConcurrentHashMap</code></td><td>Thread-safe map using CAS and fine-grained locking (no <code>null</code> keys/values).</td><td>When multiple threads read and write a map concurrently.</td></tr>
-<tr><td><code>Vector</code></td><td>Legacy synchronized resizable array implementing <code>List</code>.</td><td>Avoid for new code; use <code>CopyOnWriteArrayList</code> or synchronized wrappers instead.</td></tr>
-<tr><td><code>PriorityQueue</code></td><td>Heap-based queue ordered by natural order or a custom comparator.</td><td>When you always need to process the smallest or highest-priority item first.</td></tr>
-<tr><td><code>ConcurrentLinkedDeque</code></td><td>Lock-free thread-safe double-ended queue using CAS.</td><td>When multiple threads insert/remove from both ends concurrently.</td></tr>
-<tr><td><code>CopyOnWriteArrayList</code></td><td>Thread-safe list that copies its array on every write.</td><td>When reads heavily outnumber writes across multiple threads.</td></tr>
-<tr><td><code>Collections.synchronizedMap</code></td><td>Thread-safe wrapper around a <code>Map</code> using a single lock on all operations.</td><td>When you need quick thread safety for a <code>Map</code> (e.g., <code>LinkedHashMap</code>) with low contention; prefer <code>ConcurrentHashMap</code> for high concurrency.</td></tr>
-<tr><td><code>Collections.synchronizedList</code></td><td>Thread-safe wrapper around a <code>List</code> using a single lock on all operations.</td><td>When you need a simple synchronized <code>List</code> (must still synchronize manually during iteration).</td></tr>
-</tbody>
-</table>
-</div>
 </section>
 <section id="s5"><h2>Spring Boot and JPA</h2><article data-level="Beginner">
 <h3>032 &nbsp;What are IoC and dependency injection? <small>Beginner</small></h3>
@@ -3379,7 +3412,7 @@ COMMIT;</code></pre></div>
 </details>
 </div>
 </article>
-<div class="subhead" id="s6-crosscutting">Security &amp; Observability</div>
+<div class="subhead" id="s6-security">Security</div>
 <article data-level="Advanced">
 <h3>106 &nbsp;How do you handle authentication and authorization in microservices? <small>Advanced</small></h3>
 <div class="answer">
@@ -3398,27 +3431,6 @@ COMMIT;</code></pre></div>
 </details>
 </div>
 </article>
-<article data-level="Intermediate">
-<h3>104 &nbsp;How do you trace and debug requests across microservices? <small>Intermediate</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>Use the three pillars of observability—structured logs, metrics, and distributed tracing (OpenTelemetry). Propagate a correlation/trace ID (W3C <code>traceparent</code>) across HTTP headers and Kafka headers so you can reconstruct a request’s full timeline and pinpoint the slow or failing hop.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> When one checkout request touches 5 services and fails after 4 seconds, grepping 5 separate server logs is a nightmare. <b>Distributed tracing</b> attaches a unique passport stamp (<code>traceId</code>) at the API Gateway and gives each service call a <code>spanId</code>.</p>
-<pre class="mask">traceId=abc123
- ├── span 1: API Gateway     (4200 ms)
- ├── span 2: Order Service   ( 180 ms)
- ├── span 3: Payment Service (3850 ms)  ◀── Root bottleneck found!
- └── span 4: Kafka Producer  (  15 ms)</pre>
-<ul><li><b>Logs (structured JSON):</b> Include <code>traceId</code>, <code>spanId</code>, <code>userId</code>/<code>orderId</code> via MDC (ELK / Loki).</li><li><b>Metrics:</b> RED metrics—Rate, Errors, Duration (Prometheus + Grafana) with p95/p99 latency alerts.</li><li><b>Traces:</b> OpenTelemetry SDK exporting to Jaeger, Zipkin, Tempo, or Datadog.</li></ul></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Propagate context</b> — Pass <code>traceparent</code> through both HTTP and Kafka headers.</li><li><b>Correlate logs + traces</b> — Clicking a slow span jumps straight to that request’s logs.</li><li><b>Measure p95/p99</b> — Averages hide tail-latency outages.</li></ul>
-</details>
-</div>
-</article>
-
-<div class="subhead" id="s6-security-apis">Security &amp; APIs</div>
 <article data-level="Beginner">
 <h3>065 &nbsp;Authentication or authorization? <small>Beginner</small></h3>
 <div class="answer">
@@ -3446,7 +3458,8 @@ COMMIT;</code></pre></div>
 <ul class="mask"><li><b>AuthN = identity (401)</b> — Verifies passwords, JWTs, API keys, or mTLS certificates.</li><li><b>AuthZ = permissions (403)</b> — Checks roles or resource relationships after AuthN passes.</li><li><b>Prevent IDOR</b> — Always verify ownership/access on the specific requested record ID.</li><li><b>Strip spoofable headers</b> — Gateways must overwrite any client-supplied internal identity headers.</li></ul>
 </details>
 </div>
-</article><article data-level="Intermediate">
+</article>
+<article data-level="Intermediate">
 <h3>066 &nbsp;How would you secure a Spring Boot API? <small>Intermediate</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -3486,7 +3499,8 @@ SecurityFilterChain apiSecurity(HttpSecurity http) throws Exception {
 <ul class="mask"><li><b>Deny by default</b> — Require authentication on <code>anyRequest()</code> unless explicitly public.</li><li><b>Full JWT validation</b> — Verify signature, <code>exp</code>, <code>iss</code>, and <code>aud</code> claims.</li><li><b>CSRF depends on transport</b> — Disable only for stateless Bearer headers; keep enabled for cookies.</li><li><b>Input &amp; SQL safety</b> — Use <code>@Valid</code> DTOs and parameterized queries everywhere.</li><li><b>Restrict Actuator &amp; secrets</b> — Never expose <code>/actuator/*</code> publicly or commit keys in config.</li></ul>
 </details>
 </div>
-</article><article data-level="Intermediate">
+</article>
+<article data-level="Intermediate">
 <h3>067 &nbsp;Does signing a JWT hide its data? <small>Intermediate</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -3531,7 +3545,8 @@ echo 'eyJzdWIiOiJ1NDIiLCJyb2xlIjoiVVNFUiJ9' | base64 -d
 <ul class="mask"><li><b>Base64URL != encryption</b> — Anyone can decode and read JWS claims without keys.</li><li><b>Signature stops tampering</b> — Server verifies signature against a trusted key before trusting claims.</li><li><b>Keep secrets out of JWS</b> — Never store passwords or sensitive PII inside signed JWT payloads.</li><li><b>Pin algorithm + claims</b> — Reject <code>alg: none</code> and verify <code>exp</code>, <code>iss</code>, and <code>aud</code>.</li></ul>
 </details>
 </div>
-</article><article data-level="Intermediate">
+</article>
+<article data-level="Intermediate">
 <h3>068 &nbsp;How would you store passwords? <small>Intermediate</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -3563,7 +3578,9 @@ boolean ok = encoder.matches(loginAttempt, stored);</code></pre></div>
 <ul class="mask"><li><b>Use Argon2id or bcrypt</b> — Slow adaptive KDFs resist GPU/ASIC brute-force cracking.</li><li><b>Automatic unique salt</b> — Prevents rainbow tables and identical hashes for matching passwords.</li><li><b>Constant-time check</b> — Verify logins using the encoder’s <code>matches()</code> method.</li><li><b>Prefix for upgrades</b> — Use <code>DelegatingPasswordEncoder</code> prefixes to upgrade legacy hashes.</li></ul>
 </details>
 </div>
-</article><article data-level="Beginner">
+</article>
+<div class="subhead" id="s6-apis">APIs</div>
+<article data-level="Beginner">
 <h3>069 &nbsp;What makes a good REST API? <small>Beginner</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -3597,7 +3614,8 @@ Location: /api/v1/orders/ord_501</code></pre></div>
 <ul class="mask"><li><b>Resource nouns + HTTP verbs</b> — Pair <code>/orders/{id}</code> with standard <code>GET/POST/PUT/DELETE</code> semantics.</li><li><b>Accurate status codes</b> — Use <code>201</code>, <code>204</code>, <code>400</code>, <code>404</code>, and <code>409</code> consistently.</li><li><b>Always paginate lists</b> — Bound responses with limits and cursor/page parameters.</li><li><b>Standard error schema</b> — Return consistent RFC 9457 <code>ProblemDetail</code> payloads with trace IDs.</li></ul>
 </details>
 </div>
-</article><article data-level="Intermediate">
+</article>
+<article data-level="Intermediate">
 <h3>070 &nbsp;REST or gRPC? <small>Intermediate</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -3625,7 +3643,8 @@ Location: /api/v1/orders/ord_501</code></pre></div>
 <ul class="mask"><li><b>REST = public &amp; readable</b> — Universal browser, curl, and HTTP caching support.</li><li><b>gRPC = fast internal RPC</b> — Binary Protobuf + HTTP/2 multiplexing cut latency and payload size.</li><li><b>Strict .proto contracts</b> — Generates typed client/server stubs across languages.</li><li><b>Use L7 load balancing</b> — HTTP/2 long-lived connections require L7/Envoy or client-side LB.</li></ul>
 </details>
 </div>
-</article><article data-level="Advanced">
+</article>
+<article data-level="Advanced">
 <h3>071 &nbsp;How do you change a Protobuf contract safely? <small>Advanced</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -3664,7 +3683,8 @@ message ChargeRequest {
 <ul class="mask"><li><b>Tags identify wire fields</b> — Protobuf encodes field numbers, not field names.</li><li><b>Never reuse old tags</b> — Mark removed field numbers and names as <code>reserved</code>.</li><li><b>Additive changes stay safe</b> — New tags work smoothly across rolling old/new deployments.</li><li><b>Enum zero = UNSPECIFIED</b> — Reserve enum value <code>0</code> for unknown/unset defaults.</li></ul>
 </details>
 </div>
-</article><article data-level="Intermediate">
+</article>
+<article data-level="Intermediate">
 <h3>072 &nbsp;What are the four gRPC call types? <small>Intermediate</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -3715,7 +3735,8 @@ message ChargeRequest {
 <ul class="mask"><li><b>Four HTTP/2 patterns</b> — Unary (1:1), Server (1:N), Client (N:1), Bidirectional (N:M).</li><li><b>Stream large payloads</b> — Avoid buffering huge multi-megabyte unary messages in RAM.</li><li><b>Respect flow control</b> — Use <code>isReady()</code> / <code>onReadyHandler</code> to avoid flooding slow receivers.</li><li><b>Unary by default</b> — Use unary for standard RPCs; stream only incremental flows.</li></ul>
 </details>
 </div>
-</article><article data-level="Advanced">
+</article>
+<article data-level="Advanced">
 <h3>073 &nbsp;Why set a gRPC deadline? <small>Advanced</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -3767,7 +3788,8 @@ if (Context.current().isCancelled()) return;</code></pre></div>
 <ul class="mask"><li><b>No default timeout</b> — Always set <code>withDeadlineAfter(...)</code> on gRPC client calls.</li><li><b>Propagates across hops</b> — Forwards remaining time budget automatically via <code>grpc-timeout</code>.</li><li><b>Stops zombie work</b> — Check <code>Context.current().isCancelled()</code> to abort wasted server work.</li><li><b>Clock-skew safe</b> — Deadlines travel as relative durations, avoiding server clock drift.</li></ul>
 </details>
 </div>
-</article><article data-level="Intermediate">
+</article>
+<article data-level="Intermediate">
 <h3>074 &nbsp;SSE or WebSockets? <small>Intermediate</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -3804,7 +3826,26 @@ data: {"orderId":"ord_9","status":"SHIPPED"}
 </details>
 </div>
 </article>
-
+<div class="subhead" id="s6-observability">Observability</div>
+<article data-level="Intermediate">
+<h3>104 &nbsp;How do you trace and debug requests across microservices? <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>Use the three pillars of observability—structured logs, metrics, and distributed tracing (OpenTelemetry). Propagate a correlation/trace ID (W3C <code>traceparent</code>) across HTTP headers and Kafka headers so you can reconstruct a request’s full timeline and pinpoint the slow or failing hop.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p><strong>Start from the basics:</strong> When one checkout request touches 5 services and fails after 4 seconds, grepping 5 separate server logs is a nightmare. <b>Distributed tracing</b> attaches a unique passport stamp (<code>traceId</code>) at the API Gateway and gives each service call a <code>spanId</code>.</p>
+<pre class="mask">traceId=abc123
+ ├── span 1: API Gateway     (4200 ms)
+ ├── span 2: Order Service   ( 180 ms)
+ ├── span 3: Payment Service (3850 ms)  ◀── Root bottleneck found!
+ └── span 4: Kafka Producer  (  15 ms)</pre>
+<ul><li><b>Logs (structured JSON):</b> Include <code>traceId</code>, <code>spanId</code>, <code>userId</code>/<code>orderId</code> via MDC (ELK / Loki).</li><li><b>Metrics:</b> RED metrics—Rate, Errors, Duration (Prometheus + Grafana) with p95/p99 latency alerts.</li><li><b>Traces:</b> OpenTelemetry SDK exporting to Jaeger, Zipkin, Tempo, or Datadog.</li></ul></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Propagate context</b> — Pass <code>traceparent</code> through both HTTP and Kafka headers.</li><li><b>Correlate logs + traces</b> — Clicking a slow span jumps straight to that request’s logs.</li><li><b>Measure p95/p99</b> — Averages hide tail-latency outages.</li></ul>
+</details>
+</div>
+</article>
 <div class="subhead" id="s6-production-scenarios">Production Scenarios</div>
 <article data-level="Advanced">
 <h3>085 &nbsp;An API suddenly gets slow. Where do you start? <small>Advanced</small></h3>
@@ -8974,7 +9015,7 @@ After (zero-trust contract):
 <article data-level="Beginner"><h3>18. How does Machine Learning work (supervised, unsupervised, reinforcement)? <small>Beginner</small></h3><div class="answer"><h4>Interview-ready answer</h4><div class="ir mask"><p><b>Machine Learning (ML)</b> trains algorithms on data to learn patterns and make predictions without hard-coded <code>if/else</code> rules. The three main types are <b>supervised</b> (labeled data), <b>unsupervised</b> (unlabeled patterns/clusters), and <b>reinforcement</b> (trial-and-error with rewards).</p></div><details open=""><summary>Detailed explanation</summary><table class="mask"><tr><th>Type</th><th>Data</th><th>Backend example</th></tr><tr><td><b>Supervised</b></td><td>Input + known answer (label)</td><td>Fraud detection (fraud/ok), churn prediction, spam filter</td></tr><tr><td><b>Unsupervised</b></td><td>Input only (no labels)</td><td>Customer segmentation, anomaly detection, clustering logs</td></tr><tr><td><b>Reinforcement</b></td><td>Actions + reward/penalty</td><td>Game AI, dynamic pricing, RLHF tuning for LLMs</td></tr></table><ul class="mask"><li><b>Overfitting vs underfitting:</b> Overfitting memorizes training data and fails on new data; underfitting is too simple to learn real patterns.</li></ul></details></div></article>
 </section>
 
-<section class="extra" id="flashcards"><h2>Flashcards · Quick recall</h2><p class="prose">Short random questions and answers built from every topic in this guide. Tap the card (or press Space/Enter) to flip between question and answer.</p><div class="fc-wrap"><div class="fc-meta"><span id="fc-count">Card 1 / 1</span><span id="fc-score">Known: 0 / 1</span></div><div aria-label="Flashcard. Press Enter or Space to flip." class="fc-stage" id="fc-stage" role="button" tabindex="0"><div class="fc-card" id="fc-card"><div class="fc-face fc-front"><span class="fc-tag" id="fc-cat-q">Concept</span><div class="fc-text" id="fc-q">Loading flashcards...</div><span class="fc-hint">Tap card to reveal answer</span></div><div class="fc-face fc-back"><span class="fc-tag" id="fc-cat-a">Answer</span><div class="fc-text" id="fc-a"></div><span class="fc-hint">Tap card to see question</span></div></div></div><div class="fc-bar"><button id="fc-prev" type="button">← Prev</button><button id="fc-flip" type="button">Flip</button><button id="fc-next" type="button">Next →</button><button id="fc-shuffle" type="button">Shuffle</button><button id="fc-know" type="button">Got it ✓</button><button id="fc-reset" type="button">Reset</button></div><div class="fc-progress"><i id="fc-fill"></i></div></div></section></div>
+<section class="extra" id="flashcards"><h2>Flashcards</h2><p class="prose">Short random questions and answers built from every topic in this guide. Tap the card (or press Space/Enter) to flip between question and answer.</p><div class="fc-wrap"><div class="fc-meta"><span id="fc-count">Card 1 / 1</span><span id="fc-score">Known: 0 / 1</span></div><div aria-label="Flashcard. Press Enter or Space to flip." class="fc-stage" id="fc-stage" role="button" tabindex="0"><div class="fc-card" id="fc-card"><div class="fc-face fc-front"><span class="fc-tag" id="fc-cat-q">Concept</span><div class="fc-text" id="fc-q">Loading flashcards...</div><span class="fc-hint">Tap card to reveal answer</span></div><div class="fc-face fc-back"><span class="fc-tag" id="fc-cat-a">Answer</span><div class="fc-text" id="fc-a"></div><span class="fc-hint">Tap card to see question</span></div></div></div><div class="fc-bar"><button id="fc-prev" type="button">← Prev</button><button id="fc-flip" type="button">Flip</button><button id="fc-next" type="button">Next →</button><button id="fc-shuffle" type="button">Shuffle</button><button id="fc-know" type="button">Got it ✓</button><button id="fc-reset" type="button">Reset</button></div><div class="fc-progress"><i id="fc-fill"></i></div></div></section></div>
 </main>
 <script>
 const all=s=>Array.from(document.querySelectorAll(s)),one=s=>document.querySelector(s),cards=all('article'),parts=all('details')
@@ -9062,6 +9103,7 @@ function renderSectionToc(secId){
  const subheads=Array.from(sec.querySelectorAll('.subhead'))
  if(subheads.length){
   let qCounter=0
+  const addedCs=new Set()
   const openNavArr=(uiState.openNav&&Array.isArray(uiState.openNav[secId]))?uiState.openNav[secId]:[]
   subheads.forEach((sh,shIdx)=>{
    if(sec.id==='s3')qCounter=0
@@ -9102,6 +9144,30 @@ function renderSectionToc(secId){
      })
      li.appendChild(a)
      ul.appendChild(li)
+    }else if(el.classList.contains('cheatsheet')){
+     const cs=el
+     if(!cs.id)cs.id=sec.id+'-cheatsheet'
+     qCounter++
+     const num=qCounter
+     const h3=cs.querySelector('h3')
+     let label='Cheat sheet'
+     if(h3){
+      const cl=h3.cloneNode(true)
+      cl.querySelectorAll('.q-num-badge').forEach(x=>x.remove())
+      label=cl.textContent.replace(/\s+/g,' ').trim()
+     }
+     const li=document.createElement('li')
+     const a=document.createElement('a')
+     a.href='#'+cs.id
+     a.innerHTML='<span class="tn">'+num+'.</span><span>'+label+'</span>'
+     a.addEventListener('click',e=>{
+      e.preventDefault()
+      cs.scrollIntoView({behavior:'smooth',block:'start'})
+      if(window.innerWidth<=830&&typeof setToc==='function')setToc(false)
+     })
+     li.appendChild(a)
+     ul.appendChild(li)
+     addedCs.add(cs)
     }
     el=el.nextElementSibling
    }
@@ -9109,6 +9175,7 @@ function renderSectionToc(secId){
    toc.appendChild(det)
   })
   Array.from(sec.querySelectorAll('.cheatsheet')).forEach((cs,i)=>{
+   if(addedCs.has(cs))return
    if(!cs.id)cs.id=sec.id+'-cheatsheet-'+i
    const label=cs.querySelector('h3')?.textContent?.trim()||'Cheat sheet'
    const a=document.createElement('a')
@@ -9226,7 +9293,8 @@ function renderLibrary(){
  const grid=one('#lib-grid'),empty=one('#lib-empty'),stats=one('#lib-stats')
  if(!grid)return
  const studySecs=allSections.filter(s=>!s.classList.contains('extra'))
- if(stats)stats.innerHTML=`<span><b>${studySecs.length}</b> sections</span><span><b>${cards.length}</b> questions</span><span><b>${savedSet.size}</b> saved topics</span>`
+ const savedCards=cards.filter(c=>c.id&&savedSet.has(c.id))
+ if(stats)stats.innerHTML=`<span><b>${studySecs.length}</b> sections</span><span><b>${cards.length}</b> questions</span><span><b>${savedCards.length}</b> saved topics</span>`
  grid.innerHTML=''
  grid.classList.toggle('saved-layout',libTab==='saved')
  grid.classList.remove('is-empty')
@@ -9234,7 +9302,6 @@ function renderLibrary(){
  if(savedTools)savedTools.classList.remove('show')
  let shown=0
  if(libTab==='saved'){
-  const savedCards=cards.filter(c=>c.id&&savedSet.has(c.id))
   if(!savedCards.length){
    savedSecFilter='all'
    grid.classList.add('is-empty')
