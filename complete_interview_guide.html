@@ -226,7 +226,7 @@ body.dark .lib-save.saved{color:#ffd166}
 .lib-empty{text-align:center;padding:34px 18px;background:var(--paper);border:1px dashed var(--line);border-radius:12px;color:var(--ink);opacity:.8;display:none}
 .lib-grid.saved-layout{grid-template-columns:250px minmax(0,1fr);gap:25px;align-items:start}
 .lib-grid.saved-layout.is-empty{display:none}
-.saved-aside{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px 0}
+.saved-aside{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px 0}
 .saved-aside .sec-toc-title{font:700 12px system-ui;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);padding:10px 14px 8px;border-bottom:2px solid var(--accent);margin-bottom:4px}
 .saved-filter-item{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 14px;font-size:13.5px;line-height:1.3;font-weight:500;background:transparent;color:var(--ink);cursor:pointer}
 .saved-filter-item:last-child{border-bottom:0}
@@ -352,12 +352,15 @@ body.dark .lib-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.35)}
   nav output{margin-left:auto;font-size:11.5px!important;padding:0 2px!important;white-space:nowrap;flex:0 0 auto}
   nav output:empty{display:none}
 }
-#practice[aria-pressed="false"]{background:var(--paper)!important;color:var(--ink)!important;border-color:var(--line)!important}
-#practice[aria-pressed="true"]{background:var(--accent)!important;color:#181917!important;border-color:var(--accent)!important}
-#expand{background:var(--paper)!important;color:var(--ink)!important;border-color:var(--line)!important}
+#practice[aria-pressed="false"],#saved-practice[aria-pressed="false"]{background:var(--paper)!important;color:var(--ink)!important;border-color:var(--line)!important}
+#practice[aria-pressed="true"],#saved-practice[aria-pressed="true"]{background:var(--accent)!important;color:#181917!important;border-color:var(--accent)!important}
+#expand,#saved-expand{background:var(--paper)!important;color:var(--ink)!important;border-color:var(--line)!important}
 @media(hover:hover) and (pointer:fine){
-  #practice[aria-pressed="false"]:hover,#expand:hover{border-color:var(--accent)!important;color:var(--accent)!important}
+  #practice[aria-pressed="false"]:hover,#saved-practice[aria-pressed="false"]:hover,#expand:hover,#saved-expand:hover{border-color:var(--accent)!important;color:var(--accent)!important}
 }
+.saved-tools{display:none;gap:8px;flex-wrap:wrap;margin:0 0 14px;position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.saved-tools.show{display:flex}
+.saved-tools button{padding:7px 13px;font-size:13px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
 
 /* Handwritten notes font inside card answers only (keep labels & code clean) */
 body.hand-font .answer,body.hand-font .answer p,body.hand-font .answer li,body.hand-font .answer td,body.hand-font .answer th,body.hand-font .answer .ir,body.hand-font .answer .basics,body.hand-font .answer .walk p,body.hand-font .answer .walk li{font-family:"Kalam","Segoe Print","Bradley Hand","Chalkboard SE","Comic Neue",cursive;font-size:1.04em;line-height:1.8em;letter-spacing:.01em}
@@ -368,9 +371,9 @@ body.hand-font .answer>p{background-color:var(--accent-soft);background-origin:c
 body.hand-font .answer pre,body.hand-font .answer table,body.hand-font .answer pre *,body.hand-font .answer table *{background-image:none!important}
 body.hand-font .answer h4,body.hand-font .answer summary{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;letter-spacing:normal;line-height:1.4}
 body.hand-font .answer code,body.hand-font .answer pre,body.hand-font .answer pre code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;letter-spacing:0}
-#font-toggle,#theme-toggle,#palette-toggle{background:var(--paper)!important;color:var(--ink)!important;border-color:var(--line)!important}
-@media(hover:hover) and (pointer:fine){#font-toggle:hover,#theme-toggle:hover,#palette-toggle:hover{border-color:var(--accent)!important;color:var(--accent)!important}}
-body:not(.dark) #practice[aria-pressed="true"]{color:#fff!important}
+#font-toggle,#saved-font-toggle,#theme-toggle,#palette-toggle{background:var(--paper)!important;color:var(--ink)!important;border-color:var(--line)!important}
+@media(hover:hover) and (pointer:fine){#font-toggle:hover,#saved-font-toggle:hover,#theme-toggle:hover,#palette-toggle:hover{border-color:var(--accent)!important;color:var(--accent)!important}}
+body:not(.dark) #practice[aria-pressed="true"],body:not(.dark) #saved-practice[aria-pressed="true"]{color:#fff!important}
 
 /* === Kafka Theme (from kafka.html) === */
 body.theme-kafka{
@@ -429,8 +432,8 @@ body.theme-kafka.dark .fc-bar button.fc-known-on,
 body.theme-kafka.dark .lib-tabs button.on,
 body.theme-kafka.dark .lib-tabs button:hover,
 body.theme-kafka.dark .sec-back:hover,
-body.theme-kafka.dark #practice[aria-pressed="true"]{color:#11202b!important}
-body.theme-kafka:not(.dark) #practice[aria-pressed="true"]{color:#fff!important}
+body.theme-kafka.dark #practice[aria-pressed="true"],body.theme-kafka.dark #saved-practice[aria-pressed="true"]{color:#11202b!important}
+body.theme-kafka:not(.dark) #practice[aria-pressed="true"],body.theme-kafka:not(.dark) #saved-practice[aria-pressed="true"]{color:#fff!important}
 body.theme-kafka.dark .lib-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.4)}
 #back-to-top{position:fixed;right:20px;bottom:20px;z-index:30;width:44px;height:44px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;border:1px solid transparent;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s ease,transform .2s ease,visibility .2s ease}
 #back-to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
@@ -466,777 +469,16 @@ body.theme-kafka.dark .lib-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.4)}
       <button id="tab-saved" role="tab" aria-selected="false" type="button">Saved</button>
     </div>
   </div>
+  <div class="saved-tools" id="saved-tools">
+    <button aria-pressed="false" id="saved-practice" type="button">Practice mode</button>
+    <button id="saved-expand" type="button">Expand all</button>
+    <button id="saved-font-toggle" title="Switch answer font" type="button">Hand font</button>
+  </div>
   <div class="lib-grid" id="lib-grid"></div>
   <div class="lib-empty" id="lib-empty">No saved topics yet. Open any section and tap the <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> bookmark button on a question card to bookmark it.</div>
 </div><main>
-<aside aria-label="Topics" id="toc-drawer"><div class="toc-head"><span>Topics</span><button aria-label="Close topics menu" id="toc-close" type="button">&times;</button></div><div id="sec-toc"></div><a href="#s2">01 &nbsp;Java collections</a><a href="#s3">02 &nbsp;Core Java</a><a href="#s4">03 &nbsp;Concurrency and JVM</a><a href="#s5">04 &nbsp;Spring Boot and JPA</a><a href="#s6">05 &nbsp;Distributed systems</a><a href="#s7">06 &nbsp;SQL and databases</a><a href="#s8">07 &nbsp;Redis and idempotency</a><a href="#s9">08 &nbsp;Security and APIs</a><a href="#s10">09 &nbsp;Delivery and testing</a><a href="#s11">10 &nbsp;Production scenarios</a><a href="#s14">11 &nbsp;Microservices</a><a href="#s15">12 &nbsp;Design patterns</a><a href="#s16">13 &nbsp;Kafka</a><a href="#s17">14 &nbsp;JavaScript</a><a href="#s18">15 &nbsp;React</a><a href="#s19">16 &nbsp;Go (Golang)</a><a href="#s20">17 &nbsp;Python</a><a href="#s21">18 &nbsp;Projects</a><a href="#s24">19 &nbsp;AI fundamentals</a><a href="#flashcards">Flashcards · Random Q&amp;A</a></aside><div class="toc-backdrop" hidden="" id="toc-backdrop"></div>
+<aside aria-label="Topics" id="toc-drawer"><div class="toc-head"><span>Topics</span><button aria-label="Close topics menu" id="toc-close" type="button">&times;</button></div><div id="sec-toc"></div><a href="#s3">01 &nbsp;Core Java</a><a href="#s2">02 &nbsp;Java collections</a><a href="#s4">03 &nbsp;Concurrency and JVM</a><a href="#s5">04 &nbsp;Spring Boot and JPA</a><a href="#s6">05 &nbsp;Distributed systems</a><a href="#s7">06 &nbsp;SQL and databases</a><a href="#s8">07 &nbsp;Redis and idempotency</a><a href="#s9">08 &nbsp;Security and APIs</a><a href="#s10">09 &nbsp;Delivery and testing</a><a href="#s11">10 &nbsp;Production scenarios</a><a href="#s14">11 &nbsp;Microservices</a><a href="#s15">12 &nbsp;Design patterns</a><a href="#s16">13 &nbsp;Kafka</a><a href="#s17">14 &nbsp;JavaScript</a><a href="#s18">15 &nbsp;React</a><a href="#s19">16 &nbsp;Go (Golang)</a><a href="#s20">17 &nbsp;Python</a><a href="#s21">18 &nbsp;Projects</a><a href="#s24">19 &nbsp;AI fundamentals</a><a href="#flashcards">Flashcards · Random Q&amp;A</a></aside><div class="toc-backdrop" hidden="" id="toc-backdrop"></div>
 <div>
-<section id="s2"><h2>Java collections</h2>
-<div class="subhead" id="s2-collections-framework">Collections Framework</div>
-<article data-level="Beginner">
-<h3>108 &nbsp;Java Collections Framework hierarchy: List, Set, Queue, Map &amp; Hashtable? <small>Beginner</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>The Collections Framework splits into two roots: <code>Collection</code> (<code>List</code>, <code>Set</code>, <code>Queue</code>, <code>Deque</code>) for elements and <code>Map</code> for key-value pairs. Choose by ordering, uniqueness, null handling, and thread safety—for example, <code>HashMap</code> over legacy <code>Hashtable</code> and <code>ArrayList</code> over fixed-size arrays.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong></p>
-<ul>
-<li><b>Collections</b> are data structures used to store, organize, access, and manipulate a group of elements.</li>
-<li><b><code>Collections Framework</code></b> &rarr; The complete architecture of interfaces, implementation classes, and algorithms for managing collections.</li>
-<li><b><code>Collection</code></b> &rarr; Interface that defines common collection operations.</li>
-<li><b><code>Collections</code></b> &rarr; Utility class that provides static methods to operate on collections.</li>
-</ul>
-<table class="ref">
-<thead><tr><th>Interface</th><th>Duplicates?</th><th>Ordering</th><th>Common Implementations</th></tr></thead>
-<tbody>
-<tr><td><b>List</b></td><td>Yes</td><td>Insertion / index order</td><td><code>ArrayList</code>, <code>LinkedList</code>, <code>Vector</code></td></tr>
-<tr><td><b>Set</b></td><td>No</td><td>Hash (none) / Linked / Sorted</td><td><code>HashSet</code>, <code>LinkedHashSet</code>, <code>TreeSet</code></td></tr>
-<tr><td><b>Queue / Deque</b></td><td>Yes</td><td>FIFO or priority / both ends</td><td><code>ArrayDeque</code>, <code>PriorityQueue</code>, <code>LinkedList</code></td></tr>
-<tr><td><b>Map</b></td><td>Keys unique; values yes</td><td>Hash / Linked / Sorted</td><td><code>HashMap</code>, <code>LinkedHashMap</code>, <code>TreeMap</code>, <code>ConcurrentHashMap</code></td></tr>
-</tbody>
-</table>
-<p><b>Key comparisons:</b></p>
-<table class="ref">
-<thead><tr><th>Map Type</th><th>Order</th><th>Null Key</th><th>Lookup / Put</th><th>Thread-safe?</th></tr></thead>
-<tbody>
-<tr><td><code>HashMap</code></td><td>No guarantee</td><td>1 null key</td><td>O(1) avg</td><td>No</td></tr>
-<tr><td><code>LinkedHashMap</code></td><td>Insertion (or access)</td><td>1 null key</td><td>O(1) avg</td><td>No</td></tr>
-<tr><td><code>TreeMap</code></td><td>Sorted by key</td><td>No null key</td><td>O(log n)</td><td>No</td></tr>
-<tr><td><code>Hashtable</code></td><td>No guarantee</td><td>No null key/value</td><td>O(1) avg</td><td>Yes (legacy coarse lock)</td></tr>
-<tr><td><code>ConcurrentHashMap</code></td><td>No guarantee</td><td>No null key/value</td><td>O(1) avg</td><td>Yes (bin-level locking/CAS)</td></tr>
-</tbody>
-</table>
-<ul><li><b>Array vs ArrayList:</b> Arrays have fixed size and hold primitives directly; <code>ArrayList</code> resizes dynamically and stores objects (wrapper types).</li><li><b>HashMap vs HashSet:</b> <code>HashSet</code> internally wraps a <code>HashMap</code>, storing elements as keys with a dummy constant value.</li></ul></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Two roots</b> — <code>Map</code> does not extend <code>Collection</code>.</li><li><b>Prefer <code>ConcurrentHashMap</code></b> — Never use legacy <code>Hashtable</code> or <code>Vector</code> in new code.</li><li><b><code>ArrayDeque</code> over <code>Stack</code></b> — Faster, non-synchronized double-ended queue.</li></ul>
-</details>
-</div>
-</article>
-<div class="subhead" id="s2-lists-sets">ArrayList</div>
-<article data-level="Beginner">
-<h3>133 &nbsp;Array vs ArrayList? <small>Beginner</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>An <b>Array</b> has a <b>fixed size</b> and can store both <b>primitives</b> and objects. An <b>ArrayList</b> is a <b>resizable</b> class in the Collections Framework that stores only <b>objects</b> (primitives are autoboxed) and provides helpful methods like <code>add()</code>, <code>remove()</code>, and <code>size()</code>.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask">
-<p><strong>Start from the basics:</strong> Use an <b>Array</b> when you already know how many elements you need and want simple, fast, low-memory storage. Use an <b>ArrayList</b> when the number of elements can grow or shrink, because it automatically resizes its internal array for you and gives you ready-made methods to manage items.</p>
-<table class="ref">
-<thead><tr><th>Feature</th><th>Array</th><th>ArrayList</th></tr></thead>
-<tbody>
-<tr><td>Size</td><td>Fixed (set when created)</td><td>Dynamic (grows automatically)</td></tr>
-<tr><td>Data types</td><td>Primitives and objects (<code>int</code>, <code>String</code>)</td><td>Objects only (<code>Integer</code>, <code>String</code> via autoboxing)</td></tr>
-<tr><td>Length / Size</td><td><code>arr.length</code> (field)</td><td><code>list.size()</code> (method)</td></tr>
-<tr><td>Performance &amp; memory</td><td>Slightly faster, less memory overhead</td><td>Small overhead due to resizing and boxing</td></tr>
-<tr><td>Utility methods</td><td>No built-in <code>add</code>/<code>remove</code></td><td>Rich API (<code>add</code>, <code>remove</code>, <code>contains</code>, etc.)</td></tr>
-<tr><td>Generics support</td><td>Does not support generics directly</td><td>Full generics support (type-safe)</td></tr>
-</tbody>
-</table>
-</div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Fixed vs dynamic</b> — Array size cannot change; <code>ArrayList</code> grows automatically.</li><li><b>Primitives vs objects</b> — Arrays hold primitives directly; <code>ArrayList</code> stores objects (wrapper classes).</li><li><b><code>length</code> vs <code>size()</code></b> — Arrays use the <code>length</code> field; <code>ArrayList</code> uses the <code>size()</code> method.</li><li><b>Default choice</b> — Prefer <code>ArrayList</code> for flexibility; use Arrays for fixed-size or primitive-heavy data.</li></ul>
-</details>
-</div>
-</article>
-<article data-level="Beginner">
-<h3>008 &nbsp;ArrayList vs LinkedList? <small>Beginner</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p><code>ArrayList</code> uses a <b>dynamic array</b> for fast index lookup (<b>O(1)</b>) and lower memory usage. <code>LinkedList</code> uses a <b>doubly-linked list</b> where each node points to the previous and next node, making inserts/deletes at the ends or via an iterator fast (<b>O(1)</b>), but index lookup slow (<b>O(n)</b>). Use <code>ArrayList</code> by default; use <code>LinkedList</code> when you do frequent inserts/deletes at the start/end or in the middle with an iterator.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask">
-<p><strong>Start from the basics:</strong> Both <code>ArrayList</code> and <code>LinkedList</code> implement the <code>List</code> interface, keep elements in insertion order, and allow duplicates—but they store data very differently.</p>
-<p><b>What is <code>ArrayList</code>?</b> It keeps its elements together in <b>one continuous block of memory</b> (a resizable array). Because elements sit side by side at numbered positions, jumping to any index like <code>list.get(5)</code> happens in one step.</p>
-<p><b>What is <code>LinkedList</code>?</b> It creates a <b>separate node in memory</b> for each element as you add it (dynamic memory allocation). Each node holds the value plus links to the <b>previous</b> and <b>next</b> nodes (a doubly-linked list), so reaching index <code>5</code> means walking node by node from the start or end.</p>
-<table class="ref">
-<thead><tr><th>Feature</th><th><code>ArrayList</code></th><th><code>LinkedList</code></th></tr></thead>
-<tbody>
-<tr><td>Internal structure</td><td>Resizable array</td><td>Doubly-linked list (<code>prev</code>, value, <code>next</code>)</td></tr>
-<tr><td>Memory allocation</td><td>One continuous block of memory</td><td>Separate node created anywhere in memory for each element</td></tr>
-<tr><td><code>get(index)</code> (reading)</td><td><b>Fast — O(1)</b></td><td>Slow — O(n) (walks node by node)</td></tr>
-<tr><td><code>add()</code> at the end</td><td>Fast — O(1) average (resizes when full)</td><td>Fast — O(1)</td></tr>
-<tr><td>Add / remove at start</td><td>Slow — O(n) (shifts remaining items)</td><td><b>Fast — O(1)</b> (updates links)</td></tr>
-<tr><td>Add / remove in middle (via iterator)</td><td>Slow — O(n) (shifts items)</td><td><b>Fast — O(1)</b> (updates links)</td></tr>
-<tr><td>Memory usage</td><td>Less (stores only element references)</td><td>More (each node stores extra <code>prev</code> &amp; <code>next</code> links)</td></tr>
-<tr><td>Interfaces implemented</td><td><code>List</code></td><td><code>List</code> and <code>Deque</code> (can also act as a queue/stack)</td></tr>
-</tbody>
-</table>
-<p><strong>When to use which?</strong></p>
-<ul>
-<li><b>Use <code>ArrayList</code> when:</b> you read elements often by index, mostly add at the end, or want lower memory usage (this is the best default choice for most code).</li>
-<li><b>Use <code>LinkedList</code> when:</b> you frequently insert or remove elements at the beginning/end, or remove/insert in the middle while looping with a <code>ListIterator</code>. <i>(Tip: if you only need a queue or stack, <code>ArrayDeque</code> is usually faster than <code>LinkedList</code>.)</i></li>
-</ul>
-</div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>ArrayList = dynamic array</b> — One continuous block of memory, fast O(1) index access, less memory, best default choice.</li><li><b>LinkedList = doubly-linked list</b> — Separate node allocated per element with extra <code>prev</code>/<code>next</code> links; slow O(n) index lookup.</li><li><b>Add/remove difference</b> — <code>ArrayList</code> shifts elements on start/middle edits; <code>LinkedList</code> just updates links.</li><li><b>Queue/stack tip</b> — Prefer <code>ArrayDeque</code> over <code>LinkedList</code> when you only need queue or stack behavior.</li></ul>
-</details>
-</div>
-</article><article data-level="Intermediate">
-<h3>010 &nbsp;How does ArrayList grow internally? <small>Intermediate</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p><code>ArrayList</code> stores items in an internal array starting at capacity 10 on the first add. Whenever the array fills up, it allocates a new array roughly <b>1.5x</b> larger and copies existing elements over.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> Java arrays have a fixed length once created—you cannot stretch an array in place. To pretend an <code>ArrayList</code> grows dynamically, it keeps two numbers: <code>size</code> (how many items you actually added) and <code>elementData.length</code> (how many slots are currently allocated). When <code>size == elementData.length</code>, Java buys a bigger array, copies the references over, and discards the old array for garbage collection.</p>
-<p><strong>Exact JDK growth formula (<code>ArrayList.grow(int minCapacity)</code>):</strong></p>
-<ul>
-<li><b>Lazy initialization:</b> <code>new ArrayList&lt;&gt;()</code> points to <code>DEFAULTCAPACITY_EMPTY_ELEMENTDATA</code> (length 0). On the very first <code>add()</code>, capacity jumps straight to <code>DEFAULT_CAPACITY = 10</code>.</li>
-<li><b>1.5x expansion:</b> Each subsequent resize calculates <code>newCapacity = oldCapacity + (oldCapacity &gt;&gt; 1)</code> (bit-shifting right by 1 divides by 2, so <code>10 -&gt; 15 -&gt; 22 -&gt; 33 -&gt; 49...</code>).</li>
-<li><b>Bulk add (<code>addAll</code>):</b> If adding 500 elements at once exceeds 1.5x, it jumps straight to <code>minCapacity = size + 500</code> so it only copies once.</li>
-<li><b>Why 1.5x instead of +1 or 2x?</b> Growing by +1 would copy on every append (total <b>O(n²)</b> work!). Growing by 1.5x keeps amortized cost <b>O(1)</b> while wasting less unused memory than doubling (2x) and letting freed old chunks combine nicely in heap allocators.</li>
-</ul>
-<figure class="diagram"><figcaption>Diagram: ArrayList growth sequence (10 -&gt; 15 -&gt; 22)</figcaption>
-<svg viewBox="0 0 760 150" role="img" aria-label="ArrayList lazy init 0 to 10 then 15 then 22">
-  <rect x="14" y="25" width="118" height="58" class="svg-box-alt" rx="8"/>
-  <text x="73" y="48" text-anchor="middle" class="svg-title">new ArrayList()</text>
-  <text x="73" y="68" text-anchor="middle" class="svg-mono">cap = 0, size = 0</text>
-
-  <line x1="132" y1="54" x2="170" y2="54" class="svg-arrow" marker-end="url(#arr)"/>
-  <text x="151" y="44" text-anchor="middle" class="svg-sub">1st add</text>
-
-  <rect x="174" y="25" width="142" height="58" class="svg-box" rx="8"/>
-  <text x="245" y="48" text-anchor="middle" class="svg-title">Initial allocation</text>
-  <text x="245" y="68" text-anchor="middle" class="svg-mono">cap = 10</text>
-
-  <line x1="316" y1="54" x2="356" y2="54" class="svg-arrow" marker-end="url(#arr)"/>
-  <text x="336" y="44" text-anchor="middle" class="svg-sub">11th add</text>
-
-  <rect x="360" y="25" width="166" height="58" class="svg-box-ok" rx="8"/>
-  <text x="443" y="48" text-anchor="middle" class="svg-title">10 + (10 &gt;&gt; 1)</text>
-  <text x="443" y="68" text-anchor="middle" class="svg-mono">cap = 15 (copy 10)</text>
-
-  <line x1="526" y1="54" x2="566" y2="54" class="svg-arrow" marker-end="url(#arr)"/>
-  <text x="546" y="44" text-anchor="middle" class="svg-sub">16th add</text>
-
-  <rect x="570" y="25" width="174" height="58" class="svg-box-ok" rx="8"/>
-  <text x="657" y="48" text-anchor="middle" class="svg-title">15 + (15 &gt;&gt; 1)</text>
-  <text x="657" y="68" text-anchor="middle" class="svg-mono">cap = 22 (copy 15)</text>
-
-  <text x="380" y="122" text-anchor="middle" class="svg-sub">Tip: If you know the size upfront (e.g. 10,000 rows), pass new ArrayList&lt;&gt;(10_000) to avoid ~18 intermediate copies!</text>
-</svg>
-</figure>
-<pre data-lang="Java"><code>// Pre-size when loading known DB result count to skip intermediate array copies
-List&lt;OrderDto&gt; dtos = new ArrayList&lt;&gt;(rows.size());
-for (OrderRow row : rows) {
-    dtos.add(toDto(row)); // zero grow() calls!
-}</code></pre></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Tracing 10,000 appends with vs without pre-sizing</h4>
-<ol>
-<li><b>Default <code>new ArrayList&lt;&gt;()</code>:</b> Adding element #1 allocates length 10. Elements #2 through #10 simply write into <code>elementData[size++]</code> in one step.</li>
-<li><b>Triggering the first resize at element #11:</b> <code>size</code> is 10 and <code>elementData.length</code> is 10. <code>grow()</code> calculates <code>10 + (10 &gt;&gt; 1) = 15</code>, allocates a 15-slot array, copies the 10 references via <code>Arrays.copyOf</code>, and writes element #11 at index 10.</li>
-<li><b>Reaching 10,000 items:</b> The capacity jumps through <code>10 -&gt; 15 -&gt; 22 -&gt; 33 -&gt; 49 -&gt; 73 -&gt; 109 -&gt; 163 -&gt; 244 -&gt; 366 -&gt; 549 -&gt; 823 -&gt; 1234 -&gt; 1851 -&gt; 2776 -&gt; 4164 -&gt; 6246 -&gt; 9369 -&gt; 14053</code>. Notice two things: first, ~18 temporary arrays became garbage; second, the final array holds 14,053 slots (~4,053 empty!).</li>
-<li><b>Pre-sizing with <code>new ArrayList&lt;&gt;(10_000)</code>:</b> Java allocates the exact 10,000-slot array once up front. Zero copies, zero discarded arrays, zero wasted tail slots. (Note: removing elements does <em>not</em> shrink the backing array automatically—call <code>trimToSize()</code> only if a huge list permanently shrank.)</li>
-</ol></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Lazy 10-slot start</b> — Default constructor allocates 10 slots on the first <code>add()</code>.</li><li><b>1.5x expansion</b> — Grows by <code>oldCapacity + (oldCapacity &gt;&gt; 1)</code> via <code>Arrays.copyOf</code>.</li><li><b>Amortized O(1) add</b> — Exponential growth keeps average append time constant.</li><li><b>Pre-size known batches</b> — Use <code>new ArrayList&lt;&gt;(n)</code> to skip intermediate copies.</li><li><b>No auto-shrink</b> — Removals keep capacity unless <code>trimToSize()</code> is called.</li></ul>
-</details>
-</div>
-</article>
-<div class="subhead" id="s2-hashmap">HashMap &amp; HashSet</div>
-<article data-level="Beginner">
-<h3>125 &nbsp;What is HashMap? <small>Beginner</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>A <code>HashMap</code> stores data as <b>key-value pairs</b>. It allows <b>one null key</b> and <b>multiple null values</b>, and is <b>non-synchronized</b> (not thread-safe).</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask">
-<p><strong>Start from the basics:</strong> A <code>HashMap</code> stores data as <b>key-value pairs</b>, where you use a key to store or find its value. Because it stores pairs instead of single elements, it is <b>not a true collection</b>. It allows only <b>one <code>null</code> key</b>, while letting you store <b>multiple <code>null</code> values</b>.</p>
-<p>A <code>HashMap</code> is <b>non-synchronized</b> (not thread-safe), so it is not safe when multiple threads modify it at the same time. It is also <b>fail-fast</b>: if you write to (change) the <code>HashMap</code> while iterating over it, it fails fast by throwing <code>ConcurrentModificationException</code> instead of continuing.</p>
-</div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Key-value pair</b> — Stores data as pairs of key and value.</li><li><b>Not a true collection</b> — Works with pairs, not single elements.</li><li><b>Nulls allowed</b> — One <code>null</code> key and multiple <code>null</code> values.</li><li><b>Non-synchronized</b> — Not thread-safe.</li><li><b>Fail-fast</b> — Throws <code>ConcurrentModificationException</code> on write during iteration.</li></ul>
-</details>
-</div>
-</article><article data-level="Intermediate">
-<h3>001 &nbsp;How does HashMap work internally? <small>Intermediate</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>A <code>HashMap</code> uses an <b>array of nodes</b> called buckets, where each node holds <code>hash</code>, <code>key</code>, <code>value</code>, and <code>next</code>. It starts with size <b>16</b> (allocated lazily) and load factor <b>0.75</b>, puts a <code>null</code> key at index <b>0</b>, and handles collisions by chaining nodes in a linked list or balanced tree.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask">
-<p><strong>Start from the basics:</strong> Internally, a <code>HashMap</code> stores each entry as a <code>Node(hash, key, value, next)</code> inside an <b>array of nodes</b>. Each slot in this array is called a <b>bucket</b>, and a bucket holds either a <b>linked list</b> or a <b>balanced tree</b>. The initial size of the array is <b>16</b> with an initial load factor of <b>0.75</b>, and it uses <b>lazy allocation</b>, meaning the array is created only when you first add an entry.</p>
-<p>A <code>null</code> key always maps to index <b>0</b>. When more than one key maps to the same bucket index, it is called a <b>collision</b>. <code>HashMap</code> handles collisions using <b>chaining</b>, which links the nodes together inside that bucket. While traversing the list in a bucket, <code>HashMap</code> checks equality of the <b>hash</b>, and checks the <b>key</b> using <code>==</code> and <code>.equals()</code>.</p>
-<p><strong><code>put</code> flow:</strong></p>
-<ol>
-<li>If the array is not created yet, create it with initial size <b>16</b> (lazy allocation).</li>
-<li>Find the bucket index from the key's hash (if the key is <code>null</code>, use index <b>0</b>).</li>
-<li>If the bucket is empty, store the new node there and return <b><code>null</code></b>.</li>
-<li>If a collision happens, traverse the bucket's list, check hash equality, and check the key using <code>==</code> and <code>.equals()</code>.</li>
-<li>If the key already exists, update its value and return the <b>old value</b>. Otherwise, add the new node using chaining and return <b><code>null</code></b>.</li>
-</ol>
-<figure class="diagram"><figcaption>Diagram: HashMap <code>put(key, value)</code> flow</figcaption>
-<svg viewBox="0 0 760 250" role="img" aria-label="HashMap put flow diagram">
-  <rect x="14" y="20" width="155" height="60" class="svg-box" rx="8"/>
-  <text x="91" y="44" text-anchor="middle" class="svg-title">1. Array ready?</text>
-  <text x="91" y="63" text-anchor="middle" class="svg-sub">Lazy init (size = 16)</text>
-
-  <line x1="169" y1="50" x2="205" y2="50" class="svg-arrow" marker-end="url(#arr)"/>
-
-  <rect x="209" y="20" width="170" height="60" class="svg-box" rx="8"/>
-  <text x="294" y="44" text-anchor="middle" class="svg-title">2. Bucket index</text>
-  <text x="294" y="63" text-anchor="middle" class="svg-sub">null key -&gt; index 0</text>
-
-  <line x1="379" y1="50" x2="415" y2="50" class="svg-arrow" marker-end="url(#arr)"/>
-
-  <rect x="419" y="20" width="140" height="60" class="svg-box-warn" rx="8"/>
-  <text x="489" y="44" text-anchor="middle" class="svg-title">3. Empty?</text>
-  <text x="489" y="63" text-anchor="middle" class="svg-sub">Bucket slot null?</text>
-
-  <line x1="559" y1="50" x2="599" y2="50" class="svg-arrow" marker-end="url(#arr)"/>
-  <text x="579" y="42" text-anchor="middle" class="svg-sub">Yes</text>
-
-  <rect x="603" y="20" width="143" height="60" class="svg-box-ok" rx="8"/>
-  <text x="674" y="44" text-anchor="middle" class="svg-title">Store Node</text>
-  <text x="674" y="63" text-anchor="middle" class="svg-mono">return null</text>
-
-  <line x1="489" y1="80" x2="489" y2="112" class="svg-arrow"/>
-  <text x="530" y="102" text-anchor="middle" class="svg-sub">No (collision)</text>
-
-  <rect x="14" y="132" width="185" height="64" class="svg-box-alt" rx="8"/>
-  <text x="106" y="158" text-anchor="middle" class="svg-title">4. Traverse bucket</text>
-  <text x="106" y="177" text-anchor="middle" class="svg-sub">list / balanced tree</text>
-
-  <path d="M 489 112 L 106 112 L 106 130" class="svg-arrow" marker-end="url(#arr)"/>
-
-  <line x1="199" y1="164" x2="241" y2="164" class="svg-arrow" marker-end="url(#arr)"/>
-
-  <rect x="245" y="132" width="215" height="64" class="svg-box-warn" rx="8"/>
-  <text x="352" y="156" text-anchor="middle" class="svg-title">5. Check hash &amp; key</text>
-  <text x="352" y="177" text-anchor="middle" class="svg-sub">key: == and .equals()</text>
-
-  <line x1="460" y1="150" x2="545" y2="150" class="svg-arrow" marker-end="url(#arr)"/>
-  <text x="502" y="143" text-anchor="middle" class="svg-sub">Match</text>
-
-  <rect x="549" y="120" width="197" height="52" class="svg-box-ok" rx="8"/>
-  <text x="647" y="142" text-anchor="middle" class="svg-title">Update value</text>
-  <text x="647" y="160" text-anchor="middle" class="svg-mono">return old value</text>
-
-  <line x1="460" y1="178" x2="505" y2="212" class="svg-arrow" marker-end="url(#arr)"/>
-  <text x="466" y="210" text-anchor="middle" class="svg-sub">No match</text>
-
-  <rect x="549" y="186" width="197" height="52" class="svg-box" rx="8"/>
-  <text x="647" y="208" text-anchor="middle" class="svg-title">Chain new Node</text>
-  <text x="647" y="226" text-anchor="middle" class="svg-mono">return null</text>
-  <line x1="505" y1="212" x2="545" y2="212" class="svg-arrow" marker-end="url(#arr)"/>
-</svg>
-</figure>
-<p><strong><code>get</code> flow:</strong></p>
-<ol>
-<li>Find the bucket index from the key's hash (if the key is <code>null</code>, use index <b>0</b>).</li>
-<li>Traverse the bucket (linked list or balanced tree).</li>
-<li>On each node, check hash equality, and check the key using <code>==</code> and <code>.equals()</code>.</li>
-<li>If found, return the value; otherwise, return <code>null</code>.</li>
-</ol>
-<figure class="diagram"><figcaption>Diagram: HashMap <code>get(key)</code> flow</figcaption>
-<svg viewBox="0 0 760 190" role="img" aria-label="HashMap get flow diagram">
-  <rect x="14" y="24" width="170" height="60" class="svg-box" rx="8"/>
-  <text x="99" y="48" text-anchor="middle" class="svg-title">1. Bucket index</text>
-  <text x="99" y="67" text-anchor="middle" class="svg-sub">null key -&gt; index 0</text>
-
-  <line x1="184" y1="54" x2="220" y2="54" class="svg-arrow" marker-end="url(#arr)"/>
-
-  <rect x="224" y="24" width="135" height="60" class="svg-box-warn" rx="8"/>
-  <text x="291" y="48" text-anchor="middle" class="svg-title">2. Empty?</text>
-  <text x="291" y="67" text-anchor="middle" class="svg-sub">Bucket slot null?</text>
-
-  <line x1="291" y1="84" x2="291" y2="122" class="svg-arrow" marker-end="url(#arr)"/>
-  <text x="311" y="108" text-anchor="middle" class="svg-sub">Yes</text>
-
-  <rect x="216" y="126" width="150" height="48" class="svg-box-alt" rx="8"/>
-  <text x="291" y="155" text-anchor="middle" class="svg-mono">return null</text>
-
-  <line x1="359" y1="54" x2="395" y2="54" class="svg-arrow" marker-end="url(#arr)"/>
-  <text x="377" y="46" text-anchor="middle" class="svg-sub">No</text>
-
-  <rect x="399" y="24" width="160" height="60" class="svg-box-alt" rx="8"/>
-  <text x="479" y="48" text-anchor="middle" class="svg-title">3. Traverse bucket</text>
-  <text x="479" y="67" text-anchor="middle" class="svg-sub">list / balanced tree</text>
-
-  <line x1="559" y1="54" x2="589" y2="54" class="svg-arrow" marker-end="url(#arr)"/>
-
-  <rect x="593" y="24" width="153" height="60" class="svg-box-warn" rx="8"/>
-  <text x="669" y="46" text-anchor="middle" class="svg-title">4. Hash &amp; key</text>
-  <text x="669" y="67" text-anchor="middle" class="svg-sub">== and .equals()</text>
-
-  <line x1="635" y1="84" x2="540" y2="126" class="svg-arrow" marker-end="url(#arr)"/>
-  <text x="568" y="102" text-anchor="middle" class="svg-sub">Match</text>
-
-  <rect x="440" y="126" width="150" height="48" class="svg-box-ok" rx="8"/>
-  <text x="515" y="155" text-anchor="middle" class="svg-mono">return value</text>
-
-  <line x1="695" y1="84" x2="695" y2="122" class="svg-arrow-m" marker-end="url(#arr-m)"/>
-  <text x="723" y="108" text-anchor="middle" class="svg-sub">No match</text>
-
-  <rect x="610" y="126" width="136" height="48" class="svg-box-alt" rx="8"/>
-  <text x="678" y="155" text-anchor="middle" class="svg-mono">return null</text>
-</svg>
-</figure>
-</div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Node &amp; array</b> — Uses an array of <code>Node(hash, key, value, next)</code>.</li><li><b>Bucket</b> — Holds a linked list or a balanced tree.</li><li><b>Defaults</b> — Initial size = <b>16</b>, initial load factor = <b>0.75</b>, and <b>lazy allocation</b>.</li><li><b>Null key</b> — Always maps to index <b>0</b>.</li><li><b>Collision</b> — Handled using <b>chaining</b>.</li><li><b>Equality check</b> — Traversing checks hash equality, and checks the key using <code>==</code> and <code>.equals()</code>.</li><li><b>put() return value</b> — Returns <code>null</code> for a new key, or the old value when updating.</li></ul>
-</details>
-</div>
-</article><article data-level="Advanced">
-<h3>002 &nbsp;How do resizing and treeification work in HashMap? <small>Advanced</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p><code>HashMap</code> <b>resizes</b> when <code>size &gt; threshold</code> (where <code>threshold = capacity * loadFactor</code>). It <b>treeifies</b> a bucket when the list size is <b>&gt; 8</b> and the table size is <b>&gt;= 64</b>, and <b>untreeifies</b> back to a list when the list size is <b>&lt;= 6</b>.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask">
-<p><strong>Start from the basics:</strong> As more entries are added to a <code>HashMap</code>, it needs a way to keep its table and buckets from getting too crowded. First, it uses a threshold calculated as <code>capacity * loadFactor</code>. Whenever <code>size &gt; threshold</code>, the <code>HashMap</code> performs <b>resizing</b> on its table.</p>
-<p>Second, when too many nodes end up in the same bucket, its linked list grows long. If the bucket's <b>list size &gt; 8</b> <b>and</b> the <b>table size &gt;= 64</b>, <code>HashMap</code> converts that linked list into a balanced tree (<b>treeification</b>). Later, if the bucket shrinks so that the <b>list size &lt;= 6</b>, it converts the balanced tree back into a linked list (<b>untreeification</b>).</p>
-<table class="ref">
-<thead><tr><th>Process</th><th>Condition</th></tr></thead>
-<tbody>
-<tr><td><b>Resizing</b></td><td><code>size &gt; threshold</code> (<code>capacity * loadFactor</code>)</td></tr>
-<tr><td><b>Treeification</b></td><td><code>list size &gt; 8</code> and <code>table size &gt;= 64</code></td></tr>
-<tr><td><b>Untreeification</b></td><td><code>list size &lt;= 6</code></td></tr>
-</tbody>
-</table>
-</div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Resizing</b> — Happens when <code>size &gt; threshold</code> (<code>capacity * loadFactor</code>).</li><li><b>Treeification</b> — Happens when list size <b>&gt; 8</b> and table size <b>&gt;= 64</b>.</li><li><b>Untreeification</b> — Happens when list size <b>&lt;= 6</b>.</li></ul>
-</details>
-</div>
-</article>
-<article data-level="Beginner">
-<h3>007 &nbsp;Why override equals and hashCode together? <small>Beginner</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>Hash collections use <code>hashCode()</code> to pick the bucket and <code>equals()</code> to match the key inside it. Equal objects must return the same hash code, or lookups will search the wrong bucket and miss the entry.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> When you put a key into a <code>HashMap</code> (or an item into a <code>HashSet</code>), Java does two quick steps. First, it calls <code>hashCode()</code> to pick the bucket. Second, it calls <code>equals()</code> to find the exact matching key inside that bucket. If two keys are equal according to <code>equals()</code>, they <b>must</b> return the same <code>hashCode()</code>—otherwise Java will look in the wrong bucket and fail to find the key.</p>
-<p><strong>The simple rule (contract) between <code>equals()</code> and <code>hashCode()</code>:</strong></p>
-<table class="ref">
-<thead><tr><th>Rule</th><th>What it means</th><th>What breaks if you ignore it</th></tr></thead>
-<tbody>
-<tr><td>1. Equal keys =&gt; same hash</td><td>If <code>a.equals(b)</code> is true, <code>a.hashCode()</code> and <code>b.hashCode()</code> must be the same.</td><td><code>HashMap.get(b)</code> checks the wrong bucket and cannot find <code>a</code>.</td></tr>
-<tr><td>2. Same hash != always equal</td><td>Two different keys are allowed to have the same hash code (a collision).</td><td>Always returning the same number is valid, but makes lookups slow because everything piles into one bucket.</td></tr>
-<tr><td>3. Keep key fields unchanged</td><td>Do not change the fields used by <code>equals()</code> and <code>hashCode()</code> while the object is used as a key.</td><td>Changing a key after <code>put()</code> makes Java look in a different bucket, so the entry is lost.</td></tr>
-</tbody>
-</table>
-<pre data-lang="Java"><code>// Java 16+: record writes both equals and hashCode for you
-public record UserKey(String tenantId, long userId) {}
-
-// Normal class: use the SAME fields in both methods
-@Override public boolean equals(Object o) {
-    if (this == o) return true;
-    if (!(o instanceof UserKey other)) return false;
-    return userId == other.userId &amp;&amp; Objects.equals(tenantId, other.tenantId);
-}
-@Override public int hashCode() { return Objects.hash(tenantId, userId); }</code></pre></div>
-<div class="walk mask"><h4>Detailed example walkthrough · The "disappearing key" bug</h4>
-<p>Suppose we write a <code>CustomerKey</code> class with field <code>id</code>, override <code>equals()</code> to compare <code>id</code>, and forget to override <code>hashCode()</code>.</p>
-<ol>
-<li><b>Insert key 1:</b> We create <code>k1 = new CustomerKey(101)</code> and run <code>cache.put(k1, "VIP")</code>. Because <code>hashCode()</code> isn’t overridden, Java runs <code>Object.hashCode()</code>, which returns an identity-based number—say <code>742910</code>, mapping to bucket <code>14</code>.</li>
-<li><b>Lookup with a new equal key:</b> Later, an HTTP request arrives and builds <code>k2 = new CustomerKey(101)</code>. Notice <code>k1.equals(k2)</code> is <code>true</code>! We call <code>cache.get(k2)</code>.</li>
-<li><b>Why it returns <code>null</code>:</b> Java calls <code>k2.hashCode()</code>, which returns a completely different object identity hash—say <code>918204</code>, mapping to bucket <code>12</code>. Bucket <code>12</code> is empty, so <code>get(k2)</code> immediately returns <code>null</code> without ever calling <code>equals()</code>!</li>
-<li><b>Bonus disaster with <code>HashSet</code>:</b> Adding <code>k1</code> and <code>k2</code> to a <code>HashSet</code> lands them in different buckets, so the set happily stores <b>both</b> "equal" objects as duplicates.</li>
-</ol></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Two-step lookup</b> — <code>hashCode()</code> picks the bucket; <code>equals()</code> confirms the key.</li><li><b>Equal =&gt; same hash</b> — Violating this causes lost keys in maps and duplicates in sets.</li><li><b>Collisions are legal</b> — Unequal keys may share a hash; <code>equals()</code> separates them.</li><li><b>Use same fields</b> — Derive both from the exact same immutable key fields.</li><li><b>Records help</b> — Java <code>record</code>s generate matching <code>equals</code> and <code>hashCode</code>.</li></ul>
-</details>
-</div>
-</article>
-<article data-level="Intermediate">
-<h3>132 &nbsp;How does LinkedHashMap work internally? <small>Intermediate</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p><code>LinkedHashMap</code> is a <b>key-value map</b> like <code>HashMap</code> that also keeps entries in a predictable order—<b>insertion order</b> (default) or <b>access order</b>. Internally, it extends <code>HashMap</code> by adding a <b>doubly-linked list</b> (<code>before</code> and <code>after</code> pointers) across all entries.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>What is <code>LinkedHashMap</code>?</strong> It is a <code>HashMap</code> subclass that stores key-value pairs while remembering the order entries were added (or last accessed). Like <code>HashMap</code>, it is not thread-safe and allows one <code>null</code> key and multiple <code>null</code> values.</p>
-<p><strong>Start from the basics:</strong> A plain <code>HashMap</code> iterates in bucket order, which looks scrambled as keys hash to different slots and resize moves them. <code>LinkedHashMap</code> extends <code>HashMap.Node</code> into <code>Entry&lt;K,V&gt;</code> by adding <code>before</code> and <code>after</code> pointers, maintaining a doubly-linked list from <code>head</code> (eldest) to <code>tail</code> (newest). So you get <b>O(1)</b> hash lookup <em>plus</em> predictable iteration order.</p>
-<figure class="diagram"><figcaption>Diagram: LinkedHashMap combines HashMap buckets with a doubly-linked order chain</figcaption>
-<svg viewBox="0 0 760 185" role="img" aria-label="LinkedHashMap buckets plus doubly linked list head to tail">
-  <rect x="16" y="16" width="150" height="150" class="svg-box-alt" rx="8"/>
-  <text x="91" y="38" text-anchor="middle" class="svg-title">HashMap table[]</text>
-  <text x="91" y="64" text-anchor="middle" class="svg-mono">[2] -&gt; ("C", 3)</text>
-  <text x="91" y="96" text-anchor="middle" class="svg-mono">[5] -&gt; ("A", 1)</text>
-  <text x="91" y="128" text-anchor="middle" class="svg-mono">[9] -&gt; ("B", 2)</text>
-  <text x="91" y="154" text-anchor="middle" class="svg-sub">O(1) lookup by key</text>
-
-  <text x="465" y="32" text-anchor="middle" class="svg-title">Doubly-linked order chain (head = eldest, tail = newest)</text>
-  <rect x="210" y="62" width="135" height="58" class="svg-box" rx="8"/>
-  <text x="277" y="86" text-anchor="middle" class="svg-mono">head: ("A", 1)</text>
-  <text x="277" y="106" text-anchor="middle" class="svg-sub">inserted 1st</text>
-
-  <line x1="345" y1="91" x2="388" y2="91" class="svg-arrow" marker-end="url(#arr)"/>
-  <line x1="390" y1="98" x2="347" y2="98" class="svg-arrow-m" marker-end="url(#arr-m)"/>
-
-  <rect x="392" y="62" width="135" height="58" class="svg-box" rx="8"/>
-  <text x="459" y="86" text-anchor="middle" class="svg-mono">("B", 2)</text>
-  <text x="459" y="106" text-anchor="middle" class="svg-sub">inserted 2nd</text>
-
-  <line x1="527" y1="91" x2="570" y2="91" class="svg-arrow" marker-end="url(#arr)"/>
-  <line x1="572" y1="98" x2="529" y2="98" class="svg-arrow-m" marker-end="url(#arr-m)"/>
-
-  <rect x="574" y="62" width="150" height="58" class="svg-box-ok" rx="8"/>
-  <text x="649" y="86" text-anchor="middle" class="svg-mono">tail: ("C", 3)</text>
-  <text x="649" y="106" text-anchor="middle" class="svg-sub">inserted 3rd / latest</text>
-
-  <text x="465" y="150" text-anchor="middle" class="svg-sub">With accessOrder=true, get("A") relinks ("A",1) after ("C",3) so ("B",2) becomes head!</text>
-</svg>
-</figure>
-<table class="ref">
-<thead><tr><th>Mode</th><th>Order Guarantee</th><th>Nulls Allowed</th><th>Note</th></tr></thead>
-<tbody>
-<tr><td><code>accessOrder = false</code> (default)</td><td>Insertion order</td><td>1 null key, many null values</td><td>Updating an existing key keeps its original position.</td></tr>
-<tr><td><code>accessOrder = true</code></td><td>Access order (LRU)</td><td>1 null key, many null values</td><td>Calling <code>get()</code> or <code>put()</code> moves that entry to the tail.</td></tr>
-</tbody>
-</table></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Insertion order vs Access order</h4>
-<ol>
-<li><b><code>LinkedHashMap</code> with <code>accessOrder = false</code> (default):</b> Insert <code>"A"</code>, <code>"B"</code>, <code>"C"</code>. Even if they land in buckets 5, 9, 2, iterating prints <code>A, B, C</code>. Calling <code>put("A", 99)</code> updates the value in place <b>without</b> changing A’s position (it stays first).</li>
-<li><b><code>LinkedHashMap</code> with <code>accessOrder = true</code>:</b> Insert <code>"A"</code>, <code>"B"</code>, <code>"C"</code> -&gt; order is <code>A -&gt; B -&gt; C</code>. Now call <code>get("A")</code>. Because <code>accessOrder</code> is true, <code>afterNodeAccess()</code> unlinks <code>A</code> from the front and attaches it at the tail: order becomes <code>B -&gt; C -&gt; A</code>. Notice <code>B</code> is now at the <code>head</code> (least recently used!). Warning: because even <code>get()</code> mutates pointers, never iterate or read an access-ordered <code>LinkedHashMap</code> concurrently without locking.</li>
-</ol></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Extends HashMap</b> — Adds <code>before</code>/<code>after</code> pointers on top of hash buckets.</li><li><b>Two order modes</b> — Default keeps insertion order; <code>accessOrder=true</code> tracks recency.</li><li><b>Access mutates order</b> — With <code>accessOrder=true</code>, even <code>get()</code> moves the entry to the tail.</li><li><b>Nulls allowed</b> — Like <code>HashMap</code>, allows 1 <code>null</code> key and multiple <code>null</code> values.</li></ul>
-</details>
-</div>
-</article>
-<article data-level="Intermediate">
-<h3>009 &nbsp;How does HashSet work internally? <small>Intermediate</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p><code>HashSet</code> is an <b>unordered collection of unique elements</b> (no duplicates allowed, allows one <code>null</code>, not thread-safe). Internally, it stores each element as a <b>key</b> inside a <code>HashMap</code> paired with a single shared dummy value (<code>PRESENT</code>).</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>What is <code>HashSet</code>?</strong> It is a <code>Set</code> implementation used when you want to store unique items without caring about their order. It does not allow duplicates, allows one <code>null</code> element, and is not thread-safe.</p>
-<p><strong>Start from the basics:</strong> Instead of rewriting hash buckets, resizing, and collision handling from scratch, Java reused <code>HashMap</code> to build <code>HashSet</code> (and similarly wrapped <code>LinkedHashMap</code> to build <code>LinkedHashSet</code>).</p>
-<p><strong>Inside <code>HashSet</code> (JDK source):</strong> When you call <code>set.add("A")</code>, Java executes <code>map.put("A", PRESENT) == null</code>, where <code>PRESENT</code> is a single static <code>new Object()</code> shared across all <code>HashSet</code> instances. If <code>"A"</code> is new, <code>put()</code> returns <code>null</code> so <code>add()</code> returns <code>true</code>. If <code>"A"</code> already exists, <code>put()</code> returns the old <code>PRESENT</code> object (not <code>null</code>), so <code>add()</code> returns <code>false</code>.</p>
-<table class="ref">
-<thead><tr><th>Class</th><th>Backing Structure</th><th>Order Guarantee</th><th>Nulls Allowed</th></tr></thead>
-<tbody>
-<tr><td><code>HashSet</code></td><td><code>HashMap&lt;E, Object&gt;</code></td><td>None (bucket order)</td><td>1 <code>null</code> element</td></tr>
-<tr><td><code>LinkedHashSet</code></td><td><code>LinkedHashMap&lt;E, Object&gt;</code></td><td>Insertion order</td><td>1 <code>null</code> element</td></tr>
-</tbody>
-</table></div>
-<div class="walk mask"><h4>Detailed example walkthrough · How <code>HashSet</code> rejects duplicates</h4>
-<ol>
-<li><b><code>set.add("Alice")</code>:</b> Puts <code>("Alice", PRESENT)</code> into the internal <code>HashMap</code>. Because <code>"Alice"</code> is new, <code>put()</code> returns <code>null</code>, so <code>add()</code> returns <code>true</code>.</li>
-<li><b><code>set.add("Bob")</code>:</b> Puts <code>("Bob", PRESENT)</code> into the map. Returns <code>null</code>, so <code>add()</code> returns <code>true</code>.</li>
-<li><b><code>set.add("Alice")</code> again:</b> <code>"Alice"</code> already exists in the map, so <code>put()</code> replaces <code>PRESENT</code> with <code>PRESENT</code> and returns the old <code>PRESENT</code> (not <code>null</code>). Therefore <code>add()</code> returns <code>false</code> and no duplicate is stored.</li>
-</ol></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Backed by HashMap</b> — Elements are stored as map keys with a shared dummy <code>PRESENT</code> value.</li><li><b>No duplicates</b> — Relies on <code>HashMap</code>'s key uniqueness (<code>hashCode()</code> and <code>equals()</code>).</li><li><b>One null allowed</b> — Because <code>HashMap</code> allows one <code>null</code> key.</li><li><b>LinkedHashSet</b> — Same idea, but backed by <code>LinkedHashMap</code> to keep insertion order.</li></ul>
-</details>
-</div>
-</article>
-<div class="subhead" id="s2-concurrenthashmap">ConcurrentHashMap</div>
-<article data-level="Beginner">
-<h3>128 &nbsp;What is ConcurrentHashMap? <small>Beginner</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p><code>ConcurrentHashMap</code> is a <b>thread-safe</b> key-value map designed for concurrent access by multiple threads. Unlike <code>HashMap</code>, it does <b>not</b> allow <code>null</code> keys or <code>null</code> values, allows lock-free reads, and uses <b>CAS</b> for empty buckets while locking only the affected bucket on writes.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask">
-<p><strong>Start from the basics:</strong> A <code>ConcurrentHashMap</code> stores data as <b>key-value pairs</b> just like a <code>HashMap</code>, but it is built to be <b>thread-safe</b> so multiple threads can read and write at the same time safely. Instead of locking the whole map on every operation, reads happen without locking and writes lock only the specific bucket being modified, which keeps performance high.</p>
-<p>Unlike <code>HashMap</code>, it does <b>not allow <code>null</code> keys or <code>null</code> values</b>. It is also <b>fail-safe</b> (weakly consistent) during iteration: if another thread modifies the map while you are looping over it, it does not throw <code>ConcurrentModificationException</code>.</p>
-</div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Thread-safe map</b> — Safe for concurrent reads and writes across multiple threads.</li><li><b>No nulls allowed</b> — Neither <code>null</code> keys nor <code>null</code> values are permitted.</li><li><b>Fine-grained concurrency</b> — Lock-free reads and per-bucket locking on writes (does not lock the entire map).</li><li><b>Fail-safe iterator</b> — Weakly consistent; does not throw <code>ConcurrentModificationException</code>.</li></ul>
-</details>
-</div>
-</article>
-<article data-level="Expert">
-<h3>003 &nbsp;How does ConcurrentHashMap work internally? <small>Expert</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p><code>ConcurrentHashMap</code> lets threads read lock-free using <code>volatile</code> entries, while writes use CAS for empty buckets and lock only the single affected bucket head. This allows threads updating different buckets to run concurrently.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> A normal synchronized map (like <code>Collections.synchronizedMap</code>) puts one big lock around the whole map, so every thread has to wait in one line. Java 7 split the map into 16 smaller parts (Segments). In Java 8+, <code>ConcurrentHashMap</code> removed Segments and works directly on each bucket in the <code>Node[] table</code>—so multiple threads can work on different buckets at the same time.</p>
-<p><strong>How reads work without locks:</strong> The bucket array (<code>table</code>), node value (<code>Node.val</code>), and next pointer (<code>Node.next</code>) are all marked <code>volatile</code>. This means once a writer finishes updating a value or linking a new node, any reader calling <code>get()</code> sees the latest value right away without taking any lock or waiting.</p>
-<p><strong>How writes work safely:</strong> When a thread calls <code>put(k, v)</code>:</p>
-<ul>
-<li><b>If the bucket is empty:</b> It uses <b>CAS</b> (Compare-And-Swap) to place the new <code>Node</code> in place of <code>null</code>. No lock is needed.</li>
-<li><b>If the bucket already has nodes:</b> It locks only that one bucket's first node using <code>synchronized (firstNode)</code>, checks that it is still the first node, and then updates the linked list or balanced tree. Other buckets stay completely free for other threads.</li>
-<li><b>If resizing is happening:</b> If the bucket shows a special marker node (<code>ForwardingNode</code>), the thread helps move some buckets to the new table first, then finishes its own write.</li>
-</ul>
-<p><strong>How <code>size()</code> stays fast:</strong> Instead of making every thread update one shared counter, it splits counts across multiple counter cells (<code>baseCount</code> + <code>CounterCell[]</code>) and adds them up when you ask for the size.</p></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Two writers, a helper, and a lock-free reader</h4>
-<p>Suppose three threads share a <code>ConcurrentHashMap&lt;String, Integer&gt;</code> holding active session counts per region.</p>
-<ol>
-<li><b>Thread A writes to an empty bucket (<code>"ap-south"</code> hashes to slot 0):</b> Slot <code>table[0]</code> is <code>null</code>. Thread A runs a hardware CAS expecting <code>null</code>. Suppose Thread D raced at the exact same nanosecond and won the CAS. Thread A’s CAS fails, it loops once, sees Thread D’s node is now at slot <code>0</code>, and falls into the occupied-bucket path.</li>
-<li><b>Thread B writes to an occupied bucket (<code>"us-east"</code> hashes to slot 1):</b> Slot <code>table[1]</code> already holds <code>Node("eu-west", 40)</code>. Thread B acquires <code>synchronized</code> on that head node—leaving slot <code>0</code>, slot <code>2</code>, and every other bucket completely unblocked. Inside the lock, it double-checks <code>tabAt(tab, 1) == head</code> (to be sure no resize moved it) and appends <code>Node("us-east", 12)</code>.</li>
-<li><b>Thread R calls <code>get("eu-west")</code> simultaneously:</b> Even while Thread B holds the lock on slot 1’s head node to append a new node at the tail, Thread R reads <code>table[1]</code> without blocking, sees <code>"eu-west"</code>, reads its <code>volatile val = 40</code>, and returns immediately.</li>
-</ol></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>No Segments (Java 8+)</b> — Coordinates directly on the <code>Node[]</code> bucket array.</li><li><b>Lock-free reads</b> — <code>volatile</code> table, values, and next pointers keep <code>get()</code> lock-free.</li><li><b>CAS empty bins</b> — Empty bucket inserts use atomic compare-and-set.</li><li><b>Per-bucket lock</b> — Collisions synchronize only on that bucket’s head node.</li><li><b>Cooperative resize</b> — Threads encountering <code>ForwardingNode</code> help migrate buckets.</li><li><b>No nulls allowed</b> — Null keys and values throw <code>NullPointerException</code>.</li><li><b>Weakly consistent iterators</b> — Safe during concurrent writes without <code>ConcurrentModificationException</code>.</li></ul>
-</details>
-</div>
-</article><article data-level="Intermediate">
-<h3>129 &nbsp;What is CAS (Compare-And-Swap)? <small>Intermediate</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p><b>CAS (Compare-And-Swap)</b> is a lock-free atomic CPU instruction that updates a value only if it still equals an expected value. It takes three inputs—<b>memory location</b>, <b>expected value</b>, and <b>new value</b>—and swaps in the new value in one unbreakable step without blocking threads with a lock.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask">
-<p><strong>Start from the basics:</strong> Normally, if two threads try to update the same variable at the same time, one thread can overwrite the other's work. A lock solves this by making one thread wait. <b>CAS (Compare-And-Swap)</b> solves it without a lock by doing one atomic check-and-update directly at the CPU level: <i>"If the current value is still what I expect, replace it with my new value; otherwise, do nothing and tell me it failed."</i></p>
-<p><strong>How it works in 3 simple inputs:</strong></p>
-<ol>
-<li><b>Memory location (V):</b> Where the current value lives (for example, an empty bucket slot in <code>ConcurrentHashMap</code>).</li>
-<li><b>Expected value (A):</b> What the thread thinks is currently stored there (for example, <code>null</code>).</li>
-<li><b>New value (B):</b> What the thread wants to store (for example, a new <code>Node</code>).</li>
-</ol>
-<p>If <code>V == A</code>, the CPU sets <code>V = B</code> and returns <code>true</code> (success). If another thread changed <code>V</code> first so <code>V != A</code>, CAS leaves <code>V</code> unchanged and returns <code>false</code>—so the thread simply retries or falls back to locking that bucket.</p>
-<p><strong>Where <code>ConcurrentHashMap</code> uses CAS:</strong> When inserting into an <b>empty bucket</b>, <code>ConcurrentHashMap</code> uses CAS to swap <code>null</code> with the new <code>Node</code>. No <code>synchronized</code> lock is needed for that empty bucket. If two threads race on the same empty bucket, one wins the CAS and the other retries and locks the bucket head.</p>
-</div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Lock-free atomic operation</b> — Runs as one unbreakable CPU step without locking.</li><li><b>Three inputs</b> — Current location (<code>V</code>), expected value (<code>A</code>), and new value (<code>B</code>).</li><li><b>On mismatch</b> — Does not overwrite; returns <code>false</code> so the thread can retry.</li><li><b>Used in ConcurrentHashMap</b> — Inserts into empty buckets using CAS (<code>null</code> → new <code>Node</code>).</li></ul>
-</details>
-</div>
-</article><article data-level="Intermediate">
-<h3>130 &nbsp;What is the <code>volatile</code> keyword? <small>Intermediate</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>The <code>volatile</code> keyword ensures <b>visibility</b> across threads: every read gets the latest value directly from <b>main memory</b>, and every write is flushed straight to main memory (preventing stale CPU-cache reads). However, <code>volatile</code> does <b>not</b> make compound operations like <code>count++</code> atomic or thread-safe.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask">
-<p><strong>Start from the basics:</strong> For speed, each CPU core keeps its own local cache copy of variables. Without <code>volatile</code>, if Thread A changes a variable, Thread B might keep reading an old (stale) value from its own cache. Marking a variable <code>volatile</code> forces every write to go straight to main memory and every read to come straight from main memory—so all threads always see the latest value.</p>
-<p><strong>Visibility vs atomicity:</strong> <code>volatile</code> guarantees <b>visibility</b> (seeing the latest value) and prevents unsafe instruction reordering around that variable. It does <b>not</b> guarantee <b>atomicity</b>—for example, <code>count++</code> is actually three steps (read, add 1, write), so two threads can still overwrite each other unless you use locking or CAS.</p>
-<p><strong>Where <code>ConcurrentHashMap</code> uses <code>volatile</code>:</strong> Inside <code>ConcurrentHashMap</code>, the bucket array (<code>table</code>), <code>Node.val</code>, and <code>Node.next</code> are declared <code>volatile</code>. That is how <code>get()</code> can safely read the latest values with zero locks.</p>
-</div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Guarantees visibility</b> — Reads and writes go directly to main memory, avoiding stale cached values.</li><li><b>Prevents reordering</b> — Keeps memory reads/writes in a safe order across threads.</li><li><b>Not atomic</b> — Does not make compound updates like <code>count++</code> thread-safe.</li><li><b>Used in ConcurrentHashMap</b> — Enables lock-free reads via <code>volatile</code> <code>table</code>, <code>val</code>, and <code>next</code>.</li></ul>
-</details>
-</div>
-</article><article data-level="Beginner">
-<h3>131 &nbsp;Why are <code>null</code> keys and values not allowed in ConcurrentHashMap? <small>Beginner</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p><code>ConcurrentHashMap</code> forbids <code>null</code> keys and <code>null</code> values mainly to avoid <b>ambiguity</b> in multi-threaded code. If <code>get(key)</code> returns <code>null</code>, it must clearly mean the key is not present—because calling <code>containsKey(key)</code> afterward is unreliable when another thread can change the map in between.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask">
-<p><strong>Start from the basics:</strong> In a single-threaded <code>HashMap</code>, if <code>map.get(key)</code> returns <code>null</code>, you have two possibilities: either the key is missing, or the key exists with a <code>null</code> value. You can check with <code>map.containsKey(key)</code> because no other thread is changing the map.</p>
-<p>In a <b>multi-threaded</b> <code>ConcurrentHashMap</code>, that check breaks. Between calling <code>get(key)</code> and calling <code>containsKey(key)</code>, another thread might add, update, or remove the same key—so the result is ambiguous and cannot be trusted. By rejecting both <code>null</code> keys and <code>null</code> values (throwing <code>NullPointerException</code>), a <code>null</code> return from <code>get(key)</code> always clearly means <b>"key not found."</b></p>
-<p>Disallowing <code>null</code> keys also avoids special-case checks during hashing and concurrent updates, keeping the implementation simpler and safer across threads.</p>
-</div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>No ambiguity</b> — <code>get(key) == null</code> always means the key is absent.</li><li><b>Check-then-act race</b> — Calling <code>containsKey(key)</code> after <code>get(key)</code> is unsafe when other threads can edit the map in between.</li><li><b>Throws NullPointerException</b> — Passing a <code>null</code> key or <code>null</code> value fails immediately.</li></ul>
-</details>
-</div>
-</article><article data-level="Intermediate">
-<h3>004 &nbsp;Can two threads safely increment a value in ConcurrentHashMap? <small>Intermediate</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>No—separate <code>get()</code> and <code>put()</code> calls still lose updates under concurrency. Use atomic <code>merge()</code> or <code>compute()</code> on <code>ConcurrentHashMap</code> so the read-modify-write runs safely inside the bucket lock.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> Thread-safe individual methods do <b>not</b> automatically make a multi-step sequence thread-safe. Think of a whiteboard with the number <code>5</code> written on it. If Alice reads <code>5</code>, Bob reads <code>5</code>, Alice writes <code>5 + 1 = 6</code>, and Bob writes <code>5 + 1 = 6</code>, two visitors arrived—yet the counter only says <code>6</code> instead of <code>7</code>! That bug is a <b>lost update</b>.</p>
-<p><strong>Three ways to fix it safely in Java:</strong></p>
-<table class="ref">
-<thead><tr><th>Approach</th><th>Code Pattern</th><th>Thread-Safe?</th><th>Best When</th></tr></thead>
-<tbody>
-<tr><td>1. Separate <code>get</code> + <code>put</code></td><td><code>map.put(k, map.getOrDefault(k,0)+1)</code></td><td><b>No</b> (lost updates)</td><td>Never for concurrent writes.</td></tr>
-<tr><td>2. <code>merge()</code> (atomic)</td><td><code>map.merge(k, 1, Integer::sum)</code></td><td><b>Yes</b></td><td>Cleanest general-purpose atomic counter per key.</td></tr>
-<tr><td>3. <code>LongAdder</code> value</td><td><code>map.computeIfAbsent(k, x -&gt; new LongAdder()).increment()</code></td><td><b>Yes</b> (lock-free increment)</td><td>Very hot keys hit by many threads per second.</td></tr>
-</tbody>
-</table>
-<pre data-lang="Java"><code>// SAFE: Atomic read-modify-write inside the bucket lock
-counts.merge(endpoint, 1L, Long::sum);
-
-// EVEN FASTER FOR HOT KEYS: Map stores mutable LongAdder; increments need no bucket lock
-LongAdder counter = hits.computeIfAbsent(endpoint, k -&gt; new LongAdder());
-counter.increment();</code></pre></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Losing an increment vs atomic <code>merge</code></h4>
-<p>Imagine an API gateway tracking request counts per tenant, starting with <code>counts.put("acme", 10)</code>, and two requests for <code>"acme"</code> arrive simultaneously on Thread T1 and Thread T2.</p>
-<ol>
-<li><b>The broken <code>get + put</code> sequence:</b> T1 calls <code>get("acme")</code> and receives <code>10</code>. Before T1 can write, T2 also calls <code>get("acme")</code> and receives <code>10</code>. T1 writes <code>put("acme", 11)</code>. T2 then writes <code>put("acme", 11)</code>. Both threads succeeded, zero exceptions were thrown, and yet one request vanished from the metrics!</li>
-<li><b>Fixing it with <code>counts.merge("acme", 1, Integer::sum)</code>:</b> T1 arrives at the bucket for <code>"acme"</code> and acquires the bucket head lock. While T1 holds that lock, T2 waits briefly for that same bucket (other tenants in other buckets are unaffected). T1 reads <code>10</code>, runs <code>Integer.sum(10, 1) = 11</code>, stores <code>11</code>, and releases the lock. Next, T2 enters the lock, reads the fresh value <code>11</code>, stores <code>12</code>, and exits.</li>
-<li><b>Scaling hot keys with <code>LongAdder</code>:</b> If 100 threads all hammer the single key <code>"acme"</code> at once, <code>merge</code> serializes them on one bucket lock. By storing a <code>LongAdder</code> once with <code>computeIfAbsent</code>, T1 and T2 only touch the map lock on the very first request; after that, <code>increment()</code> spreads updates across internal CPU-friendly cells with no bucket contention.</li>
-</ol></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>get + put races</b> — Two threads can read the same count and overwrite each other.</li><li><b>Atomic merge</b> — <code>map.merge(k, 1, Integer::sum)</code> updates safely in one step.</li><li><b>Keep lambdas fast</b> — Remap functions hold the bucket lock; never do I/O inside.</li><li><b>Hot-key LongAdder</b> — Store a <code>LongAdder</code> via <code>computeIfAbsent</code> for heavy contention.</li></ul>
-</details>
-</div>
-</article><article data-level="Intermediate">
-<h3>005 &nbsp;When would you use computeIfAbsent? <small>Intermediate</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>Use <code>computeIfAbsent</code> to lazily create and insert a value only when a key is missing. In <code>ConcurrentHashMap</code>, it checks and inserts atomically in one call instead of racing across separate checks.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> Often you want a "get, or create if missing" pattern—for example, grouping orders by customer ID into a <code>Map&lt;String, List&lt;Order&gt;&gt;</code>. Writing <code>if (!map.containsKey(id)) map.put(id, new ArrayList&lt;&gt;())</code> is verbose in single-threaded code and <b>broken</b> in concurrent code (two threads both see the key missing, create two separate lists, and the second <code>put</code> wipes out the first thread’s list!).</p>
-<p><strong><code>computeIfAbsent</code> vs <code>putIfAbsent</code> (critical difference!):</strong></p>
-<table class="ref">
-<thead><tr><th>Method</th><th>When Factory Runs</th><th>Return Value</th><th>Pitfall</th></tr></thead>
-<tbody>
-<tr><td><code>putIfAbsent(k, new ExpensiveObj())</code></td><td><b>Always</b> (argument evaluated eagerly before call)</td><td>Previous value (<code>null</code> if newly inserted!)</td><td>Wastes allocations even when key already exists.</td></tr>
-<tr><td><code>computeIfAbsent(k, key -&gt; new Obj())</code></td><td><b>Only if key is absent</b> (or mapped to <code>null</code>)</td><td>Current (existing or newly computed) value</td><td>Holds bucket lock in <code>ConcurrentHashMap</code>; must not mutate the same map!</td></tr>
-</tbody>
-</table>
-<pre data-lang="Java"><code>// Multi-map grouping (single-threaded)
-ordersByCustomer.computeIfAbsent(customerId, id -&gt; new ArrayList&lt;&gt;()).add(order);
-
-// Concurrent per-tenant rate limiter or counter (safe, fast factory)
-RateLimiter limiter = limiters.computeIfAbsent(tenantId, id -&gt; RateLimiter.create(100));</code></pre></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Why <code>putIfAbsent</code> wasted objects and why blocking I/O inside <code>computeIfAbsent</code> stalled threads</h4>
-<ol>
-<li><b>The race without <code>computeIfAbsent</code>:</b> Two threads process orders for customer <code>"C-42"</code>. Both call <code>get("C-42")</code> and get <code>null</code>. Thread 1 calls <code>put("C-42", list1)</code> and adds Order 1. Thread 2 calls <code>put("C-42", list2)</code> and adds Order 2. Order 1 is silently lost because <code>list1</code> was overwritten.</li>
-<li><b>Fixing it with <code>computeIfAbsent</code>:</b> Both threads call <code>map.computeIfAbsent("C-42", k -&gt; new CopyOnWriteArrayList&lt;&gt;())</code>. Thread 1 locks bucket <code>"C-42"</code>, creates one list, stores it, and returns it. Thread 2 waits briefly, enters, sees the list already exists, skips the lambda, and gets the <b>exact same list</b> back.</li>
-<li><b>The slow-I/O trap:</b> Suppose someone writes <code>cache.computeIfAbsent(userId, id -&gt; db.loadUser(id))</code>. While the DB query takes 50 ms, Thread 1 holds the bucket lock! Any unrelated user whose key happens to hash into the <b>same bucket</b> is also frozen for 50 ms—even for reads if another thread tries to compute in that bucket. Instead, store <code>CompletableFuture&lt;User&gt;</code> or use Caffeine’s <code>LoadingCache</code>, where the map only builds a lightweight future instantaneously and the DB call runs outside the lock.</li>
-</ol></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Lazy creation</b> — Lambda runs only when the key is missing.</li><li><b>Returns usable value</b> — Returns the existing or newly computed value.</li><li><b>Atomic per key</b> — Prevents two threads from creating duplicate values.</li><li><b>No recursive updates</b> — Never mutate the same map inside the mapping lambda.</li><li><b>No blocking I/O</b> — Slow calls stall other keys sharing that bucket lock.</li></ul>
-</details>
-</div>
-</article><article data-level="Beginner">
-<h3>006 &nbsp;HashMap or ConcurrentHashMap? <small>Beginner</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>Use <code>HashMap</code> for single-threaded or read-only local data, and <code>ConcurrentHashMap</code> whenever multiple threads read and write a shared map concurrently. Remember that <code>ConcurrentHashMap</code> forbids <code>null</code> keys and values.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> Why not just use <code>ConcurrentHashMap</code> everywhere? Because thread coordination isn’t free: volatile reads/writes, CAS retries, and bucket locks add small CPU and memory overhead, and disallowing <code>null</code> can surprise local code. On the flip side, using a plain <code>HashMap</code> across threads can cause lost data, corrupted internal links, or even infinite loops (in older JDKs) or stuck buckets during concurrent resizes.</p>
-<table class="ref">
-<thead><tr><th>Feature</th><th><code>HashMap</code></th><th><code>ConcurrentHashMap</code></th></tr></thead>
-<tbody>
-<tr><td>Thread safety</td><td>Not thread-safe</td><td>Thread-safe for all map operations</td></tr>
-<tr><td>Null key / null value</td><td>Allowed (1 null key, any null values)</td><td><b>Forbidden</b> (throws <code>NullPointerException</code>)</td></tr>
-<tr><td>Performance (single thread)</td><td>Fastest (no volatile/CAS/locking)</td><td>Slightly slower due to concurrency guarantees</td></tr>
-<tr><td>Concurrent iteration</td><td>Throws <code>ConcurrentModificationException</code></td><td>Safe (weakly consistent iterator)</td></tr>
-<tr><td>Read-only after startup?</td><td>Safe if safely published (e.g. <code>Map.copyOf</code>)</td><td>Also safe, though immutable map is cleaner</td></tr>
-</tbody>
-</table>
-<pre data-lang="Java"><code>// Local per-request work -&gt; HashMap
-Map&lt;String, BigDecimal&gt; totalsBySku = new HashMap&lt;&gt;();
-
-// Shared across HTTP/gRPC threads -&gt; ConcurrentHashMap + atomic method
-private final ConcurrentMap&lt;String, Long&gt; errorsByCode = new ConcurrentHashMap&lt;&gt;();
-errorsByCode.merge(code, 1L, Long::sum);
-
-// Read-only lookup table built once -&gt; immutable Map (no locking needed!)
-private static final Map&lt;String, String&gt; COUNTRY_CODES = Map.of("IN", "India", "US", "United States");</code></pre></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Choosing the right map in a Spring Boot service</h4>
-<ol>
-<li><b>Inside a controller or service method:</b> You receive an order containing 20 line items and group quantities by product ID before returning a response. Because that local variable is created on the thread’s stack and never shared with another thread, <code>HashMap</code> is ideal and fastest.</li>
-<li><b>Shared metrics or in-flight request registry:</b> You keep an in-memory map of active SSE client queues or per-route error counters across Tomcat/Netty worker threads. Here multiple threads call <code>put</code>, <code>remove</code>, and <code>get</code> simultaneously—<code>ConcurrentHashMap</code> is mandatory.</li>
-<li><b>Static config lookup loaded at startup:</b> You load 500 currency codes during startup and only ever read them. Using <code>Map.copyOf(tempMap)</code> creates an unmodifiable map with zero synchronization needed at runtime.</li>
-</ol></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Local = HashMap</b> — Fastest for method-local data with zero sync overhead.</li><li><b>Shared = ConcurrentHashMap</b> — Safe for concurrent reads and writes across threads.</li><li><b>Read-only = Map.copyOf</b> — Immutable maps need no locking at runtime.</li><li><b>Null rules differ</b> — <code>HashMap</code> allows nulls; <code>ConcurrentHashMap</code> forbids them.</li><li><b>Atomic compounds</b> — Still use <code>merge</code> or <code>computeIfAbsent</code> for dependent updates.</li></ul>
-</details>
-</div>
-</article>
-<div class="subhead" id="s2-iterators-comparators">Iterators &amp; Comparators</div>
-<article data-level="Intermediate">
-<h3>109 &nbsp;Iterable vs Iterator? <small>Intermediate</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p><code>Iterable</code> represents a collection you can loop over (it provides the <code>iterator()</code> method and enables for-each loops). <code>Iterator</code> is the cursor object that actually moves through the elements one by one using <code>hasNext()</code>, <code>next()</code>, and <code>remove()</code>.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask">
-<p><strong>Start from the basics:</strong> Think of <code>Iterable</code> as a <b>book</b> (something you can read from start to finish) and <code>Iterator</code> as your <b>bookmark/finger</b> (it tracks where you are and moves to the next page). When you write an enhanced for-each loop (<code>for (String s : list)</code>), Java uses an <code>Iterator</code> behind the scenes.</p>
-<table class="ref">
-<thead><tr><th>Feature</th><th><code>Iterable&lt;T&gt;</code></th><th><code>Iterator&lt;T&gt;</code></th></tr></thead>
-<tbody>
-<tr><td>Package</td><td><code>java.lang</code></td><td><code>java.util</code></td></tr>
-<tr><td>Main method(s)</td><td><code>iterator()</code></td><td><code>hasNext()</code>, <code>next()</code>, <code>remove()</code></td></tr>
-<tr><td>Role</td><td>Marks a class as loopable (supports for-each)</td><td>Steps through elements one by one</td></tr>
-<tr><td>Safe deletion while looping</td><td>No (cannot remove directly)</td><td>Yes (using <code>iterator.remove()</code>)</td></tr>
-</tbody>
-</table>
-<p><b>Tip:</b> Always use <code>iterator.remove()</code> (or <code>list.removeIf(...)</code>) when deleting items while looping—calling <code>list.remove()</code> inside a for-each loop throws <code>ConcurrentModificationException</code>.</p>
-</div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>for-each needs Iterable</b> — Enhanced for-each loops call <code>iterator()</code> under the hood.</li><li><b>Iterator tracks position</b> — Uses <code>hasNext()</code>, <code>next()</code>, and <code>remove()</code> to traverse safely.</li><li><b>Safe removal</b> — Use <code>iterator.remove()</code> or Java 8+ <code>removeIf()</code> while iterating.</li></ul>
-</details>
-</div>
-</article>
-<article data-level="Intermediate">
-<h3>134 &nbsp;Fail-fast vs Fail-safe? <small>Intermediate</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p><b>Fail-fast</b> iterators immediately throw <code>ConcurrentModificationException</code> if the collection is modified during iteration (e.g., <code>ArrayList</code>, <code>HashMap</code>). <b>Fail-safe</b> (weakly consistent) iterators work on a copy or safe view, so they do <b>not</b> throw an exception when modified during iteration (e.g., <code>CopyOnWriteArrayList</code>, <code>ConcurrentHashMap</code>).</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask">
-<p><strong>Start from the basics:</strong> Both terms describe what happens if a collection is structurally changed (items added or removed) while you are looping over it.</p>
-<table class="ref">
-<thead><tr><th>Feature</th><th>Fail-fast</th><th>Fail-safe (Weakly consistent)</th></tr></thead>
-<tbody>
-<tr><td>Exception on edit while looping</td><td>Throws <code>ConcurrentModificationException</code></td><td>Does <b>not</b> throw an exception</td></tr>
-<tr><td>How it iterates</td><td>Directly over the live collection</td><td>Over a snapshot copy or weakly consistent view</td></tr>
-<tr><td>Extra memory</td><td>No extra copy</td><td>Snapshot-based classes copy data on write (extra memory)</td></tr>
-<tr><td>Examples</td><td><code>ArrayList</code>, <code>HashSet</code>, <code>HashMap</code></td><td><code>CopyOnWriteArrayList</code>, <code>ConcurrentHashMap</code></td></tr>
-</tbody>
-</table>
-<p><b>Note:</b> If you need to remove items from a fail-fast collection like <code>ArrayList</code> while looping, use <code>iterator.remove()</code> or <code>removeIf()</code> instead of calling <code>list.remove()</code> directly.</p>
-</div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Fail-fast</b> — Throws <code>ConcurrentModificationException</code> on structural edit during iteration.</li><li><b>Fail-safe</b> — Never throws; iterates a snapshot or weakly consistent view.</li><li><b>Common examples</b> — <code>ArrayList</code>/<code>HashMap</code> are fail-fast; <code>CopyOnWriteArrayList</code>/<code>ConcurrentHashMap</code> are fail-safe.</li></ul>
-</details>
-</div>
-</article>
-<article data-level="Intermediate">
-<h3>135 &nbsp;Comparable vs Comparator? <small>Intermediate</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p><code>Comparable</code> defines a class's <b>single natural order</b> inside the class itself using <code>compareTo(other)</code>. <code>Comparator</code> defines <b>custom external orders</b> outside the class using <code>compare(a, b)</code>, so you can sort the same class in many different ways.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask">
-<p><strong>Start from the basics:</strong> When sorting objects (like <code>Employee</code>), Java needs to know which object comes first. If you want one default sort order inside the class itself (like sorting by ID), implement <code>Comparable</code>. If you want multiple different sort orders (by name, salary, or date) without changing the class, use <code>Comparator</code>.</p>
-<table class="ref">
-<thead><tr><th>Feature</th><th><code>Comparable&lt;T&gt;</code></th><th><code>Comparator&lt;T&gt;</code></th></tr></thead>
-<tbody>
-<tr><td>Package</td><td><code>java.lang</code></td><td><code>java.util</code></td></tr>
-<tr><td>Method</td><td><code>compareTo(T o)</code></td><td><code>compare(T a, T b)</code></td></tr>
-<tr><td>Where it lives</td><td>Inside the class being sorted</td><td>Separate class or lambda expression</td></tr>
-<tr><td>Number of sort orders</td><td>One (natural order)</td><td>Many (custom orders)</td></tr>
-<tr><td>Modifies original class?</td><td>Yes</td><td>No</td></tr>
-<tr><td>Examples</td><td><code>String</code>, <code>Integer</code></td><td>Sort by salary, date, name</td></tr>
-</tbody>
-</table>
-<p><b>Java 8+ tip:</b> You can chain multiple custom sort rules cleanly using <code>Comparator.comparing(Employee::getName).thenComparing(Employee::getSalary)</code>.</p>
-</div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Comparable = natural order</b> — Uses <code>compareTo(o)</code> inside the class (one default order).</li><li><b>Comparator = custom order</b> — Uses <code>compare(a, b)</code> outside the class (multiple orders).</li><li><b>Java 8+ chaining</b> — Use <code>Comparator.comparing(...).thenComparing(...)</code>.</li></ul>
-</details>
-</div>
-</article><div class="cheatsheet" id="s2-cheatsheet">
-<h3>Cheat sheet: Java data structures and collections</h3>
-<table class="ref">
-<thead><tr><th>Name</th><th>What it is</th><th>When to use</th></tr></thead>
-<tbody>
-<tr><td><code>Array</code></td><td>Fixed-size contiguous collection of same-type elements.</td><td>When size is known and you want fast index access with low memory overhead.</td></tr>
-<tr><td><code>ArrayList</code></td><td>Resizable array implementation of <code>List</code> (allows duplicates, ordered).</td><td>When you do frequent reads/index lookups and add mostly at the end.</td></tr>
-<tr><td><code>LinkedList</code></td><td>Doubly linked list implementing <code>List</code> and <code>Deque</code>.</td><td>When you do frequent inserts/removes at the ends or via an iterator.</td></tr>
-<tr><td><code>HashMap</code></td><td>Unordered key-value map (one <code>null</code> key, multiple <code>null</code> values, not thread-safe).</td><td>When you need fast key-value lookups in single-threaded code.</td></tr>
-<tr><td><code>HashSet</code></td><td>Unordered set of unique elements backed by a <code>HashMap</code>.</td><td>When you need unique elements and fast membership checks without ordering.</td></tr>
-<tr><td><code>Stack</code></td><td>Legacy synchronized LIFO (last-in, first-out) stack extending <code>Vector</code>.</td><td>Avoid for new code; use <code>ArrayDeque</code> instead for stack behavior.</td></tr>
-<tr><td><code>Queue</code></td><td>Interface for processing elements in order (FIFO by default).</td><td>When items should be processed in the order they arrive.</td></tr>
-<tr><td><code>ArrayDeque</code></td><td>Resizable array double-ended queue (faster than <code>Stack</code> and <code>LinkedList</code>).</td><td>When you need a stack (LIFO) or queue (FIFO) in single-threaded code.</td></tr>
-<tr><td><code>LinkedHashMap</code></td><td><code>HashMap</code> that maintains insertion or access order.</td><td>When you need key-value lookups with predictable order (e.g., LRU cache).</td></tr>
-<tr><td><code>LinkedHashSet</code></td><td><code>HashSet</code> that maintains insertion order.</td><td>When you need unique elements in the exact order they were added.</td></tr>
-<tr><td><code>TreeMap</code></td><td>Sorted key-value map backed by a Red-Black tree.</td><td>When you need keys sorted or range queries on keys.</td></tr>
-<tr><td><code>TreeSet</code></td><td>Sorted set of unique elements backed by a <code>TreeMap</code>.</td><td>When you need unique elements kept in sorted order.</td></tr>
-<tr><td><code>Hashtable</code></td><td>Legacy synchronized key-value map (no <code>null</code> keys or values).</td><td>Avoid for new code; use <code>ConcurrentHashMap</code> for thread safety.</td></tr>
-<tr><td><code>ConcurrentHashMap</code></td><td>Thread-safe map using CAS and fine-grained locking (no <code>null</code> keys/values).</td><td>When multiple threads read and write a map concurrently.</td></tr>
-<tr><td><code>Vector</code></td><td>Legacy synchronized resizable array implementing <code>List</code>.</td><td>Avoid for new code; use <code>CopyOnWriteArrayList</code> or synchronized wrappers instead.</td></tr>
-<tr><td><code>PriorityQueue</code></td><td>Heap-based queue ordered by natural order or a custom comparator.</td><td>When you always need to process the smallest or highest-priority item first.</td></tr>
-<tr><td><code>ConcurrentLinkedDeque</code></td><td>Lock-free thread-safe double-ended queue using CAS.</td><td>When multiple threads insert/remove from both ends concurrently.</td></tr>
-<tr><td><code>CopyOnWriteArrayList</code></td><td>Thread-safe list that copies its array on every write.</td><td>When reads heavily outnumber writes across multiple threads.</td></tr>
-<tr><td><code>Collections.synchronizedMap</code></td><td>Thread-safe wrapper around a <code>Map</code> using a single lock on all operations.</td><td>When you need quick thread safety for a <code>Map</code> (e.g., <code>LinkedHashMap</code>) with low contention; prefer <code>ConcurrentHashMap</code> for high concurrency.</td></tr>
-<tr><td><code>Collections.synchronizedList</code></td><td>Thread-safe wrapper around a <code>List</code> using a single lock on all operations.</td><td>When you need a simple synchronized <code>List</code> (must still synchronize manually during iteration).</td></tr>
-</tbody>
-</table>
-</div></section>
 <section id="s3"><h2>Core Java</h2><article data-level="Beginner">
 <h3>011 &nbsp;Explain OOP with an example. <small>Beginner</small></h3>
 <div class="answer">
@@ -1838,6 +1080,786 @@ String displayName = userRepo.findByEmail(email)
 </details>
 </div>
 </article></section>
+<section id="s2"><h2>Java collections</h2>
+<div class="subhead" id="s2-collections-framework">Collections Framework</div>
+<article data-level="Beginner">
+<h3>108 &nbsp;Java Collections Framework hierarchy: List, Set, Queue, Map &amp; Hashtable? <small>Beginner</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>The Collections Framework splits into two roots: <code>Collection</code> (<code>List</code>, <code>Set</code>, <code>Queue</code>, <code>Deque</code>) for elements and <code>Map</code> for key-value pairs. Choose by ordering, uniqueness, null handling, and thread safety—for example, <code>HashMap</code> over legacy <code>Hashtable</code> and <code>ArrayList</code> over fixed-size arrays.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p><strong>Start from the basics:</strong></p>
+<ul>
+<li><b>Collections</b> are data structures used to store, organize, access, and manipulate a group of elements.</li>
+<li><b><code>Collections Framework</code></b> &rarr; The complete architecture of interfaces, implementation classes, and algorithms for managing collections.</li>
+<li><b><code>Collection</code></b> &rarr; Interface that defines common collection operations.</li>
+<li><b><code>Collections</code></b> &rarr; Utility class that provides static methods to operate on collections.</li>
+</ul>
+<table class="ref">
+<thead><tr><th>Interface</th><th>Duplicates?</th><th>Ordering</th><th>Common Implementations</th></tr></thead>
+<tbody>
+<tr><td><b>List</b></td><td>Yes</td><td>Insertion / index order</td><td><code>ArrayList</code>, <code>LinkedList</code>, <code>Vector</code></td></tr>
+<tr><td><b>Set</b></td><td>No</td><td>Hash (none) / Linked / Sorted</td><td><code>HashSet</code>, <code>LinkedHashSet</code>, <code>TreeSet</code></td></tr>
+<tr><td><b>Queue / Deque</b></td><td>Yes</td><td>FIFO or priority / both ends</td><td><code>ArrayDeque</code>, <code>PriorityQueue</code>, <code>LinkedList</code></td></tr>
+<tr><td><b>Map</b></td><td>Keys unique; values yes</td><td>Hash / Linked / Sorted</td><td><code>HashMap</code>, <code>LinkedHashMap</code>, <code>TreeMap</code>, <code>ConcurrentHashMap</code></td></tr>
+</tbody>
+</table>
+<p><b>Key comparisons:</b></p>
+<table class="ref">
+<thead><tr><th>Map Type</th><th>Order</th><th>Null Key</th><th>Lookup / Put</th><th>Thread-safe?</th></tr></thead>
+<tbody>
+<tr><td><code>HashMap</code></td><td>No guarantee</td><td>1 null key</td><td>O(1) avg</td><td>No</td></tr>
+<tr><td><code>LinkedHashMap</code></td><td>Insertion (or access)</td><td>1 null key</td><td>O(1) avg</td><td>No</td></tr>
+<tr><td><code>TreeMap</code></td><td>Sorted by key</td><td>No null key</td><td>O(log n)</td><td>No</td></tr>
+<tr><td><code>Hashtable</code></td><td>No guarantee</td><td>No null key/value</td><td>O(1) avg</td><td>Yes (legacy coarse lock)</td></tr>
+<tr><td><code>ConcurrentHashMap</code></td><td>No guarantee</td><td>No null key/value</td><td>O(1) avg</td><td>Yes (bin-level locking/CAS)</td></tr>
+</tbody>
+</table>
+<ul><li><b>Array vs ArrayList:</b> Arrays have fixed size and hold primitives directly; <code>ArrayList</code> resizes dynamically and stores objects (wrapper types).</li><li><b>HashMap vs HashSet:</b> <code>HashSet</code> internally wraps a <code>HashMap</code>, storing elements as keys with a dummy constant value.</li></ul></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Two roots</b> — <code>Map</code> does not extend <code>Collection</code>.</li><li><b>Prefer <code>ConcurrentHashMap</code></b> — Never use legacy <code>Hashtable</code> or <code>Vector</code> in new code.</li><li><b><code>ArrayDeque</code> over <code>Stack</code></b> — Faster, non-synchronized double-ended queue.</li></ul>
+</details>
+</div>
+</article>
+<div class="subhead" id="s2-lists-sets">ArrayList &amp; LinkedList</div>
+<article data-level="Beginner">
+<h3>133 &nbsp;Array vs ArrayList? <small>Beginner</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>An <b>Array</b> has a <b>fixed size</b> and can store both <b>primitives</b> and objects. An <b>ArrayList</b> is a <b>resizable</b> class in the Collections Framework that stores only <b>objects</b> (primitives are autoboxed) and provides helpful methods like <code>add()</code>, <code>remove()</code>, and <code>size()</code>.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask">
+<p><strong>Start from the basics:</strong> Use an <b>Array</b> when you already know how many elements you need and want simple, fast, low-memory storage. Use an <b>ArrayList</b> when the number of elements can grow or shrink, because it automatically resizes its internal array for you and gives you ready-made methods to manage items.</p>
+<table class="ref">
+<thead><tr><th>Feature</th><th>Array</th><th>ArrayList</th></tr></thead>
+<tbody>
+<tr><td>Size</td><td>Fixed (set when created)</td><td>Dynamic (grows automatically)</td></tr>
+<tr><td>Data types</td><td>Primitives and objects (<code>int</code>, <code>String</code>)</td><td>Objects only (<code>Integer</code>, <code>String</code> via autoboxing)</td></tr>
+<tr><td>Length / Size</td><td><code>arr.length</code> (field)</td><td><code>list.size()</code> (method)</td></tr>
+<tr><td>Performance &amp; memory</td><td>Slightly faster, less memory overhead</td><td>Small overhead due to resizing and boxing</td></tr>
+<tr><td>Utility methods</td><td>No built-in <code>add</code>/<code>remove</code></td><td>Rich API (<code>add</code>, <code>remove</code>, <code>contains</code>, etc.)</td></tr>
+<tr><td>Generics support</td><td>Does not support generics directly</td><td>Full generics support (type-safe)</td></tr>
+</tbody>
+</table>
+</div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Fixed vs dynamic</b> — Array size cannot change; <code>ArrayList</code> grows automatically.</li><li><b>Primitives vs objects</b> — Arrays hold primitives directly; <code>ArrayList</code> stores objects (wrapper classes).</li><li><b><code>length</code> vs <code>size()</code></b> — Arrays use the <code>length</code> field; <code>ArrayList</code> uses the <code>size()</code> method.</li><li><b>Default choice</b> — Prefer <code>ArrayList</code> for flexibility; use Arrays for fixed-size or primitive-heavy data.</li></ul>
+</details>
+</div>
+</article>
+<article data-level="Beginner">
+<h3>008 &nbsp;ArrayList vs LinkedList? <small>Beginner</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p><code>ArrayList</code> uses a <b>dynamic array</b> for fast index lookup (<b>O(1)</b>) and lower memory usage. <code>LinkedList</code> uses a <b>doubly-linked list</b> where each node points to the previous and next node, making inserts/deletes at the ends or via an iterator fast (<b>O(1)</b>), but index lookup slow (<b>O(n)</b>). Use <code>ArrayList</code> by default; use <code>LinkedList</code> when you do frequent inserts/deletes at the start/end or in the middle with an iterator.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask">
+<p><strong>Start from the basics:</strong> Both <code>ArrayList</code> and <code>LinkedList</code> implement the <code>List</code> interface, keep elements in insertion order, and allow duplicates—but they store data very differently.</p>
+<p><b>What is <code>ArrayList</code>?</b> It keeps its elements together in <b>one continuous block of memory</b> (a resizable array). Because elements sit side by side at numbered positions, jumping to any index like <code>list.get(5)</code> happens in one step.</p>
+<p><b>What is <code>LinkedList</code>?</b> It creates a <b>separate node in memory</b> for each element as you add it (dynamic memory allocation). Each node holds the value plus links to the <b>previous</b> and <b>next</b> nodes (a doubly-linked list), so reaching index <code>5</code> means walking node by node from the start or end.</p>
+<table class="ref">
+<thead><tr><th>Feature</th><th><code>ArrayList</code></th><th><code>LinkedList</code></th></tr></thead>
+<tbody>
+<tr><td>Internal structure</td><td>Resizable array</td><td>Doubly-linked list (<code>prev</code>, value, <code>next</code>)</td></tr>
+<tr><td>Memory allocation</td><td>One continuous block of memory</td><td>Separate node created anywhere in memory for each element</td></tr>
+<tr><td><code>get(index)</code> (reading)</td><td><b>Fast — O(1)</b></td><td>Slow — O(n) (walks node by node)</td></tr>
+<tr><td><code>add()</code> at the end</td><td>Fast — O(1) average (resizes when full)</td><td>Fast — O(1)</td></tr>
+<tr><td>Add / remove at start</td><td>Slow — O(n) (shifts remaining items)</td><td><b>Fast — O(1)</b> (updates links)</td></tr>
+<tr><td>Add / remove in middle (via iterator)</td><td>Slow — O(n) (shifts items)</td><td><b>Fast — O(1)</b> (updates links)</td></tr>
+<tr><td>Memory usage</td><td>Less (stores only element references)</td><td>More (each node stores extra <code>prev</code> &amp; <code>next</code> links)</td></tr>
+<tr><td>Interfaces implemented</td><td><code>List</code></td><td><code>List</code> and <code>Deque</code> (can also act as a queue/stack)</td></tr>
+</tbody>
+</table>
+<p><strong>When to use which?</strong></p>
+<ul>
+<li><b>Use <code>ArrayList</code> when:</b> you read elements often by index, mostly add at the end, or want lower memory usage (this is the best default choice for most code).</li>
+<li><b>Use <code>LinkedList</code> when:</b> you frequently insert or remove elements at the beginning/end, or remove/insert in the middle while looping with a <code>ListIterator</code>. <i>(Tip: if you only need a queue or stack, <code>ArrayDeque</code> is usually faster than <code>LinkedList</code>.)</i></li>
+</ul>
+</div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>ArrayList = dynamic array</b> — One continuous block of memory, fast O(1) index access, less memory, best default choice.</li><li><b>LinkedList = doubly-linked list</b> — Separate node allocated per element with extra <code>prev</code>/<code>next</code> links; slow O(n) index lookup.</li><li><b>Add/remove difference</b> — <code>ArrayList</code> shifts elements on start/middle edits; <code>LinkedList</code> just updates links.</li><li><b>Queue/stack tip</b> — Prefer <code>ArrayDeque</code> over <code>LinkedList</code> when you only need queue or stack behavior.</li></ul>
+</details>
+</div>
+</article><article data-level="Intermediate">
+<h3>010 &nbsp;How does ArrayList grow internally? <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p><code>ArrayList</code> stores items in an internal array starting at capacity 10 on the first add. Whenever the array fills up, it allocates a new array roughly <b>1.5x</b> larger and copies existing elements over.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p><strong>Start from the basics:</strong> Java arrays have a fixed length once created—you cannot stretch an array in place. To pretend an <code>ArrayList</code> grows dynamically, it keeps two numbers: <code>size</code> (how many items you actually added) and <code>elementData.length</code> (how many slots are currently allocated). When <code>size == elementData.length</code>, Java buys a bigger array, copies the references over, and discards the old array for garbage collection.</p>
+<p><strong>Exact JDK growth formula (<code>ArrayList.grow(int minCapacity)</code>):</strong></p>
+<ul>
+<li><b>Lazy initialization:</b> <code>new ArrayList&lt;&gt;()</code> points to <code>DEFAULTCAPACITY_EMPTY_ELEMENTDATA</code> (length 0). On the very first <code>add()</code>, capacity jumps straight to <code>DEFAULT_CAPACITY = 10</code>.</li>
+<li><b>1.5x expansion:</b> Each subsequent resize calculates <code>newCapacity = oldCapacity + (oldCapacity &gt;&gt; 1)</code> (bit-shifting right by 1 divides by 2, so <code>10 -&gt; 15 -&gt; 22 -&gt; 33 -&gt; 49...</code>).</li>
+<li><b>Bulk add (<code>addAll</code>):</b> If adding 500 elements at once exceeds 1.5x, it jumps straight to <code>minCapacity = size + 500</code> so it only copies once.</li>
+<li><b>Why 1.5x instead of +1 or 2x?</b> Growing by +1 would copy on every append (total <b>O(n²)</b> work!). Growing by 1.5x keeps amortized cost <b>O(1)</b> while wasting less unused memory than doubling (2x) and letting freed old chunks combine nicely in heap allocators.</li>
+</ul>
+<figure class="diagram"><figcaption>Diagram: ArrayList growth sequence (10 -&gt; 15 -&gt; 22)</figcaption>
+<svg viewBox="0 0 760 150" role="img" aria-label="ArrayList lazy init 0 to 10 then 15 then 22">
+  <rect x="14" y="25" width="118" height="58" class="svg-box-alt" rx="8"/>
+  <text x="73" y="48" text-anchor="middle" class="svg-title">new ArrayList()</text>
+  <text x="73" y="68" text-anchor="middle" class="svg-mono">cap = 0, size = 0</text>
+
+  <line x1="132" y1="54" x2="170" y2="54" class="svg-arrow" marker-end="url(#arr)"/>
+  <text x="151" y="44" text-anchor="middle" class="svg-sub">1st add</text>
+
+  <rect x="174" y="25" width="142" height="58" class="svg-box" rx="8"/>
+  <text x="245" y="48" text-anchor="middle" class="svg-title">Initial allocation</text>
+  <text x="245" y="68" text-anchor="middle" class="svg-mono">cap = 10</text>
+
+  <line x1="316" y1="54" x2="356" y2="54" class="svg-arrow" marker-end="url(#arr)"/>
+  <text x="336" y="44" text-anchor="middle" class="svg-sub">11th add</text>
+
+  <rect x="360" y="25" width="166" height="58" class="svg-box-ok" rx="8"/>
+  <text x="443" y="48" text-anchor="middle" class="svg-title">10 + (10 &gt;&gt; 1)</text>
+  <text x="443" y="68" text-anchor="middle" class="svg-mono">cap = 15 (copy 10)</text>
+
+  <line x1="526" y1="54" x2="566" y2="54" class="svg-arrow" marker-end="url(#arr)"/>
+  <text x="546" y="44" text-anchor="middle" class="svg-sub">16th add</text>
+
+  <rect x="570" y="25" width="174" height="58" class="svg-box-ok" rx="8"/>
+  <text x="657" y="48" text-anchor="middle" class="svg-title">15 + (15 &gt;&gt; 1)</text>
+  <text x="657" y="68" text-anchor="middle" class="svg-mono">cap = 22 (copy 15)</text>
+
+  <text x="380" y="122" text-anchor="middle" class="svg-sub">Tip: If you know the size upfront (e.g. 10,000 rows), pass new ArrayList&lt;&gt;(10_000) to avoid ~18 intermediate copies!</text>
+</svg>
+</figure>
+<pre data-lang="Java"><code>// Pre-size when loading known DB result count to skip intermediate array copies
+List&lt;OrderDto&gt; dtos = new ArrayList&lt;&gt;(rows.size());
+for (OrderRow row : rows) {
+    dtos.add(toDto(row)); // zero grow() calls!
+}</code></pre></div>
+<div class="walk mask"><h4>Detailed example walkthrough · Tracing 10,000 appends with vs without pre-sizing</h4>
+<ol>
+<li><b>Default <code>new ArrayList&lt;&gt;()</code>:</b> Adding element #1 allocates length 10. Elements #2 through #10 simply write into <code>elementData[size++]</code> in one step.</li>
+<li><b>Triggering the first resize at element #11:</b> <code>size</code> is 10 and <code>elementData.length</code> is 10. <code>grow()</code> calculates <code>10 + (10 &gt;&gt; 1) = 15</code>, allocates a 15-slot array, copies the 10 references via <code>Arrays.copyOf</code>, and writes element #11 at index 10.</li>
+<li><b>Reaching 10,000 items:</b> The capacity jumps through <code>10 -&gt; 15 -&gt; 22 -&gt; 33 -&gt; 49 -&gt; 73 -&gt; 109 -&gt; 163 -&gt; 244 -&gt; 366 -&gt; 549 -&gt; 823 -&gt; 1234 -&gt; 1851 -&gt; 2776 -&gt; 4164 -&gt; 6246 -&gt; 9369 -&gt; 14053</code>. Notice two things: first, ~18 temporary arrays became garbage; second, the final array holds 14,053 slots (~4,053 empty!).</li>
+<li><b>Pre-sizing with <code>new ArrayList&lt;&gt;(10_000)</code>:</b> Java allocates the exact 10,000-slot array once up front. Zero copies, zero discarded arrays, zero wasted tail slots. (Note: removing elements does <em>not</em> shrink the backing array automatically—call <code>trimToSize()</code> only if a huge list permanently shrank.)</li>
+</ol></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Lazy 10-slot start</b> — Default constructor allocates 10 slots on the first <code>add()</code>.</li><li><b>1.5x expansion</b> — Grows by <code>oldCapacity + (oldCapacity &gt;&gt; 1)</code> via <code>Arrays.copyOf</code>.</li><li><b>Amortized O(1) add</b> — Exponential growth keeps average append time constant.</li><li><b>Pre-size known batches</b> — Use <code>new ArrayList&lt;&gt;(n)</code> to skip intermediate copies.</li><li><b>No auto-shrink</b> — Removals keep capacity unless <code>trimToSize()</code> is called.</li></ul>
+</details>
+</div>
+</article>
+<div class="subhead" id="s2-hashmap">HashMap &amp; HashSet</div>
+<article data-level="Beginner">
+<h3>125 &nbsp;What is HashMap? <small>Beginner</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>A <code>HashMap</code> stores data as <b>key-value pairs</b>. It allows <b>one null key</b> and <b>multiple null values</b>, and is <b>non-synchronized</b> (not thread-safe).</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask">
+<p><strong>Start from the basics:</strong> A <code>HashMap</code> stores data as <b>key-value pairs</b>, where you use a key to store or find its value. Because it stores pairs instead of single elements, it is <b>not a true collection</b>. It allows only <b>one <code>null</code> key</b>, while letting you store <b>multiple <code>null</code> values</b>.</p>
+<p>A <code>HashMap</code> is <b>non-synchronized</b> (not thread-safe), so it is not safe when multiple threads modify it at the same time. It is also <b>fail-fast</b>: if you write to (change) the <code>HashMap</code> while iterating over it, it fails fast by throwing <code>ConcurrentModificationException</code> instead of continuing.</p>
+</div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Key-value pair</b> — Stores data as pairs of key and value.</li><li><b>Not a true collection</b> — Works with pairs, not single elements.</li><li><b>Nulls allowed</b> — One <code>null</code> key and multiple <code>null</code> values.</li><li><b>Non-synchronized</b> — Not thread-safe.</li><li><b>Fail-fast</b> — Throws <code>ConcurrentModificationException</code> on write during iteration.</li></ul>
+</details>
+</div>
+</article><article data-level="Intermediate">
+<h3>001 &nbsp;How does HashMap work internally? <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>A <code>HashMap</code> uses an <b>array of nodes</b> called buckets, where each node holds <code>hash</code>, <code>key</code>, <code>value</code>, and <code>next</code>. It starts with size <b>16</b> (allocated lazily) and load factor <b>0.75</b>, puts a <code>null</code> key at index <b>0</b>, and handles collisions by chaining nodes in a linked list or balanced tree.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask">
+<p><strong>Start from the basics:</strong> Internally, a <code>HashMap</code> stores each entry as a <code>Node(hash, key, value, next)</code> inside an <b>array of nodes</b>. Each slot in this array is called a <b>bucket</b>, and a bucket holds either a <b>linked list</b> or a <b>balanced tree</b>. The initial size of the array is <b>16</b> with an initial load factor of <b>0.75</b>, and it uses <b>lazy allocation</b>, meaning the array is created only when you first add an entry.</p>
+<p>A <code>null</code> key always maps to index <b>0</b>. When more than one key maps to the same bucket index, it is called a <b>collision</b>. <code>HashMap</code> handles collisions using <b>chaining</b>, which links the nodes together inside that bucket. While traversing the list in a bucket, <code>HashMap</code> checks equality of the <b>hash</b>, and checks the <b>key</b> using <code>==</code> and <code>.equals()</code>.</p>
+<p><strong><code>put</code> flow:</strong></p>
+<ol>
+<li>If the array is not created yet, create it with initial size <b>16</b> (lazy allocation).</li>
+<li>Find the bucket index from the key's hash (if the key is <code>null</code>, use index <b>0</b>).</li>
+<li>If the bucket is empty, store the new node there and return <b><code>null</code></b>.</li>
+<li>If a collision happens, traverse the bucket's list, check hash equality, and check the key using <code>==</code> and <code>.equals()</code>.</li>
+<li>If the key already exists, update its value and return the <b>old value</b>. Otherwise, add the new node using chaining and return <b><code>null</code></b>.</li>
+</ol>
+<figure class="diagram"><figcaption>Diagram: HashMap <code>put(key, value)</code> flow</figcaption>
+<svg viewBox="0 0 760 250" role="img" aria-label="HashMap put flow diagram">
+  <rect x="14" y="20" width="155" height="60" class="svg-box" rx="8"/>
+  <text x="91" y="44" text-anchor="middle" class="svg-title">1. Array ready?</text>
+  <text x="91" y="63" text-anchor="middle" class="svg-sub">Lazy init (size = 16)</text>
+
+  <line x1="169" y1="50" x2="205" y2="50" class="svg-arrow" marker-end="url(#arr)"/>
+
+  <rect x="209" y="20" width="170" height="60" class="svg-box" rx="8"/>
+  <text x="294" y="44" text-anchor="middle" class="svg-title">2. Bucket index</text>
+  <text x="294" y="63" text-anchor="middle" class="svg-sub">null key -&gt; index 0</text>
+
+  <line x1="379" y1="50" x2="415" y2="50" class="svg-arrow" marker-end="url(#arr)"/>
+
+  <rect x="419" y="20" width="140" height="60" class="svg-box-warn" rx="8"/>
+  <text x="489" y="44" text-anchor="middle" class="svg-title">3. Empty?</text>
+  <text x="489" y="63" text-anchor="middle" class="svg-sub">Bucket slot null?</text>
+
+  <line x1="559" y1="50" x2="599" y2="50" class="svg-arrow" marker-end="url(#arr)"/>
+  <text x="579" y="42" text-anchor="middle" class="svg-sub">Yes</text>
+
+  <rect x="603" y="20" width="143" height="60" class="svg-box-ok" rx="8"/>
+  <text x="674" y="44" text-anchor="middle" class="svg-title">Store Node</text>
+  <text x="674" y="63" text-anchor="middle" class="svg-mono">return null</text>
+
+  <line x1="489" y1="80" x2="489" y2="112" class="svg-arrow"/>
+  <text x="530" y="102" text-anchor="middle" class="svg-sub">No (collision)</text>
+
+  <rect x="14" y="132" width="185" height="64" class="svg-box-alt" rx="8"/>
+  <text x="106" y="158" text-anchor="middle" class="svg-title">4. Traverse bucket</text>
+  <text x="106" y="177" text-anchor="middle" class="svg-sub">list / balanced tree</text>
+
+  <path d="M 489 112 L 106 112 L 106 130" class="svg-arrow" marker-end="url(#arr)"/>
+
+  <line x1="199" y1="164" x2="241" y2="164" class="svg-arrow" marker-end="url(#arr)"/>
+
+  <rect x="245" y="132" width="215" height="64" class="svg-box-warn" rx="8"/>
+  <text x="352" y="156" text-anchor="middle" class="svg-title">5. Check hash &amp; key</text>
+  <text x="352" y="177" text-anchor="middle" class="svg-sub">key: == and .equals()</text>
+
+  <line x1="460" y1="150" x2="545" y2="150" class="svg-arrow" marker-end="url(#arr)"/>
+  <text x="502" y="143" text-anchor="middle" class="svg-sub">Match</text>
+
+  <rect x="549" y="120" width="197" height="52" class="svg-box-ok" rx="8"/>
+  <text x="647" y="142" text-anchor="middle" class="svg-title">Update value</text>
+  <text x="647" y="160" text-anchor="middle" class="svg-mono">return old value</text>
+
+  <line x1="460" y1="178" x2="505" y2="212" class="svg-arrow" marker-end="url(#arr)"/>
+  <text x="466" y="210" text-anchor="middle" class="svg-sub">No match</text>
+
+  <rect x="549" y="186" width="197" height="52" class="svg-box" rx="8"/>
+  <text x="647" y="208" text-anchor="middle" class="svg-title">Chain new Node</text>
+  <text x="647" y="226" text-anchor="middle" class="svg-mono">return null</text>
+  <line x1="505" y1="212" x2="545" y2="212" class="svg-arrow" marker-end="url(#arr)"/>
+</svg>
+</figure>
+<p><strong><code>get</code> flow:</strong></p>
+<ol>
+<li>Find the bucket index from the key's hash (if the key is <code>null</code>, use index <b>0</b>).</li>
+<li>Traverse the bucket (linked list or balanced tree).</li>
+<li>On each node, check hash equality, and check the key using <code>==</code> and <code>.equals()</code>.</li>
+<li>If found, return the value; otherwise, return <code>null</code>.</li>
+</ol>
+<figure class="diagram"><figcaption>Diagram: HashMap <code>get(key)</code> flow</figcaption>
+<svg viewBox="0 0 760 190" role="img" aria-label="HashMap get flow diagram">
+  <rect x="14" y="24" width="170" height="60" class="svg-box" rx="8"/>
+  <text x="99" y="48" text-anchor="middle" class="svg-title">1. Bucket index</text>
+  <text x="99" y="67" text-anchor="middle" class="svg-sub">null key -&gt; index 0</text>
+
+  <line x1="184" y1="54" x2="220" y2="54" class="svg-arrow" marker-end="url(#arr)"/>
+
+  <rect x="224" y="24" width="135" height="60" class="svg-box-warn" rx="8"/>
+  <text x="291" y="48" text-anchor="middle" class="svg-title">2. Empty?</text>
+  <text x="291" y="67" text-anchor="middle" class="svg-sub">Bucket slot null?</text>
+
+  <line x1="291" y1="84" x2="291" y2="122" class="svg-arrow" marker-end="url(#arr)"/>
+  <text x="311" y="108" text-anchor="middle" class="svg-sub">Yes</text>
+
+  <rect x="216" y="126" width="150" height="48" class="svg-box-alt" rx="8"/>
+  <text x="291" y="155" text-anchor="middle" class="svg-mono">return null</text>
+
+  <line x1="359" y1="54" x2="395" y2="54" class="svg-arrow" marker-end="url(#arr)"/>
+  <text x="377" y="46" text-anchor="middle" class="svg-sub">No</text>
+
+  <rect x="399" y="24" width="160" height="60" class="svg-box-alt" rx="8"/>
+  <text x="479" y="48" text-anchor="middle" class="svg-title">3. Traverse bucket</text>
+  <text x="479" y="67" text-anchor="middle" class="svg-sub">list / balanced tree</text>
+
+  <line x1="559" y1="54" x2="589" y2="54" class="svg-arrow" marker-end="url(#arr)"/>
+
+  <rect x="593" y="24" width="153" height="60" class="svg-box-warn" rx="8"/>
+  <text x="669" y="46" text-anchor="middle" class="svg-title">4. Hash &amp; key</text>
+  <text x="669" y="67" text-anchor="middle" class="svg-sub">== and .equals()</text>
+
+  <line x1="635" y1="84" x2="540" y2="126" class="svg-arrow" marker-end="url(#arr)"/>
+  <text x="568" y="102" text-anchor="middle" class="svg-sub">Match</text>
+
+  <rect x="440" y="126" width="150" height="48" class="svg-box-ok" rx="8"/>
+  <text x="515" y="155" text-anchor="middle" class="svg-mono">return value</text>
+
+  <line x1="695" y1="84" x2="695" y2="122" class="svg-arrow-m" marker-end="url(#arr-m)"/>
+  <text x="723" y="108" text-anchor="middle" class="svg-sub">No match</text>
+
+  <rect x="610" y="126" width="136" height="48" class="svg-box-alt" rx="8"/>
+  <text x="678" y="155" text-anchor="middle" class="svg-mono">return null</text>
+</svg>
+</figure>
+</div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Node &amp; array</b> — Uses an array of <code>Node(hash, key, value, next)</code>.</li><li><b>Bucket</b> — Holds a linked list or a balanced tree.</li><li><b>Defaults</b> — Initial size = <b>16</b>, initial load factor = <b>0.75</b>, and <b>lazy allocation</b>.</li><li><b>Null key</b> — Always maps to index <b>0</b>.</li><li><b>Collision</b> — Handled using <b>chaining</b>.</li><li><b>Equality check</b> — Traversing checks hash equality, and checks the key using <code>==</code> and <code>.equals()</code>.</li><li><b>put() return value</b> — Returns <code>null</code> for a new key, or the old value when updating.</li></ul>
+</details>
+</div>
+</article><article data-level="Advanced">
+<h3>002 &nbsp;How do resizing and treeification work in HashMap? <small>Advanced</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p><code>HashMap</code> <b>resizes</b> when <code>size &gt; threshold</code> (where <code>threshold = capacity * loadFactor</code>). It <b>treeifies</b> a bucket when the list size is <b>&gt; 8</b> and the table size is <b>&gt;= 64</b>, and <b>untreeifies</b> back to a list when the list size is <b>&lt;= 6</b>.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask">
+<p><strong>Start from the basics:</strong> As more entries are added to a <code>HashMap</code>, it needs a way to keep its table and buckets from getting too crowded. First, it uses a threshold calculated as <code>capacity * loadFactor</code>. Whenever <code>size &gt; threshold</code>, the <code>HashMap</code> performs <b>resizing</b> on its table.</p>
+<p>Second, when too many nodes end up in the same bucket, its linked list grows long. If the bucket's <b>list size &gt; 8</b> <b>and</b> the <b>table size &gt;= 64</b>, <code>HashMap</code> converts that linked list into a balanced tree (<b>treeification</b>). Later, if the bucket shrinks so that the <b>list size &lt;= 6</b>, it converts the balanced tree back into a linked list (<b>untreeification</b>).</p>
+<table class="ref">
+<thead><tr><th>Process</th><th>Condition</th></tr></thead>
+<tbody>
+<tr><td><b>Resizing</b></td><td><code>size &gt; threshold</code> (<code>capacity * loadFactor</code>)</td></tr>
+<tr><td><b>Treeification</b></td><td><code>list size &gt; 8</code> and <code>table size &gt;= 64</code></td></tr>
+<tr><td><b>Untreeification</b></td><td><code>list size &lt;= 6</code></td></tr>
+</tbody>
+</table>
+</div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Resizing</b> — Happens when <code>size &gt; threshold</code> (<code>capacity * loadFactor</code>).</li><li><b>Treeification</b> — Happens when list size <b>&gt; 8</b> and table size <b>&gt;= 64</b>.</li><li><b>Untreeification</b> — Happens when list size <b>&lt;= 6</b>.</li></ul>
+</details>
+</div>
+</article>
+<article data-level="Beginner">
+<h3>007 &nbsp;Why override equals and hashCode together? <small>Beginner</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>Hash collections use <code>hashCode()</code> to pick the bucket and <code>equals()</code> to match the key inside it. Equal objects must return the same hash code, or lookups will search the wrong bucket and miss the entry.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p><strong>Start from the basics:</strong> When you put a key into a <code>HashMap</code> (or an item into a <code>HashSet</code>), Java does two quick steps. First, it calls <code>hashCode()</code> to pick the bucket. Second, it calls <code>equals()</code> to find the exact matching key inside that bucket. If two keys are equal according to <code>equals()</code>, they <b>must</b> return the same <code>hashCode()</code>—otherwise Java will look in the wrong bucket and fail to find the key.</p>
+<p><strong>The simple rule (contract) between <code>equals()</code> and <code>hashCode()</code>:</strong></p>
+<table class="ref">
+<thead><tr><th>Rule</th><th>What it means</th><th>What breaks if you ignore it</th></tr></thead>
+<tbody>
+<tr><td>1. Equal keys =&gt; same hash</td><td>If <code>a.equals(b)</code> is true, <code>a.hashCode()</code> and <code>b.hashCode()</code> must be the same.</td><td><code>HashMap.get(b)</code> checks the wrong bucket and cannot find <code>a</code>.</td></tr>
+<tr><td>2. Same hash != always equal</td><td>Two different keys are allowed to have the same hash code (a collision).</td><td>Always returning the same number is valid, but makes lookups slow because everything piles into one bucket.</td></tr>
+<tr><td>3. Keep key fields unchanged</td><td>Do not change the fields used by <code>equals()</code> and <code>hashCode()</code> while the object is used as a key.</td><td>Changing a key after <code>put()</code> makes Java look in a different bucket, so the entry is lost.</td></tr>
+</tbody>
+</table>
+<pre data-lang="Java"><code>// Java 16+: record writes both equals and hashCode for you
+public record UserKey(String tenantId, long userId) {}
+
+// Normal class: use the SAME fields in both methods
+@Override public boolean equals(Object o) {
+    if (this == o) return true;
+    if (!(o instanceof UserKey other)) return false;
+    return userId == other.userId &amp;&amp; Objects.equals(tenantId, other.tenantId);
+}
+@Override public int hashCode() { return Objects.hash(tenantId, userId); }</code></pre></div>
+<div class="walk mask"><h4>Detailed example walkthrough · The "disappearing key" bug</h4>
+<p>Suppose we write a <code>CustomerKey</code> class with field <code>id</code>, override <code>equals()</code> to compare <code>id</code>, and forget to override <code>hashCode()</code>.</p>
+<ol>
+<li><b>Insert key 1:</b> We create <code>k1 = new CustomerKey(101)</code> and run <code>cache.put(k1, "VIP")</code>. Because <code>hashCode()</code> isn’t overridden, Java runs <code>Object.hashCode()</code>, which returns an identity-based number—say <code>742910</code>, mapping to bucket <code>14</code>.</li>
+<li><b>Lookup with a new equal key:</b> Later, an HTTP request arrives and builds <code>k2 = new CustomerKey(101)</code>. Notice <code>k1.equals(k2)</code> is <code>true</code>! We call <code>cache.get(k2)</code>.</li>
+<li><b>Why it returns <code>null</code>:</b> Java calls <code>k2.hashCode()</code>, which returns a completely different object identity hash—say <code>918204</code>, mapping to bucket <code>12</code>. Bucket <code>12</code> is empty, so <code>get(k2)</code> immediately returns <code>null</code> without ever calling <code>equals()</code>!</li>
+<li><b>Bonus disaster with <code>HashSet</code>:</b> Adding <code>k1</code> and <code>k2</code> to a <code>HashSet</code> lands them in different buckets, so the set happily stores <b>both</b> "equal" objects as duplicates.</li>
+</ol></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Two-step lookup</b> — <code>hashCode()</code> picks the bucket; <code>equals()</code> confirms the key.</li><li><b>Equal =&gt; same hash</b> — Violating this causes lost keys in maps and duplicates in sets.</li><li><b>Collisions are legal</b> — Unequal keys may share a hash; <code>equals()</code> separates them.</li><li><b>Use same fields</b> — Derive both from the exact same immutable key fields.</li><li><b>Records help</b> — Java <code>record</code>s generate matching <code>equals</code> and <code>hashCode</code>.</li></ul>
+</details>
+</div>
+</article>
+<article data-level="Intermediate">
+<h3>132 &nbsp;How does LinkedHashMap work internally? <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p><code>LinkedHashMap</code> is a <b>key-value map</b> like <code>HashMap</code> that also keeps entries in a predictable order—<b>insertion order</b> (default) or <b>access order</b>. Internally, it extends <code>HashMap</code> by adding a <b>doubly-linked list</b> (<code>before</code> and <code>after</code> pointers) across all entries.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p><strong>What is <code>LinkedHashMap</code>?</strong> It is a <code>HashMap</code> subclass that stores key-value pairs while remembering the order entries were added (or last accessed). Like <code>HashMap</code>, it is not thread-safe and allows one <code>null</code> key and multiple <code>null</code> values.</p>
+<p><strong>Start from the basics:</strong> A plain <code>HashMap</code> iterates in bucket order, which looks scrambled as keys hash to different slots and resize moves them. <code>LinkedHashMap</code> extends <code>HashMap.Node</code> into <code>Entry&lt;K,V&gt;</code> by adding <code>before</code> and <code>after</code> pointers, maintaining a doubly-linked list from <code>head</code> (eldest) to <code>tail</code> (newest). So you get <b>O(1)</b> hash lookup <em>plus</em> predictable iteration order.</p>
+<p><strong>Fields stored in each node (<code>LinkedHashMap.Entry&lt;K, V&gt;</code>):</strong> Each node extends <code>HashMap.Node&lt;K, V&gt;</code> and stores <b>6 fields</b>:</p>
+<p><i>Inherited from <code>HashMap.Node</code>:</i></p>
+<ol>
+<li><b><code>hash</code></b> — computed hash of the key</li>
+<li><b><code>key</code></b> — the key</li>
+<li><b><code>value</code></b> — the value</li>
+<li><b><code>next</code></b> — next node in the <b>same bucket</b> (used for collision chaining)</li>
+</ol>
+<p><i>Added by <code>LinkedHashMap.Entry</code>:</i></p>
+<ol start="5">
+<li><b><code>before</code></b> — previous node in the <b>order list</b></li>
+<li><b><code>after</code></b> — next node in the <b>order list</b></li>
+</ol>
+<p><b>Easy way to remember:</b> <code>next</code> handles <b>bucket collisions</b>, while <code>before</code> and <code>after</code> maintain <b>insertion/access order</b> across the whole map.</p>
+<figure class="diagram"><figcaption>Diagram: LinkedHashMap combines HashMap buckets with a doubly-linked order chain</figcaption>
+<svg viewBox="0 0 760 185" role="img" aria-label="LinkedHashMap buckets plus doubly linked list head to tail">
+  <rect x="16" y="16" width="150" height="150" class="svg-box-alt" rx="8"/>
+  <text x="91" y="38" text-anchor="middle" class="svg-title">HashMap table[]</text>
+  <text x="91" y="64" text-anchor="middle" class="svg-mono">[2] -&gt; ("C", 3)</text>
+  <text x="91" y="96" text-anchor="middle" class="svg-mono">[5] -&gt; ("A", 1)</text>
+  <text x="91" y="128" text-anchor="middle" class="svg-mono">[9] -&gt; ("B", 2)</text>
+  <text x="91" y="154" text-anchor="middle" class="svg-sub">O(1) lookup by key</text>
+
+  <text x="465" y="32" text-anchor="middle" class="svg-title">Doubly-linked order chain (head = eldest, tail = newest)</text>
+  <rect x="210" y="62" width="135" height="58" class="svg-box" rx="8"/>
+  <text x="277" y="86" text-anchor="middle" class="svg-mono">head: ("A", 1)</text>
+  <text x="277" y="106" text-anchor="middle" class="svg-sub">inserted 1st</text>
+
+  <line x1="345" y1="91" x2="388" y2="91" class="svg-arrow" marker-end="url(#arr)"/>
+  <line x1="390" y1="98" x2="347" y2="98" class="svg-arrow-m" marker-end="url(#arr-m)"/>
+
+  <rect x="392" y="62" width="135" height="58" class="svg-box" rx="8"/>
+  <text x="459" y="86" text-anchor="middle" class="svg-mono">("B", 2)</text>
+  <text x="459" y="106" text-anchor="middle" class="svg-sub">inserted 2nd</text>
+
+  <line x1="527" y1="91" x2="570" y2="91" class="svg-arrow" marker-end="url(#arr)"/>
+  <line x1="572" y1="98" x2="529" y2="98" class="svg-arrow-m" marker-end="url(#arr-m)"/>
+
+  <rect x="574" y="62" width="150" height="58" class="svg-box-ok" rx="8"/>
+  <text x="649" y="86" text-anchor="middle" class="svg-mono">tail: ("C", 3)</text>
+  <text x="649" y="106" text-anchor="middle" class="svg-sub">inserted 3rd / latest</text>
+
+  <text x="465" y="150" text-anchor="middle" class="svg-sub">With accessOrder=true, get("A") relinks ("A",1) after ("C",3) so ("B",2) becomes head!</text>
+</svg>
+</figure>
+<table class="ref">
+<thead><tr><th>Mode</th><th>Order Guarantee</th><th>Nulls Allowed</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td><code>accessOrder = false</code> (default)</td><td>Insertion order</td><td>1 null key, many null values</td><td>Updating an existing key keeps its original position.</td></tr>
+<tr><td><code>accessOrder = true</code></td><td>Access order (LRU)</td><td>1 null key, many null values</td><td>Calling <code>get()</code> or <code>put()</code> moves that entry to the tail.</td></tr>
+</tbody>
+</table></div>
+<div class="walk mask"><h4>Detailed example walkthrough · Insertion order vs Access order</h4>
+<ol>
+<li><b><code>LinkedHashMap</code> with <code>accessOrder = false</code> (default):</b> Insert <code>"A"</code>, <code>"B"</code>, <code>"C"</code>. Even if they land in buckets 5, 9, 2, iterating prints <code>A, B, C</code>. Calling <code>put("A", 99)</code> updates the value in place <b>without</b> changing A’s position (it stays first).</li>
+<li><b><code>LinkedHashMap</code> with <code>accessOrder = true</code>:</b> Insert <code>"A"</code>, <code>"B"</code>, <code>"C"</code> -&gt; order is <code>A -&gt; B -&gt; C</code>. Now call <code>get("A")</code>. Because <code>accessOrder</code> is true, <code>afterNodeAccess()</code> unlinks <code>A</code> from the front and attaches it at the tail: order becomes <code>B -&gt; C -&gt; A</code>. Notice <code>B</code> is now at the <code>head</code> (least recently used!). Warning: because even <code>get()</code> mutates pointers, never iterate or read an access-ordered <code>LinkedHashMap</code> concurrently without locking.</li>
+</ol></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Extends HashMap</b> — Adds <code>before</code>/<code>after</code> pointers on top of hash buckets.</li><li><b>Two order modes</b> — Default keeps insertion order; <code>accessOrder=true</code> tracks recency.</li><li><b>Access mutates order</b> — With <code>accessOrder=true</code>, even <code>get()</code> moves the entry to the tail.</li><li><b>Nulls allowed</b> — Like <code>HashMap</code>, allows 1 <code>null</code> key and multiple <code>null</code> values.</li></ul>
+</details>
+</div>
+</article>
+<article data-level="Intermediate">
+<h3>009 &nbsp;How does HashSet work internally? <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p><code>HashSet</code> is an <b>unordered collection of unique elements</b> (no duplicates allowed, allows one <code>null</code>, not thread-safe). Internally, it stores each element as a <b>key</b> inside a <code>HashMap</code> paired with a single shared dummy value (<code>PRESENT</code>).</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p><strong>What is <code>HashSet</code>?</strong> It is a <code>Set</code> implementation used when you want to store unique items without caring about their order. It does not allow duplicates, allows one <code>null</code> element, and is not thread-safe.</p>
+<p><strong>Start from the basics:</strong> Instead of rewriting hash buckets, resizing, and collision handling from scratch, Java reused <code>HashMap</code> to build <code>HashSet</code> (and similarly wrapped <code>LinkedHashMap</code> to build <code>LinkedHashSet</code>).</p>
+<p><strong>Inside <code>HashSet</code> (JDK source):</strong> When you call <code>set.add("A")</code>, Java executes <code>map.put("A", PRESENT) == null</code>, where <code>PRESENT</code> is a single static <code>new Object()</code> shared across all <code>HashSet</code> instances. If <code>"A"</code> is new, <code>put()</code> returns <code>null</code> so <code>add()</code> returns <code>true</code>. If <code>"A"</code> already exists, <code>put()</code> returns the old <code>PRESENT</code> object (not <code>null</code>), so <code>add()</code> returns <code>false</code>.</p>
+<table class="ref">
+<thead><tr><th>Class</th><th>Backing Structure</th><th>Order Guarantee</th><th>Nulls Allowed</th></tr></thead>
+<tbody>
+<tr><td><code>HashSet</code></td><td><code>HashMap&lt;E, Object&gt;</code></td><td>None (bucket order)</td><td>1 <code>null</code> element</td></tr>
+<tr><td><code>LinkedHashSet</code></td><td><code>LinkedHashMap&lt;E, Object&gt;</code></td><td>Insertion order</td><td>1 <code>null</code> element</td></tr>
+</tbody>
+</table></div>
+<div class="walk mask"><h4>Detailed example walkthrough · How <code>HashSet</code> rejects duplicates</h4>
+<ol>
+<li><b><code>set.add("Alice")</code>:</b> Puts <code>("Alice", PRESENT)</code> into the internal <code>HashMap</code>. Because <code>"Alice"</code> is new, <code>put()</code> returns <code>null</code>, so <code>add()</code> returns <code>true</code>.</li>
+<li><b><code>set.add("Bob")</code>:</b> Puts <code>("Bob", PRESENT)</code> into the map. Returns <code>null</code>, so <code>add()</code> returns <code>true</code>.</li>
+<li><b><code>set.add("Alice")</code> again:</b> <code>"Alice"</code> already exists in the map, so <code>put()</code> replaces <code>PRESENT</code> with <code>PRESENT</code> and returns the old <code>PRESENT</code> (not <code>null</code>). Therefore <code>add()</code> returns <code>false</code> and no duplicate is stored.</li>
+</ol></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Backed by HashMap</b> — Elements are stored as map keys with a shared dummy <code>PRESENT</code> value.</li><li><b>No duplicates</b> — Relies on <code>HashMap</code>'s key uniqueness (<code>hashCode()</code> and <code>equals()</code>).</li><li><b>One null allowed</b> — Because <code>HashMap</code> allows one <code>null</code> key.</li><li><b>LinkedHashSet</b> — Same idea, but backed by <code>LinkedHashMap</code> to keep insertion order.</li></ul>
+</details>
+</div>
+</article>
+<div class="subhead" id="s2-concurrenthashmap">ConcurrentHashMap</div>
+<article data-level="Beginner">
+<h3>128 &nbsp;What is ConcurrentHashMap? <small>Beginner</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p><code>ConcurrentHashMap</code> is a <b>thread-safe</b> key-value map designed for concurrent access by multiple threads. Unlike <code>HashMap</code>, it does <b>not</b> allow <code>null</code> keys or <code>null</code> values, allows lock-free reads, and uses <b>CAS</b> for empty buckets while locking only the affected bucket on writes.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask">
+<p><strong>Start from the basics:</strong> A <code>ConcurrentHashMap</code> stores data as <b>key-value pairs</b> just like a <code>HashMap</code>, but it is built to be <b>thread-safe</b> so multiple threads can read and write at the same time safely. Instead of locking the whole map on every operation, reads happen without locking and writes lock only the specific bucket being modified, which keeps performance high.</p>
+<p>Unlike <code>HashMap</code>, it does <b>not allow <code>null</code> keys or <code>null</code> values</b>. It is also <b>fail-safe</b> (weakly consistent) during iteration: if another thread modifies the map while you are looping over it, it does not throw <code>ConcurrentModificationException</code>.</p>
+</div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Thread-safe map</b> — Safe for concurrent reads and writes across multiple threads.</li><li><b>No nulls allowed</b> — Neither <code>null</code> keys nor <code>null</code> values are permitted.</li><li><b>Fine-grained concurrency</b> — Lock-free reads and per-bucket locking on writes (does not lock the entire map).</li><li><b>Fail-safe iterator</b> — Weakly consistent; does not throw <code>ConcurrentModificationException</code>.</li></ul>
+</details>
+</div>
+</article>
+<article data-level="Expert">
+<h3>003 &nbsp;How does ConcurrentHashMap work internally? <small>Expert</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p><code>ConcurrentHashMap</code> lets threads read lock-free using <code>volatile</code> entries, while writes use CAS for empty buckets and lock only the single affected bucket head. This allows threads updating different buckets to run concurrently.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p><strong>Start from the basics:</strong> A normal synchronized map (like <code>Collections.synchronizedMap</code>) puts one big lock around the whole map, so every thread has to wait in one line. Java 7 split the map into 16 smaller parts (Segments). In Java 8+, <code>ConcurrentHashMap</code> removed Segments and works directly on each bucket in the <code>Node[] table</code>—so multiple threads can work on different buckets at the same time.</p>
+<p><strong>How reads work without locks:</strong> The bucket array (<code>table</code>), node value (<code>Node.val</code>), and next pointer (<code>Node.next</code>) are all marked <code>volatile</code>. This means once a writer finishes updating a value or linking a new node, any reader calling <code>get()</code> sees the latest value right away without taking any lock or waiting.</p>
+<p><strong>How writes work safely:</strong> When a thread calls <code>put(k, v)</code>:</p>
+<ul>
+<li><b>If the bucket is empty:</b> It uses <b>CAS</b> (Compare-And-Swap) to place the new <code>Node</code> in place of <code>null</code>. No lock is needed.</li>
+<li><b>If the bucket already has nodes:</b> It locks only that one bucket's first node using <code>synchronized (firstNode)</code>, checks that it is still the first node, and then updates the linked list or balanced tree. Other buckets stay completely free for other threads.</li>
+<li><b>If resizing is happening:</b> If the bucket shows a special marker node (<code>ForwardingNode</code>), the thread helps move some buckets to the new table first, then finishes its own write.</li>
+</ul>
+<p><strong>How <code>size()</code> stays fast:</strong> Instead of making every thread update one shared counter, it splits counts across multiple counter cells (<code>baseCount</code> + <code>CounterCell[]</code>) and adds them up when you ask for the size.</p></div>
+<div class="walk mask"><h4>Detailed example walkthrough · Two writers, a helper, and a lock-free reader</h4>
+<p>Suppose three threads share a <code>ConcurrentHashMap&lt;String, Integer&gt;</code> holding active session counts per region.</p>
+<ol>
+<li><b>Thread A writes to an empty bucket (<code>"ap-south"</code> hashes to slot 0):</b> Slot <code>table[0]</code> is <code>null</code>. Thread A runs a hardware CAS expecting <code>null</code>. Suppose Thread D raced at the exact same nanosecond and won the CAS. Thread A’s CAS fails, it loops once, sees Thread D’s node is now at slot <code>0</code>, and falls into the occupied-bucket path.</li>
+<li><b>Thread B writes to an occupied bucket (<code>"us-east"</code> hashes to slot 1):</b> Slot <code>table[1]</code> already holds <code>Node("eu-west", 40)</code>. Thread B acquires <code>synchronized</code> on that head node—leaving slot <code>0</code>, slot <code>2</code>, and every other bucket completely unblocked. Inside the lock, it double-checks <code>tabAt(tab, 1) == head</code> (to be sure no resize moved it) and appends <code>Node("us-east", 12)</code>.</li>
+<li><b>Thread R calls <code>get("eu-west")</code> simultaneously:</b> Even while Thread B holds the lock on slot 1’s head node to append a new node at the tail, Thread R reads <code>table[1]</code> without blocking, sees <code>"eu-west"</code>, reads its <code>volatile val = 40</code>, and returns immediately.</li>
+</ol></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>No Segments (Java 8+)</b> — Coordinates directly on the <code>Node[]</code> bucket array.</li><li><b>Lock-free reads</b> — <code>volatile</code> table, values, and next pointers keep <code>get()</code> lock-free.</li><li><b>CAS empty bins</b> — Empty bucket inserts use atomic compare-and-set.</li><li><b>Per-bucket lock</b> — Collisions synchronize only on that bucket’s head node.</li><li><b>Cooperative resize</b> — Threads encountering <code>ForwardingNode</code> help migrate buckets.</li><li><b>No nulls allowed</b> — Null keys and values throw <code>NullPointerException</code>.</li><li><b>Weakly consistent iterators</b> — Safe during concurrent writes without <code>ConcurrentModificationException</code>.</li></ul>
+</details>
+</div>
+</article><article data-level="Intermediate">
+<h3>129 &nbsp;What is CAS (Compare-And-Swap)? <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p><b>CAS (Compare-And-Swap)</b> is a lock-free atomic CPU instruction that updates a value only if it still equals an expected value. It takes three inputs—<b>memory location</b>, <b>expected value</b>, and <b>new value</b>—and swaps in the new value in one unbreakable step without blocking threads with a lock.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask">
+<p><strong>Start from the basics:</strong> Normally, if two threads try to update the same variable at the same time, one thread can overwrite the other's work. A lock solves this by making one thread wait. <b>CAS (Compare-And-Swap)</b> solves it without a lock by doing one atomic check-and-update directly at the CPU level: <i>"If the current value is still what I expect, replace it with my new value; otherwise, do nothing and tell me it failed."</i></p>
+<p><strong>How it works in 3 simple inputs:</strong></p>
+<ol>
+<li><b>Memory location (V):</b> Where the current value lives (for example, an empty bucket slot in <code>ConcurrentHashMap</code>).</li>
+<li><b>Expected value (A):</b> What the thread thinks is currently stored there (for example, <code>null</code>).</li>
+<li><b>New value (B):</b> What the thread wants to store (for example, a new <code>Node</code>).</li>
+</ol>
+<p>If <code>V == A</code>, the CPU sets <code>V = B</code> and returns <code>true</code> (success). If another thread changed <code>V</code> first so <code>V != A</code>, CAS leaves <code>V</code> unchanged and returns <code>false</code>—so the thread simply retries or falls back to locking that bucket.</p>
+<p><strong>Where <code>ConcurrentHashMap</code> uses CAS:</strong> When inserting into an <b>empty bucket</b>, <code>ConcurrentHashMap</code> uses CAS to swap <code>null</code> with the new <code>Node</code>. No <code>synchronized</code> lock is needed for that empty bucket. If two threads race on the same empty bucket, one wins the CAS and the other retries and locks the bucket head.</p>
+</div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Lock-free atomic operation</b> — Runs as one unbreakable CPU step without locking.</li><li><b>Three inputs</b> — Current location (<code>V</code>), expected value (<code>A</code>), and new value (<code>B</code>).</li><li><b>On mismatch</b> — Does not overwrite; returns <code>false</code> so the thread can retry.</li><li><b>Used in ConcurrentHashMap</b> — Inserts into empty buckets using CAS (<code>null</code> → new <code>Node</code>).</li></ul>
+</details>
+</div>
+</article><article data-level="Intermediate">
+<h3>130 &nbsp;What is the <code>volatile</code> keyword? <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>The <code>volatile</code> keyword ensures <b>visibility</b> across threads: every read gets the latest value directly from <b>main memory</b>, and every write is flushed straight to main memory (preventing stale CPU-cache reads). However, <code>volatile</code> does <b>not</b> make compound operations like <code>count++</code> atomic or thread-safe.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask">
+<p><strong>Start from the basics:</strong> For speed, each CPU core keeps its own local cache copy of variables. Without <code>volatile</code>, if Thread A changes a variable, Thread B might keep reading an old (stale) value from its own cache. Marking a variable <code>volatile</code> forces every write to go straight to main memory and every read to come straight from main memory—so all threads always see the latest value.</p>
+<p><strong>Visibility vs atomicity:</strong> <code>volatile</code> guarantees <b>visibility</b> (seeing the latest value) and prevents unsafe instruction reordering around that variable. It does <b>not</b> guarantee <b>atomicity</b>—for example, <code>count++</code> is actually three steps (read, add 1, write), so two threads can still overwrite each other unless you use locking or CAS.</p>
+<p><strong>Where <code>ConcurrentHashMap</code> uses <code>volatile</code>:</strong> Inside <code>ConcurrentHashMap</code>, the bucket array (<code>table</code>), <code>Node.val</code>, and <code>Node.next</code> are declared <code>volatile</code>. That is how <code>get()</code> can safely read the latest values with zero locks.</p>
+</div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Guarantees visibility</b> — Reads and writes go directly to main memory, avoiding stale cached values.</li><li><b>Prevents reordering</b> — Keeps memory reads/writes in a safe order across threads.</li><li><b>Not atomic</b> — Does not make compound updates like <code>count++</code> thread-safe.</li><li><b>Used in ConcurrentHashMap</b> — Enables lock-free reads via <code>volatile</code> <code>table</code>, <code>val</code>, and <code>next</code>.</li></ul>
+</details>
+</div>
+</article><article data-level="Beginner">
+<h3>131 &nbsp;Why are <code>null</code> keys and values not allowed in ConcurrentHashMap? <small>Beginner</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p><code>ConcurrentHashMap</code> forbids <code>null</code> keys and <code>null</code> values mainly to avoid <b>ambiguity</b> in multi-threaded code. If <code>get(key)</code> returns <code>null</code>, it must clearly mean the key is not present—because calling <code>containsKey(key)</code> afterward is unreliable when another thread can change the map in between.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask">
+<p><strong>Start from the basics:</strong> In a single-threaded <code>HashMap</code>, if <code>map.get(key)</code> returns <code>null</code>, you have two possibilities: either the key is missing, or the key exists with a <code>null</code> value. You can check with <code>map.containsKey(key)</code> because no other thread is changing the map.</p>
+<p>In a <b>multi-threaded</b> <code>ConcurrentHashMap</code>, that check breaks. Between calling <code>get(key)</code> and calling <code>containsKey(key)</code>, another thread might add, update, or remove the same key—so the result is ambiguous and cannot be trusted. By rejecting both <code>null</code> keys and <code>null</code> values (throwing <code>NullPointerException</code>), a <code>null</code> return from <code>get(key)</code> always clearly means <b>"key not found."</b></p>
+<p>Disallowing <code>null</code> keys also avoids special-case checks during hashing and concurrent updates, keeping the implementation simpler and safer across threads.</p>
+</div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>No ambiguity</b> — <code>get(key) == null</code> always means the key is absent.</li><li><b>Check-then-act race</b> — Calling <code>containsKey(key)</code> after <code>get(key)</code> is unsafe when other threads can edit the map in between.</li><li><b>Throws NullPointerException</b> — Passing a <code>null</code> key or <code>null</code> value fails immediately.</li></ul>
+</details>
+</div>
+</article><article data-level="Intermediate">
+<h3>004 &nbsp;Can two threads safely increment a value in ConcurrentHashMap? <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>No—separate <code>get()</code> and <code>put()</code> calls still lose updates under concurrency. Use atomic <code>merge()</code> or <code>compute()</code> on <code>ConcurrentHashMap</code> so the read-modify-write runs safely inside the bucket lock.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p><strong>Start from the basics:</strong> Thread-safe individual methods do <b>not</b> automatically make a multi-step sequence thread-safe. Think of a whiteboard with the number <code>5</code> written on it. If Alice reads <code>5</code>, Bob reads <code>5</code>, Alice writes <code>5 + 1 = 6</code>, and Bob writes <code>5 + 1 = 6</code>, two visitors arrived—yet the counter only says <code>6</code> instead of <code>7</code>! That bug is a <b>lost update</b>.</p>
+<p><strong>Three ways to fix it safely in Java:</strong></p>
+<table class="ref">
+<thead><tr><th>Approach</th><th>Code Pattern</th><th>Thread-Safe?</th><th>Best When</th></tr></thead>
+<tbody>
+<tr><td>1. Separate <code>get</code> + <code>put</code></td><td><code>map.put(k, map.getOrDefault(k,0)+1)</code></td><td><b>No</b> (lost updates)</td><td>Never for concurrent writes.</td></tr>
+<tr><td>2. <code>merge()</code> (atomic)</td><td><code>map.merge(k, 1, Integer::sum)</code></td><td><b>Yes</b></td><td>Cleanest general-purpose atomic counter per key.</td></tr>
+<tr><td>3. <code>LongAdder</code> value</td><td><code>map.computeIfAbsent(k, x -&gt; new LongAdder()).increment()</code></td><td><b>Yes</b> (lock-free increment)</td><td>Very hot keys hit by many threads per second.</td></tr>
+</tbody>
+</table>
+<pre data-lang="Java"><code>// SAFE: Atomic read-modify-write inside the bucket lock
+counts.merge(endpoint, 1L, Long::sum);
+
+// EVEN FASTER FOR HOT KEYS: Map stores mutable LongAdder; increments need no bucket lock
+LongAdder counter = hits.computeIfAbsent(endpoint, k -&gt; new LongAdder());
+counter.increment();</code></pre></div>
+<div class="walk mask"><h4>Detailed example walkthrough · Losing an increment vs atomic <code>merge</code></h4>
+<p>Imagine an API gateway tracking request counts per tenant, starting with <code>counts.put("acme", 10)</code>, and two requests for <code>"acme"</code> arrive simultaneously on Thread T1 and Thread T2.</p>
+<ol>
+<li><b>The broken <code>get + put</code> sequence:</b> T1 calls <code>get("acme")</code> and receives <code>10</code>. Before T1 can write, T2 also calls <code>get("acme")</code> and receives <code>10</code>. T1 writes <code>put("acme", 11)</code>. T2 then writes <code>put("acme", 11)</code>. Both threads succeeded, zero exceptions were thrown, and yet one request vanished from the metrics!</li>
+<li><b>Fixing it with <code>counts.merge("acme", 1, Integer::sum)</code>:</b> T1 arrives at the bucket for <code>"acme"</code> and acquires the bucket head lock. While T1 holds that lock, T2 waits briefly for that same bucket (other tenants in other buckets are unaffected). T1 reads <code>10</code>, runs <code>Integer.sum(10, 1) = 11</code>, stores <code>11</code>, and releases the lock. Next, T2 enters the lock, reads the fresh value <code>11</code>, stores <code>12</code>, and exits.</li>
+<li><b>Scaling hot keys with <code>LongAdder</code>:</b> If 100 threads all hammer the single key <code>"acme"</code> at once, <code>merge</code> serializes them on one bucket lock. By storing a <code>LongAdder</code> once with <code>computeIfAbsent</code>, T1 and T2 only touch the map lock on the very first request; after that, <code>increment()</code> spreads updates across internal CPU-friendly cells with no bucket contention.</li>
+</ol></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>get + put races</b> — Two threads can read the same count and overwrite each other.</li><li><b>Atomic merge</b> — <code>map.merge(k, 1, Integer::sum)</code> updates safely in one step.</li><li><b>Keep lambdas fast</b> — Remap functions hold the bucket lock; never do I/O inside.</li><li><b>Hot-key LongAdder</b> — Store a <code>LongAdder</code> via <code>computeIfAbsent</code> for heavy contention.</li></ul>
+</details>
+</div>
+</article><article data-level="Intermediate">
+<h3>005 &nbsp;When would you use computeIfAbsent? <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>Use <code>computeIfAbsent</code> to lazily create and insert a value only when a key is missing. In <code>ConcurrentHashMap</code>, it checks and inserts atomically in one call instead of racing across separate checks.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p><strong>Start from the basics:</strong> Often you want a "get, or create if missing" pattern—for example, grouping orders by customer ID into a <code>Map&lt;String, List&lt;Order&gt;&gt;</code>. Writing <code>if (!map.containsKey(id)) map.put(id, new ArrayList&lt;&gt;())</code> is verbose in single-threaded code and <b>broken</b> in concurrent code (two threads both see the key missing, create two separate lists, and the second <code>put</code> wipes out the first thread’s list!).</p>
+<p><strong><code>computeIfAbsent</code> vs <code>putIfAbsent</code> (critical difference!):</strong></p>
+<table class="ref">
+<thead><tr><th>Method</th><th>When Factory Runs</th><th>Return Value</th><th>Pitfall</th></tr></thead>
+<tbody>
+<tr><td><code>putIfAbsent(k, new ExpensiveObj())</code></td><td><b>Always</b> (argument evaluated eagerly before call)</td><td>Previous value (<code>null</code> if newly inserted!)</td><td>Wastes allocations even when key already exists.</td></tr>
+<tr><td><code>computeIfAbsent(k, key -&gt; new Obj())</code></td><td><b>Only if key is absent</b> (or mapped to <code>null</code>)</td><td>Current (existing or newly computed) value</td><td>Holds bucket lock in <code>ConcurrentHashMap</code>; must not mutate the same map!</td></tr>
+</tbody>
+</table>
+<pre data-lang="Java"><code>// Multi-map grouping (single-threaded)
+ordersByCustomer.computeIfAbsent(customerId, id -&gt; new ArrayList&lt;&gt;()).add(order);
+
+// Concurrent per-tenant rate limiter or counter (safe, fast factory)
+RateLimiter limiter = limiters.computeIfAbsent(tenantId, id -&gt; RateLimiter.create(100));</code></pre></div>
+<div class="walk mask"><h4>Detailed example walkthrough · Why <code>putIfAbsent</code> wasted objects and why blocking I/O inside <code>computeIfAbsent</code> stalled threads</h4>
+<ol>
+<li><b>The race without <code>computeIfAbsent</code>:</b> Two threads process orders for customer <code>"C-42"</code>. Both call <code>get("C-42")</code> and get <code>null</code>. Thread 1 calls <code>put("C-42", list1)</code> and adds Order 1. Thread 2 calls <code>put("C-42", list2)</code> and adds Order 2. Order 1 is silently lost because <code>list1</code> was overwritten.</li>
+<li><b>Fixing it with <code>computeIfAbsent</code>:</b> Both threads call <code>map.computeIfAbsent("C-42", k -&gt; new CopyOnWriteArrayList&lt;&gt;())</code>. Thread 1 locks bucket <code>"C-42"</code>, creates one list, stores it, and returns it. Thread 2 waits briefly, enters, sees the list already exists, skips the lambda, and gets the <b>exact same list</b> back.</li>
+<li><b>The slow-I/O trap:</b> Suppose someone writes <code>cache.computeIfAbsent(userId, id -&gt; db.loadUser(id))</code>. While the DB query takes 50 ms, Thread 1 holds the bucket lock! Any unrelated user whose key happens to hash into the <b>same bucket</b> is also frozen for 50 ms—even for reads if another thread tries to compute in that bucket. Instead, store <code>CompletableFuture&lt;User&gt;</code> or use Caffeine’s <code>LoadingCache</code>, where the map only builds a lightweight future instantaneously and the DB call runs outside the lock.</li>
+</ol></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Lazy creation</b> — Lambda runs only when the key is missing.</li><li><b>Returns usable value</b> — Returns the existing or newly computed value.</li><li><b>Atomic per key</b> — Prevents two threads from creating duplicate values.</li><li><b>No recursive updates</b> — Never mutate the same map inside the mapping lambda.</li><li><b>No blocking I/O</b> — Slow calls stall other keys sharing that bucket lock.</li></ul>
+</details>
+</div>
+</article><article data-level="Beginner">
+<h3>006 &nbsp;HashMap or ConcurrentHashMap? <small>Beginner</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>Use <code>HashMap</code> for single-threaded or read-only local data, and <code>ConcurrentHashMap</code> whenever multiple threads read and write a shared map concurrently. Remember that <code>ConcurrentHashMap</code> forbids <code>null</code> keys and values.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p><strong>Start from the basics:</strong> Why not just use <code>ConcurrentHashMap</code> everywhere? Because thread coordination isn’t free: volatile reads/writes, CAS retries, and bucket locks add small CPU and memory overhead, and disallowing <code>null</code> can surprise local code. On the flip side, using a plain <code>HashMap</code> across threads can cause lost data, corrupted internal links, or even infinite loops (in older JDKs) or stuck buckets during concurrent resizes.</p>
+<table class="ref">
+<thead><tr><th>Feature</th><th><code>HashMap</code></th><th><code>ConcurrentHashMap</code></th></tr></thead>
+<tbody>
+<tr><td>Thread safety</td><td>Not thread-safe</td><td>Thread-safe for all map operations</td></tr>
+<tr><td>Null key / null value</td><td>Allowed (1 null key, any null values)</td><td><b>Forbidden</b> (throws <code>NullPointerException</code>)</td></tr>
+<tr><td>Performance (single thread)</td><td>Fastest (no volatile/CAS/locking)</td><td>Slightly slower due to concurrency guarantees</td></tr>
+<tr><td>Concurrent iteration</td><td>Throws <code>ConcurrentModificationException</code></td><td>Safe (weakly consistent iterator)</td></tr>
+<tr><td>Read-only after startup?</td><td>Safe if safely published (e.g. <code>Map.copyOf</code>)</td><td>Also safe, though immutable map is cleaner</td></tr>
+</tbody>
+</table>
+<pre data-lang="Java"><code>// Local per-request work -&gt; HashMap
+Map&lt;String, BigDecimal&gt; totalsBySku = new HashMap&lt;&gt;();
+
+// Shared across HTTP/gRPC threads -&gt; ConcurrentHashMap + atomic method
+private final ConcurrentMap&lt;String, Long&gt; errorsByCode = new ConcurrentHashMap&lt;&gt;();
+errorsByCode.merge(code, 1L, Long::sum);
+
+// Read-only lookup table built once -&gt; immutable Map (no locking needed!)
+private static final Map&lt;String, String&gt; COUNTRY_CODES = Map.of("IN", "India", "US", "United States");</code></pre></div>
+<div class="walk mask"><h4>Detailed example walkthrough · Choosing the right map in a Spring Boot service</h4>
+<ol>
+<li><b>Inside a controller or service method:</b> You receive an order containing 20 line items and group quantities by product ID before returning a response. Because that local variable is created on the thread’s stack and never shared with another thread, <code>HashMap</code> is ideal and fastest.</li>
+<li><b>Shared metrics or in-flight request registry:</b> You keep an in-memory map of active SSE client queues or per-route error counters across Tomcat/Netty worker threads. Here multiple threads call <code>put</code>, <code>remove</code>, and <code>get</code> simultaneously—<code>ConcurrentHashMap</code> is mandatory.</li>
+<li><b>Static config lookup loaded at startup:</b> You load 500 currency codes during startup and only ever read them. Using <code>Map.copyOf(tempMap)</code> creates an unmodifiable map with zero synchronization needed at runtime.</li>
+</ol></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Local = HashMap</b> — Fastest for method-local data with zero sync overhead.</li><li><b>Shared = ConcurrentHashMap</b> — Safe for concurrent reads and writes across threads.</li><li><b>Read-only = Map.copyOf</b> — Immutable maps need no locking at runtime.</li><li><b>Null rules differ</b> — <code>HashMap</code> allows nulls; <code>ConcurrentHashMap</code> forbids them.</li><li><b>Atomic compounds</b> — Still use <code>merge</code> or <code>computeIfAbsent</code> for dependent updates.</li></ul>
+</details>
+</div>
+</article>
+<div class="subhead" id="s2-iterators-comparators">Iterators &amp; Comparators</div>
+<article data-level="Intermediate">
+<h3>109 &nbsp;Iterable vs Iterator? <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p><code>Iterable</code> represents a collection you can loop over (it provides the <code>iterator()</code> method and enables for-each loops). <code>Iterator</code> is the cursor object that actually moves through the elements one by one using <code>hasNext()</code>, <code>next()</code>, and <code>remove()</code>.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask">
+<p><strong>Start from the basics:</strong> Think of <code>Iterable</code> as a <b>book</b> (something you can read from start to finish) and <code>Iterator</code> as your <b>bookmark/finger</b> (it tracks where you are and moves to the next page). When you write an enhanced for-each loop (<code>for (String s : list)</code>), Java uses an <code>Iterator</code> behind the scenes.</p>
+<table class="ref">
+<thead><tr><th>Feature</th><th><code>Iterable&lt;T&gt;</code></th><th><code>Iterator&lt;T&gt;</code></th></tr></thead>
+<tbody>
+<tr><td>Package</td><td><code>java.lang</code></td><td><code>java.util</code></td></tr>
+<tr><td>Main method(s)</td><td><code>iterator()</code></td><td><code>hasNext()</code>, <code>next()</code>, <code>remove()</code></td></tr>
+<tr><td>Role</td><td>Marks a class as loopable (supports for-each)</td><td>Steps through elements one by one</td></tr>
+<tr><td>Safe deletion while looping</td><td>No (cannot remove directly)</td><td>Yes (using <code>iterator.remove()</code>)</td></tr>
+</tbody>
+</table>
+<p><b>Tip:</b> Always use <code>iterator.remove()</code> (or <code>list.removeIf(...)</code>) when deleting items while looping—calling <code>list.remove()</code> inside a for-each loop throws <code>ConcurrentModificationException</code>.</p>
+</div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>for-each needs Iterable</b> — Enhanced for-each loops call <code>iterator()</code> under the hood.</li><li><b>Iterator tracks position</b> — Uses <code>hasNext()</code>, <code>next()</code>, and <code>remove()</code> to traverse safely.</li><li><b>Safe removal</b> — Use <code>iterator.remove()</code> or Java 8+ <code>removeIf()</code> while iterating.</li></ul>
+</details>
+</div>
+</article>
+<article data-level="Intermediate">
+<h3>134 &nbsp;Fail-fast vs Fail-safe? <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p><b>Fail-fast</b> iterators immediately throw <code>ConcurrentModificationException</code> if the collection is modified during iteration (e.g., <code>ArrayList</code>, <code>HashMap</code>). <b>Fail-safe</b> (weakly consistent) iterators work on a copy or safe view, so they do <b>not</b> throw an exception when modified during iteration (e.g., <code>CopyOnWriteArrayList</code>, <code>ConcurrentHashMap</code>).</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask">
+<p><strong>Start from the basics:</strong> Both terms describe what happens if a collection is structurally changed (items added or removed) while you are looping over it.</p>
+<table class="ref">
+<thead><tr><th>Feature</th><th>Fail-fast</th><th>Fail-safe (Weakly consistent)</th></tr></thead>
+<tbody>
+<tr><td>Exception on edit while looping</td><td>Throws <code>ConcurrentModificationException</code></td><td>Does <b>not</b> throw an exception</td></tr>
+<tr><td>How it iterates</td><td>Directly over the live collection</td><td>Over a snapshot copy or weakly consistent view</td></tr>
+<tr><td>Extra memory</td><td>No extra copy</td><td>Snapshot-based classes copy data on write (extra memory)</td></tr>
+<tr><td>Examples</td><td><code>ArrayList</code>, <code>HashSet</code>, <code>HashMap</code></td><td><code>CopyOnWriteArrayList</code>, <code>ConcurrentHashMap</code></td></tr>
+</tbody>
+</table>
+<p><b>Note:</b> If you need to remove items from a fail-fast collection like <code>ArrayList</code> while looping, use <code>iterator.remove()</code> or <code>removeIf()</code> instead of calling <code>list.remove()</code> directly.</p>
+</div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Fail-fast</b> — Throws <code>ConcurrentModificationException</code> on structural edit during iteration.</li><li><b>Fail-safe</b> — Never throws; iterates a snapshot or weakly consistent view.</li><li><b>Common examples</b> — <code>ArrayList</code>/<code>HashMap</code> are fail-fast; <code>CopyOnWriteArrayList</code>/<code>ConcurrentHashMap</code> are fail-safe.</li></ul>
+</details>
+</div>
+</article>
+<article data-level="Intermediate">
+<h3>135 &nbsp;Comparable vs Comparator? <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p><code>Comparable</code> defines a class's <b>single natural order</b> inside the class itself using <code>compareTo(other)</code>. <code>Comparator</code> defines <b>custom external orders</b> outside the class using <code>compare(a, b)</code>, so you can sort the same class in many different ways.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask">
+<p><strong>Start from the basics:</strong> When sorting objects (like <code>Employee</code>), Java needs to know which object comes first. If you want one default sort order inside the class itself (like sorting by ID), implement <code>Comparable</code>. If you want multiple different sort orders (by name, salary, or date) without changing the class, use <code>Comparator</code>.</p>
+<table class="ref">
+<thead><tr><th>Feature</th><th><code>Comparable&lt;T&gt;</code></th><th><code>Comparator&lt;T&gt;</code></th></tr></thead>
+<tbody>
+<tr><td>Package</td><td><code>java.lang</code></td><td><code>java.util</code></td></tr>
+<tr><td>Method</td><td><code>compareTo(T o)</code></td><td><code>compare(T a, T b)</code></td></tr>
+<tr><td>Where it lives</td><td>Inside the class being sorted</td><td>Separate class or lambda expression</td></tr>
+<tr><td>Number of sort orders</td><td>One (natural order)</td><td>Many (custom orders)</td></tr>
+<tr><td>Modifies original class?</td><td>Yes</td><td>No</td></tr>
+<tr><td>Examples</td><td><code>String</code>, <code>Integer</code></td><td>Sort by salary, date, name</td></tr>
+</tbody>
+</table>
+<p><b>Java 8+ tip:</b> You can chain multiple custom sort rules cleanly using <code>Comparator.comparing(Employee::getName).thenComparing(Employee::getSalary)</code>.</p>
+</div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Comparable = natural order</b> — Uses <code>compareTo(o)</code> inside the class (one default order).</li><li><b>Comparator = custom order</b> — Uses <code>compare(a, b)</code> outside the class (multiple orders).</li><li><b>Java 8+ chaining</b> — Use <code>Comparator.comparing(...).thenComparing(...)</code>.</li></ul>
+</details>
+</div>
+</article><div class="cheatsheet" id="s2-cheatsheet">
+<h3>Cheat sheet: Java data structures and collections</h3>
+<table class="ref">
+<thead><tr><th>Name</th><th>What it is</th><th>When to use</th></tr></thead>
+<tbody>
+<tr><td><code>Array</code></td><td>Fixed-size contiguous collection of same-type elements.</td><td>When size is known and you want fast index access with low memory overhead.</td></tr>
+<tr><td><code>ArrayList</code></td><td>Resizable array implementation of <code>List</code> (allows duplicates, ordered).</td><td>When you do frequent reads/index lookups and add mostly at the end.</td></tr>
+<tr><td><code>LinkedList</code></td><td>Doubly linked list implementing <code>List</code> and <code>Deque</code>.</td><td>When you do frequent inserts/removes at the ends or via an iterator.</td></tr>
+<tr><td><code>HashMap</code></td><td>Unordered key-value map (one <code>null</code> key, multiple <code>null</code> values, not thread-safe).</td><td>When you need fast key-value lookups in single-threaded code.</td></tr>
+<tr><td><code>HashSet</code></td><td>Unordered set of unique elements backed by a <code>HashMap</code>.</td><td>When you need unique elements and fast membership checks without ordering.</td></tr>
+<tr><td><code>Stack</code></td><td>Legacy synchronized LIFO (last-in, first-out) stack extending <code>Vector</code>.</td><td>Avoid for new code; use <code>ArrayDeque</code> instead for stack behavior.</td></tr>
+<tr><td><code>Queue</code></td><td>Interface for processing elements in order (FIFO by default).</td><td>When items should be processed in the order they arrive.</td></tr>
+<tr><td><code>ArrayDeque</code></td><td>Resizable array double-ended queue (faster than <code>Stack</code> and <code>LinkedList</code>).</td><td>When you need a stack (LIFO) or queue (FIFO) in single-threaded code.</td></tr>
+<tr><td><code>LinkedHashMap</code></td><td><code>HashMap</code> that maintains insertion or access order.</td><td>When you need key-value lookups with predictable order (e.g., LRU cache).</td></tr>
+<tr><td><code>LinkedHashSet</code></td><td><code>HashSet</code> that maintains insertion order.</td><td>When you need unique elements in the exact order they were added.</td></tr>
+<tr><td><code>TreeMap</code></td><td>Sorted key-value map backed by a Red-Black tree.</td><td>When you need keys sorted or range queries on keys.</td></tr>
+<tr><td><code>TreeSet</code></td><td>Sorted set of unique elements backed by a <code>TreeMap</code>.</td><td>When you need unique elements kept in sorted order.</td></tr>
+<tr><td><code>Hashtable</code></td><td>Legacy synchronized key-value map (no <code>null</code> keys or values).</td><td>Avoid for new code; use <code>ConcurrentHashMap</code> for thread safety.</td></tr>
+<tr><td><code>ConcurrentHashMap</code></td><td>Thread-safe map using CAS and fine-grained locking (no <code>null</code> keys/values).</td><td>When multiple threads read and write a map concurrently.</td></tr>
+<tr><td><code>Vector</code></td><td>Legacy synchronized resizable array implementing <code>List</code>.</td><td>Avoid for new code; use <code>CopyOnWriteArrayList</code> or synchronized wrappers instead.</td></tr>
+<tr><td><code>PriorityQueue</code></td><td>Heap-based queue ordered by natural order or a custom comparator.</td><td>When you always need to process the smallest or highest-priority item first.</td></tr>
+<tr><td><code>ConcurrentLinkedDeque</code></td><td>Lock-free thread-safe double-ended queue using CAS.</td><td>When multiple threads insert/remove from both ends concurrently.</td></tr>
+<tr><td><code>CopyOnWriteArrayList</code></td><td>Thread-safe list that copies its array on every write.</td><td>When reads heavily outnumber writes across multiple threads.</td></tr>
+<tr><td><code>Collections.synchronizedMap</code></td><td>Thread-safe wrapper around a <code>Map</code> using a single lock on all operations.</td><td>When you need quick thread safety for a <code>Map</code> (e.g., <code>LinkedHashMap</code>) with low contention; prefer <code>ConcurrentHashMap</code> for high concurrency.</td></tr>
+<tr><td><code>Collections.synchronizedList</code></td><td>Thread-safe wrapper around a <code>List</code> using a single lock on all operations.</td><td>When you need a simple synchronized <code>List</code> (must still synchronize manually during iteration).</td></tr>
+</tbody>
+</table>
+</div></section>
 <section id="s4"><h2>Concurrency and JVM</h2><article data-level="Beginner">
 <h3>021 &nbsp;Process or thread? <small>Beginner</small></h3>
 <div class="answer">
@@ -9272,8 +9294,8 @@ const uiState=loadUiState()
 let printing=false,isRestoringScroll=false
 function saveUiState(){try{localStorage.setItem(uiStateKey,JSON.stringify(uiState))}catch{}}
 const secMeta={
- s2:{num:'01',desc:'HashMap, ConcurrentHashMap, ArrayList, List/Set/Queue/Map, Comparable & Iterator.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/></svg>'},
- s3:{num:'02',desc:'OOP, SOLID, JDK/JRE/JVM, main(), String, final/finally/finalize, Streams & Java 8–21.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>'},
+ s3:{num:'01',desc:'OOP, SOLID, JDK/JRE/JVM, main(), String, final/finally/finalize, Streams & Java 8–21.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>'},
+ s2:{num:'02',desc:'HashMap, ConcurrentHashMap, ArrayList, List/Set/Queue/Map, Comparable & Iterator.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/></svg>'},
  s4:{num:'03',desc:'Threads, Runnable/Callable, JMM, volatile, deadlocks, pools, Virtual Threads & GC.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>'},
  s5:{num:'04',desc:'IoC/DI, bean lifecycle, annotations, AOP, @Transactional, MVC flow & JPA N+1.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>'},
  s6:{num:'05',desc:'Service splitting, sync vs async, retries, bulkheads, CAP, Saga & Outbox.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>'},
@@ -9511,6 +9533,8 @@ function renderLibrary(){
  stopSpeechIfDetached()
  grid.classList.toggle('saved-layout',libTab==='saved')
  grid.classList.remove('is-empty')
+ const savedTools=one('#saved-tools')
+ if(savedTools)savedTools.classList.remove('show')
  let shown=0
  if(libTab==='saved'){
   const savedCards=cards.filter(c=>c.id&&savedSet.has(c.id))
@@ -9520,6 +9544,7 @@ function renderLibrary(){
    if(empty)empty.style.display='block'
    return
   }
+  if(savedTools)savedTools.classList.add('show')
   const secMap=new Map()
   savedCards.forEach(c=>{
    const sec=c.closest('section')
@@ -9582,6 +9607,7 @@ function renderLibrary(){
    clone.querySelector('.voice-ctrl')?.remove()
    attachCardControls(clone,id)
    clone.querySelectorAll('.mask').forEach(m=>{
+    if(document.body.classList.contains('practice')){m.tabIndex=0;m.title='Click or press Enter to reveal or blur'}
     m.onclick=()=>{
      if(!document.body.classList.contains('practice'))return
      m.classList.toggle('revealed')
@@ -9592,6 +9618,19 @@ function renderLibrary(){
    content.appendChild(item)
   })
   grid.append(panel,content)
+  const savedExpBtn=one('#saved-expand')
+  if(savedExpBtn){
+   const savedDets=Array.from(content.querySelectorAll('details'))
+   const syncSavedExp=()=>{savedExpBtn.textContent=savedDets.length&&savedDets.every(d=>d.open)?'Collapse all':'Expand all'}
+   savedDets.forEach(d=>d.ontoggle=syncSavedExp)
+   syncSavedExp()
+   savedExpBtn.onclick=()=>{
+    const open=savedExpBtn.textContent==='Expand all'
+    savedDets.forEach(d=>d.open=open)
+    syncSavedExp()
+    savedExpBtn.blur()
+   }
+  }
   if(empty)empty.style.display=shown?'none':'block'
   return
  }
@@ -9665,21 +9704,23 @@ filter()
 const masks=all('.mask')
 function applyPractice(active){
  document.body.classList.toggle('practice',active)
- const pBtn=one('#practice')
- if(pBtn)pBtn.setAttribute('aria-pressed',active)
- masks.forEach(m=>{
+ ;[one('#practice'),one('#saved-practice')].filter(Boolean).forEach(pBtn=>pBtn.setAttribute('aria-pressed',active))
+ const allMasks=Array.from(new Set([...masks,...all('.saved-content .mask')]))
+ allMasks.forEach(m=>{
   if(active){m.tabIndex=0;m.title='Click or press Enter to reveal or blur'}
   else{m.classList.remove('revealed');m.removeAttribute('tabindex');m.removeAttribute('title')}
  })
 }
-one('#practice').onclick=function(){
- const active=!document.body.classList.contains('practice')
- applyPractice(active)
- if(!active)this.blur()
- uiState.practice=active
- if(!active)uiState.revealed=[]
- saveUiState()
-}
+;[one('#practice'),one('#saved-practice')].filter(Boolean).forEach(pBtn=>{
+ pBtn.onclick=function(){
+  const active=!document.body.classList.contains('practice')
+  applyPractice(active)
+  if(!active)this.blur()
+  uiState.practice=active
+  if(!active)uiState.revealed=[]
+  saveUiState()
+ }
+})
 masks.forEach(m=>{
  m.onclick=()=>{
   if(!document.body.classList.contains('practice'))return
@@ -9755,22 +9796,26 @@ one('#expand').onclick=function(){const open=this.textContent==='Expand all';par
  })
 })()
 ;(function(){
- const btn=one('#font-toggle'),key='guide_v2_font_mode'
- if(!btn)return
+ const btns=[one('#font-toggle'),one('#saved-font-toggle')].filter(Boolean),key='guide_v2_font_mode'
+ if(!btns.length)return
  function apply(hand){
   document.body.classList.toggle('hand-font',hand)
-  btn.textContent=hand?'Normal font':'Hand font'
-  btn.setAttribute('aria-pressed',String(hand))
+  btns.forEach(btn=>{
+   btn.textContent=hand?'Normal font':'Hand font'
+   btn.setAttribute('aria-pressed',String(hand))
+  })
  }
  let useHand=false
  try{const v=localStorage.getItem(key);if(v==='hand')useHand=true}catch{}
  apply(useHand)
- btn.onclick=()=>{
-  useHand=!useHand
-  try{localStorage.setItem(key,useHand?'hand':'normal')}catch{}
-  apply(useHand)
-  btn.blur()
- }
+ btns.forEach(btn=>{
+  btn.onclick=()=>{
+   useHand=!useHand
+   try{localStorage.setItem(key,useHand?'hand':'normal')}catch{}
+   apply(useHand)
+   btn.blur()
+  }
+ })
 })()
 let saved;onbeforeprint=()=>{printing=true;saved=parts.map(d=>d.open);parts.forEach(d=>d.open=true)};onafterprint=()=>{parts.forEach((d,i)=>d.open=saved[i]);printing=false}
 
