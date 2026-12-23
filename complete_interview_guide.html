@@ -2691,6 +2691,7 @@ private static final Map&lt;String, String&gt; COUNTRY_CODES = Map.of("IN", "Ind
 <li><b>Start the web server, if needed.</b> In a typical Spring Boot web app, Boot starts a built-in server such as Tomcat. It uses port <code>8080</code> by default or the port you set.</li>
 <li><b>Finish startup.</b> Spring Boot runs beans that implement <code>CommandLineRunner</code> or <code>ApplicationRunner</code>. For example, <code>@Component</code> lets Spring discover a runner class during scanning. Once the runners finish successfully, Boot signals that the app is ready with <code>ApplicationReadyEvent</code>.</li>
 </ol>
+<p><b>Remember the flow</b> &nbsp; Read settings &rarr; Create container &rarr; Scan and auto-configure &rarr; Create and connect beans &rarr; Start server (web apps) &rarr; Run startup tasks &rarr; Ready</p>
 </div>
 <div class="walk mask">
 <h4>Detailed example walkthrough · How Spring Boot configures a DataSource</h4>
@@ -2778,16 +2779,6 @@ private static final Map&lt;String, String&gt; COUNTRY_CODES = Map.of("IN", "Ind
   <text x="380" y="142" text-anchor="middle" class="svg-sub">Enable graceful shutdown: server.shutdown=graceful (finishes active HTTP requests before destroying beans)</text>
 </svg>
 </figure>
-<pre data-lang="Java"><code>@Component
-public class GrpcChannelManager {
-    private ManagedChannel channel;
-
-    @PostConstruct
-    void openChannel() { this.channel = ManagedChannelBuilder.forAddress("auth", 9090).build(); }
-
-    @PreDestroy
-    void closeChannel() { if (channel != null) channel.shutdown(); }
-}</code></pre>
 <p><b>Bean scopes:</b> A bean scope defines the lifecycle of a bean and how it is shared between objects.</p>
 <ul>
 <li><b>Singleton:</b> A singleton bean is created only once and shared across the entire application context. All requests for the bean return the same instance. This is the default scope in Spring.</li>
@@ -2795,12 +2786,6 @@ public class GrpcChannelManager {
 <li><b>Request:</b> A request-scoped bean is created once per HTTP request and is destroyed at the end of the request.</li>
 <li><b>Session:</b> A session-scoped bean is created once per HTTP session and is destroyed when the session expires.</li>
 </ul></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Why <code>@PostConstruct</code> runs BEFORE AOP proxies wrap the bean</h4>
-<ol>
-<li><b>Instantiation &amp; wiring:</b> Spring calls the constructor of <code>CacheWarmupService</code> and populates its fields.</li>
-<li><b><code>@PostConstruct</code> runs on the raw target instance:</b> Notice a subtle gotcha! Because AOP proxies (like <code>@Transactional</code> or <code>@Async</code>) are applied in <code>BeanPostProcessor.postProcessAfterInitialization</code>—which runs <em>after</em> <code>@PostConstruct</code>—calling a <code>@Transactional</code> method directly inside <code>@PostConstruct</code> bypasses the transaction proxy! If startup work needs transactions, run it in an <code>ApplicationListener&lt;ContextRefreshedEvent&gt;</code> or <code>ApplicationRunner</code> instead.</li>
-<li><b>Graceful shutdown with <code>@PreDestroy</code>:</b> When Kubernetes sends <code>SIGTERM</code>, Spring Boot (with <code>server.shutdown=graceful</code>) stops accepting new requests, drains in-flight requests up to <code>spring.lifecycle.timeout-per-shutdown-phase</code>, and then closes the <code>ApplicationContext</code>, invoking <code>@PreDestroy</code> to shut down gRPC channels and flush metrics cleanly.</li>
-</ol></div>
 <h4>Key points to remember</h4>
 <ul class="mask"><li><b>Wire -&gt; Init -&gt; Proxy</b> — Dependencies inject first, then <code>@PostConstruct</code>, then AOP proxy wrapping.</li><li><b>No @Transactional in @PostConstruct</b> — Proxies aren’t applied yet; use <code>ApplicationRunner</code> instead.</li><li><b>@PreDestroy for singletons</b> — Prototype beans don’t get automatic destruction callbacks.</li><li><b>Graceful shutdown</b> — Set <code>server.shutdown=graceful</code> so active requests drain before destroy.</li></ul>
 </details>
