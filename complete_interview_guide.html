@@ -152,6 +152,14 @@ table.ref th,.walk th{color:var(--accent);font-weight:700}
 article{position:relative}
 article>h3{padding-right:48px}
 .voice-ctrl{position:absolute;top:14px;right:14px;display:inline-flex;align-items:center;gap:4px}
+.ask-chatgpt{
+  width:104px;min-height:34px;
+  display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--line);border-radius:8px;background:var(--bg);
+  font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap
+}
+.ask-chatgpt:hover,.ask-chatgpt:focus-visible{text-decoration:underline}
+@media screen{article:has(>.voice-ctrl>.ask-chatgpt)>h3{padding-right:142px}}
 .speak-btn{width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--accent);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
 .speak-btn svg{width:16px;height:16px;display:block;pointer-events:none}
 .speak-btn:hover,.speak-btn.active{background:var(--accent);color:white;border-color:var(--accent)}
@@ -2672,56 +2680,28 @@ private static final Map&lt;String, String&gt; COUNTRY_CODES = Map.of("IN", "Ind
 <div class="ir mask"><p>On startup, Spring Boot loads configuration properties, builds the <code>ApplicationContext</code>, scans packages, applies classpath-driven <code>@Conditional</code> auto-configurations, wires singleton beans, starts the embedded web server, and runs startup hooks.</p></div>
 <details>
 <summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Start from the basics:</strong> In traditional Java web apps, you built a WAR file and deployed it into a separate Tomcat installation with huge XML config files. Spring Boot turns that inside-out: your app embeds Tomcat inside a single runnable JAR and auto-configures sensible defaults based on what dependencies you added in <code>pom.xml</code> or <code>build.gradle</code>.</p>
-<figure class="diagram"><figcaption>Diagram: Spring Boot 3 startup sequence</figcaption>
-<svg viewBox="0 0 760 155" role="img" aria-label="SpringApplication.run loads Environment, builds ApplicationContext, applies AutoConfiguration, instantiates beans, starts Tomcat">
-  <rect x="12" y="34" width="128" height="68" class="svg-box-alt" rx="8"/>
-  <text x="76" y="59" text-anchor="middle" class="svg-title">1. Environment</text>
-  <text x="76" y="78" text-anchor="middle" class="svg-sub">Profiles, YAML,</text>
-  <text x="76" y="94" text-anchor="middle" class="svg-sub">env vars, args</text>
-
-  <line x1="140" y1="68" x2="164" y2="68" class="svg-arrow" marker-end="url(#arr)"/>
-
-  <rect x="168" y="34" width="142" height="68" class="svg-box" rx="8"/>
-  <text x="239" y="59" text-anchor="middle" class="svg-title">2. Scan &amp; AutoConfig</text>
-  <text x="239" y="78" text-anchor="middle" class="svg-sub">@ComponentScan +</text>
-  <text x="239" y="94" text-anchor="middle" class="svg-sub">AutoConfiguration.imports</text>
-
-  <line x1="310" y1="68" x2="334" y2="68" class="svg-arrow" marker-end="url(#arr)"/>
-
-  <rect x="338" y="34" width="134" height="68" class="svg-box" rx="8"/>
-  <text x="405" y="59" text-anchor="middle" class="svg-title">3. Refresh Context</text>
-  <text x="405" y="78" text-anchor="middle" class="svg-sub">Create singletons,</text>
-  <text x="405" y="94" text-anchor="middle" class="svg-sub">DI + AOP proxies</text>
-
-  <line x1="472" y1="68" x2="496" y2="68" class="svg-arrow" marker-end="url(#arr)"/>
-
-  <rect x="500" y="34" width="124" height="68" class="svg-box-ok" rx="8"/>
-  <text x="562" y="59" text-anchor="middle" class="svg-title">4. Web Server</text>
-  <text x="562" y="78" text-anchor="middle" class="svg-sub">Start Tomcat /</text>
-  <text x="562" y="94" text-anchor="middle" class="svg-sub">Netty on :8080</text>
-
-  <line x1="624" y1="68" x2="648" y2="68" class="svg-arrow" marker-end="url(#arr)"/>
-
-  <rect x="652" y="34" width="96" height="68" class="svg-box-ok" rx="8"/>
-  <text x="700" y="59" text-anchor="middle" class="svg-title">5. Ready</text>
-  <text x="700" y="78" text-anchor="middle" class="svg-sub">Runners +</text>
-  <text x="700" y="94" text-anchor="middle" class="svg-sub">ReadyEvent</text>
-
-  <text x="380" y="132" text-anchor="middle" class="svg-sub">@SpringBootApplication = @SpringBootConfiguration + @EnableAutoConfiguration + @ComponentScan</text>
-</svg>
-</figure>
-<pre data-lang="Shell"><code># Debug exactly WHY an auto-configuration matched or was skipped at startup:
-java -jar app.jar --debug</code></pre></div>
-<div class="walk mask"><h4>Detailed example walkthrough · How Auto-Configuration decides whether to create a DataSource</h4>
+<div class="basics mask">
+<p><strong>Start from the basics.</strong> A Java program starts in its <code>main()</code> method. In a Spring Boot app, <code>main()</code> calls <code>SpringApplication.run()</code>. That call tells Spring Boot to set up the app.</p>
+<p>When <code>SpringApplication.run()</code> starts the app, Spring reads <code>@SpringBootApplication</code> on the main class. This annotation brings together three instructions used in the steps below.</p>
 <ol>
-<li><b>Main class annotation:</b> Your <code>Application</code> class carries <code>@SpringBootApplication</code>, which triggers scanning from your root package downward (that’s why the main class belongs in the top-level package like <code>com.company.orders</code>!).</li>
-<li><b>Reading auto-configuration candidates:</b> Spring Boot 3 reads <code>META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports</code> inside <code>spring-boot-autoconfigure.jar</code> and evaluates <code>@Conditional*</code> annotations.</li>
-<li><b>Conditional evaluation in action:</b> <code>DataSourceAutoConfiguration</code> checks <code>@ConditionalOnClass(DataSource.class)</code> and <code>@ConditionalOnMissingBean(DataSource.class)</code>. If PostgreSQL + HikariCP are in <code>pom.xml</code> and you didn’t define your own custom <code>DataSource</code> bean, Spring Boot creates a HikariCP pool automatically from <code>spring.datasource.*</code>. If you <em>did</em> define your own <code>@Bean DataSource</code>, Spring Boot politely backs off!</li>
-<li><b>Embedded server &amp; readiness:</b> Tomcat binds port 8080, Actuator marks <code>/actuator/health/readiness</code> as <code>UP</code> once <code>ApplicationReadyEvent</code> fires, and traffic begins arriving.</li>
-</ol></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>@SpringBootApplication</b> — Combines configuration, component scan, and auto-configuration.</li><li><b>Conditional auto-config</b> — Applies defaults via <code>@ConditionalOnClass</code> and <code>@ConditionalOnMissingBean</code>.</li><li><b>Custom beans win</b> — Defining your own <code>@Bean</code> overrides Spring Boot’s default.</li><li><b>Use --debug flag</b> — Prints the full report showing why auto-configs matched or skipped.</li></ul>
+<li><b>Read the settings.</b> Spring Boot reads settings from places like <code>application.properties</code>, environment variables, and command-line arguments. For example, <code>server.port=8081</code> tells the web server which port to use.</li>
+<li><b>Create the Spring container.</b> Spring creates an <code>ApplicationContext</code>. This is where it manages the objects your app uses, called <b>beans</b>. <code>@SpringBootConfiguration</code>, the first part of <code>@SpringBootApplication</code>, marks the main class as a place Spring can read setup instructions. A method marked with <code>@Bean</code> tells Spring to manage the object that method returns.</li>
+<li><b>Find what to set up.</b> <code>@ComponentScan</code> tells Spring to look in the main class's package and its subpackages for classes marked with annotations like <code>@Service</code> and <code>@RestController</code>. <code>@EnableAutoConfiguration</code> tells Boot to check which defaults fit the app's libraries, settings, and existing beans.</li>
+<li><b>Create and connect the beans.</b> If a controller's constructor asks for a service, Spring passes in the service bean. This is <b>dependency injection</b>. <code>@Autowired</code> can mark the constructor Spring should use. With a single constructor, Spring uses it automatically.</li>
+<li><b>Start the web server, if needed.</b> In a typical Spring Boot web app, Boot starts a built-in server such as Tomcat. It uses port <code>8080</code> by default or the port you set.</li>
+<li><b>Finish startup.</b> Spring Boot runs beans that implement <code>CommandLineRunner</code> or <code>ApplicationRunner</code>. For example, <code>@Component</code> lets Spring discover a runner class during scanning. Once the runners finish successfully, Boot signals that the app is ready with <code>ApplicationReadyEvent</code>.</li>
+</ol>
+</div>
+<div class="walk mask">
+<h4>Detailed example walkthrough · How Spring Boot configures a DataSource</h4>
+<p>Suppose your app stores data in PostgreSQL. A <code>DataSource</code> is the object your app asks for a database connection when it needs to read or save data.</p>
+<ol>
+<li><b>Read the database settings.</b> Boot uses <code>@ConfigurationProperties</code> to copy settings such as <code>spring.datasource.url</code>, <code>spring.datasource.username</code>, and <code>spring.datasource.password</code> into its database settings object. For example, <code>jdbc:postgresql://localhost:5432/orders</code> points to a database named <code>orders</code> on your machine.</li>
+<li><b>Check whether the default setup fits.</b> <code>@EnableAutoConfiguration</code> lets Boot consider its built-in database setup. In that setup, <code>@ConditionalOnClass</code> checks whether required classes are available. This app includes <code>spring-boot-starter-jdbc</code> and the PostgreSQL driver, and Boot uses the URL to work out which driver to use. <code>@ConditionalOnMissingBean</code> lets Boot skip the default <code>DataSource</code> if you already provided one.</li>
+<li><b>Create the DataSource.</b> When the conditions match, a <code>@Bean</code> method in Boot's configuration creates the <code>DataSource</code>, and Spring manages the returned object. In this example it uses HikariCP, the pool included with the JDBC starter. The pool lets the app reuse database connections across queries.</li>
+<li><b>Use it to run a query.</b> A class marked with <code>@Repository</code> can ask for <code>JdbcTemplate</code> in its constructor. Spring passes it in, and <code>JdbcTemplate</code> borrows a connection from the <code>DataSource</code> for the query. When the work is done, the connection goes back to the pool.</li>
+</ol>
+</div>
 </details>
 </div>
 </article>
@@ -6082,7 +6062,6 @@ acks=all: Producer ──(send)──▶ Leader ──▶ Followers in ISR copy 
 
 Producer times out &amp; retries SAME batch:
 Producer (PID=7001) ──(Batch seq=5: Order #42)──▶ Leader P0 (sees seq=5 already saved! Skips write, returns ACK! ✅)</pre>
-<p class="mask prose"><a href="https://kafka.apache.org/41/configuration/producer-configs/">Official Apache Kafka Producer Configs ↗</a></p>
 <div class="walk mask"><h4>Detailed example · What idempotent producer DOES and DOES NOT prevent</h4>
 <p class="prose"><b>What it DOES prevent:</b> Your Order Service calls <code>send()</code> <b>once</b> for Order #42. The broker writes offset 85, the ACK drops, and the Kafka client automatically retries. Because <code>(PID=7001, Partition=0, seq=5)</code> matches, Kafka keeps only <b>one copy</b> at offset 85.</p>
 <p class="prose"><b>What it does NOT prevent:</b> Suppose the user clicks "Buy" twice, or your Order Service crashes and restarts (getting a brand-new <code>PID=7002</code>) and your application calls <code>producer.send()</code> a <i>second time</i> for the same order! To Kafka, that is a brand-new message with a new PID and sequence <code>0</code>, so Kafka writes a second record. That is why consumers still need a stable business <code>eventId</code> for end-to-end deduplication!</p></div>
@@ -6394,7 +6373,6 @@ kafka-consumer-groups.sh --bootstrap-server localhost:9092 \
 <pre class="mask">At-most-once:  poll() ─▶ commit offset ─▶ [CRASH!] ─▶ DB write skipped ❌ (Data Loss)
 At-least-once: poll() ─▶ DB write OK   ─▶ [CRASH!] ─▶ offset not committed ─▶ Re-delivered! (Make handler idempotent ✅)
 Exactly-once:  BEGIN TX ─▶ read input ─▶ write output topic + commit input offset atomically ─▶ COMMIT TX ✅</pre>
-<p class="mask prose"><a href="https://kafka.apache.org/41/design/design/">Official Apache Kafka Delivery Semantics Docs ↗</a></p>
 <div class="walk mask"><h4>Detailed example · How Kafka Transactions + <code>read_committed</code> achieve EOS</h4>
 <p class="prose">Suppose a Fraud Filter service reads from <code>payments-raw</code>, scores each payment, and writes approved records to <code>payments-clean</code>. Without transactions, it could write to <code>payments-clean</code> and crash before committing its offset on <code>payments-raw</code>—producing a duplicate in <code>payments-clean</code>.</p>
 <p class="prose">With Kafka Transactions (configuring <code>transactional.id=fraud-filter-1</code>), the service wraps both actions inside one atomic Kafka transaction: <code>producer.beginTransaction()</code> → <code>producer.send(to "payments-clean")</code> → <code>producer.sendOffsetsToTransaction(inputOffsets)</code> → <code>producer.commitTransaction()</code>. Either <b>both</b> the output record and the input offset commit together, or <b>both</b> roll back! Downstream consumers on <code>payments-clean</code> set <code>isolation.level=read_committed</code> (instead of the default <code>read_uncommitted</code>) so they never see uncommitted or aborted transactional messages.</p></div>
@@ -6576,7 +6554,6 @@ public void handleOrder(OrderEvent event) {
 public void handleDlt(OrderEvent event, @Header(KafkaHeaders.RECEIVED_TOPIC) String topic) {
   log.error("Exhausted retries; moved to DLT {} for event {}", topic, event.eventId());
 }</code></pre>
-<p class="mask prose"><a href="https://docs.spring.io/spring-kafka/reference/retrytopic/how-the-pattern-works.html">Official Spring Kafka Non-Blocking Retry Docs ↗</a></p>
 <div class="walk mask"><h4>Detailed example · The critical ordering trade-off with <code>@RetryableTopic</code></h4>
 <p class="prose">Suppose Order #42 has two events: <code>OrderCreated</code> (at 10:00:00) and <code>OrderCancelled</code> (at 10:00:02). <code>OrderCreated</code> hits a transient network error and gets moved to <code>orders-retry-0</code> (waiting 5 seconds). Meanwhile, the main <code>orders</code> consumer keeps moving and processes <code>OrderCancelled</code> immediately—<b>BEFORE</b> <code>OrderCreated</code> is retried!</p>
 <p class="prose"><b>Rule of thumb:</b> Use <code>@RetryableTopic</code> for independent events (emails, SMS, webhooks, audit logs) where throughput &amp; isolation matter most. Avoid it—or add DB version/state-machine checks—when strict per-key ordering is required. Also note: Spring recommends <code>AckMode.RECORD</code> (the simplest pairing) with <code>@RetryableTopic</code>, and you should never blindly mix it with a custom global <code>DefaultErrorHandler</code>.</p></div>
@@ -9710,6 +9687,21 @@ function makeBookmarkBtn(topicId){
 function attachCardControls(card,topicId){
  const wrap=document.createElement('div')
  wrap.className='voice-ctrl'
+ const heading=card.querySelector('h3')?.cloneNode(true)
+ if(heading){
+  heading.querySelectorAll('small,.q-num-badge').forEach(el=>el.remove())
+  const question=heading.textContent.replace(/\s+/g,' ').trim()
+  if(question){
+   const link=document.createElement('a')
+   link.className='ask-chatgpt'
+   link.href='https://chatgpt.com/?q='+encodeURIComponent(question)
+   link.target='_blank'
+   link.rel='noopener noreferrer'
+   link.textContent='Ask ChatGPT'
+   link.setAttribute('aria-label','Ask ChatGPT (opens in a new tab): '+question)
+   wrap.append(link)
+  }
+ }
  wrap.append(makeBookmarkBtn(topicId))
  card.appendChild(wrap)
 }
