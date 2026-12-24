@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Model N • Platform Engineer interview questions</title>
+<style>body{margin:0;background:#f4f6fa;color:#192e42;font:17px/1.6 system-ui}main{max-width:740px;margin:auto;padding:36px 5%}header,section{padding:clamp(18px,4vw,34px);border-radius:18px;background:white;margin-bottom:18px}header{background:#103446;color:white}header a,small{color:#8debd6}small{letter-spacing:.1em}h1,h2{line-height:1.2;margin:12px 0}h1{font-size:clamp(28px,5vw,44px)}h2{font-size:22px}ol{padding-left:2em;margin-bottom:0}li{padding:9px 0 9px 7px;border-top:1px solid #e3eaef}li::marker{color:#087365;font-weight:700}a{text-underline-offset:4px}</style></head>
+<body><main><header><small>JAVA BACKEND &nbsp; / &nbsp; 24 DEC 2026</small><h1>Model N<br>Platform Engineer</h1><p>21 interview questions grouped by topic. The author did not specify the number of rounds.</p><a href="https://www.linkedin.com/posts/kolisetty-surya-mahesh-k789_java-springboot-modeln-share-7541116745583935488--AZU/">Surya Mahesh Kolisetty on LinkedIn</a> · 24 Dec 2026</header>
+<section><h2>Java concurrency</h2><ol start="1"><li>Can a default Spring Boot app serve simultaneous requests? Describe how it assigns the work.</li>
+<li>Two threads change the same object. How would you protect its state?</li>
+<li>Compare synchronized, ReentrantLock and AtomicInteger. When would you choose each?</li>
+<li>How does ConcurrentHashMap coordinate updates while allowing reads?</li>
+<li>Design a producer–consumer queue for a producer that persistently outpaces its workers.</li>
+<li>When should a transaction lock data up front, and when should it check for conflicts at write time? Give examples of both.</li>
+<li>How would you distinguish deadlock from thread starvation in a live JVM?</li></ol></section>
+<section><h2>Diagnosing production latency</h2><ol start="8"><li>An endpoint that took milliseconds now takes 20–30 seconds. How would you trace the slowdown from client to service?</li>
+<li>How would you combine metrics, logs and traces to isolate the failing service?</li>
+<li>What does each trace ID and span ID identify? How would you follow one request across services?</li>
+<li>How would you find the slow downstream call in Jaeger or Zipkin?</li>
+<li>Grafana shows a latency spike while logs look normal. What evidence would you check next?</li>
+<li>How would you separate database delays from thread pool saturation, network delays or a slow external API?</li></ol></section>
+<section><h2>Spring Boot and REST</h2><ol start="14"><li>Walk through a request from DispatcherServlet to the final HTTP response.</li>
+<li>How does Spring manage beans? What happens when concurrent requests reach the same singleton?</li>
+<li>How would you keep a REST endpoint safe when several callers update shared data?</li>
+<li>How would you configure Spring Security to allow public routes and restrict the others?</li>
+<li>Trace JWT authentication through the security filters. Where is the token checked?</li></ol></section>
+<section><h2>Kafka and distributed systems</h2><ol start="19"><li>A consumer finishes handling a record and crashes before recording its offset. What will it read after restarting?</li>
+<li>How would you ensure a redelivered event has no duplicate business effect?</li>
+<li>Consumer lag keeps growing. How would you diagnose the cause and help consumers catch up?</li></ol></section>
+</main></body></html>
