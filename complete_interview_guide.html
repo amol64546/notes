@@ -753,7 +753,122 @@ class PriorityOrderSender extends OrderSender {
 </details>
 </div>
 </article>
+<article data-level="Intermediate">
+<h3>154 &nbsp;Constructors and constructor chaining in Java <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>Constructors initialize new objects, share the class name, and have no return type. <b>Constructor chaining</b> lets one constructor call another using <code>this(...)</code> (same class) or <code>super(...)</code> (parent class) as the very first statement to avoid duplicating setup logic.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><ul><li><b>Constructor rules:</b> Same name as class, no return type, not inherited. If you write a parameterized constructor, Java stops generating the default no-arg constructor.</li><li><b>Constructor chaining:</b> Use <code>this(...)</code> to reuse another constructor in the same class, or <code>super(...)</code> to call the parent constructor. Must be the first statement.</li><li><b>Object initialization order:</b> Parent constructor → Instance initializer blocks → Constructor body.</li><li><b>No destructor in Java:</b> Garbage Collection automatically reclaims unreachable heap objects.</li></ul>
+<pre data-lang="Java"><code>class User {
+    private final String name;
+    private final String role;
+
+    User(String name) {
+        this(name, "USER"); // Chaining within the same class
+    }
+
+    User(String name, String role) {
+        super(); // Implicit if omitted; calls parent constructor
+        this.name = name;
+        this.role = role;
+    }
+}</code></pre></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b><code>this()</code> vs <code>super()</code></b> — Cannot both appear as the first line in the same constructor.</li><li><b>Implicit <code>super()</code></b> — Inserted automatically if you write neither <code>this(...)</code> nor <code>super(...)</code>.</li><li><b>Default constructor disappears</b> — Adding any custom constructor removes the compiler-generated no-arg one.</li><li><b>Not inherited</b> — Constructors can be overloaded, never overridden.</li></ul>
+</details>
+</div>
+</article>
+<article data-level="Beginner">
+<h3>156 &nbsp;What is the difference between <code>this</code> and <code>super</code>? <small>Beginner</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p><code>this</code> is a reference to the <b>current class object</b>, used to access its own fields, methods, or constructors (resolving naming conflicts with local variables/parameters). <code>super</code> refers to the <b>immediate parent class</b>, used to access shadowed parent fields, overridden parent methods, or parent constructors.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask">
+<table class="ref mask">
+<thead><tr><th>Aspect</th><th><code>this</code></th><th><code>super</code></th></tr></thead>
+<tbody>
+<tr><td><b>Refers to</b></td><td>Current class instance.</td><td>Immediate parent (superclass) part of the current instance.</td></tr>
+<tr><td><b>Fields</b></td><td>Accesses current object’s field (e.g., distinguishing <code>this.name = name</code>).</td><td>Accesses parent class field hidden/shadowed by a subclass field.</td></tr>
+<tr><td><b>Methods</b></td><td>Calls a method on the current object (implicit if omitted).</td><td>Calls an overridden method in the immediate parent class.</td></tr>
+<tr><td><b>Constructors</b></td><td><code>this(...)</code> invokes another constructor in the same class.</td><td><code>super(...)</code> invokes a constructor in the parent class.</td></tr>
+<tr><td><b>Pass / Return</b></td><td>Can be passed as an argument or returned (e.g., fluent APIs / builders).</td><td>Cannot be returned or passed as a standalone reference.</td></tr>
+<tr><td><b>In <code>static</code> context</b></td><td>Not allowed (no current instance).</td><td>Not allowed (no current instance).</td></tr>
+</tbody>
+</table>
+<pre data-lang="Java"><code>class Animal {
+    String type = "Animal";
+    Animal(String type) { this.type = type; }
+    void speak() { System.out.println("Generic sound"); }
+}
+
+class Dog extends Animal {
+    String type = "Dog";
+
+    Dog() {
+        this("Canine"); // Calls Dog(String) in the same class
+    }
+
+    Dog(String type) {
+        super(type); // Calls Animal(String) in the parent class
+        System.out.println(this.type);  // "Dog" (current class field)
+        System.out.println(super.type); // "Canine" (parent class field)
+    }
+
+    @Override
+    void speak() {
+        super.speak(); // Calls Animal.speak()
+        System.out.println("Bark");
+    }
+}</code></pre>
+<p><b>Common interview traps:</b></p>
+<ul>
+<li><b>Cannot combine <code>this()</code> and <code>super()</code>:</b> Both must be the very first statement in a constructor, so only one can appear in a given constructor.</li>
+<li><b>No <code>super.super</code>:</b> <code>super</code> only reaches the immediate parent class; you cannot bypass it to reach a grandparent.</li>
+<li><b>No <code>static</code> usage:</b> Neither keyword works inside <code>static</code> methods or <code>static</code> blocks because they belong to the class, not an object.</li>
+</ul>
+</div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Current vs parent</b> — <code>this</code> targets the current object; <code>super</code> targets its immediate superclass.</li><li><b>Resolve shadowing</b> — <code>this.x</code> resolves parameter shadowing; <code>super.x</code> reaches a hidden parent field.</li><li><b>First-line rule</b> — <code>this(...)</code> and <code>super(...)</code> must be first in a constructor, so they are mutually exclusive.</li><li><b>No <code>super.super</code></b> — Only accesses the direct parent class, never grandparents.</li><li><b>No <code>static</code> context</b> — Both require an object instance.</li></ul>
+</details>
+</div>
+</article>
 <div class="subhead" id="s3-core-java">Core Java</div>
+<article data-level="Beginner">
+<h3>155 &nbsp;What is Java and what are its key features? <small>Beginner</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p><b>Java</b> is a high-level, object-oriented, strongly typed, and platform-independent programming language built around <b>Write Once, Run Anywhere (WORA)</b>. Java source code compiles to platform-neutral <b>bytecode</b> (<code>.class</code>), which any operating system with a compatible JVM can execute—making it a reliable choice for enterprise backends, APIs, and distributed systems.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask">
+<p>Unlike languages that compile straight to OS-specific machine code, Java uses a two-step pipeline: <code>javac</code> compiles <code>.java</code> files into <b>bytecode</b>, and the <b>JVM</b> loads, verifies, interprets, and JIT-compiles that bytecode for the host machine.</p>
+<table class="ref mask">
+<thead><tr><th>Feature</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td><b>Platform Independent</b></td><td>Compiled bytecode runs on any OS with a JVM (<b>WORA</b>).</td></tr>
+<tr><td><b>Object-Oriented</b></td><td>Organizes code around classes, objects, encapsulation, inheritance, polymorphism, and abstraction.</td></tr>
+<tr><td><b>Simple</b></td><td>Clean syntax without manual pointer arithmetic, header files, or operator overloading.</td></tr>
+<tr><td><b>Secured</b></td><td>Runs inside the JVM sandbox with bytecode verification, no raw pointers, and strong type checking.</td></tr>
+<tr><td><b>Robust</b></td><td>Automatic Garbage Collection, compile-time type checks, array bounds checks, and structured exception handling.</td></tr>
+<tr><td><b>Architecture Neutral</b></td><td>Fixed sizes for primitive types (e.g., <code>int</code> is always 32-bit) across CPUs and OSes.</td></tr>
+<tr><td><b>Portable</b></td><td>No implementation-dependent behavior for core data types; bytecode moves easily between platforms.</td></tr>
+<tr><td><b>Multithreaded</b></td><td>Built-in concurrency support (<code>Thread</code>, executors, virtual threads) to run tasks concurrently.</td></tr>
+<tr><td><b>High Performance</b></td><td>The JIT compiler optimizes hot bytecode paths into native machine code at runtime.</td></tr>
+<tr><td><b>Distributed</b></td><td>Rich networking and API support (HTTP, sockets, REST/gRPC, microservices) out of the box.</td></tr>
+<tr><td><b>Dynamic</b></td><td>Loads classes on demand at runtime and supports reflection and dynamic proxies.</td></tr>
+</tbody>
+</table>
+<p><b>Classic follow-up — Is Java 100% object-oriented?</b> No. Because it has <b>primitive types</b> (<code>int</code>, <code>long</code>, <code>boolean</code>, etc.) and <code>static</code> members that belong to classes rather than objects, Java is mostly—not purely—object-oriented.</p>
+</div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>WORA via bytecode</b> — <code>.java</code> → bytecode (<code>.class</code>) → JVM runs on any OS.</li><li><b>JVM is platform-dependent</b> — Your bytecode is portable, though each OS needs its own JVM.</li><li><b>Robust &amp; safe</b> — Strong typing, no raw pointers, automatic GC, and exception handling.</li><li><b>Fast via JIT</b> — Interprets startup code and compiles hot paths to native code.</li><li><b>Not 100% pure OOP</b> — Primitives and <code>static</code> members are exceptions.</li></ul>
+</details>
+</div>
+</article>
 <article data-level="Beginner">
 <h3>015 &nbsp;How do == and equals differ? <small>Beginner</small></h3>
 <div class="answer">
@@ -918,6 +1033,41 @@ System.out.println(a == d);       // true  (intern() points to pool)</code></pre
 </div>
 </article>
 <article data-level="Intermediate">
+<h3>145 &nbsp;How do Lambdas and Functional Interfaces work? <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>A <b>lambda</b> is a short, anonymous implementation of a <b>functional interface</b> (an interface with exactly one abstract method). It lets you pass behavior directly as a method argument instead of writing a full anonymous inner class.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask">
+<p>Before Java 8, passing a simple rule (like "check if an order is paid") meant creating a verbose anonymous inner class. A <b>lambda</b> lets you write just the parameters and body—like <code>o -&gt; o.isPaid()</code>—or even shorter using a <b>method reference</b> like <code>Order::isPaid</code>.</p>
+<table class="ref">
+<thead><tr><th>Functional Interface</th><th>Signature</th><th>Common Use</th></tr></thead>
+<tbody>
+<tr><td><code>Predicate&lt;T&gt;</code></td><td><code>boolean test(T t)</code></td><td><code>filter(...)</code>, <code>anyMatch(...)</code></td></tr>
+<tr><td><code>Function&lt;T, R&gt;</code></td><td><code>R apply(T t)</code></td><td><code>map(...)</code>, <code>flatMap(...)</code></td></tr>
+<tr><td><code>Consumer&lt;T&gt;</code></td><td><code>void accept(T t)</code></td><td><code>forEach(...)</code>, <code>peek(...)</code></td></tr>
+<tr><td><code>Supplier&lt;T&gt;</code></td><td><code>T get()</code></td><td><code>Optional.orElseGet(...)</code>, <code>Stream.generate(...)</code></td></tr>
+</tbody>
+</table>
+<pre data-lang="Java"><code>// Anonymous inner class (old)
+Predicate&lt;Order&gt; oldCheck = new Predicate&lt;Order&gt;() {
+    @Override public boolean test(Order o) { return o.isPaid(); }
+};
+
+// Lambda expression (Java 8+)
+Predicate&lt;Order&gt; lambdaCheck = o -&gt; o.isPaid();
+
+// Method reference (even cleaner)
+Predicate&lt;Order&gt; refCheck = Order::isPaid;</code></pre>
+<p><b>Effectively final rule:</b> A lambda can read local variables from the surrounding method only if they are <code>final</code> or <b>effectively final</b> (never reassigned after being initialized).</p>
+</div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Functional interface</b> — Has exactly one abstract method (marked with <code>@FunctionalInterface</code>).</li><li><b>Pass behavior as data</b> — Replaces bulky anonymous inner classes.</li><li><b>Method references</b> — <code>Class::method</code> is shorthand for simple lambdas.</li><li><b>Effectively final</b> — Captured local variables inside a lambda cannot be reassigned.</li></ul>
+</details>
+</div>
+</article>
+<article data-level="Intermediate">
 <h3>019 &nbsp;How does the Stream API work? <small>Intermediate</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -989,49 +1139,15 @@ List&lt;String&gt; allTags = posts.stream()
 </details>
 </div>
 </article>
-<article data-level="Intermediate">
-<h3>145 &nbsp;How do Lambdas and Functional Interfaces work? <small>Intermediate</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>A <b>lambda</b> is a short, anonymous implementation of a <b>functional interface</b> (an interface with exactly one abstract method). It lets you pass behavior directly as a method argument instead of writing a full anonymous inner class.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask">
-<p>Before Java 8, passing a simple rule (like "check if an order is paid") meant creating a verbose anonymous inner class. A <b>lambda</b> lets you write just the parameters and body—like <code>o -&gt; o.isPaid()</code>—or even shorter using a <b>method reference</b> like <code>Order::isPaid</code>.</p>
-<table class="ref">
-<thead><tr><th>Functional Interface</th><th>Signature</th><th>Common Use</th></tr></thead>
-<tbody>
-<tr><td><code>Predicate&lt;T&gt;</code></td><td><code>boolean test(T t)</code></td><td><code>filter(...)</code>, <code>anyMatch(...)</code></td></tr>
-<tr><td><code>Function&lt;T, R&gt;</code></td><td><code>R apply(T t)</code></td><td><code>map(...)</code>, <code>flatMap(...)</code></td></tr>
-<tr><td><code>Consumer&lt;T&gt;</code></td><td><code>void accept(T t)</code></td><td><code>forEach(...)</code>, <code>peek(...)</code></td></tr>
-<tr><td><code>Supplier&lt;T&gt;</code></td><td><code>T get()</code></td><td><code>Optional.orElseGet(...)</code>, <code>Stream.generate(...)</code></td></tr>
-</tbody>
-</table>
-<pre data-lang="Java"><code>// Anonymous inner class (old)
-Predicate&lt;Order&gt; oldCheck = new Predicate&lt;Order&gt;() {
-    @Override public boolean test(Order o) { return o.isPaid(); }
-};
-
-// Lambda expression (Java 8+)
-Predicate&lt;Order&gt; lambdaCheck = o -&gt; o.isPaid();
-
-// Method reference (even cleaner)
-Predicate&lt;Order&gt; refCheck = Order::isPaid;</code></pre>
-<p><b>Effectively final rule:</b> A lambda can read local variables from the surrounding method only if they are <code>final</code> or <b>effectively final</b> (never reassigned after being initialized).</p>
-</div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Functional interface</b> — Has exactly one abstract method (marked with <code>@FunctionalInterface</code>).</li><li><b>Pass behavior as data</b> — Replaces bulky anonymous inner classes.</li><li><b>Method references</b> — <code>Class::method</code> is shorthand for simple lambdas.</li><li><b>Effectively final</b> — Captured local variables inside a lambda cannot be reassigned.</li></ul>
-</details>
-</div>
-</article>
 <article data-level="Beginner">
-<h3>020 &nbsp;When would you use Optional? <small>Beginner</small></h3>
+<h3>020 &nbsp;What is <code>Optional</code> in Java? <small>Beginner</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
-<div class="ir mask"><p>Use <code>Optional&lt;T&gt;</code> as a method return type when a result may legitimately be absent, forcing callers to handle the missing case cleanly. Avoid using <code>Optional</code> for fields, parameters, or collections.</p></div>
+<div class="ir mask"><p><b><code>Optional&lt;T&gt;</code></b> (introduced in <b>Java 8</b>, <code>java.util.Optional</code>) is a container object that may or may not hold a non-null value. It makes absence explicit to help prevent <code>NullPointerException</code>—use it as a method return type when a result may legitimately be missing, and avoid it for fields, parameters, or collections.</p></div>
 <details>
 <summary>Detailed explanation</summary>
 <div class="basics mask"><p>Historically, a method like <code>findUser(id)</code> returned <code>null</code> when nothing was found. Callers often forgot to write <code>if (user == null)</code>, causing a crash far away in another class. Wrapping the return type in <code>Optional&lt;User&gt;</code> puts a visible warning label right on the method signature: <em>"This box might be empty—handle both cases!"</em></p>
+<p><b>Creating an <code>Optional</code>:</b> <code>Optional.of(val)</code> (throws <code>NullPointerException</code> if <code>val</code> is <code>null</code>), <code>Optional.ofNullable(val)</code> (empty if <code>null</code>), or <code>Optional.empty()</code>.</p>
 <table class="ref">
 <thead><tr><th>Method</th><th>Behavior</th><th>Safe / Best Practice?</th></tr></thead>
 <tbody>
@@ -1096,34 +1212,38 @@ String displayName = userRepo.findByEmail(email)
 <div class="ir mask"><p><code>main()</code> is <code>public static void main(String[] args)</code> so the JVM can invoke it from anywhere without creating an object and expects no return value. You can overload it or mark it <code>synchronized</code>, but you cannot override it or change its signature for program startup.</p></div>
 <details>
 <summary>Detailed explanation</summary>
-<div class="basics mask"><table class="mask"><tr><th>Interview Question</th><th>Answer</th></tr>
+<div class="basics mask"><table class="ref mask"><thead><tr><th>Interview Question</th><th>Answer</th></tr></thead>
+<tbody>
 <tr><td><b>Why <code>public</code>?</b></td><td>So the JVM outside the package can access and invoke it.</td></tr>
 <tr><td><b>Why <code>static</code>?</b></td><td>So the JVM can call it without instantiating the class first.</td></tr>
 <tr><td><b>Can we overload <code>main()</code>?</b></td><td>Yes (e.g., <code>main(int x)</code>), but the JVM only starts from <code>main(String[] args)</code>.</td></tr>
 <tr><td><b>Can we override <code>main()</code>?</b></td><td>No; <code>static</code> methods are hidden (resolved at compile time), not overridden.</td></tr>
 <tr><td><b>Can we mark it <code>synchronized</code>?</b></td><td>Yes, valid syntax; locks on the class monitor (<code>MyClass.class</code>).</td></tr>
+<tr><td><b>Can we mark it <code>final</code>?</b></td><td>Yes, valid syntax and runs normally; prevents subclasses from declaring a hiding <code>main(String[])</code> method.</td></tr>
 <tr><td><b>Can we change return type / make it <code>private</code>?</b></td><td>Compiles fine, but JVM won’t launch it as an entry point (throws error at runtime).</td></tr>
 <tr><td><b>How to call non-static method from <code>main</code>?</b></td><td>Create an instance of the class (<code>new App().run()</code>) and invoke it.</td></tr>
-<tr><td><b>Other arg forms?</b></td><td><code>String... args</code> (varargs) or <code>final String[] args</code> work for startup; other types won’t.</td></tr></table></div>
+<tr><td><b>Other arg forms?</b></td><td><code>String... args</code> (varargs) or <code>final String[] args</code> work for startup; other types won’t.</td></tr>
+</tbody></table></div>
 <h4>Key points to remember</h4>
 <ul class="mask"><li><b>Overload = Yes, Override = No</b> — Static methods belong to the class, not objects.</li><li><b>Startup signature</b> — JVM looks specifically for <code>public static void main(String[])</code> (or varargs).</li><li><b>Java 21+ preview / 25</b> — Instance/compact main exists in newer simplified source features, though classic signature remains standard.</li></ul>
 </details>
 </div>
 </article>
-<article data-level="Intermediate">
-<h3>113 &nbsp;Explain variable types, constructors, constructor chaining &amp; static members <small>Intermediate</small></h3>
+<article data-level="Beginner">
+<h3>113 &nbsp;Types of variables in Java <small>Beginner</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
-<div class="ir mask"><p>Java has local (stack), instance (heap per object), and static (shared per class) variables. Constructors initialize new objects and can chain with <code>this()</code> (same class) or <code>super()</code> (parent class) as the very first line. Static blocks run once when the class loads.</p></div>
+<div class="ir mask"><p>Java has three types of variables: <b>local</b> (declared inside methods/blocks, stored on the thread stack), <b>instance</b> (one copy per object, stored on the heap), and <b>static (class)</b> (one shared copy per classloader, stored with class metadata in Metaspace).</p></div>
 <details>
 <summary>Detailed explanation</summary>
-<div class="basics mask"><table class="mask"><tr><th>Variable Type</th><th>Where stored</th><th>Lifetime &amp; default value</th></tr>
+<div class="basics mask"><table class="ref mask"><thead><tr><th>Variable Type</th><th>Where stored</th><th>Lifetime &amp; default value</th></tr></thead>
+<tbody>
 <tr><td><b>Local</b></td><td>Thread stack</td><td>Method scope; <b>no default</b> (must initialize before use)</td></tr>
 <tr><td><b>Instance</b></td><td>Heap (inside object)</td><td>Lives with object; gets default (<code>0</code>, <code>false</code>, <code>null</code>)</td></tr>
-<tr><td><b>Static (class)</b></td><td>Metaspace / class metadata</td><td>One shared copy per classloader; initialized on class load</td></tr></table>
-<ul><li><b>Constructor rules:</b> Same name as class, no return type, not inherited. If you write a parameterized constructor, Java stops generating the default no-arg constructor.</li><li><b>Constructor chaining:</b> Use <code>this(...)</code> to reuse another constructor in the same class, or <code>super(...)</code> to call the parent constructor. Must be the first statement.</li><li><b>Initialization order:</b> Static blocks (once on class load) → Instance initializer blocks → Constructor body.</li><li><b>No destructor in Java:</b> Garbage Collection automatically reclaims unreachable heap objects.</li></ul></div>
+<tr><td><b>Static (class)</b></td><td>Metaspace / class metadata</td><td>One shared copy per classloader; initialized on class load</td></tr>
+</tbody></table></div>
 <h4>Key points to remember</h4>
-<ul class="mask"><li><b>Local variables have no default</b> — Instance and static fields do.</li><li><b><code>this()</code> vs <code>super()</code></b> — Cannot both appear as the first line in the same constructor.</li><li><b>Static context</b> — Cannot directly access instance variables/methods without an object reference.</li></ul>
+<ul class="mask"><li><b>Local variables have no default</b> — Instance and static fields get default values automatically.</li><li><b>Scope drives lifetime</b> — Local ends with the method, instance with the object, static with the classloader.</li><li><b>One copy vs many</b> — Each object gets its own instance fields; all objects share static fields.</li></ul>
 </details>
 </div>
 </article>
@@ -1252,7 +1372,29 @@ u.name(); // "Asha" (accessor has field name, no "get" prefix)</code></pre>
 </details>
 </div>
 </article>
-<div class="subhead" id="s3-exception-error">Exception &amp; Error</div>
+<article data-level="Beginner">
+<h3>112 &nbsp;What is the difference between final, finally, and finalize? <small>Beginner</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p><code>final</code> is a keyword restricting reassignment, overriding, or inheritance. <code>finally</code> is a block in exception handling that always runs for cleanup (prefer try-with-resources). <code>finalize()</code> is a deprecated <code>Object</code> hook previously run before GC—never rely on it.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><table class="ref">
+<thead><tr><th>Term</th><th>Kind</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><b><code>final</code></b></td><td>Keyword</td><td><b>Variable:</b> constant reference (can’t reassign). <b>Method:</b> can’t override. <b>Class:</b> can’t extend (e.g., <code>String</code>).</td></tr>
+<tr><td><b><code>finally</code></b></td><td>Block</td><td>Always executes after <code>try</code>/<code>catch</code> (except <code>System.exit()</code> or JVM crash). Used to release resources.</td></tr>
+<tr><td><b><code>finalize()</code></b></td><td>Method</td><td>Deprecated since Java 9 (scheduled for removal). Unpredictable timing; slows GC.</td></tr>
+</tbody>
+</table>
+<p><b>Modern best practice:</b> For closing files, streams, or DB connections, use <b>try-with-resources</b> (<code>try (var in = ...) {}</code>) on <code>AutoCloseable</code> resources instead of manual <code>finally</code> blocks.</p>
+<p><b>Error vs Exception recap:</b> <code>Exception</code>s are app-level problems you can often handle/recover from (checked or unchecked). <code>Error</code>s (<code>OutOfMemoryError</code>, <code>StackOverflowError</code>) indicate serious JVM/environment failures you shouldn’t try to swallow.</p></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b><code>final</code> ≠ immutable</b> — A <code>final List</code> can’t point to a new list, but items inside can still change.</li><li><b>Prefer try-with-resources</b> — Safer and automatically handles suppressed exceptions.</li><li><b>Never use <code>finalize()</code></b> — Use <code>AutoCloseable</code> or <code>Cleaner</code> if strictly needed.</li></ul>
+</details>
+</div>
+</article>
+<div class="subhead" id="s3-exception-error">Exceptions</div>
 <article data-level="Beginner">
 <h3>018 &nbsp;Checked or unchecked exceptions? <small>Beginner</small></h3>
 <div class="answer">
@@ -1290,6 +1432,7 @@ u.name(); // "Asha" (accessor has field name, no "get" prefix)</code></pre>
 <tr><td>Spring <code>@Transactional</code> default</td><td><b>Does NOT roll back</b> by default!</td><td><b>Rolls back</b> automatically by default.</td></tr>
 <tr><td>Java Streams / Lambdas</td><td>Painful (<code>Function</code> doesn’t allow checked throws).</td><td>Cleanly propagates out to global handler.</td></tr>
 <tr><td>When to use</td><td>Caller has a clear, immediate recovery action.</td><td>Validation failures, domain conflicts, bugs, global API errors.</td></tr>
+<tr><td>Examples</td><td><code>IOException</code>, <code>ClassNotFoundException</code>, <code>SQLException</code></td><td><code>NullPointerException</code>, <code>ArrayIndexOutOfBoundsException</code></td></tr>
 </tbody>
 </table></div>
 <div class="walk mask"><h4>Detailed example walkthrough · Why checked exceptions hurt Spring services and Streams</h4>
@@ -1304,24 +1447,94 @@ u.name(); // "Asha" (accessor has field name, no "get" prefix)</code></pre>
 </div>
 </article>
 <article data-level="Beginner">
-<h3>112 &nbsp;What is the difference between final, finally, and finalize? <small>Beginner</small></h3>
+<h3>152 &nbsp;How do <code>try</code>, <code>catch</code>, and <code>finally</code> work? <small>Beginner</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
-<div class="ir mask"><p><code>final</code> is a keyword restricting reassignment, overriding, or inheritance. <code>finally</code> is a block in exception handling that always runs for cleanup (prefer try-with-resources). <code>finalize()</code> is a deprecated <code>Object</code> hook previously run before GC—never rely on it.</p></div>
+<div class="ir mask"><p><code>try</code> wraps code that may fail, <code>catch</code> intercepts and handles matching exceptions (ordered from most specific to most general), and <code>finally</code> always executes afterward for cleanup. For closeable resources like streams or DB connections, prefer <b>try-with-resources</b> (<code>AutoCloseable</code>) over a manual <code>finally</code> block.</p></div>
 <details>
 <summary>Detailed explanation</summary>
-<div class="basics mask"><table class="ref">
-<thead><tr><th>Term</th><th>Kind</th><th>What it does</th></tr></thead>
+<div class="basics mask">
+<p>Java executes the <code>try</code> block until it finishes or throws an exception. If an exception is thrown, the JVM checks each <code>catch</code> block from top to bottom and runs the <b>first matching</b> handler. Whether an exception occurred or not, the <code>finally</code> block runs before control leaves the construct.</p>
+<pre data-lang="Java"><code>try {
+    String data = readFile("orders.csv");
+    process(data);
+} catch (FileNotFoundException e) {
+    // Specific exception must come BEFORE its superclass (IOException)
+    log.warn("File missing: {}", e.getMessage());
+} catch (IOException | SQLException e) {
+    // Multi-catch (Java 7+): 'e' is implicitly final
+    log.error("I/O or DB error", e);
+} finally {
+    // Always runs for cleanup (even if try/catch returns)
+    log.info("Cleanup complete");
+}
+
+// Modern Java (Java 7+): try-with-resources auto-closes AutoCloseable
+try (var in = Files.newInputStream(Path.of("orders.csv"))) {
+    return in.readAllBytes();
+} // in.close() is called automatically, even on exception</code></pre>
+<table class="ref">
+<thead><tr><th>Block</th><th>Required?</th><th>Role</th></tr></thead>
 <tbody>
-<tr><td><b><code>final</code></b></td><td>Keyword</td><td><b>Variable:</b> constant reference (can’t reassign). <b>Method:</b> can’t override. <b>Class:</b> can’t extend (e.g., <code>String</code>).</td></tr>
-<tr><td><b><code>finally</code></b></td><td>Block</td><td>Always executes after <code>try</code>/<code>catch</code> (except <code>System.exit()</code> or JVM crash). Used to release resources.</td></tr>
-<tr><td><b><code>finalize()</code></b></td><td>Method</td><td>Deprecated since Java 9 (scheduled for removal). Unpredictable timing; slows GC.</td></tr>
+<tr><td><b><code>try</code></b></td><td>Yes</td><td>Holds risky code. Must be followed by at least one <code>catch</code>, a <code>finally</code>, or both (unless using try-with-resources).</td></tr>
+<tr><td><b><code>catch</code></b></td><td>No (if <code>finally</code> exists)</td><td>Handles matching exception types. Order subclasses before superclasses to avoid unreachable-code compile errors.</td></tr>
+<tr><td><b><code>finally</code></b></td><td>No (if <code>catch</code> exists)</td><td>Always runs after <code>try</code>/<code>catch</code> for cleanup—even when <code>try</code> or <code>catch</code> executes <code>return</code> or rethrows.</td></tr>
+<tr><td><b><code>try-with-resources</code></b></td><td>Recommended for resources</td><td>Closes <code>AutoCloseable</code> resources in reverse order of declaration and preserves the primary exception (adding close errors as <i>suppressed exceptions</i>).</td></tr>
 </tbody>
 </table>
-<p><b>Modern best practice:</b> For closing files, streams, or DB connections, use <b>try-with-resources</b> (<code>try (var in = ...) {}</code>) on <code>AutoCloseable</code> resources instead of manual <code>finally</code> blocks.</p>
-<p><b>Error vs Exception recap:</b> <code>Exception</code>s are app-level problems you can often handle/recover from (checked or unchecked). <code>Error</code>s (<code>OutOfMemoryError</code>, <code>StackOverflowError</code>) indicate serious JVM/environment failures you shouldn’t try to swallow.</p></div>
+<p><b>Common interview traps:</b></p>
+<ul>
+<li><b>When <code>finally</code> does NOT run:</b> Only if the JVM terminates abruptly (e.g., <code>System.exit(0)</code>, fatal JVM crash, power loss) or the thread is killed/stuck in an infinite loop inside <code>try</code>/<code>catch</code>.</li>
+<li><b><code>return</code> inside <code>finally</code>:</b> If <code>finally</code> contains a <code>return</code>, it silently <b>overrides</b> any return value or thrown exception from <code>try</code>/<code>catch</code>—never return from <code>finally</code>.</li>
+<li><b><code>try</code> without <code>catch</code>:</b> Valid if paired with <code>finally</code> (e.g., releasing a <code>Lock</code> while letting the exception propagate) or with try-with-resources.</li>
+<li><b>Multi-catch rule:</b> Types in <code>catch (A | B e)</code> cannot have a parent–child relationship, and the parameter <code>e</code> is implicitly <code>final</code>.</li>
+</ul>
+</div>
 <h4>Key points to remember</h4>
-<ul class="mask"><li><b><code>final</code> ≠ immutable</b> — A <code>final List</code> can’t point to a new list, but items inside can still change.</li><li><b>Prefer try-with-resources</b> — Safer and automatically handles suppressed exceptions.</li><li><b>Never use <code>finalize()</code></b> — Use <code>AutoCloseable</code> or <code>Cleaner</code> if strictly needed.</li></ul>
+<ul class="mask"><li><b>Valid combinations</b> — <code>try-catch</code>, <code>try-finally</code>, <code>try-catch-finally</code>, or standalone try-with-resources.</li><li><b>Specific before general</b> — Always catch subclasses before superclasses (e.g., <code>FileNotFoundException</code> before <code>IOException</code>).</li><li><b><code>finally</code> almost always runs</b> — Skipped only on <code>System.exit()</code>, JVM crash, or an infinite loop/killed thread.</li><li><b>Never <code>return</code> in <code>finally</code></b> — It swallows exceptions and overrides earlier return values.</li><li><b>Prefer try-with-resources</b> — Automatically closes resources and keeps suppressed exceptions intact.</li></ul>
+</details>
+</div>
+</article>
+<article data-level="Beginner">
+<h3>153 &nbsp;What is the difference between <code>throw</code> and <code>throws</code>? <small>Beginner</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p><code>throw</code> is used <b>inside a method body</b> to actually create and raise a single exception object at runtime. <code>throws</code> is used <b>in a method signature</b> to declare one or more exception types that the method may pass back to its caller instead of handling them itself.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask">
+<table class="ref">
+<thead><tr><th>Aspect</th><th><code>throw</code></th><th><code>throws</code></th></tr></thead>
+<tbody>
+<tr><td><b>Purpose</b></td><td>Explicitly raises an exception right now.</td><td>Declares exceptions a method may propagate.</td></tr>
+<tr><td><b>Where it goes</b></td><td>Inside a method, constructor, or initializer block.</td><td>In the method or constructor signature.</td></tr>
+<tr><td><b>Followed by</b></td><td>An exception <b>instance</b> (e.g., <code>new IllegalArgumentException(...)</code>).</td><td>Exception <b>class names</b> (e.g., <code>IOException, SQLException</code>).</td></tr>
+<tr><td><b>How many at once</b></td><td>Only <b>one</b> exception instance per statement.</td><td><b>Multiple</b> types allowed, comma-separated.</td></tr>
+<tr><td><b>Caller obligation</b></td><td>None by itself (depends on whether the exception is checked or unchecked).</td><td>For checked exceptions, callers must <code>catch</code> them or also declare <code>throws</code>.</td></tr>
+</tbody>
+</table>
+<pre data-lang="Java"><code>// 'throws' declares checked exceptions the caller must handle
+public String loadConfig(Path path) throws IOException {
+    if (path == null) {
+        // 'throw' actively raises a single exception instance
+        throw new IllegalArgumentException("Path must not be null");
+    }
+    try {
+        return Files.readString(path);
+    } catch (NoSuchFileException e) {
+        // Wrap and rethrow while preserving the root cause
+        throw new IOException("Config missing at " + path, e);
+    }
+}</code></pre>
+<p><b>Important rules to know:</b></p>
+<ul>
+<li><b>Checked vs unchecked:</b> Throwing a <b>checked</b> exception requires either handling it with <code>try/catch</code> or declaring it with <code>throws</code>. Throwing an <b>unchecked</b> exception (<code>RuntimeException</code>) does not require <code>throws</code>.</li>
+<li><b>Method overriding rule:</b> A subclass overriding a method may declare <b>fewer</b> or <b>narrower</b> checked exceptions (or none), but it <b>cannot</b> declare new or broader checked exceptions. Unchecked exceptions have no such restriction.</li>
+<li><b>Always preserve the cause:</b> When catching and rethrowing a custom exception, pass the original exception as the cause (<code>new OrderException("msg", e)</code>) so the root stack trace isn’t lost.</li>
+</ul>
+</div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Action vs declaration</b> — <code>throw</code> fires an exception; <code>throws</code> warns callers about it.</li><li><b>Instance vs class</b> — <code>throw</code> takes an object; <code>throws</code> takes one or more class names.</li><li><b>Single vs multiple</b> — One <code>throw</code> raises one object; <code>throws</code> can list several types.</li><li><b>Overriding rule</b> — Subclasses can narrow/drop checked exceptions, never broaden them.</li><li><b>Preserve stack trace</b> — Pass the original exception as the cause when wrapping and rethrowing.</li></ul>
 </details>
 </div>
 </article>
@@ -2555,6 +2768,31 @@ private static final Map&lt;String, String&gt; COUNTRY_CODES = Map.of("IN", "Ind
 <tr><td>Safe deletion while looping</td><td>No (cannot remove directly)</td><td>Yes (using <code>iterator.remove()</code>)</td></tr>
 </tbody>
 </table>
+<pre data-lang="Java"><code>// 1. Implementing Iterable lets your class work in a for-each loop
+class Playlist implements Iterable&lt;String&gt; {
+    private final List&lt;String&gt; songs = List.of("Track A", "Track B", "Track C");
+
+    @Override
+    public Iterator&lt;String&gt; iterator() {
+        return songs.iterator(); // returns an Iterator cursor
+    }
+}
+
+Playlist playlist = new Playlist();
+for (String song : playlist) { // calls playlist.iterator() under the hood
+    System.out.println(song);
+}
+
+// 2. Using Iterator directly (safe removal while looping)
+List&lt;String&gt; names = new ArrayList&lt;&gt;(List.of("Alice", "Bob", "Anna"));
+Iterator&lt;String&gt; it = names.iterator();
+while (it.hasNext()) {
+    String name = it.next();
+    if (name.startsWith("A")) {
+        it.remove(); // safe! (names.remove(name) would throw ConcurrentModificationException)
+    }
+}
+// Result: ["Bob"] — or shorter in Java 8+: names.removeIf(n -&gt; n.startsWith("A"));</code></pre>
 <p><b>Tip:</b> Always use <code>iterator.remove()</code> (or <code>list.removeIf(...)</code>) when deleting items while looping—calling <code>list.remove()</code> inside a for-each loop throws <code>ConcurrentModificationException</code>.</p>
 </div>
 <h4>Key points to remember</h4>
@@ -2607,6 +2845,42 @@ private static final Map&lt;String, String&gt; COUNTRY_CODES = Map.of("IN", "Ind
 <tr><td>Examples</td><td><code>String</code>, <code>Integer</code></td><td>Sort by salary, date, name</td></tr>
 </tbody>
 </table>
+<pre data-lang="Java"><code>// 1. Comparable: single natural order defined INSIDE the class (by id)
+class Employee implements Comparable&lt;Employee&gt; {
+    final int id;
+    final String name;
+    final double salary;
+
+    Employee(int id, String name, double salary) {
+        this.id = id;
+        this.name = name;
+        this.salary = salary;
+    }
+
+    @Override
+    public int compareTo(Employee other) {
+        return Integer.compare(this.id, other.id); // avoids int overflow
+    }
+}
+
+List&lt;Employee&gt; list = new ArrayList&lt;&gt;(List.of(
+    new Employee(3, "Ravi", 70000),
+    new Employee(1, "Asha", 90000),
+    new Employee(2, "Asha", 80000)
+));
+
+// Uses Employee.compareTo() (natural order by id)
+Collections.sort(list);
+
+// 2. Comparator: custom external orders (without modifying Employee)
+Comparator&lt;Employee&gt; bySalaryDesc = (a, b) -&gt; Double.compare(b.salary, a.salary);
+list.sort(bySalaryDesc);
+
+// Java 8+ chaining: sort by name, then by salary ascending
+Comparator&lt;Employee&gt; byNameThenSalary = Comparator
+    .comparing((Employee e) -&gt; e.name)
+    .thenComparingDouble(e -&gt; e.salary);
+list.sort(byNameThenSalary);</code></pre>
 <p><b>Java 8+ tip:</b> You can chain multiple custom sort rules cleanly using <code>Comparator.comparing(Employee::getName).thenComparing(Employee::getSalary)</code>.</p>
 </div>
 <h4>Key points to remember</h4>
@@ -5316,10 +5590,12 @@ class OrderServiceTest {
 <details>
 <summary>Detailed explanation</summary>
 <div class="basics mask"><p>Patterns aren’t code you copy-paste—they’re shared engineering vocabulary. Saying "use a Strategy here instead of a huge <code>if/else</code>" immediately communicates the design to your whole team.</p>
-<table class="mask"><tr><th>Category</th><th>Core Question</th><th>Must-Know Patterns</th></tr>
+<table class="ref mask"><thead><tr><th>Category</th><th>Core Question</th><th>Must-Know Patterns</th></tr></thead>
+<tbody>
 <tr><td><b>Creational</b></td><td>How should objects be instantiated?</td><td>Singleton (see Q115), Factory Method, Abstract Factory, Builder, Prototype</td></tr>
 <tr><td><b>Structural</b></td><td>How should classes/objects connect?</td><td>Adapter, Decorator, Facade, Proxy</td></tr>
-<tr><td><b>Behavioral</b></td><td>How should objects share responsibility?</td><td>Strategy, Observer, Template Method, Chain of Responsibility</td></tr></table>
+<tr><td><b>Behavioral</b></td><td>How should objects share responsibility?</td><td>Strategy, Observer, Template Method, Chain of Responsibility</td></tr>
+</tbody></table>
 <p><i>Tip:</i> Pair patterns with SOLID principles (see Q012). Don’t force a pattern where a simple function or <code>if</code> statement is clearer.</p></div>
 <h4>Key points to remember</h4>
 <ul class="mask"><li><b>3 families</b> — Creational (birth), Structural (wiring), Behavioral (communication).</li><li><b>Avoid over-engineering</b> — Apply patterns only when they solve a real change/complexity problem.</li><li><b>See also</b> — SOLID (Q012) and Singleton implementations (Q115).</li></ul>
@@ -5334,13 +5610,15 @@ class OrderServiceTest {
 <div class="ir mask"><p>The Singleton pattern ensures a class has only one instance with a global access point. In modern Java, prefer the <strong>Enum Singleton</strong> (immune to reflection and serialization bugs) or the <strong>Bill Pugh static holder</strong>; if using Double-Checked Locking, mark the instance <code>volatile</code>.</p></div>
 <details>
 <summary>Detailed explanation</summary>
-<div class="basics mask"><table class="mask"><tr><th>Implementation</th><th>Thread-safe?</th><th>Lazy?</th><th>Notes</th></tr>
+<div class="basics mask"><table class="ref mask"><thead><tr><th>Implementation</th><th>Thread-safe?</th><th>Lazy?</th><th>Notes</th></tr></thead>
+<tbody>
 <tr><td><b>1. Eager</b></td><td>Yes</td><td>No</td><td>Created at class load; simple if lightweight</td></tr>
 <tr><td><b>2. Lazy (naive)</b></td><td>No</td><td>Yes</td><td>Broken under concurrent threads</td></tr>
 <tr><td><b>3. Synchronized method</b></td><td>Yes</td><td>Yes</td><td>Slow; locks on every <code>getInstance()</code> call</td></tr>
 <tr><td><b>4. Double-Checked Locking (DCL)</b></td><td>Yes</td><td>Yes</td><td>Needs <code>volatile</code> to prevent instruction reordering</td></tr>
 <tr><td><b>5. Bill Pugh (static inner class)</b></td><td>Yes</td><td>Yes</td><td>Clean, lock-free; JVM loads inner class lazily</td></tr>
-<tr><td><b>6. Enum Singleton</b></td><td>Yes</td><td>No*</td><td>Best overall—safe against reflection &amp; serialization</td></tr></table>
+<tr><td><b>6. Enum Singleton</b></td><td>Yes</td><td>No*</td><td>Best overall—safe against reflection &amp; serialization</td></tr>
+</tbody></table>
 <pre class="mask">// Double-Checked Locking (must use volatile!)
 public class Config {
   private static volatile Config instance;
@@ -5374,11 +5652,13 @@ public class HolderSingleton {
 <div class="ir mask"><p><strong>Factory Method</strong> hides object creation behind a method so callers depend on interfaces. <strong>Abstract Factory</strong> creates families of related objects. <strong>Builder</strong> constructs complex objects with many optional fields cleanly. <strong>Prototype</strong> creates new objects by cloning an existing template.</p></div>
 <details>
 <summary>Detailed explanation</summary>
-<div class="basics mask"><table class="mask"><tr><th>Pattern</th><th>Problem it solves</th><th>Real Java/Spring Example</th></tr>
+<div class="basics mask"><table class="ref mask"><thead><tr><th>Pattern</th><th>Problem it solves</th><th>Real Java/Spring Example</th></tr></thead>
+<tbody>
 <tr><td><b>Factory Method</b></td><td>Decouple caller from concrete <code>new</code> classes</td><td><code>BeanFactory.getBean()</code>, <code>Calendar.getInstance()</code>, <code>List.of()</code></td></tr>
 <tr><td><b>Abstract Factory</b></td><td>Create matching families of objects (e.g., AWS vs GCP clients)</td><td><code>DocumentBuilderFactory</code>, UI theme widget kits</td></tr>
 <tr><td><b>Builder</b></td><td>Avoid telescoping constructors with many optional params</td><td><code>StringBuilder</code>, Lombok <code>@Builder</code>, <code>UriComponentsBuilder</code></td></tr>
-<tr><td><b>Prototype</b></td><td>Copy expensive-to-build objects cheaply</td><td>Spring <code>@Scope("prototype")</code> beans, <code>clone()</code>/copy constructors</td></tr></table>
+<tr><td><b>Prototype</b></td><td>Copy expensive-to-build objects cheaply</td><td>Spring <code>@Scope("prototype")</code> beans, <code>clone()</code>/copy constructors</td></tr>
+</tbody></table>
 <pre class="mask">// Factory Method — caller only knows Notification interface
 Notification n = NotificationFactory.create("EMAIL"); // or "SMS"
 n.send("Order shipped!");
@@ -5404,11 +5684,13 @@ Order order = Order.builder()
 <details>
 <summary>Detailed explanation</summary>
 <div class="basics mask"><p><strong>Quick interview distinction:</strong> All four wrap another object—what differs is their <b>intent</b>:</p>
-<table class="mask"><tr><th>Pattern</th><th>Intent</th><th>Java / Spring Example</th></tr>
+<table class="ref mask"><thead><tr><th>Pattern</th><th>Intent</th><th>Java / Spring Example</th></tr></thead>
+<tbody>
 <tr><td><b>Adapter</b></td><td>Make incompatible interfaces work together</td><td><code>Arrays.asList()</code>, <code>InputStreamReader</code>, Spring <code>HandlerAdapter</code></td></tr>
 <tr><td><b>Decorator</b></td><td>Layer extra behavior without subclass explosion</td><td><code>BufferedReader(new FileReader(...))</code>, <code>Collections.unmodifiableList()</code></td></tr>
 <tr><td><b>Facade</b></td><td>Hide multi-step complexity behind one simple API</td><td><code>JdbcTemplate</code>, SLF4J logging facade, CheckoutService</td></tr>
-<tr><td><b>Proxy</b></td><td>Control access / add cross-cutting logic transparently</td><td>Spring AOP proxies for <code>@Transactional</code>, <code>@Cacheable</code>, <code>@Async</code></td></tr></table>
+<tr><td><b>Proxy</b></td><td>Control access / add cross-cutting logic transparently</td><td>Spring AOP proxies for <code>@Transactional</code>, <code>@Cacheable</code>, <code>@Async</code></td></tr>
+</tbody></table>
 <p><i>Classic trap:</i> <b>Decorator vs Proxy</b> — Decorator is usually stacked intentionally by the caller to add features (like buffering + compression). Proxy keeps the exact same interface to control access or apply invisible concerns (like transactions or lazy loading).</p></div>
 <h4>Key points to remember</h4>
 <ul class="mask"><li><b>Adapter</b> — Changes the interface (plug converter).</li><li><b>Decorator</b> — Adds behavior dynamically (stackable wrappers).</li><li><b>Facade</b> — Simplifies a complex subsystem (one front door).</li><li><b>Proxy</b> — Controls access &amp; powers Spring <code>@Transactional</code> / AOP.</li></ul>
@@ -5423,11 +5705,13 @@ Order order = Order.builder()
 <div class="ir mask"><p><strong>Strategy</strong> swaps algorithms at runtime without branching. <strong>Observer</strong> notifies subscribers when an event happens. <strong>Template Method</strong> fixes an algorithm’s skeleton in a base class while letting subclasses customize steps. <strong>Chain of Responsibility</strong> passes a request through a sequence of handlers.</p></div>
 <details>
 <summary>Detailed explanation</summary>
-<div class="basics mask"><table class="mask"><tr><th>Pattern</th><th>Problem it solves</th><th>Java / Spring Example</th></tr>
+<div class="basics mask"><table class="ref mask"><thead><tr><th>Pattern</th><th>Problem it solves</th><th>Java / Spring Example</th></tr></thead>
+<tbody>
 <tr><td><b>Strategy</b></td><td>Eliminate giant <code>if/else</code> or <code>switch</code> blocks</td><td><code>Comparator</code>, payment gateways (UPI/Card/NetBanking), <code>Resource</code></td></tr>
 <tr><td><b>Observer</b></td><td>Loose pub-sub notifications when state changes</td><td>Spring <code>ApplicationEventPublisher</code> + <code>@EventListener</code>, Kafka pub-sub</td></tr>
 <tr><td><b>Template Method</b></td><td>Reuse boilerplate flow, customize only variable steps</td><td><code>JdbcTemplate</code>, <code>RestTemplate</code>, <code>AbstractList</code></td></tr>
-<tr><td><b>Chain of Responsibility</b></td><td>Apply ordered checks/transformations to a request</td><td>Servlet <code>FilterChain</code>, Spring Security filter chain, logging handlers</td></tr></table>
+<tr><td><b>Chain of Responsibility</b></td><td>Apply ordered checks/transformations to a request</td><td>Servlet <code>FilterChain</code>, Spring Security filter chain, logging handlers</td></tr>
+</tbody></table>
 <pre class="mask">// Strategy — inject Map&lt;String, PaymentStrategy&gt; in Spring!
 @Service
 class PaymentService {
@@ -5453,7 +5737,8 @@ class PaymentService {
 <details>
 <summary>Detailed explanation</summary>
 <div class="basics mask"><p><strong>Why interviewers ask this:</strong> Memorizing textbook definitions is easy; spotting patterns inside the framework you use every day proves real production experience.</p>
-<table class="mask"><tr><th>Pattern</th><th>Where Spring Boot uses it</th></tr>
+<table class="ref mask"><thead><tr><th>Pattern</th><th>Where Spring Boot uses it</th></tr></thead>
+<tbody>
 <tr><td><b>Singleton</b></td><td>Default bean scope (one shared instance per IoC container)</td></tr>
 <tr><td><b>Factory Method</b></td><td><code>BeanFactory</code> &amp; <code>ApplicationContext</code> instantiate beans by config</td></tr>
 <tr><td><b>Proxy</b></td><td>JDK dynamic proxy / CGLIB for <code>@Transactional</code>, <code>@Async</code>, <code>@Cacheable</code>, AOP</td></tr>
@@ -5462,7 +5747,8 @@ class PaymentService {
 <tr><td><b>Adapter</b></td><td><code>HandlerAdapter</code> lets Spring MVC invoke different controller styles</td></tr>
 <tr><td><b>Observer</b></td><td><code>ApplicationEventPublisher</code> + <code>@EventListener</code></td></tr>
 <tr><td><b>Chain of Responsibility</b></td><td>Spring Security filter chain &amp; Servlet filters</td></tr>
-<tr><td><b>Builder</b></td><td><code>RestClient.builder()</code>, <code>WebClient.builder()</code>, <code>UriComponentsBuilder</code></td></tr></table></div>
+<tr><td><b>Builder</b></td><td><code>RestClient.builder()</code>, <code>WebClient.builder()</code>, <code>UriComponentsBuilder</code></td></tr>
+</tbody></table></div>
 <h4>Key points to remember</h4>
 <ul class="mask"><li><b>Lead with examples you actually use</b> — Singleton, Factory, Proxy, and Template Method are the top 4.</li><li><b>Proxy gotcha</b> — Self-invocation inside the same bean bypasses <code>@Transactional</code> proxy interception.</li></ul>
 </details>
