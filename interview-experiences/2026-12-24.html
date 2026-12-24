@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Model N • Platform Engineer interview questions and answers</title>
+<style>body{margin:0;background:#f4f6fa;color:#192e42;font:17px/1.6 system-ui}main{max-width:740px;margin:auto;padding:36px 5%}header,section{padding:clamp(18px,4vw,34px);border-radius:18px;background:white;margin-bottom:18px}header{background:#103446;color:white}header a,small{color:#8debd6}small{letter-spacing:.1em}h1,h2{line-height:1.2;margin:12px 0}h1{font-size:clamp(28px,5vw,44px)}h2{font-size:22px}ol{padding-left:2em;margin-bottom:0}li{padding:9px 0 9px 7px;border-top:1px solid #e3eaef}li::marker{color:#087365;font-weight:700}a{text-underline-offset:4px}
+*{box-sizing:border-box}main{max-width:860px}header{margin-bottom:0}.note{font-size:.91rem;color:#c3dfe4;margin-bottom:0}nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;padding:16px 0;font-size:.93rem}nav a,footer a{color:#075f58}button{background:#08675f;color:white;border:0;border-radius:9px;padding:10px 15px;font:inherit;cursor:pointer;margin-left:auto}summary{cursor:pointer;color:#06695d;font-size:.94rem;font-weight:600;padding:9px 0}li{padding:19px 0 9px 5px;overflow-wrap:anywhere}li::marker{font-weight:700}strong{font-weight:620}details p{margin:4px 0 14px}pre{padding:17px;background:#103446;color:#f1fcfa;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:10px;font-size:.9rem}footer{font-size:.92rem;line-height:2}h2{margin:0 0 18px}a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #cf811b;outline-offset:3px}@media(max-width:560px){button{width:100%}main{padding:16px 3%}ol{padding-left:1.5em}nav{justify-content:space-around}body{font-size:16px}}@media print{nav,summary{display:none}header,header a,header .note,small,pre{color:black;background:white}}
+.back{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;padding:0 16px;border:1px solid #b5d8d2;background:white;color:#075f58;border-radius:10px;text-decoration:none;font-weight:600;margin-bottom:16px}.back:hover{background:#e6f6f1}@media print{.back{display:none}}
+
+.ask{display:inline-flex;align-items:center;gap:7px;float:right;margin:5px 0 6px 8px;padding:6px 12px;border:1px solid #a6d5ca;background:#edf8f5;color:#075f58;border-radius:9px;text-decoration:none;font-size:.87rem;font-weight:600;line-height:1.5}
+.ask:hover,.ask:focus-visible{background:#08675f;color:white;border-color:#08675f}
+li{display:list-item;clear:both}li>strong{display:block;margin-bottom:5px}details p{clear:both}summary{width:fit-content;max-width:100%;min-height:44px}
+@media(max-width:480px){.ask{float:none;margin:8px 0 2px;min-height:40px}}
+@media print{.ask{display:none}}
+</style></head>
+<body><main><a class="back" href="./index.html"><span aria-hidden="true">←</span> Back to index</a><header><small>JAVA BACKEND &nbsp; / &nbsp; 24 DEC 2026</small><h1>Model N<br>Platform Engineer</h1><p>21 interview questions with suggested answers. The author did not specify the number of rounds.</p><a href="https://www.linkedin.com/posts/kolisetty-surya-mahesh-k789_java-springboot-modeln-share-7541116745583935488--AZU/">Surya Mahesh Kolisetty on LinkedIn</a> · 24 Dec 2026<p class="note">The questions are adapted from the linked post. The suggested answers are independent study notes.</p></header>
+<nav aria-label="Study controls"><a href="#s1">Java</a><a href="#s2">Latency</a><a href="#s3">Spring</a><a href="#s4">Kafka</a><button hidden type="button" id="all">Show all answers</button></nav>
+<section id="s1"><h2>Java concurrency</h2><ol start="1"><li id="q1"><strong>Can a default Spring Boot app serve simultaneous requests? Describe how it assigns the work.</strong>
+<a class="ask" href="https://chatgpt.com/?q=Can%20a%20default%20Spring%20Boot%20app%20serve%20simultaneous%20requests%3F%20Describe%20how%20it%20assigns%20the%20work." target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 1 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Yes. In a typical Spring MVC app, embedded Tomcat assigns each active synchronous request to a worker thread. Different workers can run the same controller method at once. When all workers are busy, new requests may wait or eventually be rejected. WebFlux uses a different model based on event loops.</p>
+</details></li>
+<li id="q2"><strong>Two threads change the same object. How would you protect its state?</strong>
+<a class="ask" href="https://chatgpt.com/?q=Two%20threads%20change%20the%20same%20object.%20How%20would%20you%20protect%20its%20state%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 2 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Protect the entire operation that reads, checks and changes the value. Make every thread use the same lock for that state, including readers that need a consistent view. A volatile field alone cannot make several steps atomic, meaning they happen as one indivisible operation.</p>
+<pre><code>synchronized boolean reserve() {
+    if (remaining == 0) return false;
+    remaining--;
+    return true;
+}</code></pre></details></li>
+<li id="q3"><strong>Compare synchronized, ReentrantLock and AtomicInteger. When would you choose each?</strong>
+<a class="ask" href="https://chatgpt.com/?q=Compare%20synchronized%2C%20ReentrantLock%20and%20AtomicInteger.%20When%20would%20you%20choose%20each%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 3 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Use synchronized for a short block that changes related fields. Java releases the lock automatically. Use ReentrantLock when you need a timeout or interruptible wait, and unlock in finally after acquiring it. AtomicInteger handles single-number operations such as incrementAndGet without an explicit lock. It cannot protect a separate field in the same operation.</p>
+</details></li>
+<li id="q4"><strong>How does ConcurrentHashMap coordinate updates while allowing reads?</strong>
+<a class="ask" href="https://chatgpt.com/?q=How%20does%20ConcurrentHashMap%20coordinate%20updates%20while%20allowing%20reads%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 4 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Reads usually proceed without locking. In modern OpenJDK, an update can fill an empty bucket with a compare-and-set operation, which succeeds only if the slot is still empty. A writer updating a linked bucket synchronizes on its first node and checks that it is still current. This protects changes to that bucket while other buckets can still change. Tree buckets and resizing have additional coordination. Use merge for an atomic update to one key.</p>
+<pre><code>counts.merge("/orders", 1, Integer::sum);</code></pre></details></li>
+<li id="q5"><strong>Design a producer–consumer queue for a producer that persistently outpaces its workers.</strong>
+<a class="ask" href="https://chatgpt.com/?q=Design%20a%20producer%E2%80%93consumer%20queue%20for%20a%20producer%20that%20persistently%20outpaces%20its%20workers." target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 5 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Use a bounded BlockingQueue. Producers insert work with put, which waits when the queue is full. Workers call take, which waits when it is empty. This slows the producer when workers fall behind. If callers cannot wait, use a timed offer and handle failure explicitly. A larger queue only buys time during sustained overload.</p>
+</details></li>
+<li id="q6"><strong>When should a transaction lock data up front, and when should it check for conflicts at write time? Give examples of both.</strong>
+<a class="ask" href="https://chatgpt.com/?q=When%20should%20a%20transaction%20lock%20data%20up%20front%2C%20and%20when%20should%20it%20check%20for%20conflicts%20at%20write%20time%3F%20Give%20examples%20of%20both." target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 6 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Pessimistic locking reserves a row during a transaction so competing writers wait. Use it for short updates with frequent conflicts, such as reserving a seat with SELECT FOR UPDATE. Optimistic locking reads a version number and checks it during the update. If the version changed, reload and resolve the conflict. A profile edit using JPA’s @Version works this way and avoids holding a lock while the user types.</p>
+</details></li>
+<li id="q7"><strong>How would you distinguish deadlock from thread starvation in a live JVM?</strong>
+<a class="ask" href="https://chatgpt.com/?q=How%20would%20you%20distinguish%20deadlock%20from%20thread%20starvation%20in%20a%20live%20JVM%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 7 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Deadlock means threads form a cycle, each waiting for a resource held by another. Starvation means some work rarely gets a chance to run while other work continues. Take several thread dumps a few seconds apart, inspect lock owners and compare worker activity with queue length and task wait times.</p>
+<pre><code>jcmd &lt;pid&gt; Thread.print -l</code></pre></details></li></ol></section>
+<section id="s2"><h2>Diagnosing production latency</h2><ol start="8"><li id="q8"><strong>An endpoint that took milliseconds now takes 20–30 seconds. How would you trace the slowdown from client to service?</strong>
+<a class="ask" href="https://chatgpt.com/?q=An%20endpoint%20that%20took%20milliseconds%20now%20takes%2020%E2%80%9330%20seconds.%20How%20would%20you%20trace%20the%20slowdown%20from%20client%20to%20service%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 8 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Compare the same route before and after the slowdown. Check whether all users or only some are affected. Follow one slow request through the client, gateway, application and dependencies. Compare the timing with a fast request, then check recent deployments, retries and timeout settings. Verify the fix under similar load.</p>
+</details></li>
+<li id="q9"><strong>How would you combine metrics, logs and traces to isolate the failing service?</strong>
+<a class="ask" href="https://chatgpt.com/?q=How%20would%20you%20combine%20metrics%2C%20logs%20and%20traces%20to%20isolate%20the%20failing%20service%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 9 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Metrics tell you when a problem started and how many requests it affects. Traces show which step consumed time. Logs explain what happened inside that step. Use the same time window, route and service version, then search logs with the trace ID from a slow request.</p>
+</details></li>
+<li id="q10"><strong>What does each trace ID and span ID identify? How would you follow one request across services?</strong>
+<a class="ask" href="https://chatgpt.com/?q=What%20does%20each%20trace%20ID%20and%20span%20ID%20identify%3F%20How%20would%20you%20follow%20one%20request%20across%20services%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 10 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>A trace ID identifies an entire traced operation. A span ID identifies one timed unit of work inside it. Pass tracing context between services, commonly through the traceparent HTTP header. Each service can create child spans with their own IDs and record the shared trace ID in its logs.</p>
+</details></li>
+<li id="q11"><strong>How would you find the slow downstream call in Jaeger or Zipkin?</strong>
+<a class="ask" href="https://chatgpt.com/?q=How%20would%20you%20find%20the%20slow%20downstream%20call%20in%20Jaeger%20or%20Zipkin%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 11 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Filter by service, operation, time and duration. Open a slow trace and follow the sequence of spans that determines when the response can finish. Compare it with a fast trace. For parallel work, overlapping spans should not be added together. Compare client and server spans to spot time spent outside the downstream handler.</p>
+</details></li>
+<li id="q12"><strong>Grafana shows a latency spike while logs look normal. What evidence would you check next?</strong>
+<a class="ask" href="https://chatgpt.com/?q=Grafana%20shows%20a%20latency%20spike%20while%20logs%20look%20normal.%20What%20evidence%20would%20you%20check%20next%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 12 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Check the dashboard’s units, filters, traffic volume and measurement point. A p99 spike means the slow end of the request distribution got worse. Ordinary success logs may miss queueing before a handler starts. Compare gateway timings, slow traces, garbage collection pauses, CPU limits and pool wait times by instance.</p>
+</details></li>
+<li id="q13"><strong>How would you separate database delays from thread pool saturation, network delays or a slow external API?</strong>
+<a class="ask" href="https://chatgpt.com/?q=How%20would%20you%20separate%20database%20delays%20from%20thread%20pool%20saturation%2C%20network%20delays%20or%20a%20slow%20external%20API%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 13 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Measure each wait separately. Compare database connection wait with query execution, worker queue time with processing time, and outbound connection setup with time waiting for the remote application. Check downstream traces and network measurements before assigning a cause.</p>
+</details></li></ol></section>
+<section id="s3"><h2>Spring Boot and REST</h2><ol start="14"><li id="q14"><strong>Walk through a request from DispatcherServlet to the final HTTP response.</strong>
+<a class="ask" href="https://chatgpt.com/?q=Walk%20through%20a%20request%20from%20DispatcherServlet%20to%20the%20final%20HTTP%20response." target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 14 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>DispatcherServlet is the entry point for Spring MVC routing. It asks a HandlerMapping to find the controller method. A HandlerAdapter prepares the arguments, applies configured validation and invokes the method. For a REST response, a message converter writes the result in the requested format, often JSON. Spring then sends the status, headers and body back through the servlet container.</p>
+</details></li>
+<li id="q15"><strong>How does Spring manage beans? What happens when concurrent requests reach the same singleton?</strong>
+<a class="ask" href="https://chatgpt.com/?q=How%20does%20Spring%20manage%20beans%3F%20What%20happens%20when%20concurrent%20requests%20reach%20the%20same%20singleton%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 15 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Spring’s container creates beans, supplies dependencies and manages their lifecycle. The usual singleton scope means one instance per bean definition in that container. Several request threads can call it at once. Keep request-specific values in method variables and make any shared mutable state thread-safe.</p>
+</details></li>
+<li id="q16"><strong>How would you keep a REST endpoint safe when several callers update shared data?</strong>
+<a class="ask" href="https://chatgpt.com/?q=How%20would%20you%20keep%20a%20REST%20endpoint%20safe%20when%20several%20callers%20update%20shared%20data%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 16 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Put the consistency rule where all application instances can enforce it. Use a conditional database update, a version check or a row lock. Check the affected row count and commit related changes in one transaction. In the stock update below, zero rows means no unit was reserved. A lock inside one JVM cannot coordinate other instances.</p>
+<pre><code>UPDATE inventory
+SET stock = stock - 1
+WHERE sku = :sku AND stock &gt; 0;</code></pre></details></li>
+<li id="q17"><strong>How would you configure Spring Security to allow public routes and restrict the others?</strong>
+<a class="ask" href="https://chatgpt.com/?q=How%20would%20you%20configure%20Spring%20Security%20to%20allow%20public%20routes%20and%20restrict%20the%20others%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 17 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Define a SecurityFilterChain and put specific rules before the catch-all rule. Use permitAll for public routes, require the appropriate authority for sensitive actions and require authentication for remaining routes. Configure the authentication mechanism separately. The following rules assume a JWT resource server with scopes mapped to authorities.</p>
+<pre><code>http.authorizeHttpRequests(auth -&gt; auth
+    .requestMatchers(HttpMethod.GET, "/catalog/**").permitAll()
+    .requestMatchers("/refunds/**").hasAuthority("SCOPE_refund")
+    .anyRequest().authenticated());</code></pre></details></li>
+<li id="q18"><strong>Trace JWT authentication through the security filters. Where is the token checked?</strong>
+<a class="ask" href="https://chatgpt.com/?q=Trace%20JWT%20authentication%20through%20the%20security%20filters.%20Where%20is%20the%20token%20checked%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 18 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>In a Spring Security JWT resource server, BearerTokenAuthenticationFilter reads the bearer token and passes it to the authentication manager. JwtAuthenticationProvider uses JwtDecoder to verify the signature and validate claims. Configure the expected issuer and audience and enforce time limits. On success, Spring stores the authenticated identity and authorities in the security context. Authorization rules then decide whether the request may proceed.</p>
+</details></li></ol></section>
+<section id="s4"><h2>Kafka and distributed systems</h2><ol start="19"><li id="q19"><strong>A consumer finishes handling a record and crashes before recording its offset. What will it read after restarting?</strong>
+<a class="ask" href="https://chatgpt.com/?q=A%20consumer%20finishes%20handling%20a%20record%20and%20crashes%20before%20recording%20its%20offset.%20What%20will%20it%20read%20after%20restarting%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 19 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>For the same consumer group, Kafka normally resumes each partition at its last committed offset, which represents the next record to read. If the consumer completed work but did not advance that offset, it can process the record again. This is why at-least-once processing needs duplicate protection.</p>
+</details></li>
+<li id="q20"><strong>How would you ensure a redelivered event has no duplicate business effect?</strong>
+<a class="ask" href="https://chatgpt.com/?q=How%20would%20you%20ensure%20a%20redelivered%20event%20has%20no%20duplicate%20business%20effect%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 20 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Make processing idempotent, so repeating an event has the same effect as handling it once. Store a stable event ID under a unique constraint and apply the business change in the same database transaction only if the ID was newly inserted. Commit the Kafka offset after the transaction succeeds. For an external payment, also use the provider’s idempotency key.</p>
+</details></li>
+<li id="q21"><strong>Consumer lag keeps growing. How would you diagnose the cause and help consumers catch up?</strong>
+<a class="ask" href="https://chatgpt.com/?q=Consumer%20lag%20keeps%20growing.%20How%20would%20you%20diagnose%20the%20cause%20and%20help%20consumers%20catch%20up%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 21 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Lag measures how far the group’s committed position trails the partition’s end. Compare incoming and processing rates per partition. Check slow dependencies, retries, rebalances and commit frequency. Fix the bottleneck, then add consumers if partitions and downstream capacity allow. A single hot partition cannot be shared by multiple consumers in the same group at once.</p>
+</details></li></ol></section>
+<footer>Further reading &nbsp; <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html">Java concurrency</a> · <a href="https://opentelemetry.io/docs/concepts/context-propagation/">OpenTelemetry</a> · <a href="https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html">Spring Security</a> · <a href="https://kafka.apache.org/40/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html">Kafka offsets</a></footer></main>
+<script>
+const answers = [...document.querySelectorAll('details')];
+const control = document.querySelector('#all');
+const expanded = () => answers.every(answer => answer.open);
+function refresh() { control.textContent = expanded() ? 'Hide all answers' : 'Show all answers'; }
+control.hidden = false;
+control.onclick = () => {
+  const open = !expanded();
+  answers.forEach(answer => answer.open = open);
+  refresh();
+};
+answers.forEach(answer => answer.addEventListener('toggle', refresh));
+let previous;
+window.onbeforeprint = () => {
+  previous = answers.map(answer => answer.open);
+  answers.forEach(answer => answer.open = true);
+};
+window.onafterprint = () => answers.forEach((answer,i) => answer.open = previous[i]);
+</script></body></html>
