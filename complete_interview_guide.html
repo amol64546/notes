@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Complete Interview Guide</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23212725'/%3E%3Cpath d='M32 20c-5-4-12-5-18-3v28c6-2 13-1 18 3 5-4 12-5 18-3V17c-6-2-13-1-18 3z' fill='none' stroke='%23f08a5d' stroke-width='4' stroke-linejoin='round'/%3E%3Cline x1='32' y1='20' x2='32' y2='48' stroke='%23f08a5d' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
-<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap" rel="stylesheet"/>
 <style>
 [hidden]{display:none!important}
 *{box-sizing:border-box}
@@ -367,17 +364,8 @@ body.dark .lib-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.35)}
 .saved-tools.show{display:flex}
 .saved-tools button{padding:7px 13px;font-size:13px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
 
-/* Handwritten notes font inside card answers only (keep labels & code clean) */
-body.hand-font .answer,body.hand-font .answer p,body.hand-font .answer li,body.hand-font .answer td,body.hand-font .answer th,body.hand-font .answer .ir,body.hand-font .answer .basics,body.hand-font .answer .walk p,body.hand-font .answer .walk li{font-family:"Kalam","Segoe Print","Bradley Hand","Chalkboard SE","Comic Neue",cursive;font-size:1.04em;line-height:1.8em;letter-spacing:.01em}
-body.hand-font .answer{background-image:none;padding:0}
-body.hand-font .answer p,body.hand-font .answer li,body.hand-font .answer .ir>p{background-image:linear-gradient(to bottom,transparent calc(100% - 1px),rgba(74,118,168,.2) calc(100% - 1px));background-size:100% 1.8em;background-repeat:repeat-y;background-position:0 0;background-origin:content-box;background-clip:content-box}
-body.dark.hand-font .answer p,body.dark.hand-font .answer li,body.dark.hand-font .answer .ir>p{background-image:linear-gradient(to bottom,transparent calc(100% - 1px),rgba(241,239,233,.12) calc(100% - 1px))}
-body.hand-font .answer>p{background-color:var(--accent-soft);background-origin:content-box;background-clip:content-box;padding:0 14px;border-top:10px solid var(--accent-soft);border-bottom:10px solid var(--accent-soft)}
-body.hand-font .answer pre,body.hand-font .answer table,body.hand-font .answer pre *,body.hand-font .answer table *{background-image:none!important}
-body.hand-font .answer h4,body.hand-font .answer summary{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;letter-spacing:normal;line-height:1.4}
-body.hand-font .answer code,body.hand-font .answer pre,body.hand-font .answer pre code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;letter-spacing:0}
-#font-toggle,#saved-font-toggle,#theme-toggle,#palette-toggle{background:var(--paper)!important;color:var(--ink)!important;border-color:var(--line)!important}
-@media(hover:hover) and (pointer:fine){#font-toggle:hover,#saved-font-toggle:hover,#theme-toggle:hover,#palette-toggle:hover{border-color:var(--accent)!important;color:var(--accent)!important}}
+#theme-toggle,#palette-toggle{background:var(--paper)!important;color:var(--ink)!important;border-color:var(--line)!important}
+@media(hover:hover) and (pointer:fine){#theme-toggle:hover,#palette-toggle:hover{border-color:var(--accent)!important;color:var(--accent)!important}}
 body:not(.dark) #practice[aria-pressed="true"],body:not(.dark) #saved-practice[aria-pressed="true"]{color:#fff!important}
 
 /* === Kafka Theme (from kafka.html) === */
@@ -459,7 +447,7 @@ body.theme-kafka.dark .lib-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.4)}
     </marker>
   </defs>
 </svg>
-<nav><div class="nav-top"><button aria-controls="toc-drawer" aria-expanded="false" aria-label="Open topics menu" class="toc-toggle" id="toc-toggle" type="button">&#9776;</button><button id="btn-home" type="button">Home</button><button aria-pressed="false" id="practice">Practice mode</button><button id="expand">Expand all</button></div><div class="nav-tools"><button id="font-toggle" title="Switch answer font" type="button">Hand font</button><button id="palette-toggle" title="Switch between Brown Theme and Blue Theme" type="button">Blue Theme</button><button id="theme-toggle" title="Switch light or dark mode" type="button">Light mode</button><output></output></div></nav>
+<nav><div class="nav-top"><button aria-controls="toc-drawer" aria-expanded="false" aria-label="Open topics menu" class="toc-toggle" id="toc-toggle" type="button">&#9776;</button><button id="btn-home" type="button">Home</button><button aria-pressed="false" id="practice">Practice mode</button><button id="expand">Expand all</button></div><div class="nav-tools"><button id="palette-toggle" title="Switch between Brown Theme and Blue Theme" type="button">Blue Theme</button><button id="theme-toggle" title="Switch light or dark mode" type="button">Light mode</button><output></output></div></nav>
 <div id="home-view">
   <div class="lib-hero">
     <h2>Complete Interview Guide</h2>
@@ -477,7 +465,6 @@ body.theme-kafka.dark .lib-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.4)}
   <div class="saved-tools" id="saved-tools">
     <button aria-pressed="false" id="saved-practice" type="button">Practice mode</button>
     <button id="saved-expand" type="button">Expand all</button>
-    <button id="saved-font-toggle" title="Switch answer font" type="button">Hand font</button>
   </div>
   <div class="lib-grid" id="lib-grid"></div>
   <div class="lib-empty" id="lib-empty">No saved topics yet. Open any section and tap the <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> bookmark button on a question card to bookmark it.</div>
@@ -1623,53 +1610,6 @@ public String loadConfig(Path path) throws IOException {
 </table></div>
 <h4>Key points to remember</h4>
 <ul class="mask"><li><b>Shared heap, private stacks</b> — Threads cooperate easily through heap memory but must synchronize writes.</li><li><b>Time-slicing vs parallelism</b> — Scheduler interleaves threads on one core; runs them simultaneously across multiple cores.</li><li><b>Best for I/O &amp; multi-core work</b> — Great for hiding I/O latency and splitting independent CPU tasks.</li><li><b>Main risks</b> — Race conditions, deadlocks, memory visibility issues, and context-switch overhead.</li><li><b>Use thread pools / virtual threads</b> — Prefer <code>ExecutorService</code> (or Java 21 virtual threads) over spawning raw threads per task.</li></ul>
-</details>
-</div>
-</article>
-<article data-level="Advanced">
-<h3>022 &nbsp;What does the Java Memory Model explain? <small>Advanced</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>The <b>Java Memory Model (JMM)</b> defines when writes made by one thread are guaranteed to be visible to another thread despite CPU caches and compiler reordering, using formal <b>happens-before</b> rules.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p>Why isn’t RAM always immediately consistent across CPU cores? Modern CPUs don’t write straight to main RAM on every variable assignment—they write to local L1/L2 caches and store buffers, and compilers also reorder lines that look independent on a single thread. Without rules, Thread 2 might read <code>ready == true</code> while still seeing an uninitialized or stale <code>data = 0</code>! The JMM (Java Language Specification §17.4) is the contract that prevents those surprises when you use proper synchronization.</p>
-<figure class="diagram"><figcaption>Diagram: Without vs With a JMM Happens-Before edge</figcaption>
-<svg viewBox="0 0 760 170" role="img" aria-label="Volatile write to read establishes happens-before visibility across threads">
-  <rect x="16" y="16" width="335" height="138" class="svg-box-warn" rx="8"/>
-  <text x="183" y="39" text-anchor="middle" class="svg-title">Without volatile / lock (Data Race!)</text>
-  <text x="32" y="66" class="svg-mono">Thread 1: data = 42; ready = true;</text>
-  <text x="32" y="88" class="svg-sub">CPU/JIT may reorder ready=true before data=42,</text>
-  <text x="32" y="106" class="svg-sub">or keep ready cached in core 1!</text>
-  <text x="32" y="132" class="svg-mono">Thread 2: sees ready==true, data==0!</text>
-
-  <rect x="385" y="16" width="358" height="138" class="svg-box-ok" rx="8"/>
-  <text x="564" y="39" text-anchor="middle" class="svg-title">With volatile ready (Happens-Before)</text>
-  <text x="402" y="66" class="svg-mono">Thread 1: data = 42;  // (1)</text>
-  <text x="402" y="86" class="svg-mono">Thread 1: ready = true; // volatile write (2)</text>
-  <text x="402" y="114" class="svg-mono">Thread 2: if (ready)    // volatile read (3)</text>
-  <text x="402" y="136" class="svg-sub">(1) hb (2) hb (3) hb (4) -&gt; guaranteed data == 42!</text>
-</svg>
-</figure>
-<table class="ref">
-<thead><tr><th>Happens-Before Rule (JLS §17.4.5)</th><th>Plain-English Guarantee</th></tr></thead>
-<tbody>
-<tr><td><b>Program order</b></td><td>Within one thread, each action happens-before later actions in that thread’s flow.</td></tr>
-<tr><td><b>Monitor lock</b></td><td><code>unlock</code> on a monitor happens-before every subsequent <code>lock</code> on that same monitor.</td></tr>
-<tr><td><b><code>volatile</code> field</b></td><td>A write to a <code>volatile</code> field happens-before every subsequent read of that field (piggybacking prior writes!).</td></tr>
-<tr><td><b>Thread <code>start</code> / <code>join</code></b></td><td><code>t.start()</code> happens-before any code inside <code>t</code>; everything in <code>t</code> happens-before <code>t.join()</code> returns.</td></tr>
-<tr><td><b><code>final</code> fields</b></td><td>Properly constructed objects (without leaking <code>this</code> in constructor) make <code>final</code> fields safely visible without locks.</td></tr>
-</tbody>
-</table></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Why piggybacking makes a volatile flag publish non-volatile data</h4>
-<ol>
-<li><b>The broken background-loader bug:</b> Thread 1 loads a large config map <code>config = loadMap()</code> (non-volatile) and sets <code>boolean loaded = true</code> (non-volatile). Thread 2 loops <code>while (!loaded) {}</code> and reads <code>config</code>. Two bugs can happen: Thread 2’s JIT can hoist <code>loaded</code> into a CPU register and loop forever, OR Thread 2 sees <code>loaded == true</code> before seeing the map’s internal entries!</li>
-<li><b>How marking ONLY <code>loaded</code> as <code>volatile</code> fixes both:</b> Thread 1 writes <code>config = loadMap()</code> (action A), then writes <code>loaded = true</code> (action B). By program order, <code>A happens-before B</code>. When Thread 2 reads <code>loaded == true</code> (action C), JMM’s volatile rule guarantees <code>B happens-before C</code>.</li>
-<li><b>Transitivity seals the chain:</b> Because happens-before is transitive (<code>A -&gt; B -&gt; C -&gt; D</code>), Thread 2 reading <code>config</code> (action D) is guaranteed to see the completely populated map written before <code>loaded = true</code>!</li>
-<li><b>Safe publication alternative:</b> Passing the map into a <code>ConcurrentHashMap</code>, a <code>BlockingQueue</code>, or a <code>final</code> field of an immutable object creates the same happens-before safety without manual flags.</li>
-</ol></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Solves cache &amp; reordering</b> — Defines visibility across CPU cores and JIT optimizations.</li><li><b>Happens-before guarantee</b> — Ensures earlier writes are visible to later dependent reads.</li><li><b>Volatile piggybacking</b> — Writing a <code>volatile</code> flag publishes earlier writes too.</li><li><b>Lock release -&gt; acquire</b> — Exiting <code>synchronized</code> flushes changes to the next lock acquirer.</li><li><b>Safe final fields</b> — <code>final</code> fields are safely visible if <code>this</code> doesn’t escape constructor.</li></ul>
 </details>
 </div>
 </article>
@@ -3634,11 +3574,13 @@ public List&lt;OrderSummary&gt; listRecent() {
 <details>
 <summary>Detailed explanation</summary>
 <div class="basics mask"><p>Imagine a restaurant where one giant chef cooks, serves, cleans, and handles billing (<b>monolith</b>). When it’s small, that’s simple and fast. As orders explode, one bottleneck slows everything down. With <b>microservices</b>, you split into focused stations—Kitchen, Billing, Delivery—each operating and scaling independently.</p>
-<table class="mask"><tr><th>Aspect</th><th>Monolith</th><th>Microservices</th></tr>
+<table class="ref mask"><thead><tr><th>Aspect</th><th>Monolith</th><th>Microservices</th></tr></thead>
+<tbody>
 <tr><td><b>Deployment</b></td><td>One build &amp; deploy for everything</td><td>Each service deploys independently</td></tr>
 <tr><td><b>Database</b></td><td>Usually one shared database</td><td>Database-per-service (loose coupling)</td></tr>
 <tr><td><b>Scaling</b></td><td>Scale the whole app even if only 1 feature is busy</td><td>Scale only hot services (e.g., Search or Orders)</td></tr>
-<tr><td><b>Complexity</b></td><td>Simple local debugging &amp; ACID transactions</td><td>Network latency, partial failures, distributed tracing</td></tr></table>
+<tr><td><b>Complexity</b></td><td>Simple local debugging &amp; ACID transactions</td><td>Network latency, partial failures, distributed tracing</td></tr>
+</tbody></table>
 <p><b>When to use a modular monolith first:</b> Early-stage teams often move faster with a well-structured modular monolith and extract microservices only when team size, deployment bottlenecks, or scaling requirements justify the operational cost.</p></div>
 <h4>Key points to remember</h4>
 <ul class="mask"><li><b>Business boundaries</b> — Split by domain capability (Orders, Payments, Inventory), not technical layers.</li><li><b>Independent lifecycle</b> — Deploy, scale, and fail independently.</li><li><b>Data ownership</b> — Each service owns its database schema to avoid tight coupling.</li><li><b>Trade-off</b> — Gains agility and scaling at the cost of network and ops complexity.</li></ul>
@@ -3765,9 +3707,11 @@ Step 4: Retire old monolith modules safely</pre>
 <details>
 <summary>Detailed explanation</summary>
 <div class="basics mask"><p>In the cloud or containers, pods restart and get new IPs all the time. Hardcoding <code>10.0.1.42:8080</code> breaks within hours. Service Discovery acts like a live phonebook that always removes crashed instances and adds new healthy ones.</p>
-<table class="mask"><tr><th>Model</th><th>How it works</th><th>Examples</th></tr>
+<table class="ref mask"><thead><tr><th>Model</th><th>How it works</th><th>Examples</th></tr></thead>
+<tbody>
 <tr><td><b>Client-side discovery</b></td><td>Client queries registry, picks a healthy instance, and calls it directly</td><td>Eureka + Spring Cloud LoadBalancer, Consul</td></tr>
-<tr><td><b>Server-side discovery</b></td><td>Client calls a stable DNS/VIP; load balancer routes to a healthy pod</td><td>Kubernetes Service DNS + kube-proxy, AWS ALB</td></tr></table>
+<tr><td><b>Server-side discovery</b></td><td>Client calls a stable DNS/VIP; load balancer routes to a healthy pod</td><td>Kubernetes Service DNS + kube-proxy, AWS ALB</td></tr>
+</tbody></table>
 <p><b>In modern cloud-native stacks:</b> Kubernetes provides DNS-based discovery out of the box (e.g., <code>http://order-service:8080</code> resolves directly to healthy pods via readiness probes), removing the need to operate a separate Eureka cluster.</p></div>
 <h4>Key points to remember</h4>
 <ul class="mask"><li><b>No hardcoded IPs</b> — Addresses change dynamically during scaling and restarts.</li><li><b>Health checks matter</b> — Only healthy/ready instances stay discoverable.</li><li><b>Client vs Server-side</b> — Eureka uses client-side lookup; Kubernetes uses server-side DNS routing.</li></ul>
@@ -5792,90 +5736,6 @@ public class HolderSingleton {
 }</pre></div>
 <h4>Key points to remember</h4>
 <ul class="mask"><li><b>Why <code>volatile</code> in DCL?</b> — Prevents another thread from seeing a half-constructed object due to reordering.</li><li><b>Enum Singleton</b> — Protects against reflection and serialization creating a second instance.</li><li><b>Spring context note</b> — Spring manages singleton beans per container without manual Singleton boilerplate.</li></ul>
-</details>
-</div>
-</article>
-
-<article data-level="Intermediate">
-<h3>121 &nbsp;Creational patterns: Factory Method, Abstract Factory, Builder &amp; Prototype <small>Intermediate</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p><strong>Factory Method</strong> hides object creation behind a method so callers depend on interfaces. <strong>Abstract Factory</strong> creates families of related objects. <strong>Builder</strong> constructs complex objects with many optional fields cleanly. <strong>Prototype</strong> creates new objects by cloning an existing template.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><table class="ref mask"><thead><tr><th>Pattern</th><th>Problem it solves</th><th>Real Java/Spring Example</th></tr></thead>
-<tbody>
-<tr><td><b>Factory Method</b></td><td>Decouple caller from concrete <code>new</code> classes</td><td><code>BeanFactory.getBean()</code>, <code>Calendar.getInstance()</code>, <code>List.of()</code></td></tr>
-<tr><td><b>Abstract Factory</b></td><td>Create matching families of objects (e.g., AWS vs GCP clients)</td><td><code>DocumentBuilderFactory</code>, UI theme widget kits</td></tr>
-<tr><td><b>Builder</b></td><td>Avoid telescoping constructors with many optional params</td><td><code>StringBuilder</code>, Lombok <code>@Builder</code>, <code>UriComponentsBuilder</code></td></tr>
-<tr><td><b>Prototype</b></td><td>Copy expensive-to-build objects cheaply</td><td>Spring <code>@Scope("prototype")</code> beans, <code>clone()</code>/copy constructors</td></tr>
-</tbody></table>
-<pre class="mask">// Factory Method — caller only knows Notification interface
-Notification n = NotificationFactory.create("EMAIL"); // or "SMS"
-n.send("Order shipped!");
-
-// Builder — readable, immutable construction
-Order order = Order.builder()
-    .id("o-42")
-    .amount(1500)
-    .currency("INR")
-    .express(true)
-    .build();</pre></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Factory vs Abstract Factory</b> — One product vs a family of compatible products.</li><li><b>Builder shines for immutability</b> — Replaces messy multi-arg constructors cleanly.</li><li><b>Singleton</b> — Covered with all 6 thread-safe variants in Q115.</li></ul>
-</details>
-</div>
-</article>
-
-<article data-level="Intermediate">
-<h3>122 &nbsp;Structural patterns: Adapter, Decorator, Facade &amp; Proxy <small>Intermediate</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p><strong>Adapter</strong> converts one interface to another. <strong>Decorator</strong> wraps an object to add behavior dynamically. <strong>Facade</strong> provides a simple interface over a complex subsystem. <strong>Proxy</strong> stands in front of an object to control access, caching, logging, or transactions.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p><strong>Quick interview distinction:</strong> All four wrap another object—what differs is their <b>intent</b>:</p>
-<table class="ref mask"><thead><tr><th>Pattern</th><th>Intent</th><th>Java / Spring Example</th></tr></thead>
-<tbody>
-<tr><td><b>Adapter</b></td><td>Make incompatible interfaces work together</td><td><code>Arrays.asList()</code>, <code>InputStreamReader</code>, Spring <code>HandlerAdapter</code></td></tr>
-<tr><td><b>Decorator</b></td><td>Layer extra behavior without subclass explosion</td><td><code>BufferedReader(new FileReader(...))</code>, <code>Collections.unmodifiableList()</code></td></tr>
-<tr><td><b>Facade</b></td><td>Hide multi-step complexity behind one simple API</td><td><code>JdbcTemplate</code>, SLF4J logging facade, CheckoutService</td></tr>
-<tr><td><b>Proxy</b></td><td>Control access / add cross-cutting logic transparently</td><td>Spring AOP proxies for <code>@Transactional</code>, <code>@Cacheable</code>, <code>@Async</code></td></tr>
-</tbody></table>
-<p><i>Classic trap:</i> <b>Decorator vs Proxy</b> — Decorator is usually stacked intentionally by the caller to add features (like buffering + compression). Proxy keeps the exact same interface to control access or apply invisible concerns (like transactions or lazy loading).</p></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Adapter</b> — Changes the interface (plug converter).</li><li><b>Decorator</b> — Adds behavior dynamically (stackable wrappers).</li><li><b>Facade</b> — Simplifies a complex subsystem (one front door).</li><li><b>Proxy</b> — Controls access &amp; powers Spring <code>@Transactional</code> / AOP.</li></ul>
-</details>
-</div>
-</article>
-
-<article data-level="Intermediate">
-<h3>123 &nbsp;Behavioral patterns: Strategy, Observer, Template Method &amp; Chain of Responsibility <small>Intermediate</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p><strong>Strategy</strong> swaps algorithms at runtime without branching. <strong>Observer</strong> notifies subscribers when an event happens. <strong>Template Method</strong> fixes an algorithm’s skeleton in a base class while letting subclasses customize steps. <strong>Chain of Responsibility</strong> passes a request through a sequence of handlers.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><table class="ref mask"><thead><tr><th>Pattern</th><th>Problem it solves</th><th>Java / Spring Example</th></tr></thead>
-<tbody>
-<tr><td><b>Strategy</b></td><td>Eliminate giant <code>if/else</code> or <code>switch</code> blocks</td><td><code>Comparator</code>, payment gateways (UPI/Card/NetBanking), <code>Resource</code></td></tr>
-<tr><td><b>Observer</b></td><td>Loose pub-sub notifications when state changes</td><td>Spring <code>ApplicationEventPublisher</code> + <code>@EventListener</code>, Kafka pub-sub</td></tr>
-<tr><td><b>Template Method</b></td><td>Reuse boilerplate flow, customize only variable steps</td><td><code>JdbcTemplate</code>, <code>RestTemplate</code>, <code>AbstractList</code></td></tr>
-<tr><td><b>Chain of Responsibility</b></td><td>Apply ordered checks/transformations to a request</td><td>Servlet <code>FilterChain</code>, Spring Security filter chain, logging handlers</td></tr>
-</tbody></table>
-<pre class="mask">// Strategy — inject Map&lt;String, PaymentStrategy&gt; in Spring!
-@Service
-class PaymentService {
-  private final Map&lt;String, PaymentStrategy&gt; strategies;
-  PaymentService(Map&lt;String, PaymentStrategy&gt; strategies) {
-    this.strategies = strategies;
-  }
-  void pay(String method, BigDecimal amount) {
-    strategies.get(method).pay(amount);
-  }
-}</pre></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Strategy + Spring</b> — Injecting <code>Map&lt;String, Strategy&gt;</code> removes <code>if/else</code> cleanly.</li><li><b>Template Method vs Strategy</b> — Inheritance (fixed skeleton) vs Composition (swappable algorithm).</li><li><b>Chain of Responsibility</b> — Every HTTP request in Spring Security flows through a filter chain.</li></ul>
 </details>
 </div>
 </article>
@@ -10328,28 +10188,6 @@ one('#expand').onclick=function(){const open=this.textContent==='Expand all';par
    useKafka=!useKafka
    try{localStorage.setItem(key,useKafka?'kafka':'paper')}catch{}
    apply(useKafka)
-   btn.blur()
-  }
- })
-})()
-;(function(){
- const btns=[one('#font-toggle'),one('#saved-font-toggle')].filter(Boolean),key='guide_v2_font_mode'
- if(!btns.length)return
- function apply(hand){
-  document.body.classList.toggle('hand-font',hand)
-  btns.forEach(btn=>{
-   btn.textContent=hand?'Normal font':'Hand font'
-   btn.setAttribute('aria-pressed',String(hand))
-  })
- }
- let useHand=false
- try{const v=localStorage.getItem(key);if(v==='hand')useHand=true}catch{}
- apply(useHand)
- btns.forEach(btn=>{
-  btn.onclick=()=>{
-   useHand=!useHand
-   try{localStorage.setItem(key,useHand?'hand':'normal')}catch{}
-   apply(useHand)
    btn.blur()
   }
  })
