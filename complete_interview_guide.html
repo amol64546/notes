@@ -1597,6 +1597,35 @@ public String loadConfig(Path path) throws IOException {
 </details>
 </div>
 </article>
+<article data-level="Beginner">
+<h3>157 &nbsp;What is multithreading, its pros and cons, and how does it work? <small>Beginner</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p><b>Multithreading</b> is the ability of a single process (like a JVM) to run multiple independent execution paths (<b>threads</b>) concurrently while sharing the same heap memory. On multi-core CPUs threads execute truly in parallel; on a single core the OS scheduler rapidly switches between them (time-slicing). It boosts throughput, responsiveness, and resource utilization—at the cost of synchronization complexity, race conditions, deadlocks, and context-switching overhead.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p>Think of a restaurant kitchen taking 50 orders: a single chef cooking one order from start to finish leaves the oven idle while chopping vegetables. Multiple chefs (threads) work in the same kitchen (process), sharing the fridge and stove (heap) while each tracks their own recipe step (private stack). One chef waits for water to boil (blocking I/O) while another chops onions (CPU work), so far more orders finish per minute.</p>
+<p><b>How multithreading works in Java:</b></p>
+<ol>
+<li><b>Thread creation &amp; memory:</b> When you start a thread (or submit a task to an <code>ExecutorService</code>), the JVM gives it its own private <b>call stack</b> and <b>PC register</b> while all threads share the same <b>Heap</b> and <b>Metaspace</b>.</li>
+<li><b>OS scheduling &amp; context switching:</b> The OS scheduler assigns threads to CPU cores. On a 4-core CPU, up to 4 threads run literally at the same instant (<b>parallelism</b>). When there are more runnable threads than cores—or when a thread blocks on I/O, sleep, or a lock—the OS saves the current thread’s CPU registers/stack pointer and loads the next thread’s state (a <b>context switch</b>).</li>
+<li><b>Concurrency vs Parallelism:</b> <b>Concurrency</b> is <i>dealing with</i> many tasks overlapping in time (e.g., time-slicing or waiting on I/O). <b>Parallelism</b> is <i>executing</i> multiple tasks at the exact same instant across multiple CPU cores.</li>
+<li><b>Java Virtual Threads (Java 21+):</b> Platform threads map 1:1 to OS threads (heavy stack, ~1 MB each). Virtual threads are lightweight JVM-managed threads mounted onto a small pool of OS carrier threads and automatically unmounted while waiting on blocking I/O.</li>
+</ol>
+<table class="ref">
+<thead><tr><th>Pros</th><th>Cons</th></tr></thead>
+<tbody>
+<tr><td><b>Higher throughput &amp; CPU utilization</b> — Keeps CPU cores busy while other threads wait on DB, HTTP, or disk I/O.</td><td><b>Concurrency bugs</b> — Shared mutable state introduces race conditions, visibility bugs, deadlocks, and livelocks.</td></tr>
+<tr><td><b>Better responsiveness</b> — Slow background work doesn’t freeze UI threads or block incoming HTTP requests.</td><td><b>Harder to debug &amp; test</b> — Bugs depend on unpredictable thread timing (non-deterministic / hard to reproduce).</td></tr>
+<tr><td><b>Lightweight vs processes</b> — Threads share the same heap and communicate directly without heavy IPC or copying.</td><td><b>Context-switching &amp; memory overhead</b> — Too many platform threads waste RAM (~1 MB stack each) and CPU time switching.</td></tr>
+<tr><td><b>Scales across cores</b> — Parallel work (e.g., parallel aggregation or batch processing) finishes faster on multi-core hardware.</td><td><b>Lock contention</b> — Over-synchronizing forces threads to wait in line, erasing concurrency gains.</td></tr>
+</tbody>
+</table></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Shared heap, private stacks</b> — Threads cooperate easily through heap memory but must synchronize writes.</li><li><b>Time-slicing vs parallelism</b> — Scheduler interleaves threads on one core; runs them simultaneously across multiple cores.</li><li><b>Best for I/O &amp; multi-core work</b> — Great for hiding I/O latency and splitting independent CPU tasks.</li><li><b>Main risks</b> — Race conditions, deadlocks, memory visibility issues, and context-switch overhead.</li><li><b>Use thread pools / virtual threads</b> — Prefer <code>ExecutorService</code> (or Java 21 virtual threads) over spawning raw threads per task.</li></ul>
+</details>
+</div>
+</article>
 <article data-level="Advanced">
 <h3>022 &nbsp;What does the Java Memory Model explain? <small>Advanced</small></h3>
 <div class="answer">
@@ -1747,6 +1776,60 @@ public boolean tryAcquireSlot(int maxSlots) {
 </div>
 </article>
 <article data-level="Intermediate">
+<h3>158 &nbsp;What is a race condition and how do you prevent it? <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>A <b>race condition</b> happens when two or more threads access shared mutable state without proper coordination, causing the final result to depend on unpredictable thread scheduling. Prevent it by eliminating shared mutable state (immutability or local variables) or synchronizing compound operations using <code>synchronized</code>/<code>ReentrantLock</code>, atomic classes (<code>AtomicInteger</code>/CAS), or concurrent collections (<code>ConcurrentHashMap</code>).</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p>Even a single line like <code>count++</code> is <b>not</b> atomic—under the hood it is three separate steps: (1) read <code>count</code>, (2) add 1, and (3) write it back. If Thread A and Thread B both read <code>10</code> before either writes, both compute <code>11</code> and write <code>11</code>—one increment is silently lost!</p>
+<p><b>Two classic patterns that cause race conditions:</b></p>
+<ul>
+<li><b>Read–Modify–Write:</b> Reading a value, computing a new value, and writing it back (e.g., <code>count++</code>, <code>balance -= amount</code>). Note: making the field <code>volatile</code> does <b>not</b> fix this because <code>volatile</code> ensures visibility, not atomicity.</li>
+<li><b>Check–Then–Act:</b> Checking a condition and acting on it assuming nothing changed in between (e.g., <code>if (balance &gt;= 100) withdraw(100);</code> or <code>if (!map.containsKey(k)) map.put(k, v);</code>). Two threads can both pass the check and overdraw or overwrite.</li>
+</ul>
+<table class="ref">
+<thead><tr><th>Prevention approach</th><th>Best when</th><th>Java example</th></tr></thead>
+<tbody>
+<tr><td><b>Immutability / statelessness</b></td><td>Data doesn’t need to change after construction (safest—zero locks!)</td><td><code>record</code>, <code>final</code> fields, stateless Spring beans</td></tr>
+<tr><td><b>Thread confinement</b></td><td>Each thread only needs its own copy of the data</td><td>Local variables, <code>ThreadLocal</code> (always call <code>remove()</code>)</td></tr>
+<tr><td><b>Mutual exclusion (locking)</b></td><td>Multiple fields or steps must update atomically together</td><td><code>synchronized</code> block or <code>ReentrantLock</code></td></tr>
+<tr><td><b>Lock-free atomics (CAS)</b></td><td>Updating a single counter, flag, or reference under moderate contention</td><td><code>AtomicInteger</code>, <code>AtomicReference</code>, <code>LongAdder</code></td></tr>
+<tr><td><b>Concurrent collections</b></td><td>Compound map/queue operations across threads</td><td><code>ConcurrentHashMap.computeIfAbsent()</code>, <code>putIfAbsent()</code></td></tr>
+<tr><td><b>Database-level concurrency</b></td><td>Multiple app instances race on the same DB row</td><td>Optimistic locking (<code>@Version</code>), <code>SELECT ... FOR UPDATE</code>, unique constraints</td></tr>
+</tbody>
+</table>
+<p><b>Data race vs Race condition:</b> A <b>data race</b> is specifically two threads accessing the same non-volatile variable concurrently with at least one write and no synchronization (visibility/reordering bug). A <b>race condition</b> is a broader logic bug where correctness depends on operation timing—you can still have a race condition even if every individual method is synchronized (e.g., calling <code>containsKey</code> then <code>put</code> separately on a synchronized map).</p></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Root cause</b> — Shared mutable state + uncoordinated compound steps (read-modify-write or check-then-act).</li><li><b><code>volatile</code> isn’t enough</b> — Guarantees visibility, not atomicity of compound updates like <code>count++</code>.</li><li><b>Prefer no shared state</b> — Immutable objects and local variables eliminate races with zero lock cost.</li><li><b>Use atomic APIs</b> — Prefer <code>computeIfAbsent()</code>, <code>AtomicInteger</code>, or <code>LongAdder</code> over check-then-act.</li><li><b>Watch multi-node races</b> — JVM locks only protect one instance; use DB locks or <code>@Version</code> across pods.</li></ul>
+</details>
+</div>
+</article>
+<article data-level="Intermediate">
+<h3>159 &nbsp;What is a deadlock? <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>A <b>deadlock</b> is a permanent freeze where two or more threads wait forever because each thread holds a lock the other needs (<b>circular wait</b>). It happens only when all four of <b>Coffman’s conditions</b> hold simultaneously: mutual exclusion, hold and wait, no preemption, and circular wait.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p>Unlike a slow method or a crash, a deadlocked thread makes zero progress forever and consumes no CPU while sitting in <code>BLOCKED</code> or <code>WAITING</code> state. Classic example: Thread 1 locks <code>Account A</code> and waits for <code>Account B</code>, while Thread 2 locks <code>Account B</code> and waits for <code>Account A</code>—neither can proceed until the other releases first.</p>
+<p><b>Coffman’s 4 necessary conditions</b> (a deadlock happens <i>only</i> when all 4 hold at once):</p>
+<table class="ref">
+<thead><tr><th>Condition</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><b>1. Mutual Exclusion</b></td><td>Only one thread can hold a lock at a time.</td></tr>
+<tr><td><b>2. Hold and Wait</b></td><td>A thread holds one lock while waiting for another.</td></tr>
+<tr><td><b>3. No Preemption</b></td><td>A lock cannot be forcibly taken away from a thread.</td></tr>
+<tr><td><b>4. Circular Wait</b></td><td>A cycle exists (T1 waits for T2, T2 waits for T1).</td></tr>
+</tbody>
+</table>
+<p><b>Deadlock vs Livelock vs Starvation:</b> In a <b>deadlock</b>, threads are stuck waiting and do nothing. In a <b>livelock</b>, threads keep actively responding to each other (e.g., both politely backing off and retrying simultaneously) without making progress. In <b>starvation</b>, a low-priority or unlucky thread never gets CPU or lock access because others keep jumping ahead.</p></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Definition</b> — Permanent circular wait where threads hold locks each other needs.</li><li><b>4 Coffman conditions</b> — Mutual exclusion, Hold &amp; wait, No preemption, and Circular wait must all hold.</li><li><b>Thread state</b> — Deadlocked threads sit in <code>BLOCKED</code> or <code>WAITING</code> consuming no CPU.</li><li><b>Know related terms</b> — Deadlock (blocked forever) vs livelock (busy, no progress) vs starvation (never scheduled).</li></ul>
+</details>
+</div>
+</article>
+<article data-level="Intermediate">
 <h3>025 &nbsp;How do you prevent deadlocks? <small>Intermediate</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -1798,6 +1881,56 @@ void transfer(Account from, Account to, long amount) {
 </details>
 </div>
 </article>
+<article data-level="Intermediate">
+<h3>161 &nbsp;What is ExecutorService? <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p><code>ExecutorService</code> is Java’s high-level concurrency framework (<code>java.util.concurrent</code>) that manages a <b>pool of reusable worker threads</b> and decouples task submission from thread creation. You submit <code>Runnable</code> or <code>Callable</code> tasks to a queue, get back a <code>Future</code> to track results or exceptions, and shut down the pool gracefully—instead of manually spawning and destroying raw <code>Thread</code> objects.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p>Think of <code>ExecutorService</code> as a <b>team of full-time workers with a shared task queue</b>. Instead of hiring a brand-new employee (<code>new Thread()</code>) for every 10-millisecond job and firing them right after, you keep a managed pool of workers that continuously pick up tasks from the queue. It extends <code>Executor</code> by adding lifecycle management (shutdown) and result-returning async execution (<code>Future</code>).</p>
+<p><b>Key methods:</b></p>
+<table class="ref">
+<thead><tr><th>Method</th><th>What it does</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><code>execute(Runnable)</code></td><td>Runs a fire-and-forget task.</td><td>Returns <code>void</code>; uncaught exceptions go to thread’s exception handler.</td></tr>
+<tr><td><code>submit(Runnable / Callable)</code></td><td>Submits a task for execution.</td><td>Returns a <code>Future&lt;T&gt;</code> so you can call <code>get()</code>, <code>cancel()</code>, or inspect exceptions.</td></tr>
+<tr><td><code>invokeAll(tasks)</code></td><td>Runs a collection of <code>Callable</code> tasks.</td><td>Blocks until all finish (or timeout) and returns a list of <code>Future</code>s.</td></tr>
+<tr><td><code>invokeAny(tasks)</code></td><td>Runs tasks and returns the first success.</td><td>Cancels remaining tasks once one completes normally.</td></tr>
+<tr><td><code>shutdown()</code></td><td>Initiates a graceful shutdown.</td><td>Stops accepting new tasks; lets queued/running tasks finish.</td></tr>
+<tr><td><code>shutdownNow()</code></td><td>Attempts an immediate stop.</td><td>Interrupts running threads and returns the list of unstarted queued tasks.</td></tr>
+<tr><td><code>awaitTermination(t, unit)</code></td><td>Waits for pool termination.</td><td>Returns <code>true</code> if finished in time, <code>false</code> if timeout elapsed.</td></tr>
+</tbody>
+</table>
+<p><b>Common implementations &amp; factory methods (<code>Executors</code>):</b></p>
+<table class="ref">
+<thead><tr><th>Type</th><th>Behavior</th><th>When to use / caution</th></tr></thead>
+<tbody>
+<tr><td><code>newFixedThreadPool(n)</code></td><td>Fixed <code>n</code> threads + unbounded queue.</td><td>Simple demos; risky in prod because the unbounded queue can OOM under load.</td></tr>
+<tr><td><code>newCachedThreadPool()</code></td><td>Creates threads as needed; reuses idle ones.</td><td>Short-lived bursts only; unbounded threads can exhaust OS limits.</td></tr>
+<tr><td><code>newSingleThreadExecutor()</code></td><td>1 worker thread + FIFO queue.</td><td>Guaranteed sequential execution of background tasks.</td></tr>
+<tr><td><code>newScheduledThreadPool(n)</code></td><td>Delayed and periodic task execution.</td><td>Replaces legacy <code>Timer</code> (<code>scheduleAtFixedRate</code>, <code>scheduleWithFixedDelay</code>).</td></tr>
+<tr><td><code>newVirtualThreadPerTaskExecutor()</code></td><td>Spawns a virtual thread per task (Java 21+).</td><td>High-concurrency blocking I/O (do not pool virtual threads).</td></tr>
+<tr><td><code>ThreadPoolExecutor</code></td><td>Explicit core/max size, bounded queue, rejection policy.</td><td><b>Preferred for production</b> platform thread pools.</td></tr>
+</tbody>
+</table>
+<pre data-lang="Java"><code>ExecutorService pool = Executors.newFixedThreadPool(4);
+try {
+    Future&lt;String&gt; future = pool.submit(() -&gt; fetchOrder(101));
+    String result = future.get(2, TimeUnit.SECONDS); // blocks with timeout
+} finally {
+    pool.shutdown(); // 1. stop accepting new tasks
+    if (!pool.awaitTermination(5, TimeUnit.SECONDS)) {
+        pool.shutdownNow(); // 2. force-interrupt if still stuck
+    }
+}
+// Java 19+: ExecutorService is AutoCloseable, so try-with-resources works too!</code></pre>
+<p><b>Important pitfall:</b> Always call <code>shutdown()</code> (or use try-with-resources in Java 19+) when done—non-daemon worker threads keep the JVM alive forever even after <code>main()</code> returns.</p></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Reuses threads</b> — Avoids the cost of creating/destroying a raw OS <code>Thread</code> per task.</li><li><b><code>execute()</code> vs <code>submit()</code></b> — <code>execute()</code> is void; <code>submit()</code> returns a <code>Future</code> and captures exceptions.</li><li><b>Graceful shutdown</b> — Call <code>shutdown()</code> → <code>awaitTermination()</code> → <code>shutdownNow()</code> (or try-with-resources in Java 19+).</li><li><b>Prefer bounded pools</b> — Use explicit <code>ThreadPoolExecutor</code> in production to avoid unbounded queues or threads.</li><li><b>Don’t forget cleanup</b> — Live non-daemon pool threads prevent the JVM from exiting.</li></ul>
+</details>
+</div>
+</article>
 <article data-level="Advanced">
 <h3>026 &nbsp;How do you size a thread pool? <small>Advanced</small></h3>
 <div class="answer">
@@ -1828,6 +1961,83 @@ void transfer(Account from, Account to, long amount) {
 </ol></div>
 <h4>Key points to remember</h4>
 <ul class="mask"><li><b>CPU-bound = ~cores</b> — Extra threads beyond cores only add context-switching overhead.</li><li><b>I/O-bound = higher concurrency</b> — Threads waiting on I/O leave CPUs idle for other tasks.</li><li><b>Always bound queues</b> — Unbounded queues (<code>newFixedThreadPool</code>) risk OOM under slowdowns.</li><li><b>Cap to downstream limits</b> — Never size threads far above database pool capacity.</li><li><b>Fail fast on overload</b> — Use <code>AbortPolicy</code> or backpressure to shed excess traffic.</li></ul>
+</details>
+</div>
+</article>
+<article data-level="Intermediate">
+<h3>160 &nbsp;What are virtual threads and how do they work? <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p><b>Virtual threads</b> (Java 21+, Project Loom) are lightweight threads managed by the <b>JVM</b> instead of the OS. Many virtual threads share a small pool of OS <b>carrier threads</b>: when a virtual thread hits blocking I/O, the JVM automatically <b>unmounts</b> it (saving its stack to the heap) so the carrier thread can immediately run another virtual thread—giving you simple blocking code with async-like scalability.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p>Traditional Java <b>platform threads</b> map 1:1 to OS threads: each reserves ~1 MB of stack memory and costs an expensive OS context switch. If 5,000 requests wait on a slow REST API or database, 5,000 platform threads sit idle hogging gigabytes of RAM. Virtual threads break that 1:1 tie so you can run <b>hundreds of thousands or millions</b> of concurrent I/O-bound tasks comfortably.</p>
+<figure class="diagram"><figcaption>Diagram: Virtual threads mounted/unmounted onto carrier threads</figcaption>
+<svg viewBox="0 0 760 175" role="img" aria-label="Many virtual threads multiplexed onto a small ForkJoinPool of carrier threads backed by OS threads">
+  <rect x="16" y="16" width="215" height="142" class="svg-box-alt" rx="8"/>
+  <text x="123" y="38" text-anchor="middle" class="svg-title">Virtual Threads (Heap)</text>
+  <rect x="32" y="52" width="183" height="24" class="svg-box-ok" rx="5"/>
+  <text x="123" y="68" text-anchor="middle" class="svg-mono">VT-1 (running)</text>
+  <rect x="32" y="84" width="183" height="24" class="svg-box-warn" rx="5"/>
+  <text x="123" y="100" text-anchor="middle" class="svg-mono">VT-2 (parked on I/O)</text>
+  <rect x="32" y="116" width="183" height="24" class="svg-box" rx="5"/>
+  <text x="123" y="132" text-anchor="middle" class="svg-mono">VT-3 .. VT-100000</text>
+
+  <path d="M 231 64 L 288 64" class="svg-arrow" marker-end="url(#arr)"/>
+  <text x="260" y="57" text-anchor="middle" class="svg-sub">mount</text>
+  <path d="M 288 96 L 231 96" class="svg-arrow-m" marker-end="url(#arr)"/>
+  <text x="260" y="112" text-anchor="middle" class="svg-sub">park</text>
+
+  <rect x="292" y="16" width="225" height="142" class="svg-box-ok" rx="8"/>
+  <text x="404" y="38" text-anchor="middle" class="svg-title">Carrier Pool (ForkJoinPool)</text>
+  <rect x="310" y="54" width="189" height="36" class="svg-box-alt" rx="5"/>
+  <text x="404" y="76" text-anchor="middle" class="svg-mono">Carrier-1 (runs VT-1)</text>
+  <rect x="310" y="100" width="189" height="36" class="svg-box-alt" rx="5"/>
+  <text x="404" y="122" text-anchor="middle" class="svg-mono">Carrier-2 (runs VT-3)</text>
+
+  <path d="M 517 87 L 570 87" class="svg-arrow" marker-end="url(#arr)"/>
+  <text x="543" y="80" text-anchor="middle" class="svg-sub">1:1</text>
+
+  <rect x="574" y="16" width="170" height="142" class="svg-box" rx="8"/>
+  <text x="659" y="38" text-anchor="middle" class="svg-title">OS Threads / Cores</text>
+  <text x="659" y="76" text-anchor="middle" class="svg-mono">Core 1..N</text>
+  <text x="659" y="100" text-anchor="middle" class="svg-sub">Sized to CPU cores</text>
+  <text x="659" y="118" text-anchor="middle" class="svg-sub">(never wasted on I/O)</text>
+</svg>
+</figure>
+<p><b>How virtual threads work step by step:</b></p>
+<ol>
+<li><b>Scheduling (M:N model):</b> The JVM runs virtual threads on a dedicated work-stealing <code>ForkJoinPool</code> whose carrier threads default to the number of available CPU cores (1:1 with OS threads).</li>
+<li><b>Mounting:</b> To execute a virtual thread, the JVM <b>mounts</b> its continuation (its saved call stack) onto an available carrier thread.</li>
+<li><b>Unmounting on blocking calls:</b> When the virtual thread hits a JVM-aware blocking operation (socket/HTTP I/O, JDBC wait, <code>Thread.sleep()</code>, <code>ReentrantLock.lock()</code>, <code>queue.take()</code>), the JVM captures its stack chunk on the heap and <b>unmounts</b> it from the carrier thread—so the carrier immediately picks up another runnable virtual thread.</li>
+<li><b>Resuming:</b> Once the OS signals the I/O is ready, the scheduler marks the virtual thread runnable, mounts it onto any free carrier thread, and resumes execution right after the blocking line.</li>
+</ol>
+<table class="ref">
+<thead><tr><th>Feature</th><th>Platform Thread</th><th>Virtual Thread (Java 21+)</th></tr></thead>
+<tbody>
+<tr><td>Managed by</td><td>Operating System (1:1)</td><td>JVM (M:N over carrier threads)</td></tr>
+<tr><td>Stack memory</td><td>Fixed OS stack (~1 MB default)</td><td>Dynamic stack chunk on Heap (starts in bytes/KB)</td></tr>
+<tr><td>Creation &amp; switching cost</td><td>Expensive (~ms; OS kernel switch)</td><td>Ultra-cheap (~µs; JVM user-space switch)</td></tr>
+<tr><td>Best workload</td><td>CPU-bound work or legacy pools</td><td>High-concurrency blocking I/O (HTTP, DB, gRPC)</td></tr>
+<tr><td>Should you pool them?</td><td>Yes (<code>ThreadPoolExecutor</code>)</td><td><b>No</b> — create one per task!</td></tr>
+<tr><td>Daemon status</td><td>Optional (non-daemon by default)</td><td>Always <b>daemon</b> threads</td></tr>
+</tbody>
+</table>
+<pre data-lang="Java"><code>// Recommended: one virtual thread per task (do NOT pool them)
+try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
+    for (int i = 0; i &lt; 10_000; i++) {
+        executor.submit(() -&gt; fetchFromRemoteApi());
+    }
+} // waits for all tasks to finish</code></pre>
+<p><b>Key gotchas &amp; pinning:</b></p>
+<ul>
+<li><b>Thread pinning:</b> In Java 21–23, blocking inside a <code>synchronized</code> block/method (or native code) <b>pins</b> the virtual thread to its carrier thread so it cannot unmount—reducing concurrency under heavy load. Prefer <code>ReentrantLock</code> around blocking I/O on JDK 21 (note: <code>synchronized</code> pinning was resolved in <b>Java 24</b> via JEP 491).</li>
+<li><b>Never pool virtual threads:</b> They are cheap and disposable—use a <code>Semaphore</code> (bulkhead) to limit concurrency to scarce downstream resources like PostgreSQL/HikariCP connections or rate-limited APIs.</li>
+<li><b>CPU-bound work won’t speed up:</b> Virtual threads improve <i>throughput under blocking I/O</i>, not raw CPU math (you still only have <code>N</code> CPU cores).</li>
+<li><b><code>ThreadLocal</code> caution:</b> Avoid storing large mutable objects in <code>ThreadLocal</code> across millions of virtual threads (memory bloat); prefer <code>ScopedValue</code> for immutable request context.</li>
+</ul></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>JVM-managed M:N model</b> — Millions of virtual threads run on a small <code>ForkJoinPool</code> of OS carrier threads.</li><li><b>Unmount on blocking I/O</b> — Stack is saved to the heap so the carrier thread never sits idle waiting.</li><li><b>Do not pool them</b> — Use <code>newVirtualThreadPerTaskExecutor()</code> and cap downstream load with a <code>Semaphore</code>.</li><li><b>Watch pinning (JDK 21–23)</b> — Blocking inside <code>synchronized</code> pins the carrier; use <code>ReentrantLock</code> (fixed in JDK 24).</li><li><b>For I/O, not CPU</b> — Gives reactive-like scalability with readable imperative code; always daemon threads.</li></ul>
 </details>
 </div>
 </article>
@@ -1931,11 +2141,13 @@ public void handleRequest(TenantContext ctx) {
 <div class="ir mask"><p>Create tasks using <code>Runnable</code> (no return) or <code>Callable</code> (returns value/throws checked exception) submitted to an <code>ExecutorService</code> rather than extending <code>Thread</code>. <code>sleep()</code> pauses the current thread while keeping locks; <code>wait()</code> releases the monitor lock until <code>notify()</code>/<code>notifyAll()</code> wakes it.</p></div>
 <details>
 <summary>Detailed explanation</summary>
-<div class="basics mask"><table class="mask"><tr><th>Comparison</th><th>Option A</th><th>Option B</th></tr>
+<div class="basics mask"><table class="ref mask"><thead><tr><th>Comparison</th><th>Option A</th><th>Option B</th></tr></thead>
+<tbody>
 <tr><td><b>Runnable vs Callable</b></td><td><code>void run()</code>; no checked exceptions</td><td><code>V call() throws Exception</code>; returns <code>Future&lt;V&gt;</code></td></tr>
 <tr><td><b>start() vs run()</b></td><td><code>start()</code> spawns a new OS/JVM thread &amp; calls <code>run()</code></td><td><code>run()</code> directly executes on the <b>current</b> thread</td></tr>
 <tr><td><b>sleep() vs wait()</b></td><td><code>Thread.sleep(ms)</code>: keeps locks, wakes after timer</td><td><code>obj.wait()</code>: releases lock, must be inside <code>synchronized</code></td></tr>
-<tr><td><b>notify() vs notifyAll()</b></td><td>Wakes one arbitrary waiting thread</td><td>Wakes all waiting threads (safer—avoids lost wakeups)</td></tr></table>
+<tr><td><b>notify() vs notifyAll()</b></td><td>Wakes one arbitrary waiting thread</td><td>Wakes all waiting threads (safer—avoids lost wakeups)</td></tr>
+</tbody></table>
 <p><b>Thread lifecycle states:</b> <code>NEW</code> → <code>RUNNABLE</code> → (<code>BLOCKED</code> / <code>WAITING</code> / <code>TIMED_WAITING</code>) → <code>TERMINATED</code>.</p>
 <p><b>Daemon threads:</b> Background helper threads (like Garbage Collector). The JVM exits automatically once only daemon threads remain—never do critical durable writes on a daemon thread.</p></div>
 <h4>Key points to remember</h4>
@@ -2768,31 +2980,6 @@ private static final Map&lt;String, String&gt; COUNTRY_CODES = Map.of("IN", "Ind
 <tr><td>Safe deletion while looping</td><td>No (cannot remove directly)</td><td>Yes (using <code>iterator.remove()</code>)</td></tr>
 </tbody>
 </table>
-<pre data-lang="Java"><code>// 1. Implementing Iterable lets your class work in a for-each loop
-class Playlist implements Iterable&lt;String&gt; {
-    private final List&lt;String&gt; songs = List.of("Track A", "Track B", "Track C");
-
-    @Override
-    public Iterator&lt;String&gt; iterator() {
-        return songs.iterator(); // returns an Iterator cursor
-    }
-}
-
-Playlist playlist = new Playlist();
-for (String song : playlist) { // calls playlist.iterator() under the hood
-    System.out.println(song);
-}
-
-// 2. Using Iterator directly (safe removal while looping)
-List&lt;String&gt; names = new ArrayList&lt;&gt;(List.of("Alice", "Bob", "Anna"));
-Iterator&lt;String&gt; it = names.iterator();
-while (it.hasNext()) {
-    String name = it.next();
-    if (name.startsWith("A")) {
-        it.remove(); // safe! (names.remove(name) would throw ConcurrentModificationException)
-    }
-}
-// Result: ["Bob"] — or shorter in Java 8+: names.removeIf(n -&gt; n.startsWith("A"));</code></pre>
 <p><b>Tip:</b> Always use <code>iterator.remove()</code> (or <code>list.removeIf(...)</code>) when deleting items while looping—calling <code>list.remove()</code> inside a for-each loop throws <code>ConcurrentModificationException</code>.</p>
 </div>
 <h4>Key points to remember</h4>
@@ -2845,42 +3032,6 @@ while (it.hasNext()) {
 <tr><td>Examples</td><td><code>String</code>, <code>Integer</code></td><td>Sort by salary, date, name</td></tr>
 </tbody>
 </table>
-<pre data-lang="Java"><code>// 1. Comparable: single natural order defined INSIDE the class (by id)
-class Employee implements Comparable&lt;Employee&gt; {
-    final int id;
-    final String name;
-    final double salary;
-
-    Employee(int id, String name, double salary) {
-        this.id = id;
-        this.name = name;
-        this.salary = salary;
-    }
-
-    @Override
-    public int compareTo(Employee other) {
-        return Integer.compare(this.id, other.id); // avoids int overflow
-    }
-}
-
-List&lt;Employee&gt; list = new ArrayList&lt;&gt;(List.of(
-    new Employee(3, "Ravi", 70000),
-    new Employee(1, "Asha", 90000),
-    new Employee(2, "Asha", 80000)
-));
-
-// Uses Employee.compareTo() (natural order by id)
-Collections.sort(list);
-
-// 2. Comparator: custom external orders (without modifying Employee)
-Comparator&lt;Employee&gt; bySalaryDesc = (a, b) -&gt; Double.compare(b.salary, a.salary);
-list.sort(bySalaryDesc);
-
-// Java 8+ chaining: sort by name, then by salary ascending
-Comparator&lt;Employee&gt; byNameThenSalary = Comparator
-    .comparing((Employee e) -&gt; e.name)
-    .thenComparingDouble(e -&gt; e.salary);
-list.sort(byNameThenSalary);</code></pre>
 <p><b>Java 8+ tip:</b> You can chain multiple custom sort rules cleanly using <code>Comparator.comparing(Employee::getName).thenComparing(Employee::getSalary)</code>.</p>
 </div>
 <h4>Key points to remember</h4>
