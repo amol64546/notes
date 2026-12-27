@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Paytm • Backend Engineer interview reference | Flatten a linked list</title>
+<style>body{margin:0;background:#f4f6fa;color:#192e42;font:17px/1.6 system-ui}main{max-width:740px;margin:auto;padding:36px 5%}header,section{padding:clamp(18px,4vw,34px);border-radius:18px;background:white;margin-bottom:18px}header{background:#103446;color:white}header a,small{color:#8debd6}small{letter-spacing:.1em}h1,h2{line-height:1.2;margin:12px 0}h1{font-size:clamp(28px,5vw,44px)}h2{font-size:22px}ol{padding-left:2em;margin-bottom:0}li{padding:9px 0 9px 7px;border-top:1px solid #e3eaef}li::marker{color:#087365;font-weight:700}a{text-underline-offset:4px}
+*{box-sizing:border-box}main{max-width:860px}header{margin-bottom:0}.note{font-size:.91rem;color:#c3dfe4;margin-bottom:0}nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;padding:16px 0;font-size:.93rem}nav a,footer a{color:#075f58}button{background:#08675f;color:white;border:0;border-radius:9px;padding:10px 15px;font:inherit;cursor:pointer;margin-left:auto}summary{cursor:pointer;color:#06695d;font-size:.94rem;font-weight:600;padding:9px 0}li{padding:19px 0 9px 5px;overflow-wrap:anywhere}li::marker{font-weight:700}strong{font-weight:620}details p{margin:4px 0 14px}pre{padding:17px;background:#103446;color:#f1fcfa;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:10px;font-size:.9rem}footer{font-size:.92rem;line-height:2}h2{margin:0 0 18px}a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #cf811b;outline-offset:3px}@media(max-width:560px){button{width:100%}main{padding:16px 3%}ol{padding-left:1.5em}nav{justify-content:space-around}body{font-size:16px}}@media print{nav,summary{display:none}header,header a,header .note,small,pre{color:black;background:white}}
+.back{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;padding:0 16px;border:1px solid #b5d8d2;background:white;color:#075f58;border-radius:10px;text-decoration:none;font-weight:600;margin-bottom:16px}.back:hover{background:#e6f6f1}@media print{.back{display:none}}
+
+.ask{display:inline-flex;align-items:center;gap:7px;float:right;margin:5px 0 6px 8px;padding:6px 12px;border:1px solid #a6d5ca;background:#edf8f5;color:#075f58;border-radius:9px;text-decoration:none;font-size:.87rem;font-weight:600;line-height:1.5}
+.ask:hover,.ask:focus-visible{background:#08675f;color:white;border-color:#08675f}
+li{display:list-item;clear:both}li>strong{display:block;margin-bottom:5px}details p{clear:both}summary{width:fit-content;max-width:100%;min-height:44px}
+@media(max-width:480px){.ask{float:none;margin:8px 0 2px;min-height:40px}}
+@media print{.ask{display:none}}
+</style></head>
+<body><main><a class="back" href="./index.html"><span aria-hidden="true">←</span> Back to index</a><header><small>JAVA BACKEND &nbsp; / &nbsp; 27 DEC 2026</small><h1>Paytm interview reference<br>Flatten a linked list</h1>
+<p>Medium difficulty · Linked lists and heaps</p>
+<p>Kunsh Agarwal connects this problem to a Paytm Backend Engineer hiring drive. The post also associates the same problem with Flipkart, Amazon, Microsoft, Snapdeal, 24*7 Innovation Labs, PayU, Visa, Goldman Sachs, Qualcomm and Drishti-Soft. It gives no separate rounds or questions for those companies.</p>
+<a href="https://www.linkedin.com/posts/kunsh-agarwal-38463b326_day-dsa-gfg-share-7542566001863802880-d5B_/">Kunsh Agarwal on LinkedIn</a> · <time datetime="2026-12-27T10:00:05+05:30">27 Dec 2026</time>
+<p class="note">The question is paraphrased from the post and its attached C++ solution. The suggested explanation and Java implementation are independent study material.</p></header>
+<!-- LinkedIn activity 7542809007112253440 -->
+<nav aria-label="Study controls"><a href="#q1">Coding question</a><button hidden type="button" id="all">Show all answers</button></nav>
+<section><h2>Merge sorted chains</h2><ol><li id="q1"><strong>Given K sorted linked lists whose heads are linked in nondecreasing order by next, with each list sorted by bottom in nondecreasing order, how do you merge every node into one sorted bottom chain and clear all next links?</strong>
+<a class="ask" href="https://chatgpt.com/?q=Given%20K%20sorted%20linked%20lists%20whose%20heads%20are%20linked%20in%20nondecreasing%20order%20by%20next%2C%20with%20each%20list%20sorted%20by%20bottom%20in%20nondecreasing%20order%2C%20how%20do%20you%20merge%20every%20node%20into%20one%20sorted%20bottom%20chain%20and%20clear%20all%20next%20links%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 1 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary>
+<p>Use a <b>min-heap</b>, a priority queue that returns the smallest value first. Keep just the first unmerged node of each chain in the heap. Since each chain is sorted, every deeper node is at least as large as its chain’s first remaining node. That makes the smallest heap entry safe to append next.</p>
+<p>Walk across the heads using <code>next</code> and add them all before changing any links. Remove the minimum node and save its <code>bottom</code> neighbor before clearing both pointers. Append the removed node using the output tail’s <code>bottom</code> field, then put the saved neighbor into the heap if it exists. Repeat until the heap is empty.</p>
+<pre><code>import java.util.Comparator;
+import java.util.PriorityQueue;
+
+// Node has int data and Node fields next and bottom.
+static Node flatten(Node head) {
+    PriorityQueue&lt;Node&gt; heap = new PriorityQueue&lt;&gt;(
+        Comparator.comparingInt((Node n) -&gt; n.data)
+    );
+    for (Node h = head; h != null; h = h.next) {
+        heap.offer(h);
+    }
+
+    Node first = null, tail = null;
+    while (!heap.isEmpty()) {
+        Node node = heap.poll();
+        Node below = node.bottom;
+        node.next = null;
+        node.bottom = null;
+
+        if (tail == null) first = node;
+        else tail.bottom = node;
+        tail = node;
+
+        if (below != null) heap.offer(below);
+    }
+    return first;
+}</code></pre>
+<p><b>Edge cases.</b> Empty input returns null. Equal values stay in the result because the queue holds separate nodes. The algorithm reuses the original nodes, so it changes the input structure. Copy the nodes if the original lists must remain intact.</p>
+<p><b>Cost.</b> With N total nodes and K chains, each node enters and leaves a heap of at most K entries once. This takes O(N log K) time for K ≥ 2 and O(K) extra space. A single chain takes O(N) time in this implementation.</p>
+</details></li></ol></section>
+<footer>Java reference · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html">PriorityQueue ordering and operation costs</a></footer></main>
+<script>
+const answers = [...document.querySelectorAll('details')];
+const control = document.querySelector('#all');
+const expanded = () => answers.every(answer => answer.open);
+function refresh() { control.textContent = expanded() ? 'Hide all answers' : 'Show all answers'; }
+control.hidden = false;
+control.onclick = () => {
+  const open = !expanded();
+  answers.forEach(answer => answer.open = open);
+  refresh();
+};
+answers.forEach(answer => answer.addEventListener('toggle', refresh));
+let previous;
+window.onbeforeprint = () => {
+  previous = answers.map(answer => answer.open);
+  answers.forEach(answer => answer.open = true);
+};
+window.onafterprint = () => answers.forEach((answer,i) => answer.open = previous[i]);
+</script></body></html>
