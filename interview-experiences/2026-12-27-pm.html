@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Amazon • Software Development Engineer I interview questions and answers</title>
+<style>body{margin:0;background:#f4f6fa;color:#192e42;font:17px/1.6 system-ui}main{max-width:740px;margin:auto;padding:36px 5%}header,section{padding:clamp(18px,4vw,34px);border-radius:18px;background:white;margin-bottom:18px}header{background:#103446;color:white}header a,small{color:#8debd6}small{letter-spacing:.1em}h1,h2{line-height:1.2;margin:12px 0}h1{font-size:clamp(28px,5vw,44px)}h2{font-size:22px}ol{padding-left:2em;margin-bottom:0}li{padding:9px 0 9px 7px;border-top:1px solid #e3eaef}li::marker{color:#087365;font-weight:700}a{text-underline-offset:4px}
+*{box-sizing:border-box}main{max-width:860px}header{margin-bottom:0}.note{font-size:.91rem;color:#c3dfe4;margin-bottom:0}nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;padding:16px 0;font-size:.93rem}nav a,footer a{color:#075f58}button{background:#08675f;color:white;border:0;border-radius:9px;padding:10px 15px;font:inherit;cursor:pointer;margin-left:auto}summary{cursor:pointer;color:#06695d;font-size:.94rem;font-weight:600;padding:9px 0}li{padding:19px 0 9px 5px;overflow-wrap:anywhere}li::marker{font-weight:700}strong{font-weight:620}details p{margin:4px 0 14px}pre{padding:17px;background:#103446;color:#f1fcfa;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:10px;font-size:.9rem}footer{font-size:.92rem;line-height:2}h2{margin:0 0 18px}a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #cf811b;outline-offset:3px}@media(max-width:560px){button{width:100%}main{padding:16px 3%}ol{padding-left:1.5em}nav{justify-content:space-around}body{font-size:16px}}@media print{nav,summary{display:none}header,header a,header .note,small,pre{color:black;background:white}}
+.back{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;padding:0 16px;border:1px solid #b5d8d2;background:white;color:#075f58;border-radius:10px;text-decoration:none;font-weight:600;margin-bottom:16px}.back:hover{background:#e6f6f1}@media print{.back{display:none}}
+
+.ask{display:inline-flex;align-items:center;gap:7px;float:right;margin:5px 0 6px 8px;padding:6px 12px;border:1px solid #a6d5ca;background:#edf8f5;color:#075f58;border-radius:9px;text-decoration:none;font-size:.87rem;font-weight:600;line-height:1.5}
+.ask:hover,.ask:focus-visible{background:#08675f;color:white;border-color:#08675f}
+li{display:list-item;clear:both}li>strong{display:block;margin-bottom:5px}details p{clear:both}summary{width:fit-content;max-width:100%;min-height:44px}
+@media(max-width:480px){.ask{float:none;margin:8px 0 2px;min-height:40px}}
+@media print{.ask{display:none}}
+</style></head>
+<body><main><a class="back" href="./index.html"><span aria-hidden="true">←</span> Back to index</a><header><small>BACKEND INTERVIEWS &nbsp; / &nbsp; 27 DEC 2026 PM</small>
+<h1>Amazon<br>Software Development Engineer I</h1>
+<p>Bengaluru · In person · 3 rounds · Rejected</p>
+<p>After passing an online assessment, Ashika Verma interviewed for SDE I. She did not state her years of experience.</p>
+<a href="https://www.linkedin.com/posts/ashika-verma-0193b7345_amazon-amazonsde1-interviewexperience-share-7542868010194227200-WEqy/">Ashika Verma on LinkedIn</a> · Published <time datetime="2026-12-27T13:54:34+05:30">27 Dec 2026, 1:54 PM IST</time>
+<p class="note">Each round opens with a summary of the post. The numbered prompts and suggested answers are original study material based on those topics. The author did not share the full problem statements or her answers.</p></header>
+<!-- LinkedIn activity 7542868013373431808 -->
+<nav aria-label="Study controls"><a href="#s1">Round 1</a><a href="#s2">Round 2</a><a href="#s3">Round 3</a><button hidden type="button" id="all">Show all answers</button></nav><section id="s1"><h2>1 · Algorithms and Leadership Principles</h2><p>A topological sort problem led to about three or four follow-ups. The interviewer pressed for reasoning and edge cases. The post mentions Leadership Principles but gives no individual behavioral questions or exact follow-ups.</p><ol start="1"><li id="q1"><strong>How do you find an order that respects every dependency using topological sort?</strong>
+<a class="ask" href="https://chatgpt.com/?q=How%20do%20you%20find%20an%20order%20that%20respects%20every%20dependency%20using%20topological%20sort%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 1 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Draw an arrow from each prerequisite to the item that depends on it. Count incoming arrows for each item. This count is its indegree. Queue every item with zero indegree. Each time you remove one, record it and reduce the counts of its dependents. Queue a dependent when its count reaches zero. It is safe to output because all prerequisites have already appeared. With adjacency lists, each vertex and edge is processed once, taking O(V + E) time and O(V) extra space beyond the graph. The Java code computes the counts from the graph.</p><pre><code>static List&lt;Integer&gt; order(List&lt;List&lt;Integer&gt;&gt; graph) {
+    int[] degree = new int[graph.size()];
+    for (var edges : graph)
+        for (int v : edges) degree[v]++;
+    var ready = new ArrayDeque&lt;Integer&gt;();
+    for (int v = 0; v &lt; degree.length; v++)
+        if (degree[v] == 0) ready.add(v);
+    var result = new ArrayList&lt;Integer&gt;();
+    while (!ready.isEmpty()) {
+        int u = ready.remove();
+        result.add(u);
+        for (int v : graph.get(u))
+            if (--degree[v] == 0) ready.add(v);
+    }
+    if (result.size() != graph.size())
+        throw new IllegalArgumentException("Cycle");
+    return result;
+}</code></pre></details></li>
+<li id="q2"><strong>Which edge cases affect the order, and how can you tell when no valid order exists?</strong>
+<a class="ask" href="https://chatgpt.com/?q=Which%20edge%20cases%20affect%20the%20order%2C%20and%20how%20can%20you%20tell%20when%20no%20valid%20order%20exists%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 2 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>An empty graph gives an empty order. Include isolated vertices and start from every component. Several ready items mean several valid choices. If the smallest available ID must come first, use a min-heap, which raises the time to O(E + V log V). A self-loop or longer cycle leaves items unprocessed because each depends on another remaining item. Compare the output count with the vertex count to catch even a cycle in a separate component.</p></details></li>
+<li id="q3"><strong>How can you demonstrate a Leadership Principle through a decision you made?</strong>
+<a class="ask" href="https://chatgpt.com/?q=How%20can%20you%20demonstrate%20a%20Leadership%20Principle%20through%20a%20decision%20you%20made%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 3 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Choose a true incident where your actions show the principle. Briefly describe the situation and your responsibility. Explain the alternatives, the cost you accepted and what you personally did. Finish with evidence of the result and what you learned. This separates your judgment from the team’s overall outcome.</p></details></li>
+</ol></section><section id="s2"><h2>2 · Low-level design of a shopping cart</h2><p>The interviewer asked for a cart design, then explored object responsibilities, cart operations and multiple discount types. Follow-ups covered the reasoning behind the design and how an interface could accommodate new rules.</p><ol start="4"><li id="q4"><strong>Which objects belong in a shopping cart design, and what should each own?</strong>
+<a class="ask" href="https://chatgpt.com/?q=Which%20objects%20belong%20in%20a%20shopping%20cart%20design%2C%20and%20what%20should%20each%20own%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 4 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>A Cart owns the collection of lines and enforces quantity rules. A CartLine identifies a product variant and quantity. A pricing service supplies current prices and calculates totals. A Money value keeps amount and currency together. A separate discount policy decides the reduction. These boundaries keep a pricing change from altering how items are stored.</p></details></li>
+<li id="q5"><strong>How should adding, changing and removing items affect the cart total?</strong>
+<a class="ask" href="https://chatgpt.com/?q=How%20should%20adding%2C%20changing%20and%20removing%20items%20affect%20the%20cart%20total%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 5 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Use a map keyed by variant and any options that distinguish lines. Add to an existing quantity only for matching keys. Validate positive increments, reject negative quantities and define zero on update as removal. Recalculate the subtotal from quantities and unit prices, then apply eligible discounts. Recomputing takes linear time in the number of lines but avoids stale totals. Check the cart version on writes to prevent concurrent edits from silently replacing each other.</p></details></li>
+<li id="q6"><strong>How should different discount types work together?</strong>
+<a class="ask" href="https://chatgpt.com/?q=How%20should%20different%20discount%20types%20work%20together%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 6 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Define when each rule qualifies and whether it can combine with others. A fixed reduction subtracts an amount, while a percentage depends on its calculation base. Specify whether the base is the original or remaining subtotal because order changes the result. For mutually exclusive offers, choose the best eligible one if the rules require it. Round consistently in the currency’s smallest unit and cap reductions at the remaining balance.</p></details></li>
+<li id="q7"><strong>How can an interface let you add a discount without changing the cart?</strong>
+<a class="ask" href="https://chatgpt.com/?q=How%20can%20an%20interface%20let%20you%20add%20a%20discount%20without%20changing%20the%20cart%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 7 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Give each rule the same contract. Here a policy returns a reduction in minor currency units for a nonnegative balance. The caller bounds the result. Pass a different implementation to change the calculation. A rule that needs item details should receive an immutable pricing snapshot as well.</p><pre><code>interface DiscountPolicy {
+    long reduction(long balance);
+}
+
+static long apply(long balance, DiscountPolicy rule) {
+    long off = Math.max(0L, rule.reduction(balance));
+    return balance - Math.min(balance, off);
+}</code></pre></details></li>
+<li id="q8"><strong>Why separate policies from the cart, and how would you extend the design?</strong>
+<a class="ask" href="https://chatgpt.com/?q=Why%20separate%20policies%20from%20the%20cart%2C%20and%20how%20would%20you%20extend%20the%20design%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 8 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Each policy can change and be tested independently. The pricing service depends on the interface, so registering a new policy leaves cart operations unchanged. This follows the single responsibility and open/closed principles. Keep ordering and compatibility in one coordinator. Extra classes add overhead for a single simple rule, but help when rules change independently.</p></details></li>
+</ol></section><section id="s3"><h2>3 · Generative AI, algorithms and project discussion</h2><p>The final round moved from generative AI concepts to a priority queue problem and a close review of the résumé, projects and prior work. Verma felt this round went fairly well, though she wanted to explain her choices more clearly.</p><ol start="9"><li id="q9"><strong>How does a generative language model produce an answer, and why can it be wrong?</strong>
+<a class="ask" href="https://chatgpt.com/?q=How%20does%20a%20generative%20language%20model%20produce%20an%20answer%2C%20and%20why%20can%20it%20be%20wrong%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 9 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>It breaks input into tokens, which are small pieces of text. A transformer uses attention to weigh relationships among tokens in context. It predicts probabilities for the next token, selects one and repeats. Training rewards plausible continuations, so fluent output can contain invented facts. Providing trusted passages can improve grounding, but important claims still need to be checked against those passages.</p></details></li>
+<li id="q10"><strong>When does a priority queue help, and how do you use one in Java?</strong>
+<a class="ask" href="https://chatgpt.com/?q=When%20does%20a%20priority%20queue%20help%2C%20and%20how%20do%20you%20use%20one%20in%20Java%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 10 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Use it when items arrive or leave while you repeatedly need the smallest or largest item. A binary heap keeps the highest-priority item at its root. In Java, peek reads it in O(1) time. Offer and poll restore heap order in O(log n) time. Both peek and poll return null when empty. Natural integer order gives the minimum first. Reverse the comparator for the maximum. Equal priorities can come out in any order, so add a tie-breaker if needed. Iterating does not yield sorted order. For one complete ordered pass over fixed data, sorting is often simpler.</p><pre><code>Queue&lt;Integer&gt; largestFirst =
+    new PriorityQueue&lt;&gt;(Comparator.reverseOrder());
+for (int value : values) largestFirst.offer(value);
+while (!largestFirst.isEmpty()) {
+    int next = largestFirst.poll();
+    // Process next in descending order.
+}</code></pre></details></li>
+<li id="q11"><strong>How do you explain your past work and defend a project decision in depth?</strong>
+<a class="ask" href="https://chatgpt.com/?q=How%20do%20you%20explain%20your%20past%20work%20and%20defend%20a%20project%20decision%20in%20depth%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 11 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Start with the problem, the constraints and the part you owned. Trace one operation through the components and identify the hardest failure mode. Describe the alternatives you considered and why the chosen approach met the constraint. Name a drawback, how you tested for it and the result you actually observed. Use only figures you can substantiate and explain what you would change today.</p></details></li>
+</ol></section><footer><p>Verma’s preparation advice was to explain the reasoning before coding, rehearse follow-ups, review object-oriented design and generative AI, and prepare to discuss the decisions behind every project and leadership story.</p><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html">Java 21 PriorityQueue reference</a></footer></main>
+<script>
+const answers = [...document.querySelectorAll('details')];
+const control = document.querySelector('#all');
+const expanded = () => answers.every(answer => answer.open);
+function refresh() { control.textContent = expanded() ? 'Hide all answers' : 'Show all answers'; }
+control.hidden = false;
+control.onclick = () => {
+  const open = !expanded();
+  answers.forEach(answer => answer.open = open);
+  refresh();
+};
+answers.forEach(answer => answer.addEventListener('toggle', refresh));
+let previous;
+window.onbeforeprint = () => {
+  previous = answers.map(answer => answer.open);
+  answers.forEach(answer => answer.open = true);
+};
+window.onafterprint = () => answers.forEach((answer,i) => answer.open = previous[i]);
+</script></body></html>

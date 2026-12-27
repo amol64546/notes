@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Spring Boot • Transaction rollback interview question</title>
+<style>body{margin:0;background:#f4f6fa;color:#192e42;font:17px/1.6 system-ui}main{max-width:740px;margin:auto;padding:36px 5%}header,section{padding:clamp(18px,4vw,34px);border-radius:18px;background:white;margin-bottom:18px}header{background:#103446;color:white}header a,small{color:#8debd6}small{letter-spacing:.1em}h1,h2{line-height:1.2;margin:12px 0}h1{font-size:clamp(28px,5vw,44px)}h2{font-size:22px}ol{padding-left:2em;margin-bottom:0}li{padding:9px 0 9px 7px;border-top:1px solid #e3eaef}li::marker{color:#087365;font-weight:700}a{text-underline-offset:4px}
+*{box-sizing:border-box}main{max-width:860px}header{margin-bottom:0}.note{font-size:.91rem;color:#c3dfe4;margin-bottom:0}nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;padding:16px 0;font-size:.93rem}nav a,footer a{color:#075f58}button{background:#08675f;color:white;border:0;border-radius:9px;padding:10px 15px;font:inherit;cursor:pointer;margin-left:auto}summary{cursor:pointer;color:#06695d;font-size:.94rem;font-weight:600;padding:9px 0}li{padding:19px 0 9px 5px;overflow-wrap:anywhere}li::marker{font-weight:700}strong{font-weight:620}details p{margin:4px 0 14px}pre{padding:17px;background:#103446;color:#f1fcfa;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:10px;font-size:.9rem}footer{font-size:.92rem;line-height:2}h2{margin:0 0 18px}a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #cf811b;outline-offset:3px}@media(max-width:560px){button{width:100%}main{padding:16px 3%}ol{padding-left:1.5em}nav{justify-content:space-around}body{font-size:16px}}@media print{nav,summary{display:none}header,header a,header .note,small,pre{color:black;background:white}}
+.back{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;padding:0 16px;border:1px solid #b5d8d2;background:white;color:#075f58;border-radius:10px;text-decoration:none;font-weight:600;margin-bottom:16px}.back:hover{background:#e6f6f1}@media print{.back{display:none}}
+
+.ask{display:inline-flex;align-items:center;gap:7px;float:right;margin:5px 0 6px 8px;padding:6px 12px;border:1px solid #a6d5ca;background:#edf8f5;color:#075f58;border-radius:9px;text-decoration:none;font-size:.87rem;font-weight:600;line-height:1.5}
+.ask:hover,.ask:focus-visible{background:#08675f;color:white;border-color:#08675f}
+li{display:list-item;clear:both}li>strong{display:block;margin-bottom:5px}details p{clear:both}summary{width:fit-content;max-width:100%;min-height:44px}
+@media(max-width:480px){.ask{float:none;margin:8px 0 2px;min-height:40px}}
+@media print{.ask{display:none}}
+</style></head>
+<body><main><a class="back" href="./index.html"><span aria-hidden="true">←</span> Back to index</a><header><small>JAVA BACKEND &nbsp; / &nbsp; 26 DEC 2026</small><h1>Spring Boot<br>Transaction rollback</h1><p>A transfer fails between two database writes. Work through the failure, the transaction boundary and the interview question about RuntimeException.</p><a href="https://www.linkedin.com/posts/aagam-jain-34332b27a_a-small-mistake-in-spring-boot-can-lead-share-7542435731009335296-YswE/">Aagam Jain on LinkedIn</a> · 26 Dec 2026<p class="note">The post presents a technical question without naming an employer, role or interview rounds. The questions are paraphrased. The suggested answers and code are independent study notes.</p></header>
+<nav aria-label="Study controls"><a href="#q1">Failure</a><a href="#q2">Transaction</a><a href="#q3">Rollback</a><button hidden type="button" id="all">Show all answers</button></nav>
+<section><h2>One transfer, two writes</h2><ol><li id="q1"><strong>A ₹5,000 transfer debits account A successfully, but the credit to account B fails. Can the debit remain in the database?</strong>
+<a class="ask" href="https://chatgpt.com/?q=A%20%E2%82%B95%2C000%20transfer%20debits%20account%20A%20successfully%2C%20but%20the%20credit%20to%20account%20B%20fails.%20Can%20the%20debit%20remain%20in%20the%20database%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 1 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Yes, if the debit was committed separately. A committed change survives a later failure, so A could lose ₹5,000 while B receives nothing. If both writes belong to one transaction, a successful debit statement is still provisional. Rolling back that transaction undoes it.</p></details></li>
+<li id="q2"><strong>How does Spring’s @Transactional keep the debit and credit together?</strong>
+<a class="ask" href="https://chatgpt.com/?q=How%20does%20Spring%E2%80%99s%20%40Transactional%20keep%20the%20debit%20and%20credit%20together%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 2 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Put the transaction boundary around the entire transfer. When another bean calls the method through Spring’s proxy, Spring starts a transaction or joins an existing one. Both writes must participate in the same transaction. A commit makes the changes permanent together. A rollback discards both. This all-or-nothing property is called atomicity.</p><pre><code>@Transactional
+public void transfer(long from, long to, BigDecimal amount) {
+    debit(from, amount);
+    credit(to, amount);
+}</code></pre></details></li>
+<li id="q3"><strong>What happens if a RuntimeException escapes the transactional transfer method after the debit but before the credit finishes?</strong>
+<a class="ask" href="https://chatgpt.com/?q=What%20happens%20if%20a%20RuntimeException%20escapes%20the%20transactional%20transfer%20method%20after%20the%20debit%20but%20before%20the%20credit%20finishes%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 3 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Spring defaults to rollback for a RuntimeException or an Error. If this method started the transaction, Spring rolls it back and propagates the exception. If it joined an outer transaction, Spring normally marks that transaction for rollback. Either way, the debit cannot commit on its own.</p><p>If the method catches the failure and returns normally, Spring may commit unless the transaction is already marked for rollback. Let the failure propagate or mark the transaction for rollback. Checked exceptions do not normally trigger rollback by default. Use @Transactional(rollbackFor = Exception.class) to include all checked exceptions, or name just the specific exception that should cancel the transfer.</p></details></li></ol></section>
+<footer>Spring Framework documentation · <a href="https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/rolling-back.html">Rollback rules</a> · <a href="https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html">Transaction annotations</a></footer></main>
+<script>
+const answers = [...document.querySelectorAll('details')];
+const control = document.querySelector('#all');
+const expanded = () => answers.every(answer => answer.open);
+function refresh() { control.textContent = expanded() ? 'Hide all answers' : 'Show all answers'; }
+control.hidden = false;
+control.onclick = () => {
+  const open = !expanded();
+  answers.forEach(answer => answer.open = open);
+  refresh();
+};
+answers.forEach(answer => answer.addEventListener('toggle', refresh));
+let previous;
+window.onbeforeprint = () => {
+  previous = answers.map(answer => answer.open);
+  answers.forEach(answer => answer.open = true);
+};
+window.onafterprint = () => answers.forEach((answer,i) => answer.open = previous[i]);
+</script></body></html>
