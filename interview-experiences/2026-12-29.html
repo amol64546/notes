@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>System design • Read-your-writes consistency after a profile update</title>
+<style>body{margin:0;background:#f4f6fa;color:#192e42;font:17px/1.6 system-ui}main{max-width:740px;margin:auto;padding:36px 5%}header,section{padding:clamp(18px,4vw,34px);border-radius:18px;background:white;margin-bottom:18px}header{background:#103446;color:white}header a,small{color:#8debd6}small{letter-spacing:.1em}h1,h2{line-height:1.2;margin:12px 0}h1{font-size:clamp(28px,5vw,44px)}h2{font-size:22px}ol{padding-left:2em;margin-bottom:0}li{padding:9px 0 9px 7px;border-top:1px solid #e3eaef}li::marker{color:#087365;font-weight:700}a{text-underline-offset:4px}
+*{box-sizing:border-box}main{max-width:860px}header{margin-bottom:0}.note{font-size:.91rem;color:#c3dfe4;margin-bottom:0}nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;padding:16px 0;font-size:.93rem}nav a,footer a{color:#075f58}button{background:#08675f;color:white;border:0;border-radius:9px;padding:10px 15px;font:inherit;cursor:pointer;margin-left:auto}summary{cursor:pointer;color:#06695d;font-size:.94rem;font-weight:600;padding:9px 0}li{padding:19px 0 9px 5px;overflow-wrap:anywhere}li::marker{font-weight:700}strong{font-weight:620}details p{margin:4px 0 14px}pre{padding:17px;background:#103446;color:#f1fcfa;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:10px;font-size:.9rem}footer{font-size:.92rem;line-height:2}h2{margin:0 0 18px}a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #cf811b;outline-offset:3px}@media(max-width:560px){button{width:100%}main{padding:16px 3%}ol{padding-left:1.5em}nav{justify-content:space-around}body{font-size:16px}}@media print{nav,summary{display:none}header,header a,header .note,small,pre{color:black;background:white}}
+.back{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;padding:0 16px;border:1px solid #b5d8d2;background:white;color:#075f58;border-radius:10px;text-decoration:none;font-weight:600;margin-bottom:16px}.back:hover{background:#e6f6f1}@media print{.back{display:none}}
+
+.ask{display:inline-flex;align-items:center;gap:7px;float:right;margin:5px 0 6px 8px;padding:6px 12px;border:1px solid #a6d5ca;background:#edf8f5;color:#075f58;border-radius:9px;text-decoration:none;font-size:.87rem;font-weight:600;line-height:1.5}
+.ask:hover,.ask:focus-visible{background:#08675f;color:white;border-color:#08675f}
+li{display:list-item;clear:both}li>strong{display:block;margin-bottom:5px}details p{clear:both}summary{width:fit-content;max-width:100%;min-height:44px}
+@media(max-width:480px){.ask{float:none;margin:8px 0 2px;min-height:40px}}
+@media print{.ask{display:none}}
+</style></head>
+<body><main><a class="back" href="./index.html"><span aria-hidden="true">←</span> Back to index</a><header><small>BACKEND SYSTEM DESIGN &nbsp; / &nbsp; 29 DEC 2026</small>
+<h1>Why a saved name can disappear on refresh</h1>
+<p>Abhishek Kumar asks whether a stale profile signals a defect. He draws on Werner Vogels’s explanation of consistency, then compares reading from the primary with keeping a session on a replica that has caught up.</p>
+<a href="https://www.linkedin.com/posts/cseerabhi_systemdesign-distributedsystems-backend-share-7543514755169320960-LUsz/">Abhishek Kumar on LinkedIn</a> · Published <time datetime="2026-12-29T08:44:30+05:30">29 Dec 2026, 8:44 AM IST</time>
+<p class="note">The post gives a question and a follow-up. It does not specify an interviewing company, role, experience level, rounds or outcome. The prompts are paraphrased. The suggested answers and code are original study material.</p></header>
+<!-- LinkedIn activity 7543514757966954498 -->
+<nav aria-label="Study controls"><a href="#q1">Stale reads</a><a href="#q2">Read routing</a><button hidden type="button" id="all">Show all answers</button></nav>
+<section><h2>Interview question · The consistency guarantee</h2><ol start="1"><li id="q1"><strong>After a successful profile name change, the user refreshes and sees the previous name. Is this a bug?</strong>
+<a class="ask" href="https://chatgpt.com/?q=After%20a%20successful%20profile%20name%20change%2C%20the%20user%20refreshes%20and%20sees%20the%20previous%20name.%20Is%20this%20a%20bug%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 1 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>It depends on what a successful save promises. If the service guarantees that users can read their own writes, the old name violates that guarantee. If the service allows eventual consistency, a temporary delay can be expected. First check whether the save actually committed or was only accepted for later processing.</p><p>A primary database can commit the change before a replica, a separate copy used for reads, has applied it. A refresh that reaches that replica can return the old name. A stale cached response can do the same. Compare the version acknowledged at save time with the version returned on refresh, then trace which cache or database supplied it.</p><p>Strong consistency, in the sense of a single up-to-date value, means a read that starts after a completed write sees that write or a later one. Eventual consistency means copies converge if writes stop and replication can make progress. The delay before they agree is the inconsistency window. Read-your-writes gives the writer a narrower promise. Their later reads see at least their saved version, even while other readers may see older data.</p><p>With a fixed set of N replicas, let W be the number that acknowledge a write and R the number consulted for a read. When W + R &gt; N, the two groups must overlap. For three copies, writing to two and reading from two gives at least one shared copy. The reader must still compare versions correctly. Overlap alone does not settle concurrent writes or guarantee a single global order.</p><p>Contacting more replicas can add latency. During a network split, a side with too few reachable replicas must wait or fail to preserve the required quorum, the minimum number of responses. Allowing stale reads keeps more requests available but can make users think a save failed.</p></details></li></ol></section>
+<section><h2>Follow-up · Choosing where to read</h2><ol start="2"><li id="q2"><strong>For a profile page, would you read from the primary after an update or allow a short delay before showing the change?</strong>
+<a class="ask" href="https://chatgpt.com/?q=For%20a%20profile%20page%2C%20would%20you%20read%20from%20the%20primary%20after%20an%20update%20or%20allow%20a%20short%20delay%20before%20showing%20the%20change%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 2 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>I would show the writer the saved name immediately and allow other viewers a short delay if the product permits it. Reading the writer’s next request from the current primary is simple when that primary has the commit and serves fresh reads. Bypass or refresh any older cache entry too.</p><p>A fixed time window reduces the risk of a stale read, but replication can take longer. For a firm guarantee, keep the committed version in the session for that profile. Use a replica only when it has applied at least that version. Otherwise read from the primary or wait within a deadline. If neither can return a fresh value, show a pending state or a retry message. The version check below assumes increasing, comparable versions for one profile.</p><pre><code>Profile readAfterSave(long id, long savedVersion) {
+    Profile copy = replica.read(id);
+    if (copy != null &amp;&amp; copy.version() &gt;= savedVersion) {
+        return copy;
+    }
+    Profile current = primary.read(id);
+    if (current == null || current.version() &lt; savedVersion) {
+        throw new FreshReadUnavailable();
+    }
+    return current;
+}</code></pre><p>This Java sketch checks the value actually returned. Keeping a session on a caught-up replica can save primary capacity, but rerouting after a failure must retain the version requirement. A session-only guarantee also needs shared state if it must extend across devices. Measure how often the first refresh is stale and how often reads fall back to the primary.</p></details></li></ol></section><footer>Further reading · <a href="https://www.allthingsdistributed.com/2008/12/eventually_consistent.html">Eventually Consistent by Werner Vogels</a></footer></main>
+<script>
+const answers = [...document.querySelectorAll('details')];
+const control = document.querySelector('#all');
+const expanded = () => answers.every(answer => answer.open);
+function refresh() { control.textContent = expanded() ? 'Hide all answers' : 'Show all answers'; }
+control.hidden = false;
+control.onclick = () => {
+  const open = !expanded();
+  answers.forEach(answer => answer.open = open);
+  refresh();
+};
+answers.forEach(answer => answer.addEventListener('toggle', refresh));
+let previous;
+window.onbeforeprint = () => {
+  previous = answers.map(answer => answer.open);
+  answers.forEach(answer => answer.open = true);
+};
+window.onafterprint = () => answers.forEach((answer,i) => answer.open = previous[i]);
+</script></body></html>
