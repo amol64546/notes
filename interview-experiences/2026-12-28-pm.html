@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Java 8 to 17 • Language changes and record immutability</title>
+<style>body{margin:0;background:#f4f6fa;color:#192e42;font:17px/1.6 system-ui}main{max-width:740px;margin:auto;padding:36px 5%}header,section{padding:clamp(18px,4vw,34px);border-radius:18px;background:white;margin-bottom:18px}header{background:#103446;color:white}header a,small{color:#8debd6}small{letter-spacing:.1em}h1,h2{line-height:1.2;margin:12px 0}h1{font-size:clamp(28px,5vw,44px)}h2{font-size:22px}ol{padding-left:2em;margin-bottom:0}li{padding:9px 0 9px 7px;border-top:1px solid #e3eaef}li::marker{color:#087365;font-weight:700}a{text-underline-offset:4px}
+*{box-sizing:border-box}main{max-width:860px}header{margin-bottom:0}.note{font-size:.91rem;color:#c3dfe4;margin-bottom:0}nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;padding:16px 0;font-size:.93rem}nav a,footer a{color:#075f58}button{background:#08675f;color:white;border:0;border-radius:9px;padding:10px 15px;font:inherit;cursor:pointer;margin-left:auto}summary{cursor:pointer;color:#06695d;font-size:.94rem;font-weight:600;padding:9px 0}li{padding:19px 0 9px 5px;overflow-wrap:anywhere}li::marker{font-weight:700}strong{font-weight:620}details p{margin:4px 0 14px}pre{padding:17px;background:#103446;color:#f1fcfa;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:10px;font-size:.9rem}footer{font-size:.92rem;line-height:2}h2{margin:0 0 18px}a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #cf811b;outline-offset:3px}@media(max-width:560px){button{width:100%}main{padding:16px 3%}ol{padding-left:1.5em}nav{justify-content:space-around}body{font-size:16px}}@media print{nav,summary{display:none}header,header a,header .note,small,pre{color:black;background:white}}
+.back{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;padding:0 16px;border:1px solid #b5d8d2;background:white;color:#075f58;border-radius:10px;text-decoration:none;font-weight:600;margin-bottom:16px}.back:hover{background:#e6f6f1}@media print{.back{display:none}}
+
+.ask{display:inline-flex;align-items:center;gap:7px;float:right;margin:5px 0 6px 8px;padding:6px 12px;border:1px solid #a6d5ca;background:#edf8f5;color:#075f58;border-radius:9px;text-decoration:none;font-size:.87rem;font-weight:600;line-height:1.5}
+.ask:hover,.ask:focus-visible{background:#08675f;color:white;border-color:#08675f}
+li{display:list-item;clear:both}li>strong{display:block;margin-bottom:5px}details p{clear:both}summary{width:fit-content;max-width:100%;min-height:44px}
+@media(max-width:480px){.ask{float:none;margin:8px 0 2px;min-height:40px}}
+@media print{.ask{display:none}}
+</style></head>
+<body><main><a class="back" href="./index.html"><span aria-hidden="true">←</span> Back to index</a><header><small>JAVA BACKEND &nbsp; / &nbsp; 28 DEC 2026 PM</small>
+<h1>Java 8 to 17<br>Language changes and records</h1>
+<p>Sagar Nalawade’s tenth Java backend question covers four language features, their use during a Spring Boot upgrade and two follow-ups about records.</p>
+<a href="https://www.linkedin.com/posts/sagar-nalawade-java_java-java17-java8-share-7543196899906908160-10UZ/">Sagar Nalawade on LinkedIn</a> · Published <time datetime="2026-12-28T18:01:44+05:30">28 Dec 2026, 6:01 PM IST</time>
+<p class="note">The post gives interview questions without naming a hiring company, role, experience level, rounds or outcome. The questions are paraphrased. The suggested answers and code are original study material.</p></header>
+<!-- LinkedIn activity 7543292603820326912 -->
+<nav aria-label="Study controls"><a href="#q1">Language changes</a><a href="#q2">Class vs record</a><a href="#q3">Immutability</a><button hidden type="button" id="all">Show all answers</button></nav>
+<section><h2>Four language features</h2><ol start="1"><li id="q1"><strong>What changes when moving from Java 8 to Java 17? Explain records, sealed classes, text blocks and switch expressions.</strong>
+<a class="ask" href="https://chatgpt.com/?q=What%20changes%20when%20moving%20from%20Java%208%20to%20Java%2017%3F%20Explain%20records%2C%20sealed%20classes%2C%20text%20blocks%20and%20switch%20expressions." target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 1 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>All four features are standard in Java 17. They became permanent in different releases, so the language level used by the compiler matters.</p><p>Records (Java 16) describe a data carrier by listing its components. Java supplies a constructor, accessors and methods for comparing and displaying values. This reduces repetitive code when the data itself defines the object.</p><pre><code>record Pair(int left, int right) {}</code></pre><p>Sealed classes and interfaces (Java 17) limit which types can directly extend or implement them. A permits clause can name those types. Each permitted class must be final, sealed or non-sealed, explicitly or implicitly. These choices end the branch, restrict it further or reopen it. This makes the allowed types easier to reason about but limits third-party extensions.</p><pre><code>sealed interface Result permits Ok, Failure {}
+record Ok(int value) implements Result {}
+record Failure(String reason) implements Result {}</code></pre><p>Text blocks (Java 15) put multiple lines inside a single String with fewer escapes. Java removes incidental indentation. Putting the closing delimiter on its own line normally leaves a final newline, so check the exact output when whitespace matters.</p><pre><code>String json = """
+    {
+      "active": true
+    }
+    """;</code></pre><p>Switch expressions (Java 14) produce a value. Every possible input must be covered. An arrow arm ends without falling through to the next case. In a block, yield supplies the result. This avoids assigning to a separate variable in several branches.</p><pre><code>String sign = switch (Integer.signum(n)) {
+    case -1 -&gt; "negative";
+    case 0  -&gt; "zero";
+    default -&gt; "positive";
+};</code></pre><p>For a Spring Boot migration, first check JDK support in the build tools, framework and libraries. Run the tests on Java 17 before changing data transfer objects or branching logic. That separates compatibility failures from changes in behavior introduced by refactoring.</p></details></li></ol></section>
+<section><h2>Follow-up 1 · Class design</h2><ol start="2"><li id="q2"><strong>How does a Java record differ from an ordinary class?</strong>
+<a class="ask" href="https://chatgpt.com/?q=How%20does%20a%20Java%20record%20differ%20from%20an%20ordinary%20class%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 2 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>A record is a special kind of class. Each component creates a private final field and a public accessor named after the component. The canonical constructor takes all components in declaration order. By default, equals and hashCode use the component values, and toString includes their names and values.</p><pre><code>record Point(int x, int y) {}
+int x = new Point(3, 4).x();</code></pre><p>A record is implicitly final, extends java.lang.Record and cannot add other instance fields. It can implement interfaces, validate inputs and define methods. An ordinary class can have mutable or final fields, hide its representation and extend another eligible class. It inherits identity-based equality from Object unless a superclass or the class itself changes that behavior. Choose a record when its components form the public contract. Choose an ordinary class when the internal state needs more freedom.</p></details></li></ol></section>
+<section><h2>Follow-up 2 · Immutability</h2><ol start="3"><li id="q3"><strong>Can a record’s fields change after construction? What if a component refers to a mutable object?</strong>
+<a class="ask" href="https://chatgpt.com/?q=Can%20a%20record%E2%80%99s%20fields%20change%20after%20construction%3F%20What%20if%20a%20component%20refers%20to%20a%20mutable%20object%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 3 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>You cannot reassign a component field after construction. For a primitive, the value is fixed. For an object, only the reference is fixed. A mutable object behind that reference can still change. This is called shallow immutability.</p><p>To protect a list of strings, copy it in the compact constructor. Java assigns the resulting parameter to the field at the end of the constructor. List.copyOf gives an unmodifiable list and rejects null elements. It does not copy the individual elements, so mutable elements would need protection too.</p><pre><code>record Tags(java.util.List&lt;String&gt; values) {
+    Tags {
+        values = java.util.List.copyOf(values);
+    }
+}</code></pre><p>Copying may cost memory and time, but it keeps outside changes from altering the record’s equality or hash code. A changing hash code can make a key hard to find in a hash map. To represent a different value, construct a new record.</p></details></li></ol></section><footer>Java 17 references · <a href="https://docs.oracle.com/en/java/javase/17/language/java-language-changes.html">Language changes by release</a> · <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Record.html">Record API</a></footer></main>
+<script>
+const answers = [...document.querySelectorAll('details')];
+const control = document.querySelector('#all');
+const expanded = () => answers.every(answer => answer.open);
+function refresh() { control.textContent = expanded() ? 'Hide all answers' : 'Show all answers'; }
+control.hidden = false;
+control.onclick = () => {
+  const open = !expanded();
+  answers.forEach(answer => answer.open = open);
+  refresh();
+};
+answers.forEach(answer => answer.addEventListener('toggle', refresh));
+let previous;
+window.onbeforeprint = () => {
+  previous = answers.map(answer => answer.open);
+  answers.forEach(answer => answer.open = true);
+};
+window.onafterprint = () => answers.forEach((answer,i) => answer.open = previous[i]);
+</script></body></html>

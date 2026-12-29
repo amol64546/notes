@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Java interview • String, StringBuilder and StringBuffer for dynamic SQL</title>
+<style>body{margin:0;background:#f4f6fa;color:#192e42;font:17px/1.6 system-ui}main{max-width:740px;margin:auto;padding:36px 5%}header,section{padding:clamp(18px,4vw,34px);border-radius:18px;background:white;margin-bottom:18px}header{background:#103446;color:white}header a,small{color:#8debd6}small{letter-spacing:.1em}h1,h2{line-height:1.2;margin:12px 0}h1{font-size:clamp(28px,5vw,44px)}h2{font-size:22px}ol{padding-left:2em;margin-bottom:0}li{padding:9px 0 9px 7px;border-top:1px solid #e3eaef}li::marker{color:#087365;font-weight:700}a{text-underline-offset:4px}
+*{box-sizing:border-box}main{max-width:860px}header{margin-bottom:0}.note{font-size:.91rem;color:#c3dfe4;margin-bottom:0}nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;padding:16px 0;font-size:.93rem}nav a,footer a{color:#075f58}button{background:#08675f;color:white;border:0;border-radius:9px;padding:10px 15px;font:inherit;cursor:pointer;margin-left:auto}summary{cursor:pointer;color:#06695d;font-size:.94rem;font-weight:600;padding:9px 0}li{padding:19px 0 9px 5px;overflow-wrap:anywhere}li::marker{font-weight:700}strong{font-weight:620}details p{margin:4px 0 14px}pre{padding:17px;background:#103446;color:#f1fcfa;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:10px;font-size:.9rem}footer{font-size:.92rem;line-height:2}h2{margin:0 0 18px}a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #cf811b;outline-offset:3px}@media(max-width:560px){button{width:100%}main{padding:16px 3%}ol{padding-left:1.5em}nav{justify-content:space-around}body{font-size:16px}}@media print{nav,summary{display:none}header,header a,header .note,small,pre{color:black;background:white}}
+.back{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;padding:0 16px;border:1px solid #b5d8d2;background:white;color:#075f58;border-radius:10px;text-decoration:none;font-weight:600;margin-bottom:16px}.back:hover{background:#e6f6f1}@media print{.back{display:none}}
+
+.ask{display:inline-flex;align-items:center;gap:7px;float:right;margin:5px 0 6px 8px;padding:6px 12px;border:1px solid #a6d5ca;background:#edf8f5;color:#075f58;border-radius:9px;text-decoration:none;font-size:.87rem;font-weight:600;line-height:1.5}
+.ask:hover,.ask:focus-visible{background:#08675f;color:white;border-color:#08675f}
+li{display:list-item;clear:both}li>strong{display:block;margin-bottom:5px}details p{clear:both}summary{width:fit-content;max-width:100%;min-height:44px}
+@media(max-width:480px){.ask{float:none;margin:8px 0 2px;min-height:40px}}
+@media print{.ask{display:none}}
+</style></head>
+<body><main><a class="back" href="./index.html"><span aria-hidden="true">←</span> Back to index</a><header><small>JAVA BACKEND &nbsp; / &nbsp; 29 DEC 2026 PM</small>
+<h1>Building SQL in a Java loop</h1>
+<p>Prabhu Pandi compares three ways to work with text, then asks which to use for a growing SQL query. His recommendation assumes one thread builds the statement.</p>
+<a href="https://www.linkedin.com/posts/prabhu-pandi-javadeveloper_java-string-stringbuilder-share-7543648938097090560-cb4Y/">Prabhu Pandi on LinkedIn</a> · Published <time datetime="2026-12-29T17:37:41+05:30">29 Dec 2026, 5:37 PM IST</time>
+<p class="note">The post gives no interviewing company, role, experience requirement, rounds or outcome. The prompts are paraphrased. The suggested answers and Java code are original study material.</p></header>
+<!-- LinkedIn activity 7543648938558685184 -->
+<nav aria-label="Study controls"><a href="#q1">String types</a><a href="#q2">SQL construction</a><button hidden type="button" id="all">Show all answers</button></nav>
+<section><h2>Core Java · Comparing string types</h2><ol start="1"><li id="q1"><strong>How do String, StringBuilder and StringBuffer differ in mutability, synchronization and thread safety?</strong>
+<a class="ask" href="https://chatgpt.com/?q=How%20do%20String%2C%20StringBuilder%20and%20StringBuffer%20differ%20in%20mutability%2C%20synchronization%20and%20thread%20safety%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 1 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Mutability means whether an object’s contents can change. A String is immutable. Concatenation produces a result without changing the original text. Several threads can safely read the same String, although updating a shared variable that points to a String still needs coordination.</p><p>StringBuilder lets you append, insert or delete characters in the same object. It does not automatically lock its operations. Use it when one thread owns the builder, as with a local variable that never leaves a method.</p><p>StringBuffer is also mutable. It synchronizes operations such as append on the same buffer, so only one thread at a time executes those protected operations. That coordination can cost time. A sequence of calls can still be interleaved with another thread’s calls, so a multi-step change may need a lock around the whole sequence.</p></details></li></ol></section>
+<section><h2>Follow-up · Choosing a query builder</h2><ol start="2"><li id="q2"><strong>Which Java class would you choose to assemble a long SQL statement piece by piece in a loop, and why?</strong>
+<a class="ask" href="https://chatgpt.com/?q=Which%20Java%20class%20would%20you%20choose%20to%20assemble%20a%20long%20SQL%20statement%20piece%20by%20piece%20in%20a%20loop%2C%20and%20why%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 2 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Use a local StringBuilder when one thread builds the query. Each append adds to a reusable buffer that grows when necessary. Call toString() once at the end. There is no need to synchronize independent builders, even when many requests run at once.</p><p>Repeatedly assigning sql = sql + part can copy the accumulated text on each pass. With many equal-sized pieces, the total copying can grow quadratically. A builder usually takes time proportional to the final length across all appends. For a short fixed query, a plain String is simpler.</p><p>Build only the SQL structure. For a nonempty list of IDs, append one placeholder per value, then bind each value with a JDBC PreparedStatement. This keeps input data separate from SQL syntax. The method below returns the number of matching rows and handles an empty list without generating an empty IN clause.</p><pre><code>static long countMatches(Connection db, List&lt;Long&gt; ids)
+        throws SQLException {
+    if (ids.isEmpty()) return 0;
+    StringBuilder sql = new StringBuilder(
+        "SELECT COUNT(*) FROM items WHERE id IN (");
+    for (int i = 0; i &lt; ids.size(); i++) {
+        if (i &gt; 0) sql.append(", ");
+        sql.append('?');
+    }
+    sql.append(')');
+    try (PreparedStatement ps = db.prepareStatement(sql.toString())) {
+        for (int i = 0; i &lt; ids.size(); i++) {
+            ps.setLong(i + 1, ids.get(i));
+        }
+        try (ResultSet rs = ps.executeQuery()) {
+            rs.next();
+            return rs.getLong(1);
+        }
+    }
+}</code></pre><p>JDBC parameter positions start at one. Placeholders stand for values, so choose any dynamic table or column names from a fixed set of allowed identifiers. For very large lists, check the database’s parameter limit before choosing this approach.</p></details></li></ol></section><footer>Oracle references · <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/StringBuilder.html">StringBuilder</a> · <a href="https://docs.oracle.com/javase/tutorial/jdbc/basics/prepared.html">JDBC prepared statements</a></footer></main>
+<script>
+const answers = [...document.querySelectorAll('details')];
+const control = document.querySelector('#all');
+const expanded = () => answers.every(answer => answer.open);
+function refresh() { control.textContent = expanded() ? 'Hide all answers' : 'Show all answers'; }
+control.hidden = false;
+control.onclick = () => {
+  const open = !expanded();
+  answers.forEach(answer => answer.open = open);
+  refresh();
+};
+answers.forEach(answer => answer.addEventListener('toggle', refresh));
+let previous;
+window.onbeforeprint = () => {
+  previous = answers.map(answer => answer.open);
+  answers.forEach(answer => answer.open = true);
+};
+window.onafterprint = () => answers.forEach((answer,i) => answer.open = previous[i]);
+</script></body></html>

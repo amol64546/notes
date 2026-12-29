@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Java 17 • ExecutorService shutdown interview question</title>
+<style>body{margin:0;background:#f4f6fa;color:#192e42;font:17px/1.6 system-ui}main{max-width:740px;margin:auto;padding:36px 5%}header,section{padding:clamp(18px,4vw,34px);border-radius:18px;background:white;margin-bottom:18px}header{background:#103446;color:white}header a,small{color:#8debd6}small{letter-spacing:.1em}h1,h2{line-height:1.2;margin:12px 0}h1{font-size:clamp(28px,5vw,44px)}h2{font-size:22px}ol{padding-left:2em;margin-bottom:0}li{padding:9px 0 9px 7px;border-top:1px solid #e3eaef}li::marker{color:#087365;font-weight:700}a{text-underline-offset:4px}
+*{box-sizing:border-box}main{max-width:860px}header{margin-bottom:0}.note{font-size:.91rem;color:#c3dfe4;margin-bottom:0}nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;padding:16px 0;font-size:.93rem}nav a,footer a{color:#075f58}button{background:#08675f;color:white;border:0;border-radius:9px;padding:10px 15px;font:inherit;cursor:pointer;margin-left:auto}summary{cursor:pointer;color:#06695d;font-size:.94rem;font-weight:600;padding:9px 0}li{padding:19px 0 9px 5px;overflow-wrap:anywhere}li::marker{font-weight:700}strong{font-weight:620}details p{margin:4px 0 14px}pre{padding:17px;background:#103446;color:#f1fcfa;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:10px;font-size:.9rem}footer{font-size:.92rem;line-height:2}h2{margin:0 0 18px}a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #cf811b;outline-offset:3px}@media(max-width:560px){button{width:100%}main{padding:16px 3%}ol{padding-left:1.5em}nav{justify-content:space-around}body{font-size:16px}}@media print{nav,summary{display:none}header,header a,header .note,small,pre{color:black;background:white}}
+.back{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;padding:0 16px;border:1px solid #b5d8d2;background:white;color:#075f58;border-radius:10px;text-decoration:none;font-weight:600;margin-bottom:16px}.back:hover{background:#e6f6f1}@media print{.back{display:none}}
+
+.ask{display:inline-flex;align-items:center;gap:7px;float:right;margin:5px 0 6px 8px;padding:6px 12px;border:1px solid #a6d5ca;background:#edf8f5;color:#075f58;border-radius:9px;text-decoration:none;font-size:.87rem;font-weight:600;line-height:1.5}
+.ask:hover,.ask:focus-visible{background:#08675f;color:white;border-color:#08675f}
+li{display:list-item;clear:both}li>strong{display:block;margin-bottom:5px}details p{clear:both}summary{width:fit-content;max-width:100%;min-height:44px}
+@media(max-width:480px){.ask{float:none;margin:8px 0 2px;min-height:40px}}
+@media print{.ask{display:none}}
+</style></head>
+<body><main><a class="back" href="./index.html"><span aria-hidden="true">←</span> Back to index</a><header><small>JAVA BACKEND &nbsp; / &nbsp; 28 DEC 2026</small>
+<h1>Java 17<br>How a thread pool shuts down</h1>
+<p>Two workers, four tasks and the difference between closing a pool and waiting for it to finish.</p>
+<a href="https://www.linkedin.com/posts/santhoshkumar15052004_java-multithreading-executorservice-share-7543156392342355968-pH40/">Santhoshkumar T on LinkedIn</a> · Published <time datetime="2026-12-28T09:00:29+05:30">28 Dec 2026, 9:00 AM IST</time>
+<p class="note">The post presents a code walkthrough and one interview question. It gives no company, role, experience level, rounds or outcome. The suggested answers and Java snippets below are original study material, separate from the author’s account.</p></header>
+<!-- LinkedIn activity 7543156392900247552 -->
+<nav aria-label="Study controls"><a href="#pool">Pool behavior</a><a href="#stop">Shutdown options</a><button hidden type="button" id="all">Show all answers</button></nav>
+<section id="pool"><h2>Code walkthrough · Pool behavior</h2><p>The post compares starting a thread for every task with reusing a fixed pool. Each submitted task prints its number and the name of its worker thread.</p><ol start="1"><li id="q1"><strong>What happens when a Java 17 fixed pool with two workers receives four tasks and the caller invokes shutdown() in a finally block?</strong>
+<a class="ask" href="https://chatgpt.com/?q=What%20happens%20when%20a%20Java%2017%20fixed%20pool%20with%20two%20workers%20receives%20four%20tasks%20and%20the%20caller%20invokes%20shutdown()%20in%20a%20finally%20block%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 1 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>A task is a unit of work. A worker is a thread that runs tasks. The pool reuses its two workers, so at most two tasks run at once. If both workers are busy, later tasks wait in a shared queue. A worker takes another task as soon as it becomes free. A fast task may finish before all four submissions, so the queue need not contain exactly two tasks. Neither the print order nor the assignment of tasks to threads is guaranteed.</p><p>The finally block runs when control leaves the try block, even after an exception. It calls shutdown() once submission ends. If all four submissions succeed, all four can finish, including those still waiting. The caller can continue before the last line prints. Reusing threads limits thread creation, but this pool’s queue has no fixed capacity. A sustained backlog can exhaust memory.</p><pre><code>ExecutorService pool = Executors.newFixedThreadPool(2);
+try {
+    for (int id = 1; id &lt;= 4; id++) {
+        int task = id;
+        pool.submit(() -&gt; System.out.printf("%d on %s%n",
+            task, Thread.currentThread().getName()));
+    }
+} finally {
+    pool.shutdown();
+}</code></pre></details></li></ol></section>
+<section id="stop"><h2>Interview question · Shutdown options</h2><p>The author closes by asking how the two shutdown methods treat unfinished work.</p><ol start="2"><li id="q2"><strong>How do shutdown() and shutdownNow() differ in Java’s ExecutorService?</strong>
+<a class="ask" href="https://chatgpt.com/?q=How%20do%20shutdown()%20and%20shutdownNow()%20differ%20in%20Java%E2%80%99s%20ExecutorService%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 2 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Both close the executor to new work. With shutdown(), accepted tasks keep running and queued tasks still get their turn. Choose it when finishing accepted work matters. A slow or stuck task can delay termination.</p><p>With shutdownNow(), the executor drains waiting work and returns a list of tasks that never started. It tries to stop running tasks, typically by interrupting their threads. An interrupt is a request to stop. Code that ignores it may keep running. Handle the returned tasks explicitly if losing pending work is unacceptable.</p><p>Neither call waits for termination. After requesting shutdown, use awaitTermination with a time limit. A true result confirms termination. A false result means the timeout expired. The code below allows a grace period, then requests interruption and checks again. If the waiting thread is interrupted, it restores its interrupt flag so the caller can respond.</p><pre><code>static boolean stop(ExecutorService pool) {
+    pool.shutdown();
+    try {
+        if (pool.awaitTermination(30, TimeUnit.SECONDS))
+            return true;
+        var pending = pool.shutdownNow();
+        System.err.println("Never started: " + pending.size());
+        return pool.awaitTermination(10, TimeUnit.SECONDS);
+    } catch (InterruptedException ex) {
+        pool.shutdownNow();
+        Thread.currentThread().interrupt();
+        return pool.isTerminated();
+    }
+}</code></pre></details></li></ol></section><footer>Java 17 references · <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/Executors.html#newFixedThreadPool(int)">Fixed thread pools</a> · <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/ExecutorService.html">ExecutorService</a></footer></main>
+<script>
+const answers = [...document.querySelectorAll('details')];
+const control = document.querySelector('#all');
+const expanded = () => answers.every(answer => answer.open);
+function refresh() { control.textContent = expanded() ? 'Hide all answers' : 'Show all answers'; }
+control.hidden = false;
+control.onclick = () => {
+  const open = !expanded();
+  answers.forEach(answer => answer.open = open);
+  refresh();
+};
+answers.forEach(answer => answer.addEventListener('toggle', refresh));
+let previous;
+window.onbeforeprint = () => {
+  previous = answers.map(answer => answer.open);
+  answers.forEach(answer => answer.open = true);
+};
+window.onafterprint = () => answers.forEach((answer,i) => answer.open = previous[i]);
+</script></body></html>
