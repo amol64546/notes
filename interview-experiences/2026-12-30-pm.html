@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SQL interview questions • Joins and enrollment counts</title>
+<style>body{margin:0;background:#f4f6fa;color:#192e42;font:17px/1.6 system-ui}main{max-width:740px;margin:auto;padding:36px 5%}header,section{padding:clamp(18px,4vw,34px);border-radius:18px;background:white;margin-bottom:18px}header{background:#103446;color:white}header a,small{color:#8debd6}small{letter-spacing:.1em}h1,h2{line-height:1.2;margin:12px 0}h1{font-size:clamp(28px,5vw,44px)}h2{font-size:22px}ol{padding-left:2em;margin-bottom:0}li{padding:9px 0 9px 7px;border-top:1px solid #e3eaef}li::marker{color:#087365;font-weight:700}a{text-underline-offset:4px}
+*{box-sizing:border-box}main{max-width:860px}header{margin-bottom:0}.note{font-size:.91rem;color:#c3dfe4;margin-bottom:0}nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;padding:16px 0;font-size:.93rem}nav a,footer a{color:#075f58}button{background:#08675f;color:white;border:0;border-radius:9px;padding:10px 15px;font:inherit;cursor:pointer;margin-left:auto}summary{cursor:pointer;color:#06695d;font-size:.94rem;font-weight:600;padding:9px 0}li{padding:19px 0 9px 5px;overflow-wrap:anywhere}li::marker{font-weight:700}strong{font-weight:620}details p{margin:4px 0 14px}pre{padding:17px;background:#103446;color:#f1fcfa;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:10px;font-size:.9rem}footer{font-size:.92rem;line-height:2}h2{margin:0 0 18px}a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #cf811b;outline-offset:3px}@media(max-width:560px){button{width:100%}main{padding:16px 3%}ol{padding-left:1.5em}nav{justify-content:space-around}body{font-size:16px}}@media print{nav,summary{display:none}header,header a,header .note,small,pre{color:black;background:white}}
+.back{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;padding:0 16px;border:1px solid #b5d8d2;background:white;color:#075f58;border-radius:10px;text-decoration:none;font-weight:600;margin-bottom:16px}.back:hover{background:#e6f6f1}@media print{.back{display:none}}
+
+.ask{display:inline-flex;align-items:center;gap:7px;float:right;margin:5px 0 6px 8px;padding:6px 12px;border:1px solid #a6d5ca;background:#edf8f5;color:#075f58;border-radius:9px;text-decoration:none;font-size:.87rem;font-weight:600;line-height:1.5}
+.ask:hover,.ask:focus-visible{background:#08675f;color:white;border-color:#08675f}
+li{display:list-item;clear:both}li>strong{display:block;margin-bottom:5px}details p{clear:both}summary{width:fit-content;max-width:100%;min-height:44px}
+@media(max-width:480px){.ask{float:none;margin:8px 0 2px;min-height:40px}}
+@media print{.ask{display:none}}
+</style></head>
+<body><main><a class="back" href="./index.html"><span aria-hidden="true">←</span> Back to index</a><header><small>JAVA BACKEND &nbsp; / &nbsp; 30 DEC 2026 PM</small><h1>SQL joins, grades and missing enrollments</h1><p>Ashish Shah shared five SQL interview questions and a bonus challenge for Java backend and SQL candidates. They use the same three tables to test which records survive a join and how missing values affect calculations.</p><a href="https://www.linkedin.com/posts/ashishshah1710_sql-sqlinterview-javadeveloper-share-7544004251736256512-S0yZ/">Ashish Shah on LinkedIn</a> · Published <time datetime="2026-12-30T17:09:34+05:30">30 Dec 2026, 5:09 PM IST</time><p class="note">No specific company, interviewed role, experience level, rounds or outcome were reported. Questions are paraphrased. The suggested answers and query results are original study material.</p></header><!-- LinkedIn activity 7544004252260700160 --><nav aria-label="Study controls"><a href="#q1">Joins</a><a href="#q3">Grades</a><a href="#q5">Counts</a><a href="#q6">Bonus</a><button hidden type="button" id="all">Show all answers</button></nav><section><h2>Data from the post</h2><p>Run this setup once in a fresh SQLite database to reproduce the results.</p><pre><code>CREATE TABLE Students(student_id INT PRIMARY KEY,name TEXT);
+CREATE TABLE Courses(course_id INT PRIMARY KEY,course_name TEXT);
+CREATE TABLE Enrollments(student_id INT,course_id INT,grade INT);
+INSERT INTO Students VALUES
+  (1,'Alice'),
+  (2,'Bob'),
+  (3,'Charlie'),
+  (4,'David');
+INSERT INTO Courses VALUES
+  (101,'SQL Basics'),
+  (102,'Python'),
+  (103,'Data Science');
+INSERT INTO Enrollments VALUES
+  (1,101,85),
+  (1,102,90),
+  (2,101,78),
+  (2,103,82),
+  (3,102,88);</code></pre></section><section><h2>Student enrollments</h2><ol start="1"><li id="q1"><strong>How can you list each student and their enrollments while keeping students who have never enrolled?</strong>
+<a class="ask" href="https://chatgpt.com/?q=How%20can%20you%20list%20each%20student%20and%20their%20enrollments%20while%20keeping%20students%20who%20have%20never%20enrolled%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 1 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Start with Students because every student must appear. A LEFT JOIN keeps each row on the left and adds one row per match. Where there is no match, SQL fills the right-hand columns with NULL, meaning no value. The second join must also preserve those rows. An inner join to Courses would drop David.</p><pre><code>SELECT s.student_id, s.name, e.course_id, c.course_name, e.grade
+FROM Students s
+LEFT JOIN Enrollments e ON e.student_id = s.student_id
+LEFT JOIN Courses c ON c.course_id = e.course_id
+ORDER BY s.student_id, e.course_id;</code></pre><p>Six rows return. Alice and Bob each have two enrollments, Charlie has one, and David has a row with no course or grade.</p></details></li></ol></section>
+<section><h2>Course rosters</h2><ol start="2"><li id="q2"><strong>How can you show every course with its students, including courses with no one enrolled?</strong>
+<a class="ask" href="https://chatgpt.com/?q=How%20can%20you%20show%20every%20course%20with%20its%20students%2C%20including%20courses%20with%20no%20one%20enrolled%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 2 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Put Courses on the left this time. Enrollments connects course IDs to student IDs, and the second join supplies names. Keeping both joins outer ensures an empty course appears once with NULL student fields.</p><pre><code>SELECT c.course_id, c.course_name, s.student_id, s.name
+FROM Courses c
+LEFT JOIN Enrollments e ON e.course_id = c.course_id
+LEFT JOIN Students s ON s.student_id = e.student_id
+ORDER BY c.course_id, s.student_id;</code></pre><p>SQL Basics has Alice and Bob. Python has Alice and Charlie. Data Science has Bob. All three courses in the post have students.</p></details></li></ol></section>
+<section><h2>Average grades</h2><ol start="3"><li id="q3"><strong>What is the mean grade for each student?</strong>
+<a class="ask" href="https://chatgpt.com/?q=What%20is%20the%20mean%20grade%20for%20each%20student%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 3 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>GROUP BY collects the rows for each student before AVG divides the sum of recorded grades by their count. Including the ID prevents people with identical names from being combined. AVG skips NULL grades. With no grades the result is NULL because no average exists.</p><pre><code>SELECT s.student_id, s.name, AVG(e.grade) AS mean_grade
+FROM Students s
+LEFT JOIN Enrollments e ON e.student_id = s.student_id
+GROUP BY s.student_id, s.name
+ORDER BY s.student_id;</code></pre><p>Alice averages 87.5, Bob 80 and Charlie 88. David has NULL. Treating that as zero would imply a grade he never received.</p></details></li></ol></section>
+<section><h2>Filtering groups</h2><ol start="4"><li id="q4"><strong>Which students have a mean grade strictly above 85?</strong>
+<a class="ask" href="https://chatgpt.com/?q=Which%20students%20have%20a%20mean%20grade%20strictly%20above%2085%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 4 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>HAVING filters groups after their averages are calculated. A WHERE filter on individual grades would discard low scores before averaging and could change who qualifies. An inner join is enough because students without grades cannot pass the threshold.</p><pre><code>SELECT s.student_id, s.name, AVG(e.grade) AS mean_grade
+FROM Students s
+JOIN Enrollments e ON e.student_id = s.student_id
+GROUP BY s.student_id, s.name
+HAVING AVG(e.grade) &gt; 85
+ORDER BY s.student_id;</code></pre><p>Alice (87.5) and Charlie (88) qualify. An average of exactly 85 is excluded.</p></details></li></ol></section>
+<section><h2>Student counts</h2><ol start="5"><li id="q5"><strong>How many distinct students take each course, including courses with zero students?</strong>
+<a class="ask" href="https://chatgpt.com/?q=How%20many%20distinct%20students%20take%20each%20course%2C%20including%20courses%20with%20zero%20students%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 5 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>The left join keeps empty courses. COUNT on the student ID ignores NULL, so an unmatched course gets zero. COUNT(*) would count the placeholder row as one. DISTINCT prevents repeated records for the same student from inflating the count. If each pair is guaranteed unique, COUNT(e.student_id) avoids that extra work.</p><pre><code>SELECT c.course_id, c.course_name,
+       COUNT(DISTINCT e.student_id) AS student_count
+FROM Courses c
+LEFT JOIN Enrollments e ON e.course_id = c.course_id
+GROUP BY c.course_id, c.course_name
+ORDER BY c.course_id;</code></pre><p>The counts are 2 for SQL Basics, 2 for Python and 1 for Data Science.</p></details></li></ol></section>
+<section><h2>Bonus · Missing enrollments</h2><ol start="6"><li id="q6"><strong>Which students have no enrollment in any course?</strong>
+<a class="ask" href="https://chatgpt.com/?q=Which%20students%20have%20no%20enrollment%20in%20any%20course%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 6 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>For each student, the subquery checks for a matching enrollment. NOT EXISTS keeps the student only if it finds none. The 1 is a placeholder because only the presence of a row matters. A missing grade alone does not prove a student is unenrolled.</p><pre><code>SELECT s.student_id, s.name
+FROM Students s
+WHERE NOT EXISTS (
+    SELECT 1 FROM Enrollments e
+    WHERE e.student_id = s.student_id
+)
+ORDER BY s.student_id;</code></pre><p>Only David, student ID 4, has no matching enrollment.</p></details></li></ol></section><footer>SQL references · <a href="https://www.postgresql.org/docs/current/queries-table-expressions.html">Joins and grouping</a> · <a href="https://www.postgresql.org/docs/current/functions-aggregate.html">Aggregate functions</a></footer></main>
+<script>
+const answers = [...document.querySelectorAll('details')];
+const control = document.querySelector('#all');
+const expanded = () => answers.every(answer => answer.open);
+function refresh() { control.textContent = expanded() ? 'Hide all answers' : 'Show all answers'; }
+control.hidden = false;
+control.onclick = () => {
+  const open = !expanded();
+  answers.forEach(answer => answer.open = open);
+  refresh();
+};
+answers.forEach(answer => answer.addEventListener('toggle', refresh));
+let previous;
+window.onbeforeprint = () => {
+  previous = answers.map(answer => answer.open);
+  answers.forEach(answer => answer.open = true);
+};
+window.onafterprint = () => answers.forEach((answer,i) => answer.open = previous[i]);
+</script></body></html>
