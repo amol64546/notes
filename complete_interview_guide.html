@@ -165,27 +165,6 @@ article>h3{padding-right:48px}
 body.dark .bm-btn.saved{color:#ffd166;border-color:#ffd166;background:rgba(255,209,102,.12)}
 body.dark .speak-btn:hover,body.dark .speak-btn.active{color:#181917}
 @media(max-width:830px){.voice-ctrl{top:12px;right:12px}.speak-btn{width:34px;height:34px}article>h3{padding-right:46px}}
-.fc-wrap{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px;max-width:100%}
-.fc-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13.5px;color:var(--accent);font-weight:600;margin-bottom:12px}
-.fc-stage{perspective:1000px;width:100%;max-width:100%;cursor:pointer;outline:none}
-.fc-card{position:relative;width:100%;min-height:190px;transform-style:preserve-3d;transition:transform .42s ease;border-radius:12px}
-.fc-card.flipped{transform:rotateY(180deg)}
-.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 20px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
-.fc-face.fc-back{transform:rotateY(180deg);border-color:var(--accent);background:var(--paper)}
-.fc-tag{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--accent);background:var(--paper);border:1px solid var(--line);padding:3px 9px;border-radius:99px;margin-bottom:12px}
-.fc-back .fc-tag{background:var(--accent);color:white;border-color:var(--accent)}
-body.dark .fc-back .fc-tag{color:#181917}
-.fc-text{font-size:clamp(16px,2.4vw,20px);line-height:1.45;font-weight:600;max-width:62ch;overflow-wrap:anywhere}
-.fc-back .fc-text{font-weight:500;font-size:clamp(15px,2.2vw,18.5px)}
-.fc-hint{font-size:12px;opacity:.68;margin-top:14px}
-.fc-bar{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
-.fc-bar button{font-size:13.5px;padding:8px 13px}
-.fc-bar button.fc-known-on{background:var(--accent);color:white;border-color:var(--accent)}
-body.dark .fc-bar button.fc-known-on{color:#181917}
-.fc-progress{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:12px}
-.fc-progress>i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s ease}
-@media(max-width:540px){.fc-wrap{padding:12px}.fc-card{min-height:175px}.fc-face{padding:18px 14px}.fc-bar button{flex:1 1 auto;padding:8px 10px;font-size:13px}}
-@media print{.fc-bar,.fc-hint,.fc-progress{display:none!important}}
 
 /* === Library Homepage & Single-Section View (java_v2) === */
 #home-view{padding:22px 2% 80px;max-width:1180px;margin:0 auto}
@@ -275,13 +254,9 @@ body.view-section article{margin-bottom:18px;border:1px solid var(--line);box-sh
 body.dark.view-section article{box-shadow:0 2px 8px rgba(0,0,0,.22)}
 .q-num-badge{color:var(--accent);font-weight:800;margin-right:6px}
 body.view-search #sec-toc{display:none!important}
-#sec-toc .fc-filter-item{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 8px;font-size:13.5px;line-height:1.3;font-weight:500;background:transparent;color:var(--ink);cursor:pointer}
-#sec-toc .fc-filter-item:hover{background:var(--code-bg);color:var(--accent)}
-#sec-toc .fc-filter-item.on{background:var(--code-bg);color:var(--accent);font-weight:700;border-left:3px solid var(--accent)}
-#sec-toc .fc-filter-cnt{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--accent);background:var(--bg);border:1px solid var(--line);padding:1px 7px;border-radius:99px}
 @media(max-width:830px){
   #sec-toc .sec-toc-title{padding:12px 16px 8px}
-  #sec-toc a,#sec-toc .fc-filter-item{padding:11px 16px}
+  #sec-toc a{padding:11px 16px}
 }
 @media(max-width:830px){
   #home-view{padding:14px 12px 64px}
@@ -420,8 +395,6 @@ body.theme-kafka.dark .lib-btn.primary{background:#29b59c;border-color:#29b59c;c
 body.theme-kafka.dark .lib-icon{background:#223a4d;color:#80e1cf}
 body.theme-kafka.dark .speak-btn:hover,
 body.theme-kafka.dark .speak-btn.active,
-body.theme-kafka.dark .fc-back .fc-tag,
-body.theme-kafka.dark .fc-bar button.fc-known-on,
 body.theme-kafka.dark .lib-tabs button.on,
 body.theme-kafka.dark .lib-tabs button:hover,
 body.theme-kafka.dark .sec-back:hover,
@@ -451,7 +424,7 @@ body.theme-kafka.dark .lib-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.4)}
 <div id="home-view">
   <div class="lib-hero">
     <h2>Complete Interview Guide</h2>
-    <p>Pick a section card below to focus purely on that topic’s questions—complete with practice blur mode, search across all topics, and random flashcards.</p>
+    <p>Pick a section card below to focus purely on that topic’s questions—complete with practice blur mode and search across all topics.</p>
     <div class="lib-stats" id="lib-stats"></div>
     <div class="home-theme-tools"><button id="home-palette-toggle" title="Switch between Brown Theme and Blue Theme" type="button">Blue Theme</button><button id="home-theme-toggle" title="Switch light or dark mode" type="button">Light mode</button></div>
   </div>
@@ -469,7 +442,7 @@ body.theme-kafka.dark .lib-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.4)}
   <div class="lib-grid" id="lib-grid"></div>
   <div class="lib-empty" id="lib-empty">No saved topics yet. Open any section and tap the <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> bookmark button on a question card to bookmark it.</div>
 </div><main>
-<aside aria-label="Topics" id="toc-drawer"><div class="toc-head"><span>Topics</span><button aria-label="Close topics menu" id="toc-close" type="button">&times;</button></div><div id="sec-toc"></div><a href="#s21">01 &nbsp;Projects</a><a href="#s3">02 &nbsp;Java</a><a href="#s5">03 &nbsp;Spring Boot and JPA</a><a href="#s6">04 &nbsp;Microservices &amp; Distributed Systems</a><a href="#s16">05 &nbsp;Kafka</a><a href="#s7">06 &nbsp;SQL and databases</a><a href="#s10">07 &nbsp;DevOps &amp; Testing</a><a href="#s15">08 &nbsp;System Design</a><a href="#s17">09 &nbsp;JavaScript</a><a href="#s18">10 &nbsp;React</a><a href="#s19">11 &nbsp;Go (Golang)</a><a href="#s20">12 &nbsp;Python</a><a href="#s24">13 &nbsp;AI fundamentals</a><a href="#flashcards">Flashcards · Random Q&amp;A</a></aside><div class="toc-backdrop" hidden="" id="toc-backdrop"></div>
+<aside aria-label="Topics" id="toc-drawer"><div class="toc-head"><span>Topics</span><button aria-label="Close topics menu" id="toc-close" type="button">&times;</button></div><div id="sec-toc"></div><a href="#s21">01 &nbsp;Projects</a><a href="#s3">02 &nbsp;Java</a><a href="#s5">03 &nbsp;Spring Boot and JPA</a><a href="#s6">04 &nbsp;Microservices &amp; Distributed Systems</a><a href="#s16">05 &nbsp;Kafka</a><a href="#s7">06 &nbsp;SQL and databases</a><a href="#s10">07 &nbsp;DevOps &amp; Testing</a><a href="#s15">08 &nbsp;System Design</a><a href="#s17">09 &nbsp;JavaScript</a><a href="#s18">10 &nbsp;React</a><a href="#s19">11 &nbsp;Go (Golang)</a><a href="#s20">12 &nbsp;Python</a><a href="#s24">13 &nbsp;AI fundamentals</a></aside><div class="toc-backdrop" hidden="" id="toc-backdrop"></div>
 <div>
 <section id="s21"><h2>Projects</h2>
 <div class="subhead">ACL · Centralized Authorization Service</div>
@@ -480,7 +453,7 @@ body.theme-kafka.dark .lib-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.4)}
           <p class="mask">Without a centralized authorization service, every microservice duplicates its own permission tables and access logic, which leads to inconsistent security rules, hard-to-audit access, and slow cross-service checks. This ACL service centralizes ownership, resource hierarchies, grants, and context-aware rules in one place backed by SpiceDB.</p>
           <details>
             <summary>Detailed explanation</summary>
-            <p class="mask prose"><b>Simple analogy:</b> Imagine a large office campus with 20 buildings. If every building had its own paper guest list and its own rules, revoking someone's badge would mean running to 20 different desks—and you would easily miss one. A centralized ACL service is the <b>single security office</b> for the entire campus.</p>
+            <p class="mask prose">Imagine a large office campus with 20 buildings. If every building had its own paper guest list and its own rules, revoking someone's badge would mean running to 20 different desks—and you would easily miss one. A centralized ACL service is the <b>single security office</b> for the entire campus.</p>
             <table class="ref mask">
               <tr><th>Without Centralized ACL</th><th>With Centralized ACL (This Service)</th></tr>
               <tr><td><b>Duplicated logic:</b> Every service writes its own <code>if (user.canRead())</code> checks.</td><td><b>Single source of truth:</b> One service stores all relationships, grants, and policies.</td></tr>
@@ -565,13 +538,13 @@ body.theme-kafka.dark .lib-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.4)}
       </article>
 
 <article data-level="Must Know">
-        <h3>3. What is SpiceDB and how does it work in simple words? <small>Must Know</small></h3>
+        <h3>3. What is SpiceDB and how does it work? <small>Must Know</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
           <p class="mask">SpiceDB is an open-source, distributed authorization database inspired by Google's Zanzibar paper. Instead of storing permissions in flat SQL tables, it stores simple graph facts called <b>relationships (tuples)</b> and uses a schema to compute permissions by walking those relationships at check time.</p>
           <details>
             <summary>Detailed explanation</summary>
-            <p class="mask prose"><b>Simple analogy:</b> Think of SpiceDB as a <b>family tree for permissions</b>. You only store simple facts ("Alice is an owner of Folder A", "Report 1 is inside Folder A"). You do <i>not</i> manually copy Alice's name onto every file inside Folder A. When someone asks "Can Alice read Report 1?", SpiceDB climbs the tree and instantly says YES.</p>
+            <p class="mask prose">Think of SpiceDB as a <b>family tree for permissions</b>. You only store simple facts ("Alice is an owner of Folder A", "Report 1 is inside Folder A"). You do <i>not</i> manually copy Alice's name onto every file inside Folder A. When someone asks "Can Alice read Report 1?", SpiceDB climbs the tree and instantly says YES.</p>
             <pre class="mask">// 1. Schema defines the rules (how permissions flow):
 definition folder {
     relation owner: user
@@ -640,7 +613,7 @@ definition entity {
           <p class="mask">gRPC is a high-performance, open-source RPC framework created by Google that runs on <b>HTTP/2</b> and uses <b>Protocol Buffers (Protobuf)</b> binary serialization. Unlike REST—which sends human-readable JSON over HTTP/1.1 around resource URLs—gRPC invokes strongly-typed remote methods generated from a strict <code>.proto</code> contract and supports multiplexing and streaming out of the box.</p>
           <details>
             <summary>Detailed explanation</summary>
-            <p class="mask prose"><b>Simple analogy:</b> REST is like sending a written letter (JSON text) to a postal address (URL). gRPC is like pressing a speed-dial button that speaks in a compact, pre-agreed shorthand (binary Protobuf) over a single always-open phone line (HTTP/2).</p>
+            <p class="mask prose">REST is like sending a written letter (JSON text) to a postal address (URL). gRPC is like pressing a speed-dial button that speaks in a compact, pre-agreed shorthand (binary Protobuf) over a single always-open phone line (HTTP/2).</p>
             <table class="ref mask">
               <tr><th>Feature</th><th>REST (HTTP/1.1 + JSON)</th><th>gRPC (HTTP/2 + Protobuf)</th></tr>
               <tr><td><b>Data format</b></td><td>Text JSON (larger, slower to parse)</td><td>Compact binary Protobuf (smaller, faster)</td></tr>
@@ -655,7 +628,7 @@ definition entity {
       </article>
 
 <article data-level="Must Know">
-        <h3>6. Why did we migrate from REST to gRPC in this ACL service? <small>Must Know</small></h3>
+        <h3>6. Why did we migrate from REST to gRPC in this ACL service? (Contribution) <small>Must Know</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
           <p class="mask">Authorization checks sit on the <b>hot path</b> of almost every microservice request. We migrated from REST to gRPC to cut serialization and network latency with binary Protobuf and HTTP/2 multiplexing, enforce one strict <code>.proto</code> contract across all calling services, eliminate hand-written client boilerplate, and improve throughput for bulk checks.</p>
@@ -673,7 +646,7 @@ definition entity {
       </article>
 
 <article data-level="Advanced">
-        <h3>7. How did you implement the REST-to-gRPC migration? <small>Advanced</small></h3>
+        <h3>7. How did you implement the REST-to-gRPC migration? (Contribution) <small>Advanced</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
           <p class="mask">I exposed the existing REST access-control capabilities over gRPC without duplicating business logic. I authored Protocol Buffer contracts, built gRPC handlers over the shared service layer, and added REST–gRPC parity tests to guarantee identical behavior on both transports.</p>
@@ -700,84 +673,10 @@ gRPC Handler ─────┘</pre>
         </div>
       </article>
 
-<article data-level="Advanced">
-        <h3>8. How did you test REST and gRPC parity? <small>Advanced</small></h3>
-        <div class="answer">
-          <h4>Interview-ready answer</h4>
-          <p class="mask">I tested REST and gRPC parity by comparing semantic outcomes—allow/deny decisions, error categories, and persisted SpiceDB relationships—using identical verified inputs. Because JSON and Protobuf differ on the wire, parity means identical behavior and side effects rather than matching raw payloads.</p>
-          <details>
-            <summary>Detailed explanation</summary>
-            <p class="mask prose">When one service supports both REST and gRPC, you cannot just compare HTTP JSON strings to Protobuf binary bytes—they look completely different on the wire. <b>Parity testing</b> checks that <i>meaning and side effects</i> are identical: if a caller has permission over REST, they must get the exact same permission over gRPC; if a write is forbidden over REST, gRPC must reject it and leave SpiceDB untouched.</p>
-            <p class="mask prose">Parity tests verify three layers at once:</p>
-            <table class="ref mask">
-              <tr><th>Check Dimension</th><th>What Parity Test Sends</th><th>What Both REST &amp; gRPC Must Match</th></tr>
-              <tr><td><b>1. Allow / Deny Decision</b></td><td>Same verified subject, resource, action, and caveat attributes</td><td>Identical boolean/permission outcome (including <code>CONDITIONAL_PERMISSION</code> → deny)</td></tr>
-              <tr><td><b>2. Validation &amp; Errors</b></td><td>Bad fields, missing headers, conflicting ownership</td><td>Matching error category (400 vs 403 vs 409 vs 503) and error code (via JSON body vs <code>x-acl-error-code</code> trailer)</td></tr>
-              <tr><td><b>3. Persistent Side Effects</b></td><td>Grant / Attach / Detach / Revoke mutations</td><td>Exact same relationships written or deleted in real SpiceDB (verified via read/check afterward)</td></tr>
-            </table>
-            <pre class="mask">Same Test Fixture (Verified Subject + Tenant + Resource + Action)
-        │
-        ├──▶ REST Call (/v1/node-relation or /v1/constructs) ──▶ Decision + HTTP Code + SpiceDB State
-        │                                                               │ (Assert Equivalent)
-        └──▶ gRPC Call (GrpcHandlerParityTest)              ──▶ Decision + Status/Trailer + SpiceDB State</pre>
-            <div class="walk mask">
-              <h4>Detailed example · Grant, check, revoke, and negative-path parity cycle</h4>
-              <p class="prose">Consider a parity test for a node permission lifecycle (as structured in <code>GrpcHandlerParityTest</code> and <code>ListConstructsGrpcParity</code>). In step 1, we grant a user read access to a construct over REST and check permission through <b>both</b> the REST client and the gRPC client—both must return allowed.</p>
-              <p class="prose">In step 2, we inspect SpiceDB directly (or via a read check) to confirm the exact relationship tuple exists, then issue a duplicate mutating request with a conflicting payload—both REST and gRPC must reject with conflict (HTTP <code>409</code> / matching gRPC conflict + <code>x-acl-error-code</code> trailer) rather than overwriting the record.</p>
-              <p class="prose">In step 3, we revoke the grant via gRPC and re-check access via REST—both must now deny immediately. Finally, we test an unauthorized cross-tenant request: both interfaces must return forbidden (<code>403003</code>) and leave SpiceDB unchanged. Where parity across all endpoints wasn't yet complete, we tracked remaining endpoints explicitly under the migration acceptance criteria rather than assuming coverage.</p>
-            </div>
-            <h4>Key points to remember</h4>
-            <ul class="mask">
-              <li><b>Semantic equivalence</b> — Compare access decisions, error semantics, and SpiceDB state—not raw bytes.</li>
-              <li><b>Dedicated parity suites</b> — Run equivalent caller, resource, and action checks through both REST and gRPC clients.</li>
-              <li><b>Verify side effects</b> — Inspect SpiceDB relationships after grants, revokes, and conflict tests.</li>
-              <li><b>Scope honesty</b> — Track remaining endpoints explicitly where full endpoint parity is still pending.</li>
-            </ul>
-          </details>
-        </div>
-      </article>
 
-<article data-level="Intermediate">
-        <h3>9. How did you map ACL errors to gRPC status codes? <small>Intermediate</small></h3>
-        <div class="answer">
-          <h4>Interview-ready answer</h4>
-          <p class="mask">I mapped service exceptions to canonical gRPC status codes based on what the caller should do next, while passing our numeric error code in a metadata trailer. Invalid inputs, missing credentials, denied access, conflicts, and transient dependency outages each get distinct codes without leaking internal details.</p>
-          <details>
-            <summary>Detailed explanation</summary>
-            <p class="mask prose">In REST, errors use HTTP status codes like <code>400</code>, <code>401</code>, <code>403</code>, <code>409</code>, and <code>503</code>. In gRPC, every RPC completes with one of 17 standard <b>gRPC status codes</b> (like <code>INVALID_ARGUMENT</code> or <code>UNAVAILABLE</code>). Accurate mapping matters because automated clients and proxies decide whether to <b>retry</b>, <b>re-login</b>, or <b>stop</b> based on that status code. Returning <code>INTERNAL</code> or <code>UNAUTHENTICATED</code> when SpiceDB is temporarily down causes clients to either give up or hammer the login server unnecessarily.</p>
-            <p class="mask prose">In our ACL service, business and security failures throw <code>ApiException(AclError.X)</code> carrying both an HTTP status and a structured numeric code (like <code>403003</code> or <code>503005</code>). A central helper, <code>server/GrpcCalls.respond</code>, translates that into the right gRPC status code and puts the specific code into an <code>x-acl-error-code</code> metadata trailer so callers get both standard gRPC semantics and exact domain diagnostics.</p>
-            <table class="ref mask">
-              <tr><th>Domain Failure / <code>AclError</code></th><th>HTTP Equivalent</th><th>gRPC Status Code</th><th>Client Action &amp; Safe to Retry?</th></tr>
-              <tr><td>Malformed fields / missing required header (<code>400xxx</code>)</td><td><code>400 Bad Request</code></td><td><code>INVALID_ARGUMENT</code></td><td>Fix request payload or header. <b>Do not retry unchanged.</b></td></tr>
-              <tr><td>Missing/invalid identity token (<code>401000</code>)</td><td><code>401 Unauthorized</code></td><td><code>UNAUTHENTICATED</code></td><td>Re-authenticate / obtain valid credentials. <b>Do not retry as-is.</b></td></tr>
-              <tr><td>Policy/ACL denial or bad tenant claim (<code>403003</code>)</td><td><code>403 Forbidden</code></td><td><code>PERMISSION_DENIED</code></td><td>Caller lacks permission. <b>Never retry.</b></td></tr>
-              <tr><td>Exclusive owner conflict / key mismatch (<code>409008</code>)</td><td><code>409 Conflict</code></td><td><code>ALREADY_EXISTS</code> / <code>FAILED_PRECONDITION</code></td><td>Reload current state or fix conflict. <b>Do not blind-retry.</b></td></tr>
-              <tr><td>SpiceDB or identity service unreachable (<code>503005</code>)</td><td><code>503 Unavailable</code></td><td><code>UNAVAILABLE</code></td><td>Transient dependency failure. <b>Safe to retry with backoff.</b></td></tr>
-            </table>
-            <pre class="mask">Service throws ApiException(AclError.STORE_UNAVAILABLE, code=503005)
-        │
-        ├──▶ REST (AclGlobalExceptionHandler) ──▶ HTTP 503 + JSON error body (code 503005)
-        │
-        └──▶ gRPC (server/GrpcCalls.respond)  ──▶ Status.UNAVAILABLE + trailer: x-acl-error-code=503005
-                                                  (internal exception stack trace stripped)</pre>
-            <div class="walk mask">
-              <h4>Detailed example · Why distinguishing <code>PERMISSION_DENIED</code> from <code>UNAVAILABLE</code> saves production</h4>
-              <p class="prose">Suppose a client sends an attachment request while SpiceDB is briefly unreachable for 3 seconds. If the gRPC layer swallowed the exception and mapped every failure to <code>PERMISSION_DENIED</code> (<code>403003</code>), the calling service would think the user isn't allowed, show an "Access Denied" error, or drop a Kafka message permanently.</p>
-              <p class="prose">Instead, the service throws <code>ApiException</code> with <code>503005</code>. <code>GrpcCalls.respond</code> sees the 503 category, returns gRPC <code>Status.UNAVAILABLE</code>, and attaches <code>x-acl-error-code: 503005</code> in the metadata trailer without exposing internal URLs or stack traces. The caller immediately knows this is a temporary outage and can safely retry with backoff, whereas a real denial returns <code>Status.PERMISSION_DENIED</code> with <code>x-acl-error-code: 403003</code> and stops immediately.</p>
-            </div>
-            <h4>Key points to remember</h4>
-            <ul class="mask">
-              <li><b>Caller-focused codes</b> — Use <code>INVALID_ARGUMENT</code> for bad input, <code>UNAUTHENTICATED</code> for missing auth, and <code>PERMISSION_DENIED</code> for denials.</li>
-              <li><b>Retryable outages</b> — Map temporary SpiceDB or dependency failures to <code>UNAVAILABLE</code>, never <code>PERMISSION_DENIED</code>.</li>
-              <li><b>Structured trailer</b> — Attach <code>x-acl-error-code</code> metadata while stripping internal stack traces.</li>
-              <li><b>Error parity</b> — Keep REST HTTP statuses and gRPC codes aligned on retry vs stop behavior.</li>
-            </ul>
-          </details>
-        </div>
-      </article>
 
 <article data-level="Advanced">
-        <h3>10. How did you implement Attribute-Based Access Control (ABAC) using SpiceDB caveats? <small>Advanced</small></h3>
+        <h3>8. How did you implement Attribute-Based Access Control (ABAC) using SpiceDB caveats? (Contribution) <small>Advanced</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
           <p class="mask">I implemented ABAC in the Java Spring Boot ACL service using <b>SpiceDB caveats</b> — parameterized boolean expressions attached directly to relationship tuples. At grant time, expected attributes are stored on the caveat; at check time, runtime context is passed into both single and bulk permission check APIs, and any <code>CONDITIONAL</code> result is strictly denied (fail-closed).</p>
@@ -811,7 +710,7 @@ caveat scope_abac(authorized map&lt;any&gt;, requested map&lt;any&gt;) {
       </article>
 
 <article data-level="Advanced">
-        <h3>11. How and why did you redesign the SpiceDB schema from a flat model to ReBAC? <small>Advanced</small></h3>
+        <h3>9. How and why did you redesign the SpiceDB schema from a flat model to ReBAC? (Contribution) <small>Advanced</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
           <p class="mask">In a flat permission model, access has to be granted separately on every single resource, causing tuple explosion and stale permissions when hierarchies change. I redesigned the SpiceDB schema into a hierarchical <b>ReBAC</b> model using <code>parent</code> relations and permission inheritance (<code>gread + owner + parent-&gt;read</code>), while keeping sensitive actions non-inherited for least privilege.</p>
@@ -852,7 +751,7 @@ definition entity {
       </article>
 
 <article data-level="Advanced">
-        <h3>12. How did you build secured asynchronous Kafka fallback processing? <small>Advanced</small></h3>
+        <h3>10. How did you build secured asynchronous Kafka fallback processing? (Contribution) <small>Advanced</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
           <p class="mask">I built an asynchronous <b>Kafka consumer as a fallback mechanism only for failed synchronous writes</b> (never for reads/permission checks). It treats every fallback message as <b>untrusted input</b>: it validates the caller's identity before any write, enforces the exact same centralized pre-write authorization gate shared with REST/gRPC APIs, and classifies failures so permanent auth denials are dropped immediately while transient SpiceDB outages retry with exponential backoff to a DLT.</p>
@@ -894,7 +793,7 @@ definition entity {
       </article>
 
 <article data-level="Must Know">
-        <h3>13. How do you explain this entire project clearly in 60 seconds? <small>Must Know</small></h3>
+        <h3>11. How do you explain this entire project clearly in 60 seconds? <small>Must Know</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
           <p class="mask">"I worked on a standalone <b>centralized authorization (ACL) service</b> built with Java 21, Spring Boot, gRPC, SpiceDB, and Kafka. It solves the problem of duplicated, inconsistent permission logic across microservices by serving as a single source of truth for resource relationships, ownership, and access checks using SpiceDB. My four main contributions were: (1) migrating the REST APIs to <b>gRPC</b> with Protobuf contracts and REST–gRPC parity tests; (2) implementing <b>ABAC using SpiceDB caveats</b> across both single and bulk APIs with fail-closed evaluation; (3) redesigning the <b>SpiceDB schema</b> from a flat model into a hierarchical ReBAC model with permission inheritance; and (4) building a <b>secured Kafka fallback consumer</b> (for failed synchronous writes only) that validates identities, reuses the same centralized authorization checks as sync APIs, and separates deterministic drops from transient retries."</p>
@@ -1182,43 +1081,9 @@ SOLUTION B (Shared Group + Redis Pub/Sub / Routing — scales Kafka reads):
         </div>
       </article>
 
-<article data-level="Expert">
-        <h3>8. What do 1,000+ concurrent clients and 8,000+ events per second measure? <small>Expert</small></h3>
-        <div class="answer">
-          <h4>Interview-ready answer</h4>
-          <p class="mask">1,000+ concurrent clients measures how many open SSE connections the service holds at once, while 8,000+ events per second measures inbound Kafka processing throughput. Because one event can match zero or hundreds of subscribers, I pair those two figures with outbound send rates, drop counts, and delivery latency.</p>
-          <details>
-            <summary>Detailed explanation</summary>
-            <p class="mask prose">Saying <i>"my service handles 1,000 clients and 8,000 events/sec"</i> sounds great, until an interviewer asks: <i>"Wait—is that 8,000 inbound Kafka messages, or 8,000 × 1,000 = 8 million outbound SSE pushes per second?"</i> Being crystal clear on what each number measures—and what it leaves unspecified—immediately signals senior-level engineering rigor.</p>
-            <table class="ref mask">
-              <tr><th>Metric</th><th>What It Actually Measures</th><th>What It Does NOT Tell You (Pair With)</th></tr>
-              <tr><td><b>1,000+ concurrent clients</b></td><td>Simultaneous open HTTP/SSE streams held in Netty/WebFlux</td><td>Whether clients are idle or receiving heavy filtered traffic; watch active subscribers &amp; socket buffers</td></tr>
-              <tr><td><b>8,000+ events/sec</b></td><td>Rate of Kafka records ingested, deserialized, and evaluated by the service</td><td>Fan-out factor (how many subscribers matched each event) or p99 latency / benchmark profile</td></tr>
-              <tr><td><b>Missing operational metrics to add</b></td><td><b>Outbound SSE frames/sec</b>, <b><code>onBackpressureDrop</code> / <code>FAIL_OVERFLOW</code> rate</b>, and <b>Kafka→SSE p95/p99 latency</b></td><td>Proves events actually reached healthy browsers quickly without silent slow-client drops</td></tr>
-            </table>
-            <pre class="mask">Inbound Rate (8,000 Kafka events/s)
-       │
-       ▼  ReactiveJsonParser.matchFilters (per subscriber)
-Fan-out Factor:
-  • Case 1 (Narrow tenant/nodeId filter: 0.1% match) ──▶ ~8 outbound SSE frames/s
-  • Case 2 (Broadcast alert: 100% of 1,000 match)   ──▶ 8,000,000 SSE writes/s (CPU/NIC bound!)</pre>
-            <div class="walk mask">
-              <h4>Detailed example · Why fan-out math changes capacity planning</h4>
-              <p class="prose">Consider two deployments both reporting 1,000 concurrent SSE clients and 8,000 Kafka events/sec. In Deployment A, each browser filters on a specific tenant or job ID (say <code>filters={"table":"t_123_t"}</code>), so each Kafka record matches only 1–2 clients—outbound SSE volume is ~10,000 frames/sec, well within a single pod's CPU and network bandwidth.</p>
-              <p class="prose">In Deployment B, all 1,000 clients subscribe without restrictive filters on a busy topic: suddenly 8,000 inbound events × 1,000 subscribers means running Jackson filter matching and socket writes millions of times per second! That is why <code>mobius-event-service</code> monitors Micrometer/Prometheus metrics (<code>management.metrics.tags.application=mobius-event-service</code>) alongside <code>onBackpressureDrop</code> warnings and p99 lag—and why I explicitly note that the resume states service-level concurrency and throughput without claiming an unverified latency percentile.</p>
-            </div>
-            <h4>Key points to remember</h4>
-            <ul class="mask">
-              <li><b>Concurrency vs throughput</b> — Open browser connections and inbound Kafka events/sec measure two distinct limits.</li>
-              <li><b>Fan-out multiplier</b> — Outbound SSE writes equal inbound events multiplied by matching subscribers.</li>
-              <li><b>Quality metrics</b> — Monitor matched sends, <code>onBackpressureDrop</code> counts, and p95/p99 latency.</li>
-            </ul>
-          </details>
-        </div>
-      </article>
 
 <article data-level="Must Know">
-        <h3>9. Why use Spring WebFlux, Reactor Kafka, and <code>Sinks.Many.multicast().directBestEffort()</code>? <small>Must Know</small></h3>
+        <h3>8. Why use Spring WebFlux, Reactor Kafka, and <code>Sinks.Many.multicast().directBestEffort()</code>? <small>Must Know</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
           <p class="mask">SSE connections stay open for minutes or hours. Classic blocking Servlet threads would get tied up one-per-client, while <b>WebFlux</b> serves thousands of concurrent SSE connections on a small event-loop thread pool. <b>Reactor Kafka</b> integrates natively with <code>Flux</code>, and <b><code>directBestEffort()</code></b> delivers live messages to fast subscribers without letting one slow client stall everyone else.</p>
@@ -1241,7 +1106,7 @@ Fan-out Factor:
       </article>
 
 <article data-level="Must Know">
-        <h3>10. How do you explain the Event Streaming Service clearly in 60 seconds? <small>Must Know</small></h3>
+        <h3>9. How do you explain the Event Streaming Service clearly in 60 seconds? <small>Must Know</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
           <p class="mask">"I worked on a reactive <b>Event Streaming Service</b> built with Java 21, Spring Boot 3.5, Spring WebFlux, Project Reactor Kafka, and Reactive MongoDB. It solves the problem of clients polling APIs or connecting directly to Kafka by acting as a real-time <b>Kafka-to-SSE (Server-Sent Events)</b> bridge. Instead of spawning one Kafka consumer per user, each service instance maintains shared <code>KafkaReceiver</code> streams feeding multicast <code>Sinks.Many</code> broadcast hubs. When a client subscribes over HTTP <code>text/event-stream</code>, we validate access against MongoDB event metadata, attach dynamic JSON filters via <code>ReactiveJsonParser</code>, and push only matching records with <code>onBackpressureDrop</code> so slow clients never stall fast ones. We support three streaming modes — construct events, CDC data events filtered by table name, and a configurable node-to-topic generic stream — and use unique consumer group IDs per instance so horizontal scaling delivers live broadcasts to every pod."</p>
@@ -1333,13 +1198,13 @@ IdempotencyStore ──▶ CacheIdempotencyStore ──▶ Spring CacheManager (
       </article>
 
 <article data-level="Must Know">
-        <h3>4a. What is SHA-256 in simple language? <small>Must Know</small></h3>
+        <h3>24. What is SHA-256? <small>Must Know</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
           <p class="mask"><b>SHA-256</b> (Secure Hash Algorithm 256-bit) is a one-way cryptographic hash function that turns any input of any size into a fixed-length <b>64-character hexadecimal string</b> (256 bits). The same input always produces the exact same hash, even a tiny 1-character change produces a completely different hash, and you cannot reverse the hash back into the original data.</p>
           <details>
             <summary>Detailed explanation</summary>
-            <p class="mask prose"><b>Simple analogy:</b> Think of SHA-256 as a <b>digital thumbprint</b>. Whether you hash a 2-word message or a 10 MB JSON payload, you always get a unique 64-character thumbprint. If someone changes even one digit (e.g., <code>amount: 100</code> → <code>amount: 500</code>), the thumbprint changes completely.</p>
+            <p class="mask prose">Think of SHA-256 as a <b>digital thumbprint</b>. Whether you hash a 2-word message or a 10 MB JSON payload, you always get a unique 64-character thumbprint. If someone changes even one digit (e.g., <code>amount: 100</code> → <code>amount: 500</code>), the thumbprint changes completely.</p>
             <table class="ref mask">
               <tr><th>Property</th><th>Meaning</th><th>Why it helps in Idempotency</th></tr>
               <tr><td><b>Deterministic</b></td><td>Same input → always the same hash.</td><td>Exact retries match the cached fingerprint reliably.</td></tr>
@@ -1352,7 +1217,7 @@ IdempotencyStore ──▶ CacheIdempotencyStore ──▶ Spring CacheManager (
       </article>
 
 <article data-level="Intermediate">
-        <h3>4b. How does request fingerprinting prevent false conflicts and misuse? <small>Intermediate</small></h3>
+        <h3>25. How does request fingerprinting prevent false conflicts and misuse? <small>Intermediate</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
           <p class="mask">The aspect builds a canonical string from <code>HTTP_METHOD + "\n" + canonicalPath + "\n" + normalizedBody + "\n" + tenantId</code> and hashes it with <b>SHA-256</b>. JSON object keys are sorted recursively so <code>{"a":1,"b":2}</code> and <code>{"b":2,"a":1}</code> hash identically, while array order is preserved because order changes meaning.</p>
@@ -1731,26 +1596,9 @@ After (zero-trust contract):
         </div>
       </article>
 
-<article data-level="Intermediate">
-        <h3>4. How does JobService enforce Batch vs Streaming rules and safe Savepoint restarts? <small>Intermediate</small></h3>
-        <div class="answer">
-          <h4>Interview-ready answer</h4>
-          <p class="mask"><code>JobService</code> keeps an explicit allowlist of streaming/CDC source plugins (<code>Kafka</code>, <code>MySQL-CDC</code>, <code>PostgreSQL-CDC</code>, <code>TiDB-CDC</code>, <code>MongoDB-CDC</code>, <code>Oracle-CDC</code>, <code>SQLServer-CDC</code>). It rejects non-CDC sources in <code>STREAMING</code> mode and rejects CDC sources in <code>BATCH</code> mode. For restarts, it only allows <code>isStartWithSavePoint=true</code> when the prior job is confirmed <code>isStoppedWithSavePoint()</code>.</p>
-          <details>
-            <summary>Rules cheat sheet</summary>
-            <table class="ref mask">
-              <tr><th>Check</th><th>Rule Enforced</th><th>Why it matters</th></tr>
-              <tr><td><b>STREAMING mode</b></td><td>Source plugin must be in CDC/streaming set (or <code>FakeSource</code>).</td><td>Prevents launching a one-shot batch connector as an infinite stream.</td></tr>
-              <tr><td><b>BATCH mode</b></td><td>Source plugin must <i>not</i> be in the CDC/streaming set.</td><td>Prevents infinite CDC streams from hanging batch runs.</td></tr>
-              <tr><td><b>Savepoint resume</b></td><td>Existing <code>jobId</code> must exist and have <code>stoppedWithSavePoint == true</code>.</td><td>Guarantees clean, consistent state recovery without lost/duplicated offsets.</td></tr>
-              <tr><td><b>Security &amp; Audit</b></td><td><code>JwtAuthenticationFilter</code> secures APIs; <code>@ActionLog</code> AOP logs key operations.</td><td>Clear audit trail for pipeline creation, edits, and job execution.</td></tr>
-            </table>
-          </details>
-        </div>
-      </article>
 
 <article data-level="Must Know">
-        <h3>5. How do you explain the ETL Orchestration project clearly in 60 seconds? <small>Must Know</small></h3>
+        <h3>4. How do you explain the ETL Orchestration project clearly in 60 seconds? <small>Must Know</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
           <p class="mask">"I worked on a full-stack <b>ETL Orchestration</b> platform that puts a visual control plane on top of <b>Apache SeaTunnel 2.3.13</b>. It has three parts: a <b>React/Vite + React Flow UI</b> for drag-and-drop pipeline building and job monitoring, a <b>Java 21 / Spring Boot 3.2.2</b> orchestrator backend with JWT auth and MongoDB storage, and a <b>SeaTunnel Zeta cluster</b> executing the jobs. Instead of writing SeaTunnel configs by hand, users connect reusable Source, Transform, and Sink bricks on a canvas. The backend merges configs, walks graph edges to automatically wire <code>plugin_input</code> and <code>plugin_output</code>, validates <code>BATCH</code> vs <code>STREAMING</code> CDC plugin compatibility before submission, submits the job over <code>WebClient</code>, and supports safe restarts from savepoints."</p>
@@ -1768,125 +1616,6 @@ After (zero-trust contract):
         </div>
       </article>
 
-<div class="subhead">Universal AI Job Autofill</div>
-<article data-level="Must Know">
-        <h3>1. What problem does Universal AI Job Autofill solve? <small>Must Know</small></h3>
-        <div class="answer">
-          <h4>Interview-ready answer</h4>
-          <p class="mask">Applying to dozens of jobs means re-typing the exact same profile, experience, and custom answers across inconsistent portals (Greenhouse, Lever, Workday, LinkedIn, etc.). This extension runs entirely locally in the browser with no external backend: it auto-detects and fills fields accurately, attaches your PDF/DOCX resume, lets you review every answer first, and remembers custom Q&amp;As for future applications.</p>
-          <details>
-            <summary>Detailed explanation</summary>
-            <table class="ref mask">
-              <tr><th>Pain Point</th><th>How this extension solves it</th></tr>
-              <tr><td><b>Different ATS layouts</b></td><td>9 pluggable adapters (Greenhouse, Lever, Ashby, Workday, SmartRecruiters, iCIMS, LinkedIn, Indeed, Generic).</td></tr>
-              <tr><td><b>React/Angular/Vue inputs ignore <code>.value =</code></b></td><td>Uses native prototype setters + <code>_valueTracker</code> reset + <code>focus/input/change/blur</code> events.</td></tr>
-              <tr><td><b>Repetitive custom questions</b></td><td>Multi-provider AI drafts truthful answers from your profile/JD, plus local Q&amp;A memory reuses past answers.</td></tr>
-              <tr><td><b>Privacy concerns</b></td><td>All data lives in <code>chrome.storage.local</code>; API keys stay isolated inside the MV3 background service worker.</td></tr>
-            </table>
-          </details>
-        </div>
-      </article>
-
-<article data-level="Must Know">
-        <h3>2. Explain the Chrome Extension Manifest V3 architecture. <small>Must Know</small></h3>
-        <div class="answer">
-          <h4>Interview-ready answer</h4>
-          <p class="mask">It follows Chrome MV3's three-context separation: the <b>Popup/Options React UI</b> (review &amp; settings), the <b>Background Service Worker</b> (security boundary holding API keys and making AI HTTP calls with <code>zod</code> validation), and the <b>Content Script</b> (IIFE bundle handling DOM scanning, ATS adapters, field mapping, and safe filling). All three communicate through a typed <code>ExtensionMessage</code> discriminated union.</p>
-          <details>
-            <summary>Architecture diagram</summary>
-            <pre class="mask">  ┌─────────────────────────┐    chrome.runtime.sendMessage    ┌──────────────────────────┐
-  │  Popup / Options UI     │◀────────────────────────────────▶│ Background Service Worker│
-  │  (React + Tailwind)     │                                  │ • Holds AI API keys      │
-  │  • Profile &amp; Resumes    │                                  │ • Gemini/OpenAI/Claude   │
-  │  • Review Before Fill   │                                  │ • Zod schema validation  │
-  │  • Q&amp;A Memory &amp; Backup  │                                  │ • Retries &amp; rate limits  │
-  └────────────┬────────────┘                                  └─────────────▲────────────┘
-               │ chrome.tabs.sendMessage                                     │
-               ▼                                                             │
-  ┌─────────────────────────┐                                                │
-  │  Content Script (IIFE)  │───── (AI requests routed via Background; ──────┘
-  │  • DOMScanner &amp; Observer│       API key never enters webpage!)
-  │  • 9 ATS Adapters       │
-  │  • FieldMapper &amp; Filler │      ┌──────────────────────────┐
-  │  • JD Extractor         │      │   chrome.storage.local   │
-  │  • PageQALearner        │      │ Profile, Resumes (≤4MB), │
-  └─────────────────────────┘      │ Q&amp;A Memory, History      │
-                                   └──────────────────────────┘</pre>
-            <p class="mask prose"><b>Typed message protocol:</b> <code>SCAN_FORM</code>, <code>FILL_FIELDS</code>, <code>CLEAR_FILLED_FIELDS</code>, <code>HIGHLIGHT_FIELD</code>, <code>AI_PARSE_RESUME</code>, <code>AI_MAP_FIELDS</code>, <code>AI_GENERATE_ANSWERS</code>, <code>AI_ANALYZE_JD</code>, and <code>AI_TEST_CONNECTION</code>.</p>
-          </details>
-        </div>
-      </article>
-
-<article data-level="Advanced">
-        <h3>3. How does the extension reliably detect and fill modern SPA job forms? <small>Advanced</small></h3>
-        <div class="answer">
-          <h4>Interview-ready answer</h4>
-          <p class="mask">The <code>DOMScanner</code> traverses standard DOM, accessible Shadow DOM, and same-origin iframes with a debounced <code>MutationObserver</code> for multi-step portals. <code>AdapterRegistry</code> selects one of 9 ATS adapters, and <code>FormFiller</code> uses native prototype setters (resetting React's <code>_valueTracker</code>), dispatches full DOM events, attaches resumes via <code>DataTransfer</code>, verifies filled values, and preserves existing user input.</p>
-          <details>
-            <summary>Detailed capabilities</summary>
-            <ul class="mask prose">
-              <li><b>Broad control support:</b> Text/textarea, native &amp; ARIA dropdowns (<code>[role="combobox"]</code>), radio groups, checkboxes, date/month auto-formatting, numeric extraction, <code>contenteditable</code> rich-text, and <code>&lt;input type="file"&gt;</code>.</li>
-              <li><b>Local resume parsing:</b> Extracts text client-side from <code>.pdf</code> (<code>pdfjs-dist</code>), <code>.docx</code> (<code>mammoth</code>), and <code>.txt</code>; stores binaries up to 4 MB for automatic upload.</li>
-              <li><b>9 ATS adapters:</b> Greenhouse, Lever, Ashby, Workday (multi-step detection), SmartRecruiters, iCIMS, LinkedIn Easy Apply, Indeed SmartApply, and Generic fallback.</li>
-            </ul>
-          </details>
-        </div>
-      </article>
-
-<article data-level="Intermediate">
-        <h3>4. How do multi-provider AI and learned Q&amp;A memory work together? <small>Intermediate</small></h3>
-        <div class="answer">
-          <h4>Interview-ready answer</h4>
-          <p class="mask">It supports <b>Google Gemini</b>, <b>OpenAI (ChatGPT)</b>, and <b>Anthropic (Claude)</b> behind one background AI client with strict <code>zod</code> JSON validation and anti-fabrication prompts (returning <code>NEEDS_USER_INPUT</code> when data is missing). In parallel, <b>Learned Q&amp;A Memory</b> saves answers from both the Review tab and manual page edits, reusing them via exact normalized match (95%) or Jaccard token similarity (<code>≥ 0.72</code>).</p>
-          <details>
-            <summary>Mapping priority &amp; AI features</summary>
-            <table class="ref mask">
-              <tr><th>Capability</th><th>How it works</th></tr>
-              <tr><td><b>Deterministic mapping</b></td><td>Exact label, synonym dictionary, and input-type heuristics run first (fast, free, offline).</td></tr>
-              <tr><td><b>Learned Q&amp;A Memory</b></td><td>Exact normalized match (<code>95%</code> confidence) or token-overlap Jaccard similarity (<code>≥ 0.72</code>).</td></tr>
-              <tr><td><b>AI Map / Parse / JD / Answers</b></td><td>Classifies ambiguous fields, extracts resume JSON, analyzes job descriptions, and drafts truthful answers using profile + active resume + JD.</td></tr>
-              <tr><td><b>Review Before Fill</b></td><td>Shows source (<code>Profile</code>, <code>Saved Q&amp;A</code>, or <code>AI Generated</code>) and confidence score before modifying the page.</td></tr>
-            </table>
-          </details>
-        </div>
-      </article>
-
-<article data-level="Must Know">
-        <h3>5. How does the extension protect user privacy and API keys? <small>Must Know</small></h3>
-        <div class="answer">
-          <h4>Interview-ready answer</h4>
-          <p class="mask">Everything is stored locally in <code>chrome.storage.local</code> with optional JSON backup/restore (API keys unchecked by default). API keys are read exclusively by the MV3 background service worker—never exposed to content scripts or webpage JS. Prompts wrap webpage text in untrusted-data delimiters to defend against prompt injection, AI calls require explicit user consent, and <code>FormFiller</code> never clicks Submit or bypasses CAPTCHAs.</p>
-          <details>
-            <summary>Key safeguards &amp; limits</summary>
-            <ul class="mask prose">
-              <li><b>API key isolation:</b> Keys stay inside <code>src/background/ai-client.ts</code>; logs redact key patterns.</li>
-              <li><b>Prompt-injection defense:</b> External JD/form labels are wrapped as untrusted data with strict non-override system instructions.</li>
-              <li><b>Schema validation:</b> All AI responses pass runtime <code>zod</code> validation; malformed output safely falls back to <code>NEEDS_USER_INPUT</code>.</li>
-              <li><b>Browser limits:</b> Respects Chrome same-origin policy for cross-origin iframes and caps binary resumes at 4 MB per file.</li>
-            </ul>
-          </details>
-        </div>
-      </article>
-
-<article data-level="Must Know">
-        <h3>6. How do you explain Universal AI Job Autofill clearly in 60 seconds? <small>Must Know</small></h3>
-        <div class="answer">
-          <h4>Interview-ready answer</h4>
-          <p class="mask">"I built <b>Universal AI Job Autofill</b>, a privacy-first Chrome Extension (Manifest V3) using React, TypeScript, Vite, and Tailwind CSS that automates job applications across 9 ATS portals including Greenhouse, Lever, Workday, LinkedIn, and Indeed with zero backend server. It separates concerns across the three MV3 contexts: a React Popup/Options UI, a Background Service Worker that isolates API keys and validates <b>Gemini, OpenAI, and Claude</b> responses with <code>zod</code>, and a Content Script that traverses Shadow DOM/iframes, handles React/Angular/Vue controlled inputs with native prototype setters, and uploads local PDF/DOCX resumes via <code>DataTransfer</code>. It combines deterministic field mapping, learned Q&amp;A memory (exact + Jaccard similarity), and anti-fabrication AI prompts, always giving the user a review step and never auto-submitting."</p>
-          <details>
-            <summary>Quick cheat sheet for follow-up questions</summary>
-            <table class="ref">
-              <tr><th>Topic</th><th>1-line memory hook</th></tr>
-              <tr><td><b>MV3 split</b></td><td>React UI ↔ Background Worker (API key boundary) ↔ Content Script (DOM/fill).</td></tr>
-              <tr><td><b>SPA support</b></td><td>Native prototype setters + <code>_valueTracker</code> reset + full event dispatch.</td></tr>
-              <tr><td><b>AI safety</b></td><td>Background-only keys, untrusted-data prompt delimiters, <code>zod</code> validation, <code>NEEDS_USER_INPUT</code>.</td></tr>
-              <tr><td><b>Q&amp;A memory</b></td><td>Exact normalized match (95%) + Jaccard token similarity (<code>≥ 0.72</code>).</td></tr>
-              <tr><td><b>Resume upload</b></td><td>Local parsing (<code>pdfjs-dist</code>, <code>mammoth</code>) + <code>DataTransfer</code> into <code>&lt;input type="file"&gt;</code>.</td></tr>
-              <tr><td><b>Trust rule</b></td><td>Review before fill; zero auto-submit; zero CAPTCHA bypass.</td></tr>
-            </table>
-          </details>
-        </div>
-      </article>
 </section>
 <section id="s3"><h2>Java</h2>
 <div class="subhead" id="s3-oop">OOP</div>
@@ -9343,7 +9072,7 @@ with open("notes.txt", "r") as f:
 <article data-level="Beginner"><h3>18. How does Machine Learning work (supervised, unsupervised, reinforcement)? <small>Beginner</small></h3><div class="answer"><h4>Interview-ready answer</h4><div class="ir mask"><p><b>Machine Learning (ML)</b> trains algorithms on data to learn patterns and make predictions without hard-coded <code>if/else</code> rules. The three main types are <b>supervised</b> (labeled data), <b>unsupervised</b> (unlabeled patterns/clusters), and <b>reinforcement</b> (trial-and-error with rewards).</p></div><details open=""><summary>Detailed explanation</summary><table class="mask"><tr><th>Type</th><th>Data</th><th>Backend example</th></tr><tr><td><b>Supervised</b></td><td>Input + known answer (label)</td><td>Fraud detection (fraud/ok), churn prediction, spam filter</td></tr><tr><td><b>Unsupervised</b></td><td>Input only (no labels)</td><td>Customer segmentation, anomaly detection, clustering logs</td></tr><tr><td><b>Reinforcement</b></td><td>Actions + reward/penalty</td><td>Game AI, dynamic pricing, RLHF tuning for LLMs</td></tr></table><ul class="mask"><li><b>Overfitting vs underfitting:</b> Overfitting memorizes training data and fails on new data; underfitting is too simple to learn real patterns.</li></ul></details></div></article>
 </section>
 
-<section class="extra" id="flashcards"><h2>Flashcards</h2><p class="prose">Short random questions and answers built from every topic in this guide. Tap the card (or press Space/Enter) to flip between question and answer.</p><div class="fc-wrap"><div class="fc-meta"><span id="fc-count">Card 1 / 1</span><span id="fc-score">Known: 0 / 1</span></div><div aria-label="Flashcard. Press Enter or Space to flip." class="fc-stage" id="fc-stage" role="button" tabindex="0"><div class="fc-card" id="fc-card"><div class="fc-face fc-front"><span class="fc-tag" id="fc-cat-q">Concept</span><div class="fc-text" id="fc-q">Loading flashcards...</div><span class="fc-hint">Tap card to reveal answer</span></div><div class="fc-face fc-back"><span class="fc-tag" id="fc-cat-a">Answer</span><div class="fc-text" id="fc-a"></div><span class="fc-hint">Tap card to see question</span></div></div></div><div class="fc-bar"><button id="fc-prev" type="button">← Prev</button><button id="fc-flip" type="button">Flip</button><button id="fc-next" type="button">Next →</button><button id="fc-shuffle" type="button">Shuffle</button><button id="fc-know" type="button">Got it ✓</button><button id="fc-reset" type="button">Reset</button></div><div class="fc-progress"><i id="fc-fill"></i></div></div></section></div>
+</div>
 </main>
 <script>
 const all=s=>Array.from(document.querySelectorAll(s)),one=s=>document.querySelector(s),cards=all('article'),parts=all('details')
@@ -9353,7 +9082,7 @@ const uiState=loadUiState()
 let printing=false,isRestoringScroll=false
 function saveUiState(){try{localStorage.setItem(uiStateKey,JSON.stringify(uiState))}catch{}}
 const secMeta={
- s21:{num:'01',desc:'ACL, Event Streaming, Idempotency Lib, MSF, ETL Orchestration & Universal AI Job Autofill.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>'},
+ s21:{num:'01',desc:'ACL, Event Streaming, Idempotency Lib, MSF & ETL Orchestration.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>'},
  s3:{num:'02',desc:'Core Java, Collections (List, Set, HashMap, ConcurrentHashMap, Iterators), Concurrency, JMM & JVM/GC.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>'},
  s5:{num:'03',desc:'IoC/DI, bean lifecycle, annotations, AOP, @Transactional, MVC flow & JPA N+1.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>'},
  s6:{num:'04',desc:'Microservices, resilience, CAP, Saga, outbox, tracing, Security & APIs, and Production Scenarios.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>'},
@@ -9366,12 +9095,10 @@ const secMeta={
  s19:{num:'11',desc:'Goroutines, channels, slices, maps, interfaces, structs, defer & error handling.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>'},
  s20:{num:'12',desc:'Lists/tuples/dicts, GIL, decorators, generators, comprehensions & OOP basics.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-4 0-4 2-4 4v2h8V7c0-2 0-4-4-4z"/><path d="M12 21c4 0 4-2 4-4v-2H8v2c0 2 0 4 4 4z"/><path d="M8 9H6a3 3 0 0 0-3 3v0a3 3 0 0 0 3 3h2"/><path d="M16 9h2a3 3 0 0 1 3 3v0a3 3 0 0 1-3 3h-2"/></svg>'},
  s24:{num:'13',desc:'18 beginner AI, ML & GenAI questions: RAG, Knowledge Graphs, MCP, embeddings, agents & prod basics.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v1h1a3 3 0 0 1 3 3v1a3 3 0 0 1-3 3h-1v1a4 4 0 0 1-8 0v-1H7a3 3 0 0 1-3-3v-1a3 3 0 0 1 3-3h1V6a4 4 0 0 1 4-4z"/><circle cx="9.5" cy="10.5" r="1"/><circle cx="14.5" cy="10.5" r="1"/></svg>'},
- flashcards:{num:'FC',desc:'Shuffle short random Q&A flip cards built from every topic in this guide.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="16" height="14" rx="2"/><path d="M6 6V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2"/></svg>'}
 }
 const allSections=all('section'),asideLinks=all('aside>a')
 // Assign stable per-section IDs & renumber visible question headings starting from 1
 allSections.forEach(s=>{
- if(s.classList.contains('extra'))return
  const items=Array.from(s.querySelectorAll('article'))
  let localNum=0,lastSubhead=null
  items.forEach((c,i)=>{
@@ -9405,29 +9132,6 @@ function renderSectionToc(secId){
  head.className='sec-toc-title'
  head.textContent=title
  toc.appendChild(head)
- if(sec.classList.contains('extra')){
-  const studySecs=allSections.filter(s=>!s.classList.contains('extra'))
-  const addItem=(filterId,label,cnt)=>{
-   const btn=document.createElement('button')
-   btn.type='button'
-   btn.className='fc-filter-item'+(window.__fcFilter===filterId?' on':'')
-   btn.innerHTML='<span>'+label+'</span><span class="fc-filter-cnt">'+cnt+'</span>'
-   btn.onclick=()=>{
-    if(typeof window.__setFcFilter==='function')window.__setFcFilter(filterId)
-    toc.querySelectorAll('.fc-filter-item').forEach(b=>b.classList.remove('on'))
-    btn.classList.add('on')
-    if(window.innerWidth<=830&&typeof setToc==='function')setToc(false)
-   }
-   toc.appendChild(btn)
-  }
-  addItem('all','All sections',cards.length)
-  studySecs.forEach((s,idx)=>{
-   const st=s.querySelector('h2')?.textContent?.trim()||s.id
-   const cnt=s.querySelectorAll('article').length
-   addItem(s.id,(idx+1)+'. '+st,cnt)
-  })
-  return
- }
  const subheads=Array.from(sec.querySelectorAll('.subhead'))
  if(subheads.length){
   let qCounter=0
@@ -9556,13 +9260,10 @@ const readTimeCache=new Map()
 function getSectionMinutes(sec){
  if(readTimeCache.has(sec.id))return readTimeCache.get(sec.id)
  let mins
- if(sec.classList.contains('extra')){mins=Math.max(1,Math.round(cards.length*0.25))}
- else{
   const cl=sec.cloneNode(true)
   cl.querySelectorAll('svg,button,.voice-ctrl').forEach(el=>el.remove())
   const words=(cl.textContent||'').trim().split(/\s+/).filter(Boolean).length
   mins=Math.max(1,Math.ceil(words/200))
- }
  readTimeCache.set(sec.id,mins)
  return mins
 }
@@ -9635,7 +9336,7 @@ let savedSecFilter='all'
 function renderLibrary(){
  const grid=one('#lib-grid'),empty=one('#lib-empty'),stats=one('#lib-stats')
  if(!grid)return
- const studySecs=allSections.filter(s=>!s.classList.contains('extra'))
+ const studySecs=allSections
  const savedCards=cards.filter(c=>c.id&&savedSet.has(c.id))
  if(stats)stats.innerHTML=`<span><b>${studySecs.length}</b> sections</span><span><b>${cards.length}</b> questions</span><span><b>${savedCards.length}</b> saved topics</span>`
  grid.innerHTML=''
@@ -9746,13 +9447,13 @@ function renderLibrary(){
   shown++
   const meta=secMeta[id]||{num:'•',desc:'Study questions for this section.',icon:''}
   const title=s.querySelector('h2')?.textContent?.trim()||id
-  const count=s.classList.contains('extra')?(cards.length+' flashcards'):(s.querySelectorAll('article').length+' questions')
+  const count=(s.querySelectorAll('article').length+' questions')
   const card=document.createElement('div')
   card.className='lib-card'
   card.tabIndex=0
   card.setAttribute('role','button')
   card.setAttribute('aria-label','Open '+title)
-  const timeBadge=s.classList.contains('extra')?'':`<span class="lib-time" title="Estimated reading time at ~200 words/min">~${getSectionMinutes(s)} min</span>`
+  const timeBadge=`<span class="lib-time" title="Estimated reading time at ~200 words/min">~${getSectionMinutes(s)} min</span>`
   card.innerHTML=
    `<div class="lib-card-top"><span class="lib-icon">${meta.icon}</span>${timeBadge}</div>`+
    `<h4>${title}</h4><p>${meta.desc}</p>`+
@@ -9787,14 +9488,6 @@ function openSection(id,updateHash=true,restoreScroll=false){
 function filter(){
  allSections.forEach(s=>{
   const link=asideLinks.find(a=>a.getAttribute('href')==='#'+s.id)
-  if(s.classList.contains('extra')){
-   s.hidden=s.id!==activeSectionId
-   if(link){
-    link.hidden=false
-    link.classList.toggle('active-sec',s.id===activeSectionId)
-   }
-   return
-  }
   const items=Array.from(s.querySelectorAll('article'))
   items.forEach(c=>{c.hidden=false})
   s.hidden=s.id!==activeSectionId
@@ -9804,7 +9497,7 @@ function filter(){
   }
  })
  const visibleCount=cards.filter(c=>{const sec=c.closest('section');return !c.hidden&&sec&&!sec.hidden}).length
- one('output').textContent=activeSectionId==='flashcards'?('FC · '+cards.length):(visibleCount+' / '+cards.length)
+ one('output').textContent=(visibleCount+' / '+cards.length)
  if(activeSectionId)renderSectionToc(activeSectionId)
  setModeClass()
 }
@@ -9941,112 +9634,6 @@ syncNavHeight()
  window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true})
 })()
 
-;(function(){
- const card=one('#fc-card'),stage=one('#fc-stage'),qEl=one('#fc-q'),aEl=one('#fc-a')
- const catQ=one('#fc-cat-q'),catA=one('#fc-cat-a'),countEl=one('#fc-count'),scoreEl=one('#fc-score')
- const fillEl=one('#fc-fill'),knowBtn=one('#fc-know')
- if(!card)return
- function shortAns(raw){
-  const clean=raw.replace(/[─│┌┐└┘├┤┬┴┼▶◀►◄·]/g,' ').replace(/\s+/g,' ').trim()
-  if(clean.length<=190)return clean
-  const m=clean.match(/^.{60,185}?[.!?](?=\s|$)/)
-  if(m)return m[0].trim()
-  const cut=clean.lastIndexOf(' ',185)
-  return (cut>80?clean.slice(0,cut):clean.slice(0,185)).trim()+'…'
- }
- const fcData=cards.map(c=>{
-  const sec=c.closest('section')
-  const secId=sec?.id||''
-  let cat=sec?.querySelector('h2')?.textContent?.replace(/^Part\s*\d+\s*[·•\-]\s*/i,'').trim()||'Concept'
-  if(cat.length>32)cat=cat.split(/[·•—–]/)[0].trim()
-  const h3=c.querySelector('h3')
-  let q=''
-  if(h3){const cl=h3.cloneNode(true);cl.querySelectorAll('small,.q-num-badge,button,.voice-ctrl').forEach(el=>el.remove());q=cl.textContent.replace(/^\s*\d+\s*[.\u00a0\-–:]*\s*/,'').replace(/\s+/g,' ').trim()}
-  const ans=c.querySelector('.answer')
-  let a=''
-  if(ans){
-   const firstP=ans.querySelector('p')
-   if(firstP){a=shortAns(firstP.textContent)}
-   else{const cl=ans.cloneNode(true);cl.querySelectorAll('pre,summary,h4').forEach(el=>el.remove());a=shortAns(cl.textContent)}
-  }
-  return [cat,q,a,secId]
- }).filter(x=>x[1]&&x[2])
- if(!fcData.length)return
- const fcSaved=uiState.fc&&typeof uiState.fc==='object'?uiState.fc:{}
- let activeFilter=(typeof fcSaved.filter==='string'&&fcSaved.filter)?fcSaved.filter:'all'
- window.__fcFilter=activeFilter
- let order=fcData.map((_,i)=>i),pos=0
- const known=new Set(Array.isArray(fcSaved.known)?fcSaved.known.filter(i=>Number.isInteger(i)&&i>=0&&i<fcData.length):[])
- function saveFcState(){
-  uiState.fc={filter:activeFilter,order:order.slice(),pos,known:Array.from(known)}
-  saveUiState()
- }
- function shuffle(arr){
-  for(let i=arr.length-1;i>0;i--){
-   const j=Math.floor(Math.random()*(i+1))
-   ;[arr[i],arr[j]]=[arr[j],arr[i]]
-  }
-  return arr
- }
- function rebuildOrder(){
-  const pool=[]
-  fcData.forEach((item,i)=>{if(activeFilter==='all'||item[3]===activeFilter)pool.push(i)})
-  order=shuffle(pool)
-  pos=0
- }
- function restoreOrder(){
-  const pool=[]
-  fcData.forEach((item,i)=>{if(activeFilter==='all'||item[3]===activeFilter)pool.push(i)})
-  const poolSet=new Set(pool)
-  if(Array.isArray(fcSaved.order)&&fcSaved.order.length===pool.length&&fcSaved.order.every(i=>poolSet.has(i))){
-   order=fcSaved.order.slice()
-   pos=(Number.isInteger(fcSaved.pos)&&fcSaved.pos>=0&&fcSaved.pos<order.length)?fcSaved.pos:0
-  }else{
-   order=shuffle(pool)
-   pos=0
-  }
- }
- function render(resetFlip=true){
-  if(!order.length)return
-  if(resetFlip)card.classList.remove('flipped')
-  const item=fcData[order[pos]]
-  catQ.textContent=item[0]
-  catA.textContent=item[0]+' · Answer'
-  qEl.textContent=item[1]
-  aEl.textContent=item[2]
-  const knownInDeck=order.filter(id=>known.has(id)).length
-  countEl.textContent='Card '+(pos+1)+' / '+order.length
-  scoreEl.textContent='Known: '+knownInDeck+' / '+order.length
-  fillEl.style.width=Math.round((knownInDeck/order.length)*100)+'%'
-  const isKnown=known.has(order[pos])
-  knowBtn.classList.toggle('fc-known-on',isKnown)
-  knowBtn.textContent=isKnown?'Known ✓':'Got it ✓'
- }
- window.__setFcFilter=secId=>{
-  activeFilter=secId||'all'
-  window.__fcFilter=activeFilter
-  rebuildOrder()
-  saveFcState()
-  render()
- }
- function flip(){card.classList.toggle('flipped')}
- stage.onclick=flip
- stage.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}}
- one('#fc-flip').onclick=flip
- one('#fc-prev').onclick=()=>{pos=(pos-1+order.length)%order.length;saveFcState();render()}
- one('#fc-next').onclick=()=>{pos=(pos+1)%order.length;saveFcState();render()}
- one('#fc-shuffle').onclick=()=>{shuffle(order);pos=0;saveFcState();render()}
- knowBtn.onclick=()=>{
-  const id=order[pos]
-  if(known.has(id))known.delete(id)
-  else known.add(id)
-  saveFcState()
-  render(false)
- }
- one('#fc-reset').onclick=()=>{order.forEach(id=>known.delete(id));shuffle(order);pos=0;saveFcState();render()}
- restoreOrder()
- render()
-})()
 
 one('#btn-home').onclick=()=>openSection(null)
 libTab=uiState.libTab==='saved'?'saved':'all'
