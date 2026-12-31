@@ -447,6 +447,26 @@ body.theme-kafka.dark .lib-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.4)}
 <section id="s21"><h2>Projects</h2>
 <div class="subhead">ACL · Centralized Authorization Service</div>
 <article data-level="Must Know">
+        <h3>11. How do you explain this entire project clearly in 1 min? <small>Must Know</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">"I worked on a standalone <b>centralized authorization (ACL) service</b> built with Java 21, Spring Boot, gRPC, SpiceDB, and Kafka. It solves the problem of duplicated, inconsistent permission logic across microservices by serving as a single source of truth for resource relationships, ownership, and access checks using SpiceDB. My four main contributions were: (1) migrating the REST APIs to <b>gRPC</b> with Protobuf contracts and REST–gRPC parity tests; (2) implementing <b>ABAC using SpiceDB caveats</b> across both single and bulk APIs with fail-closed evaluation; (3) redesigning the <b>SpiceDB schema</b> from a flat model into a hierarchical ReBAC model with permission inheritance; and (4) building a <b>secured Kafka fallback consumer</b> (for failed synchronous writes only) that validates identities, reuses the same centralized authorization checks as sync APIs, and separates deterministic drops from transient retries."</p>
+          <details>
+            <summary>Quick cheat sheet for follow-up questions</summary>
+            <table class="ref">
+              <tr><th>Topic</th><th>1-line memory hook</th></tr>
+              <tr><td><b>Problem solved</b></td><td>One security office instead of duplicated permission logic in every microservice.</td></tr>
+              <tr><td><b>SpiceDB</b></td><td>Zanzibar-style graph DB: stores tuples + schema, computes access via graph traversal + caveats.</td></tr>
+              <tr><td><b>Why gRPC?</b></td><td>HTTP/2 multiplexing + binary Protobuf + strict contracts = faster, safer hot-path auth checks.</td></tr>
+              <tr><td><b>RBAC vs ReBAC vs ABAC</b></td><td>Role vs Relationship (graph) vs Attributes (runtime context). We use ReBAC + ABAC.</td></tr>
+              <tr><td><b>Schema redesign</b></td><td>Flat tuples → <code>parent-&gt;read/write/execute</code> inheritance; sensitive actions stay explicit.</td></tr>
+              <tr><td><b>Kafka security</b></td><td>Never trust payloads; validate identity, reuse sync write gate, drop permanent errors, retry outages.</td></tr>
+            </table>
+          </details>
+        </div>
+      </article>
+
+<article data-level="Must Know">
         <h3>1. What problem does a centralized ACL service solve? <small>Must Know</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
@@ -792,27 +812,28 @@ definition entity {
         </div>
       </article>
 
+<div class="subhead">Event Streaming Service</div>
 <article data-level="Must Know">
-        <h3>11. How do you explain this entire project clearly in 60 seconds? <small>Must Know</small></h3>
+        <h3>9. How do you explain the Event Streaming Service clearly in 1 min? <small>Must Know</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
-          <p class="mask">"I worked on a standalone <b>centralized authorization (ACL) service</b> built with Java 21, Spring Boot, gRPC, SpiceDB, and Kafka. It solves the problem of duplicated, inconsistent permission logic across microservices by serving as a single source of truth for resource relationships, ownership, and access checks using SpiceDB. My four main contributions were: (1) migrating the REST APIs to <b>gRPC</b> with Protobuf contracts and REST–gRPC parity tests; (2) implementing <b>ABAC using SpiceDB caveats</b> across both single and bulk APIs with fail-closed evaluation; (3) redesigning the <b>SpiceDB schema</b> from a flat model into a hierarchical ReBAC model with permission inheritance; and (4) building a <b>secured Kafka fallback consumer</b> (for failed synchronous writes only) that validates identities, reuses the same centralized authorization checks as sync APIs, and separates deterministic drops from transient retries."</p>
+          <p class="mask">"I worked on a reactive <b>Event Streaming Service</b> built with Java 21, Spring Boot 3.5, Spring WebFlux, Project Reactor Kafka, and Reactive MongoDB. It solves the problem of clients polling APIs or connecting directly to Kafka by acting as a real-time <b>Kafka-to-SSE (Server-Sent Events)</b> bridge. Instead of spawning one Kafka consumer per user, each service instance maintains shared <code>KafkaReceiver</code> streams feeding multicast <code>Sinks.Many</code> broadcast hubs. When a client subscribes over HTTP <code>text/event-stream</code>, we validate access against MongoDB event metadata, attach dynamic JSON filters via <code>ReactiveJsonParser</code>, and push only matching records with <code>onBackpressureDrop</code> so slow clients never stall fast ones. We support three streaming modes — construct events, CDC data events filtered by table name, and a configurable node-to-topic generic stream — and use unique consumer group IDs per instance so horizontal scaling delivers live broadcasts to every pod."</p>
           <details>
             <summary>Quick cheat sheet for follow-up questions</summary>
             <table class="ref">
               <tr><th>Topic</th><th>1-line memory hook</th></tr>
-              <tr><td><b>Problem solved</b></td><td>One security office instead of duplicated permission logic in every microservice.</td></tr>
-              <tr><td><b>SpiceDB</b></td><td>Zanzibar-style graph DB: stores tuples + schema, computes access via graph traversal + caveats.</td></tr>
-              <tr><td><b>Why gRPC?</b></td><td>HTTP/2 multiplexing + binary Protobuf + strict contracts = faster, safer hot-path auth checks.</td></tr>
-              <tr><td><b>RBAC vs ReBAC vs ABAC</b></td><td>Role vs Relationship (graph) vs Attributes (runtime context). We use ReBAC + ABAC.</td></tr>
-              <tr><td><b>Schema redesign</b></td><td>Flat tuples → <code>parent-&gt;read/write/execute</code> inheritance; sensitive actions stay explicit.</td></tr>
-              <tr><td><b>Kafka security</b></td><td>Never trust payloads; validate identity, reuse sync write gate, drop permanent errors, retry outages.</td></tr>
+              <tr><td><b>Problem solved</b></td><td>Live radio broadcaster in front of Kafka — real-time SSE without polling or exposing brokers.</td></tr>
+              <tr><td><b>Why WebFlux?</b></td><td>Non-blocking event loop serves thousands of long-lived SSE connections on few threads.</td></tr>
+              <tr><td><b>Fan-out pattern</b></td><td>One <code>KafkaReceiver</code> → <code>Sinks.Many.multicast().directBestEffort()</code> → many SSE clients.</td></tr>
+              <tr><td><b>Slow clients</b></td><td><code>onBackpressureDrop()</code> protects memory and isolates fast subscribers from slow tabs.</td></tr>
+              <tr><td><b>Idle efficiency</b></td><td>Skip emit when <code>currentSubscriberCount() == 0</code>; recreate sink on <code>FAIL_CANCELLED</code>.</td></tr>
+              <tr><td><b>3 streaming modes</b></td><td><code>/{id}/stream</code> (constructs), <code>/{id}/stream/data</code> (CDC table), <code>/{id}/stream/generic</code> (topic map).</td></tr>
+              <tr><td><b>Scaling pods</b></td><td>Unique timestamped <code>group.id</code> per instance gives every pod the full live broadcast.</td></tr>
             </table>
           </details>
         </div>
       </article>
 
-<div class="subhead">Event Streaming Service</div>
 <article data-level="Must Know">
         <h3>1. What problem does the Event Streaming Service solve? <small>Must Know</small></h3>
         <div class="answer">
@@ -1105,28 +1126,26 @@ SOLUTION B (Shared Group + Redis Pub/Sub / Routing — scales Kafka reads):
         </div>
       </article>
 
+<div class="subhead">Idempotency Library</div>
 <article data-level="Must Know">
-        <h3>9. How do you explain the Event Streaming Service clearly in 60 seconds? <small>Must Know</small></h3>
+        <h3>6. How do you explain mobius-idempotency-lib clearly in 1 min? <small>Must Know</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
-          <p class="mask">"I worked on a reactive <b>Event Streaming Service</b> built with Java 21, Spring Boot 3.5, Spring WebFlux, Project Reactor Kafka, and Reactive MongoDB. It solves the problem of clients polling APIs or connecting directly to Kafka by acting as a real-time <b>Kafka-to-SSE (Server-Sent Events)</b> bridge. Instead of spawning one Kafka consumer per user, each service instance maintains shared <code>KafkaReceiver</code> streams feeding multicast <code>Sinks.Many</code> broadcast hubs. When a client subscribes over HTTP <code>text/event-stream</code>, we validate access against MongoDB event metadata, attach dynamic JSON filters via <code>ReactiveJsonParser</code>, and push only matching records with <code>onBackpressureDrop</code> so slow clients never stall fast ones. We support three streaming modes — construct events, CDC data events filtered by table name, and a configurable node-to-topic generic stream — and use unique consumer group IDs per instance so horizontal scaling delivers live broadcasts to every pod."</p>
+          <p class="mask">"I built a reusable Spring Boot <b>Idempotency Library</b> that prevents duplicate API execution during network retries, double clicks, and load-balancer retries using just one annotation — <code>@Idempotency</code> for tenant-scoped requests or <code>@GlobalIdempotency</code> for global scope. Internally, a Spring AOP aspect intercepts controller methods, computes a canonical <b>SHA-256 fingerprint</b> from the HTTP method, URI, recursively sorted JSON body, and tenant, and checks a pluggable <code>CacheIdempotencyStore</code> backed by Spring's <code>CacheManager</code> (such as Redis). Exact retries replay the cached 2xx response with replay headers, mismatched payloads on the same key throw a <code>409 IDEMPOTENCY_KEY_CONFLICT</code>, and failures are never cached so callers can safely retry."</p>
           <details>
             <summary>Quick cheat sheet for follow-up questions</summary>
             <table class="ref">
               <tr><th>Topic</th><th>1-line memory hook</th></tr>
-              <tr><td><b>Problem solved</b></td><td>Live radio broadcaster in front of Kafka — real-time SSE without polling or exposing brokers.</td></tr>
-              <tr><td><b>Why WebFlux?</b></td><td>Non-blocking event loop serves thousands of long-lived SSE connections on few threads.</td></tr>
-              <tr><td><b>Fan-out pattern</b></td><td>One <code>KafkaReceiver</code> → <code>Sinks.Many.multicast().directBestEffort()</code> → many SSE clients.</td></tr>
-              <tr><td><b>Slow clients</b></td><td><code>onBackpressureDrop()</code> protects memory and isolates fast subscribers from slow tabs.</td></tr>
-              <tr><td><b>Idle efficiency</b></td><td>Skip emit when <code>currentSubscriberCount() == 0</code>; recreate sink on <code>FAIL_CANCELLED</code>.</td></tr>
-              <tr><td><b>3 streaming modes</b></td><td><code>/{id}/stream</code> (constructs), <code>/{id}/stream/data</code> (CDC table), <code>/{id}/stream/generic</code> (topic map).</td></tr>
-              <tr><td><b>Scaling pods</b></td><td>Unique timestamped <code>group.id</code> per instance gives every pod the full live broadcast.</td></tr>
+              <tr><td><b>Two annotations</b></td><td><code>@Idempotency</code> (tenant + key) vs <code>@GlobalIdempotency</code> (key only).</td></tr>
+              <tr><td><b>Cache key</b></td><td><code>Scope(tenantId, idempotencyKey)</code> in <code>idempotencyCache</code>.</td></tr>
+              <tr><td><b>Fingerprint</b></td><td><code>SHA-256(METHOD + URI + sorted JSON body + tenant)</code>; array order preserved.</td></tr>
+              <tr><td><b>Error handling</b></td><td><code>ProceedFailure</code> separates business exceptions from cache errors; non-2xx not cached.</td></tr>
+              <tr><td><b>Biggest trade-off</b></td><td>No in-flight lock yet → atomic <code>SET NX</code> lock is the next upgrade for concurrent races.</td></tr>
             </table>
           </details>
         </div>
       </article>
 
-<div class="subhead">Idempotency Library</div>
 <article data-level="Must Know">
         <h3>1. What problem does this reusable idempotency library solve? <small>Must Know</small></h3>
         <div class="answer">
@@ -1250,26 +1269,27 @@ IdempotencyStore ──▶ CacheIdempotencyStore ──▶ Spring CacheManager (
         </div>
       </article>
 
+<div class="subhead">Mobius Security Fabric (MSF)</div>
 <article data-level="Must Know">
-        <h3>6. How do you explain mobius-idempotency-lib clearly in 60 seconds? <small>Must Know</small></h3>
+        <h3>11. How do you explain Mobius Security Fabric and your work in 1 min? <small>Must Know</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
-          <p class="mask">"I built a reusable Spring Boot <b>Idempotency Library</b> that prevents duplicate API execution during network retries, double clicks, and load-balancer retries using just one annotation — <code>@Idempotency</code> for tenant-scoped requests or <code>@GlobalIdempotency</code> for global scope. Internally, a Spring AOP aspect intercepts controller methods, computes a canonical <b>SHA-256 fingerprint</b> from the HTTP method, URI, recursively sorted JSON body, and tenant, and checks a pluggable <code>CacheIdempotencyStore</code> backed by Spring's <code>CacheManager</code> (such as Redis). Exact retries replay the cached 2xx response with replay headers, mismatched payloads on the same key throw a <code>409 IDEMPOTENCY_KEY_CONFLICT</code>, and failures are never cached so callers can safely retry."</p>
+          <p class="mask">"<b>Mobius Security Fabric</b> is a zero-trust security control-plane built to close 26 live IAM/ACL exposures by separating login identity, truth resolution, policy decisions, token minting, and secret isolation. I delivered four core pieces: (1) a gRPC <b>Breath Validator</b> integrated with Envoy <code>ext_authz</code> validating short-lived JWT capability tokens against workload identity, tenant context, route permissions, and policy epochs; (2) a PostgreSQL-backed <b>Issuer Registry</b> with lifecycle state transitions, an auditable event ledger, and REST/gRPC APIs for immediate issuer revocation; (3) <b>zero-trust identity hardening</b> at the Envoy mesh layer by stripping caller-controlled identity headers and introducing a standardized verified-identity header contract; and (4) a least-privilege <b>Redis replay-protection layer</b> (non-destructive <code>EXISTS</code> peek vs Broker atomic <code>GETDEL</code>) supporting Cluster, Sentinel, and TLS — where I also resolved a production defect by separating Redis/dependency outages (5xx internal errors) from typed 401/403 denials under fail-closed semantics."</p>
           <details>
             <summary>Quick cheat sheet for follow-up questions</summary>
             <table class="ref">
               <tr><th>Topic</th><th>1-line memory hook</th></tr>
-              <tr><td><b>Two annotations</b></td><td><code>@Idempotency</code> (tenant + key) vs <code>@GlobalIdempotency</code> (key only).</td></tr>
-              <tr><td><b>Cache key</b></td><td><code>Scope(tenantId, idempotencyKey)</code> in <code>idempotencyCache</code>.</td></tr>
-              <tr><td><b>Fingerprint</b></td><td><code>SHA-256(METHOD + URI + sorted JSON body + tenant)</code>; array order preserved.</td></tr>
-              <tr><td><b>Error handling</b></td><td><code>ProceedFailure</code> separates business exceptions from cache errors; non-2xx not cached.</td></tr>
-              <tr><td><b>Biggest trade-off</b></td><td>No in-flight lock yet → atomic <code>SET NX</code> lock is the next upgrade for concurrent races.</td></tr>
+              <tr><td><b>Goal</b></td><td>Zero-trust control plane closing 26 live IAM/ACL exposures.</td></tr>
+              <tr><td><b>Resolve</b></td><td>Only component turning untrusted candidate claims into verified tenant/world truth.</td></tr>
+              <tr><td><b>PDP</b></td><td>Fail-closed decision = SpiceDB + OPA + Entitlement.</td></tr>
+              <tr><td><b>Breath token</b></td><td>2–10 min (or 30–60s single-use) action pass minted by STS, never a session.</td></tr>
+              <tr><td><b>Broker shards</b></td><td><code>llm</code>, <code>financial</code>, <code>chain</code>, <code>knowledge</code> — only layer touching Vault keys.</td></tr>
+              <tr><td><b>Standards</b></td><td>Go + gRPC + <code>buf</code>/<code>protovalidate</code> + <code>libs/platform</code> observability baseline.</td></tr>
             </table>
           </details>
         </div>
       </article>
 
-<div class="subhead">Mobius Security Fabric (MSF)</div>
 <article data-level="Must Know">
         <h3>1. What problem does Mobius Security Fabric solve? <small>Must Know</small></h3>
         <div class="answer">
@@ -1496,27 +1516,26 @@ After (zero-trust contract):
         </div>
       </article>
 
+<div class="subhead">ETL Orchestration</div>
 <article data-level="Must Know">
-        <h3>11. How do you explain Mobius Security Fabric and your work in 60 seconds? <small>Must Know</small></h3>
+        <h3>4. How do you explain the ETL Orchestration project clearly in 1 min? <small>Must Know</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
-          <p class="mask">"<b>Mobius Security Fabric</b> is a zero-trust security control-plane built to close 26 live IAM/ACL exposures by separating login identity, truth resolution, policy decisions, token minting, and secret isolation. I delivered four core pieces: (1) a gRPC <b>Breath Validator</b> integrated with Envoy <code>ext_authz</code> validating short-lived JWT capability tokens against workload identity, tenant context, route permissions, and policy epochs; (2) a PostgreSQL-backed <b>Issuer Registry</b> with lifecycle state transitions, an auditable event ledger, and REST/gRPC APIs for immediate issuer revocation; (3) <b>zero-trust identity hardening</b> at the Envoy mesh layer by stripping caller-controlled identity headers and introducing a standardized verified-identity header contract; and (4) a least-privilege <b>Redis replay-protection layer</b> (non-destructive <code>EXISTS</code> peek vs Broker atomic <code>GETDEL</code>) supporting Cluster, Sentinel, and TLS — where I also resolved a production defect by separating Redis/dependency outages (5xx internal errors) from typed 401/403 denials under fail-closed semantics."</p>
+          <p class="mask">"I worked on a full-stack <b>ETL Orchestration</b> platform that puts a visual control plane on top of <b>Apache SeaTunnel 2.3.13</b>. It has three parts: a <b>React/Vite + React Flow UI</b> for drag-and-drop pipeline building and job monitoring, a <b>Java 21 / Spring Boot 3.2.2</b> orchestrator backend with JWT auth and MongoDB storage, and a <b>SeaTunnel Zeta cluster</b> executing the jobs. Instead of writing SeaTunnel configs by hand, users connect reusable Source, Transform, and Sink bricks on a canvas. The backend merges configs, walks graph edges to automatically wire <code>plugin_input</code> and <code>plugin_output</code>, validates <code>BATCH</code> vs <code>STREAMING</code> CDC plugin compatibility before submission, submits the job over <code>WebClient</code>, and supports safe restarts from savepoints."</p>
           <details>
             <summary>Quick cheat sheet for follow-up questions</summary>
             <table class="ref">
               <tr><th>Topic</th><th>1-line memory hook</th></tr>
-              <tr><td><b>Goal</b></td><td>Zero-trust control plane closing 26 live IAM/ACL exposures.</td></tr>
-              <tr><td><b>Resolve</b></td><td>Only component turning untrusted candidate claims into verified tenant/world truth.</td></tr>
-              <tr><td><b>PDP</b></td><td>Fail-closed decision = SpiceDB + OPA + Entitlement.</td></tr>
-              <tr><td><b>Breath token</b></td><td>2–10 min (or 30–60s single-use) action pass minted by STS, never a session.</td></tr>
-              <tr><td><b>Broker shards</b></td><td><code>llm</code>, <code>financial</code>, <code>chain</code>, <code>knowledge</code> — only layer touching Vault keys.</td></tr>
-              <tr><td><b>Standards</b></td><td>Go + gRPC + <code>buf</code>/<code>protovalidate</code> + <code>libs/platform</code> observability baseline.</td></tr>
+              <tr><td><b>3 tiers</b></td><td>React Flow UI (<code>:3000</code>) → Spring Boot Orchestrator (<code>:8082</code>) → Apache SeaTunnel (<code>:5801/:8081</code>).</td></tr>
+              <tr><td><b>Storage</b></td><td>MongoDB (<code>:27017</code>) stores reusable <code>Connector</code> bricks, <code>Pipeline</code> DAGs, and <code>Job</code> history.</td></tr>
+              <tr><td><b>Edge wiring</b></td><td><code>connectNodes()</code> turns visual edges into SeaTunnel <code>plugin_output</code> / <code>plugin_input</code>.</td></tr>
+              <tr><td><b>CDC guard</b></td><td>Blocks non-CDC sources in <code>STREAMING</code> and CDC sources in <code>BATCH</code>.</td></tr>
+              <tr><td><b>Savepoints</b></td><td>Resumes via <code>isStartWithSavePoint=true</code> only if <code>isStoppedWithSavePoint()</code> is true.</td></tr>
             </table>
           </details>
         </div>
       </article>
 
-<div class="subhead">ETL Orchestration</div>
 <article data-level="Must Know">
         <h3>1. What problem does this ETL Orchestration platform solve? <small>Must Know</small></h3>
         <div class="answer">
@@ -1592,26 +1611,6 @@ After (zero-trust contract):
                 <li><b>Monitor &amp; Control:</b> Tracks job status, metrics, and savepoint state in MongoDB and displays them in <code>JobMonitor</code>.</li>
               </ol>
             </div>
-          </details>
-        </div>
-      </article>
-
-
-<article data-level="Must Know">
-        <h3>4. How do you explain the ETL Orchestration project clearly in 60 seconds? <small>Must Know</small></h3>
-        <div class="answer">
-          <h4>Interview-ready answer</h4>
-          <p class="mask">"I worked on a full-stack <b>ETL Orchestration</b> platform that puts a visual control plane on top of <b>Apache SeaTunnel 2.3.13</b>. It has three parts: a <b>React/Vite + React Flow UI</b> for drag-and-drop pipeline building and job monitoring, a <b>Java 21 / Spring Boot 3.2.2</b> orchestrator backend with JWT auth and MongoDB storage, and a <b>SeaTunnel Zeta cluster</b> executing the jobs. Instead of writing SeaTunnel configs by hand, users connect reusable Source, Transform, and Sink bricks on a canvas. The backend merges configs, walks graph edges to automatically wire <code>plugin_input</code> and <code>plugin_output</code>, validates <code>BATCH</code> vs <code>STREAMING</code> CDC plugin compatibility before submission, submits the job over <code>WebClient</code>, and supports safe restarts from savepoints."</p>
-          <details>
-            <summary>Quick cheat sheet for follow-up questions</summary>
-            <table class="ref">
-              <tr><th>Topic</th><th>1-line memory hook</th></tr>
-              <tr><td><b>3 tiers</b></td><td>React Flow UI (<code>:3000</code>) → Spring Boot Orchestrator (<code>:8082</code>) → Apache SeaTunnel (<code>:5801/:8081</code>).</td></tr>
-              <tr><td><b>Storage</b></td><td>MongoDB (<code>:27017</code>) stores reusable <code>Connector</code> bricks, <code>Pipeline</code> DAGs, and <code>Job</code> history.</td></tr>
-              <tr><td><b>Edge wiring</b></td><td><code>connectNodes()</code> turns visual edges into SeaTunnel <code>plugin_output</code> / <code>plugin_input</code>.</td></tr>
-              <tr><td><b>CDC guard</b></td><td>Blocks non-CDC sources in <code>STREAMING</code> and CDC sources in <code>BATCH</code>.</td></tr>
-              <tr><td><b>Savepoints</b></td><td>Resumes via <code>isStartWithSavePoint=true</code> only if <code>isStoppedWithSavePoint()</code> is true.</td></tr>
-            </table>
           </details>
         </div>
       </article>
