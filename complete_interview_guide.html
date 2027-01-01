@@ -9358,7 +9358,7 @@ function renderLibrary(){
   card.innerHTML=
    `<div class="lib-card-top"><span class="lib-icon">${meta.icon}</span>${timeBadge}</div>`+
    `<h4>${title}</h4>`+
-   `<div class="lib-card-foot"><span>${count}</span><span>Open →</span></div>`
+   `<div class="lib-card-foot"><span>${count}</span></div>`
   card.onclick=()=>openSection(id)
   card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSection(id)}}
   grid.appendChild(card)
