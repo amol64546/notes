@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Wissen Technology • Java Backend Developer interview questions and answers</title>
+<style>body{margin:0;background:#f4f6fa;color:#192e42;font:17px/1.6 system-ui}main{max-width:740px;margin:auto;padding:36px 5%}header,section{padding:clamp(18px,4vw,34px);border-radius:18px;background:white;margin-bottom:18px}header{background:#103446;color:white}header a,small{color:#8debd6}small{letter-spacing:.1em}h1,h2{line-height:1.2;margin:12px 0}h1{font-size:clamp(28px,5vw,44px)}h2{font-size:22px}ol{padding-left:2em;margin-bottom:0}li{padding:9px 0 9px 7px;border-top:1px solid #e3eaef}li::marker{color:#087365;font-weight:700}a{text-underline-offset:4px}
+*{box-sizing:border-box}main{max-width:860px}header{margin-bottom:0}.note{font-size:.91rem;color:#c3dfe4;margin-bottom:0}nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;padding:16px 0;font-size:.93rem}nav a,footer a{color:#075f58}button{background:#08675f;color:white;border:0;border-radius:9px;padding:10px 15px;font:inherit;cursor:pointer;margin-left:auto}summary{cursor:pointer;color:#06695d;font-size:.94rem;font-weight:600;padding:9px 0}li{padding:19px 0 9px 5px;overflow-wrap:anywhere}li::marker{font-weight:700}strong{font-weight:620}details p{margin:4px 0 14px}pre{padding:17px;background:#103446;color:#f1fcfa;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:10px;font-size:.9rem}footer{font-size:.92rem;line-height:2}h2{margin:0 0 18px}a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #cf811b;outline-offset:3px}@media(max-width:560px){button{width:100%}main{padding:16px 3%}ol{padding-left:1.5em}nav{justify-content:space-around}body{font-size:16px}}@media print{nav,summary{display:none}header,header a,header .note,small,pre{color:black;background:white}}
+.back{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;padding:0 16px;border:1px solid #b5d8d2;background:white;color:#075f58;border-radius:10px;text-decoration:none;font-weight:600;margin-bottom:16px}.back:hover{background:#e6f6f1}@media print{.back{display:none}}
+
+.ask{display:inline-flex;align-items:center;gap:7px;float:right;margin:5px 0 6px 8px;padding:6px 12px;border:1px solid #a6d5ca;background:#edf8f5;color:#075f58;border-radius:9px;text-decoration:none;font-size:.87rem;font-weight:600;line-height:1.5}
+.ask:hover,.ask:focus-visible{background:#08675f;color:white;border-color:#08675f}
+li{display:list-item;clear:both}li>strong{display:block;margin-bottom:5px}details p{clear:both}summary{width:fit-content;max-width:100%;min-height:44px}
+@media(max-width:480px){.ask{float:none;margin:8px 0 2px;min-height:40px}}
+@media print{.ask{display:none}}
+</style></head>
+<body><main><a class="back" href="./index.html"><span aria-hidden="true">←</span> Back to index</a><header><small>1 JAN 2027 &nbsp; / &nbsp; ROUND 1 · TECHNICAL</small><h1>Wissen Technology · Java Backend Developer</h1><p>Ashvini Sharma describes the first technical round. It opened with an in-place array problem, moved through Java collections and concurrency, and ended with compiler and control-flow questions. The post gives no experience requirement, total round count or outcome.</p><a href="https://www.linkedin.com/posts/ashvini-sharma-5348b51a8_java-javainterview-javadeveloper-share-7544411793796784128-gQOY/">Ashvini Sharma on LinkedIn</a> · Published <time datetime="2026-12-31T20:09:00+05:30">31 Dec 2026 at 8:09 PM IST</time><p class="note">The 28 questions below paraphrase the post in order. Suggested answers and code are original study material. The post omits the final code listing, so the answers state the assumptions needed to analyze it.</p></header><!-- LinkedIn activity 7544411794522689536 --><nav aria-label="Study controls"><a href="#s1">First missing positive</a><a href="#s2">Collections and iterators</a><a href="#s9">Threads and deadlocks</a><a href="#s18">Changes during iteration</a><a href="#s22">Marker interfaces</a><a href="#s24">Overriding and exceptions</a><button hidden type="button" id="all">Show all answers</button></nav><section id="s1"><h2>First missing positive</h2><ol start="1"><li id="q1"><strong>How can you find the smallest absent positive integer in an unsorted array of 1 to 100,000 signed 32-bit integers in O(n) time with O(1) extra space?</strong>
+<a class="ask" href="https://chatgpt.com/?q=How%20can%20you%20find%20the%20smallest%20absent%20positive%20integer%20in%20an%20unsorted%20array%20of%201%20to%20100%2C000%20signed%2032-bit%20integers%20in%20O(n)%20time%20with%20O(1)%20extra%20space%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 1 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>For n entries, at least one number from 1 through n + 1 must be absent. Use the input itself as storage. Put each value x in the range 1 through n at index x − 1. Recheck the displaced value. Stop if the destination already contains x, so duplicates cannot loop forever.</p><pre><code>static int firstMissingPositive(int[] a) {
+    int n = a.length;
+    for (int i = 0; i &lt; n; i++) {
+        while (a[i] &gt;= 1 &amp;&amp; a[i] &lt;= n) {
+            int j = a[i] - 1;
+            if (a[j] == a[i]) break;
+            int temp = a[j];
+            a[j] = a[i];
+            a[i] = temp;
+        }
+    }
+    for (int i = 0; i &lt; n; i++)
+        if (a[i] != i + 1) return i + 1;
+    return n + 1;
+}</code></pre><p>The first mismatched slot gives the answer. If every slot matches, return n + 1. Each swap permanently fills a slot, so all inner loops together make at most n swaps. The range check protects the index even at integer extremes. Only a few variables are needed, but the array order changes.</p></details></li></ol></section>
+<section id="s2"><h2>Collections and iterators</h2><ol start="2"><li id="q2"><strong>What does a Java Iterator represent?</strong>
+<a class="ask" href="https://chatgpt.com/?q=What%20does%20a%20Java%20Iterator%20represent%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 2 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>It is a cursor that remembers a position in a sequence. Calling next() advances it and returns one element, so callers can traverse a collection without knowing how it stores data.</p></details></li>
+<li id="q3"><strong>Does every Java Collection implement Iterator?</strong>
+<a class="ask" href="https://chatgpt.com/?q=Does%20every%20Java%20Collection%20implement%20Iterator%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 3 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>No. Collection extends Iterable, which provides iterator(). The returned object implements Iterator. Keeping the cursor separate lets different callers traverse the same collection independently.</p></details></li>
+<li id="q4"><strong>What does the Iterable interface provide?</strong>
+<a class="ask" href="https://chatgpt.com/?q=What%20does%20the%20Iterable%20interface%20provide%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 4 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Its iterator() method supplies a cursor for an enhanced for loop. It also provides default forEach and spliterator methods for processing elements and potentially splitting work. An Iterable need not store all its elements in memory.</p></details></li>
+<li id="q5"><strong>Which operations does Iterator support?</strong>
+<a class="ask" href="https://chatgpt.com/?q=Which%20operations%20does%20Iterator%20support%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 5 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>hasNext() checks for another element. next() retrieves it or throws NoSuchElementException when exhausted. remove() optionally deletes the last element returned. forEachRemaining(action) consumes the rest until exhausted or the action throws.</p></details></li>
+<li id="q6"><strong>How do Iterable and Iterator differ?</strong>
+<a class="ask" href="https://chatgpt.com/?q=How%20do%20Iterable%20and%20Iterator%20differ%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 6 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>An Iterable is a source you can ask for a traversal. An Iterator holds the state of one traversal and moves forward. To start over on a collection, request a new iterator. The existing cursor has no reset operation.</p></details></li>
+<li id="q7"><strong>When would you choose ListIterator over Iterator?</strong>
+<a class="ask" href="https://chatgpt.com/?q=When%20would%20you%20choose%20ListIterator%20over%20Iterator%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 7 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Iterator works for forward traversal and optional removal. ListIterator works on lists and adds backward movement via previous(), position queries, and optional add() and set() operations. Use it when position or in-place editing matters. The list must support the requested change.</p></details></li>
+<li id="q8"><strong>How can you safely delete elements during iteration?</strong>
+<a class="ask" href="https://chatgpt.com/?q=How%20can%20you%20safely%20delete%20elements%20during%20iteration%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 8 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>If supported, call remove() on the iterator once after next(). This keeps its position consistent. Changing the collection directly may invalidate the cursor. Unsupported removal throws UnsupportedOperationException. For a simple condition, removeIf is often clearer.</p><pre><code>for (var it = values.iterator(); it.hasNext(); ) {
+    if (it.next() == null) it.remove();
+}</code></pre></details></li></ol></section>
+<section id="s9"><h2>Threads and deadlocks</h2><ol start="9"><li id="q9"><strong>What does multithreading mean in Java?</strong>
+<a class="ask" href="https://chatgpt.com/?q=What%20does%20multithreading%20mean%20in%20Java%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 9 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Multiple threads of execution can make progress in the same process. They can overlap while waiting for work or run in parallel on different cores. Each has its own call stack, but shared mutable objects need coordination to prevent conflicting updates.</p></details></li>
+<li id="q10"><strong>How do you organize Java work to run concurrently?</strong>
+<a class="ask" href="https://chatgpt.com/?q=How%20do%20you%20organize%20Java%20work%20to%20run%20concurrently%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 10 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Split independent work into tasks. Submit Runnable tasks for actions or Callable tasks for results to an executor that can run them concurrently. Collect results with Future.get() when needed. Waiting after each submission can serialize the work. Keep data local or protect shared updates.</p></details></li>
+<li id="q11"><strong>What options does Java offer to create and start threads?</strong>
+<a class="ask" href="https://chatgpt.com/?q=What%20options%20does%20Java%20offer%20to%20create%20and%20start%20threads%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 11 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Pass a Runnable to a Thread or subclass Thread and override run(). Call start() once to schedule execution. Calling run() directly on an ordinary platform thread runs the method on the caller. Java 21 also offers platform and virtual thread builders. Executors can manage creation for you.</p><pre><code>Thread.ofPlatform().start(task);
+Thread.ofVirtual().start(task); // Java 21+</code></pre><p>Choose one approach per task. Virtual threads suit large numbers of tasks waiting on I/O. More threads do not add CPU capacity.</p></details></li>
+<li id="q12"><strong>How is a Thread different from a Runnable?</strong>
+<a class="ask" href="https://chatgpt.com/?q=How%20is%20a%20Thread%20different%20from%20a%20Runnable%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 12 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Runnable describes work through run(). A Thread is an execution context with a lifecycle, interruption state and methods such as start() and join(). Separating them lets the same task definition run under different scheduling policies.</p></details></li>
+<li id="q13"><strong>What does ExecutorService manage?</strong>
+<a class="ask" href="https://chatgpt.com/?q=What%20does%20ExecutorService%20manage%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 13 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>It accepts work, schedules it according to its implementation and manages shutdown. submit returns a Future for waiting, cancellation or error reporting. A fixed pool bounds active workers but can still queue too much work. Shut down an executor you own when finished.</p><pre><code>try (var pool = Executors.newFixedThreadPool(4)) {
+    Future&lt;Integer&gt; result = pool.submit(() -&gt; compute());
+    return result.get();
+}</code></pre><p>This Java 21 fragment assumes compute() returns an int and the caller handles or declares InterruptedException and ExecutionException. Closing the pool waits for completion.</p></details></li>
+<li id="q14"><strong>What causes a thread deadlock?</strong>
+<a class="ask" href="https://chatgpt.com/?q=What%20causes%20a%20thread%20deadlock%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 14 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>A group of threads waits indefinitely because each needs a resource held by another waiting thread in the group. No member can reach the release step. Adding more workers cannot break that cycle.</p></details></li>
+<li id="q15"><strong>Which four conditions must hold for a resource deadlock?</strong>
+<a class="ask" href="https://chatgpt.com/?q=Which%20four%20conditions%20must%20hold%20for%20a%20resource%20deadlock%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 15 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Mutual exclusion means only one owner can use a resource at a time. Hold and wait means an owner requests another resource while keeping one. No preemption means resources cannot be forcibly reclaimed. Circular wait means the dependencies form a loop. Removing any one of these conditions rules out this kind of deadlock.</p></details></li>
+<li id="q16"><strong>How can you prevent deadlocks in Java code?</strong>
+<a class="ask" href="https://chatgpt.com/?q=How%20can%20you%20prevent%20deadlocks%20in%20Java%20code%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 16 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Choose a single acquisition order for all nested locks and follow it on every path. This prevents circular waits. Reduce nesting, avoid calling unknown code while locked and release locks promptly. A single coarse lock simplifies ordering but reduces simultaneous access.</p></details></li>
+<li id="q17"><strong>How can explicit locks help avoid a permanent wait?</strong>
+<a class="ask" href="https://chatgpt.com/?q=How%20can%20explicit%20locks%20help%20avoid%20a%20permanent%20wait%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 17 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Use tryLock with a timeout for the next lock. On failure, release anything already acquired in finally before backing off or reporting failure. Only unlock locks you acquired. Handle interruption and bound retries, since repeated collisions can leave threads active without progress. A blocking lock alone gives no deadlock guarantee.</p></details></li></ol></section>
+<section id="s18"><h2>Changes during iteration</h2><ol start="18"><li id="q18"><strong>How does a fail-fast iterator detect invalid changes?</strong>
+<a class="ask" href="https://chatgpt.com/?q=How%20does%20a%20fail-fast%20iterator%20detect%20invalid%20changes%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 18 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Many collections record structural changes such as additions and removals. A cursor compares the expected count with the current count during certain operations and can throw ConcurrentModificationException. This best-effort check helps reveal bugs but cannot guarantee thread safety.</p></details></li>
+<li id="q19"><strong>What do developers mean by a “fail-safe” iterator?</strong>
+<a class="ask" href="https://chatgpt.com/?q=What%20do%20developers%20mean%20by%20a%20%E2%80%9Cfail-safe%E2%80%9D%20iterator%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 19 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>This informal term covers different policies. CopyOnWriteArrayList iterators read a snapshot that excludes later updates. ConcurrentHashMap iterators are weakly consistent, so they can reflect some later updates. Neither throws ConcurrentModificationException merely because another thread updates the collection.</p></details></li>
+<li id="q20"><strong>What trade-offs distinguish fail-fast traversal from traversal that tolerates updates?</strong>
+<a class="ask" href="https://chatgpt.com/?q=What%20trade-offs%20distinguish%20fail-fast%20traversal%20from%20traversal%20that%20tolerates%20updates%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 20 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Fail-fast traversal can expose unexpected modifications early, so it suits collections kept stable during a scan. Snapshot traversal gives a fixed view but copying on writes costs time and memory. Weakly consistent traversal lets updates continue but cannot promise a single point-in-time view.</p></details></li>
+<li id="q21"><strong>What does ConcurrentModificationException tell you?</strong>
+<a class="ask" href="https://chatgpt.com/?q=What%20does%20ConcurrentModificationException%20tell%20you%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 21 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>An operation detected a change that violates its modification rules. A single thread can trigger it by deleting directly from a list during traversal. Use a supported iterator operation, coordinate all access or choose a concurrent collection. Catching and ignoring the exception can silently skip work.</p></details></li></ol></section>
+<section id="s22"><h2>Marker interfaces</h2><ol start="22"><li id="q22"><strong>What purpose does a marker interface serve in Java?</strong>
+<a class="ask" href="https://chatgpt.com/?q=What%20purpose%20does%20a%20marker%20interface%20serve%20in%20Java%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 22 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>A marker interface can declare no methods and still give a class a recognizable type. Code can use instanceof or a type bound to select behavior. The interface supplies the signal, while the library or runtime supplies the behavior.</p></details></li>
+<li id="q23"><strong>Which Java interfaces are common markers, and what do they signal?</strong>
+<a class="ask" href="https://chatgpt.com/?q=Which%20Java%20interfaces%20are%20common%20markers%2C%20and%20what%20do%20they%20signal%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 23 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Serializable marks participation in Java object serialization, though referenced objects can still cause serialization to fail. Cloneable lets Object.clone() perform a shallow field copy. It neither declares a public clone() method nor duplicates nested objects.</p></details></li></ol></section>
+<section id="s24"><h2>Overriding and exceptions</h2><ol start="24"><li id="q24"><strong>Does the method override in the interview compile, and can it produce output?</strong>
+<a class="ask" href="https://chatgpt.com/?q=Does%20the%20method%20override%20in%20the%20interview%20compile%2C%20and%20can%20it%20produce%20output%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 24 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>The author describes a compilation error but omits the code. If the parent allows only a checked CarException and the override declares its broader checked superclass VehicleException, compilation fails and there is no runtime output. The exact declarations cannot be verified from the post.</p></details></li>
+<li id="q25"><strong>Why would declaring a broader checked exception in an override cause a compiler error?</strong>
+<a class="ask" href="https://chatgpt.com/?q=Why%20would%20declaring%20a%20broader%20checked%20exception%20in%20an%20override%20cause%20a%20compiler%20error%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 25 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>The compiler checks a call using the declared type of the reference. A caller handling only the exceptions promised by the parent must remain safe when Java dispatches to a subclass. A broader checked exception would escape that agreement.</p></details></li>
+<li id="q26"><strong>What checked exceptions can an overriding method declare?</strong>
+<a class="ask" href="https://chatgpt.com/?q=What%20checked%20exceptions%20can%20an%20overriding%20method%20declare%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 26 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>It can omit checked exceptions or declare the same or narrower checked types permitted by every overridden declaration. If the parent permits none, the override cannot add one. It can catch broader exceptions internally. RuntimeException and Error subclasses are unchecked and do not have this restriction.</p></details></li>
+<li id="q27"><strong>Would changing VehicleException to CarException make the override legal?</strong>
+<a class="ask" href="https://chatgpt.com/?q=Would%20changing%20VehicleException%20to%20CarException%20make%20the%20override%20legal%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 27 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Yes for the throws clause if CarException is allowed by the parent and the body handles or narrows any broader checked exception. Changing the declaration alone cannot fix a body that still throws a broader checked type. The missing class hierarchy prevents a definitive result for this particular program.</p></details></li>
+<li id="q28"><strong>Does finally execute when the try block returns a value?</strong>
+<a class="ask" href="https://chatgpt.com/?q=Does%20finally%20execute%20when%20the%20try%20block%20returns%20a%20value%3F" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about question 28 (opens in a new tab)">Ask ChatGPT <span aria-hidden="true">↗</span></a>
+<details><summary>Suggested answer</summary><p>Yes, during normal execution Java evaluates the return expression, runs finally and then returns the saved result if finally finishes normally. A throw or return in finally replaces the pending outcome and can hide an error. Keep cleanup there and avoid returning from it. Abrupt JVM termination can prevent cleanup.</p></details></li></ol></section><footer>Java references · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Iterator.html">Iterator</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/package-summary.html">Concurrency</a> · <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html#jls-8.4.8.3">Overriding</a> · <a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.20.2">Finally</a></footer></main>
+<script>
+const answers = [...document.querySelectorAll('details')];
+const control = document.querySelector('#all');
+const expanded = () => answers.every(answer => answer.open);
+function refresh() { control.textContent = expanded() ? 'Hide all answers' : 'Show all answers'; }
+control.hidden = false;
+control.onclick = () => {
+  const open = !expanded();
+  answers.forEach(answer => answer.open = open);
+  refresh();
+};
+answers.forEach(answer => answer.addEventListener('toggle', refresh));
+let previous;
+window.onbeforeprint = () => {
+  previous = answers.map(answer => answer.open);
+  answers.forEach(answer => answer.open = true);
+};
+window.onafterprint = () => answers.forEach((answer,i) => answer.open = previous[i]);
+</script></body></html>
