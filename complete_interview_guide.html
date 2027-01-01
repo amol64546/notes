@@ -6507,7 +6507,7 @@ Failure &amp; Compensation Path (Payment Declined!):
 <summary>Detailed explanation</summary>
 <div class="basics mask"><p>Think of <b>SQL</b> like a strict Excel workbook with linked sheets (every row follows the same columns, and relationships are enforced by foreign keys). Think of <b>NoSQL</b> like a collection of flexible JSON folders, sticky notes, or connected index cards tailored for speed and scale rather than strict joins.</p>
 
-<table class="mask"><tr><th>Aspect</th><th>SQL (Relational)</th><th>NoSQL (Non-Relational)</th></tr>
+<table class="ref mask"><tr><th>Aspect</th><th>SQL (Relational)</th><th>NoSQL (Non-Relational)</th></tr>
 <tr><td><b>Data model</b></td><td>Tables with fixed rows &amp; columns</td><td>Document (JSON), Key-Value, Wide-Column, or Graph</td></tr>
 <tr><td><b>Schema</b></td><td>Strict / predefined (migrations required)</td><td>Flexible / schema-less (easy to evolve fields)</td></tr>
 <tr><td><b>Transactions</b></td><td>Strong ACID guarantees by default</td><td>Traditionally BASE / eventual consistency (some now offer scoped ACID)</td></tr>
@@ -6516,14 +6516,14 @@ Failure &amp; Compensation Path (Payment Declined!):
 <tr><td><b>Examples</b></td><td>PostgreSQL, MySQL, Oracle, SQL Server</td><td>MongoDB, Redis, Cassandra, DynamoDB, Neo4j</td></tr></table>
 
 <p><b>The 4 main NoSQL families (know these for interviews):</b></p>
-<table class="mask"><tr><th>Type</th><th>Examples</th><th>Best fit</th></tr>
+<table class="ref mask"><tr><th>Type</th><th>Examples</th><th>Best fit</th></tr>
 <tr><td><b>Key-Value</b></td><td>Redis, DynamoDB</td><td>Caching, sessions, rate limiting, shopping carts</td></tr>
 <tr><td><b>Document</b></td><td>MongoDB, Couchbase</td><td>Product catalogs, CMS articles, nested user profiles</td></tr>
 <tr><td><b>Wide-Column</b></td><td>Cassandra, ScyllaDB, HBase</td><td>Massive write-heavy logs, IoT, metrics, time series</td></tr>
 <tr><td><b>Graph</b></td><td>Neo4j, Amazon Neptune</td><td>Social networks, fraud rings, permission/ACL graphs</td></tr></table>
 
 <p><b>Advantages &amp; limitations:</b></p>
-<table class="mask"><tr><th>Database</th><th>Key Advantages</th><th>Key Limitations</th></tr>
+<table class="ref mask"><tr><th>Database</th><th>Key Advantages</th><th>Key Limitations</th></tr>
 <tr><td><b>SQL</b></td><td>Data integrity (constraints/FKs), strong ACID transactions, mature query optimizer &amp; ad-hoc reporting, standard SQL language</td><td>Rigid schema changes on huge tables, harder horizontal write scaling (sharding adds complexity), impedance mismatch with deeply nested objects</td></tr>
 <tr><td><b>NoSQL</b></td><td>Easy horizontal scaling &amp; high throughput, flexible schema for rapid iteration, matches nested/aggregate data directly</td><td>Limited joins &amp; ad-hoc queries (must model data by access pattern), data duplication on updates, eventual consistency complexity, no universal query language</td></tr></table>
 
@@ -6542,7 +6542,7 @@ Failure &amp; Compensation Path (Payment Declined!):
 <div class="ir mask"><p>SQL commands are grouped into five categories: <b>DDL</b> (schema structure), <b>DML</b> (row data changes), <b>DQL</b> (querying with <code>SELECT</code>), <b>DCL</b> (access permissions), and <b>TCL</b> (transaction control).</p></div>
 <details>
 <summary>Detailed explanation</summary>
-<div class="basics mask"><table class="mask"><tr><th>Category</th><th>Commands</th><th>Purpose</th></tr>
+<div class="basics mask"><table class="ref mask"><tr><th>Category</th><th>Commands</th><th>Purpose</th></tr>
 <tr><td><b>DDL</b> (Definition)</td><td><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, <code>TRUNCATE</code></td><td>Define or change table schema/structure</td></tr>
 <tr><td><b>DML</b> (Manipulation)</td><td><code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code></td><td>Insert, modify, or delete table rows</td></tr>
 <tr><td><b>DQL</b> (Query)</td><td><code>SELECT</code></td><td>Retrieve data from tables</td></tr>
@@ -6561,7 +6561,7 @@ Failure &amp; Compensation Path (Payment Declined!):
 <div class="ir mask"><p><code>DELETE</code> removes selected rows and can be rolled back; <code>TRUNCATE</code> quickly empties all rows while keeping the table structure; <code>DROP</code> removes both the table structure and its data permanently.</p></div>
 <details>
 <summary>Detailed explanation</summary>
-<div class="basics mask"><table class="mask"><tr><th>Command</th><th>Type</th><th><code>WHERE</code> clause?</th><th>Rollback?</th><th>Table Structure</th></tr>
+<div class="basics mask"><table class="ref mask"><tr><th>Command</th><th>Type</th><th><code>WHERE</code> clause?</th><th>Rollback?</th><th>Table Structure</th></tr>
 <tr><td><code>DELETE</code></td><td>DML</td><td>Yes</td><td>Yes (in txn)</td><td>Kept</td></tr>
 <tr><td><code>TRUNCATE</code></td><td>DDL</td><td>No (all rows)</td><td>No in MySQL/Oracle*</td><td>Kept</td></tr>
 <tr><td><code>DROP</code></td><td>DDL</td><td>No</td><td>No in MySQL/Oracle*</td><td>Deleted</td></tr></table>
@@ -6672,12 +6672,7 @@ FROM employees e LEFT JOIN employees m ON e.manager_id = m.id;</code></pre>
 <tr><td><b>I — Isolation</b><br/>(Concurrent safety)</td><td>Another transfer reading Alice’s balance mid-transfer or causing lost updates.</td><td>MVCC snapshots, row locks (<code>FOR UPDATE</code>), and isolation levels.</td></tr>
 <tr><td><b>D — Durability</b><br/>(Survives crashes)</td><td>Returning "Transfer Complete!" and losing it if the server crashes 1 ms later.</td><td>Write-Ahead Log (WAL) flushed to durable disk (<code>fsync</code>) before acknowledging <code>COMMIT</code>.</td></tr>
 </tbody>
-</table>
-<pre data-lang="SQL"><code>BEGIN;
-  UPDATE accounts SET balance = balance - 100 WHERE id = 'Alice' AND balance &gt;= 100;
-  -- Suppose DB enforces CHECK (balance &gt;= 0) and Bob's UPDATE fails:
-  UPDATE accounts SET balance = balance + 100 WHERE id = 'Bob';
-COMMIT; -- Flushed to WAL on disk before returning success to client!</code></pre></div>
+</table></div>
 <div class="walk mask"><h4>Detailed example walkthrough · Tracing a failure and a power outage during Alice -&gt; Bob transfer</h4>
 <ol>
 <li><b>Atomicity in action:</b> Alice has $500, Bob has $200. The app starts <code>BEGIN</code>, updates Alice to $400, and then Bob’s account row turns out to be frozen (or the connection drops). On <code>ROLLBACK</code>, the DB undoes Alice back to $500—money never vanishes into thin air.</li>
