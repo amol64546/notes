@@ -926,37 +926,18 @@ definition entity {
         </div>
       </article>
 
-<article data-level="Advanced">
-        <h3>4. How did you share a Kafka receiver across clients on the same topic? <small>Advanced</small></h3>
+<article data-level="Must Know">
+        <h3>8. Why use Spring WebFlux, Reactor Kafka, and <code>Sinks.Many.multicast().directBestEffort()</code>? <small>Must Know</small></h3>
         <div class="answer">
           <h4>Interview-ready answer</h4>
-          <p class="mask">In <code>GenericStreamingService</code>, a <code>ConcurrentHashMap</code> caches one <code>TopicStreamState</code> per runtime topic, and a synchronized <code>enableStreamForTopic</code> method ensures only the first subscriber creates the <code>KafkaReceiver</code>. Each state holds the multicast sink, a <code>Sinks.One</code> readiness signal triggered when Kafka assigns partitions (15-second timeout), and the subscription handle.</p>
+          <p class="mask">SSE connections stay open for minutes or hours. Classic blocking Servlet threads would get tied up one-per-client, while <b>WebFlux</b> serves thousands of concurrent SSE connections on a small event-loop thread pool. <b>Reactor Kafka</b> integrates natively with <code>Flux</code>, and <b><code>directBestEffort()</code></b> delivers live messages to fast subscribers without letting one slow client stall everyone else.</p>
           <details>
             <summary>Detailed explanation</summary>
-            <p class="mask prose">Imagine two browser tabs opening <code>/v1.0/events/orders/stream/runtime</code> at the exact same millisecond. If two threads both check <code>if (!map.containsKey("orders")) createKafkaReceiver()</code> without synchronization, you accidentally start <b>two</b> Kafka consumers for the same topic on the same pod (a race condition) and leak one of them! Conversely, if you connect the browser immediately before Kafka finishes joining the consumer group and getting partitions assigned, early events can be missed or delayed unpredictably.</p>
-            <p class="mask prose"><code>GenericStreamingService</code> solves both problems cleanly with three cooperating pieces:</p>
-            <ol class="mask">
-              <li><b><code>synchronized enableStreamForTopic(String topic)</code>:</b> Guards the entire check-then-create sequence so only the very first client on a topic spins up the <code>KafkaReceiver</code>, while every subsequent client reuses the cached <code>TopicStreamState</code>.</li>
-              <li><b><code>TopicStreamState(sink, readySignal, disposable)</code>:</b> Holds the shared <code>Sinks.Many</code>, the one-shot <code>Sinks.One&lt;Boolean&gt;</code> readiness signal, and the <code>Disposable</code> handle for lifecycle cleanup.</li>
-              <li><b>Partition assignment signal + 15s timeout:</b> Kafka's <code>ReceiverOptions.addAssignListener</code> fires <code>readySignal.tryEmitValue(true)</code> once partitions are non-empty, while <code>streamFromRuntimeTopic</code> waits up to <code>Duration.ofSeconds(15)</code> via <code>state.getReadySignal().asMono().timeout(...)</code> before streaming <code>state.getSink().asFlux()</code>.</li>
-            </ol>
-            <pre class="mask">Client 1 (t=0ms) ──┐
-                   ├──▶ synchronized enableStreamForTopic("orders")
-Client 2 (t=1ms) ──┘       ├── Client 1 wins: creates TopicStreamState(sink, readySignal, disposable)
-                           │     └─ KafkaReceiver subscribes with Retry.backoff(1s..30s)
-                           │     └─ addAssignListener (partitions non-empty) ──▶ readySignal.tryEmitValue(true)
-                           └── Client 2 gets same TopicStreamState from topicStreams map!
-                                 └─ Both wait on readySignal.asMono().timeout(15s) ──▶ sink.asFlux()</pre>
-            <div class="walk mask">
-              <h4>Detailed example · First subscriber vs second subscriber &amp; cleanup nuance</h4>
-              <p class="prose">When Subscriber 1 arrives for topic <code>orders</code>, <code>enableStreamForTopic("orders")</code> creates one <code>Sinks.Many</code>, one <code>Sinks.One&lt;Boolean&gt; readySignal</code>, and subscribes a <code>KafkaReceiver</code> with consumer group <code>"streaming-group-orders"</code> and manual offset acknowledgement inside <code>subscribe</code> (<code>record.receiverOffset().acknowledge()</code>). While Kafka takes ~300 ms to join the group and get partitions assigned, Subscriber 1 suspends non-blockingly on <code>readySignal.asMono()</code>.</p>
-              <p class="prose">Suppose Subscriber 2 arrives 50 ms later: it enters <code>enableStreamForTopic</code>, immediately receives the <i>same</i> <code>TopicStreamState</code> without creating a second Kafka consumer, and shares the same <code>readySignal</code>. As soon as Kafka invokes <code>addAssignListener</code> with non-empty partitions, <code>readySignal.tryEmitValue(true)</code> completes and both clients begin receiving live events. Note also an important subtle detail in the existing code: if the 15-second timeout triggers <code>onErrorResume(TimeoutException.class, ...)</code> returning <code>Flux.error(ApiException)</code>, a trailing catch-all <code>.onErrorResume(error -&gt; Flux.empty())</code> currently catches it and completes silently—something worth tightening if explicit SSE timeout errors are desired.</p>
-            </div>
-            <h4>Key points to remember</h4>
-            <ul class="mask">
-              <li><b>One receiver per topic</b> — <code>synchronized enableStreamForTopic</code> prevents duplicate Kafka receivers on concurrent connects.</li>
-              <li><b>TopicStreamState bundle</b> — Stores the multicast sink, <code>Sinks.One</code> ready signal, and <code>Disposable</code>.</li>
-              <li><b>Partition-ready signal</b> — Kafka <code>addAssignListener</code> triggers readiness with a 15-second startup timeout.</li>
+            <ul class="mask prose">
+              <li><b>Zero wasted work when idle:</b> Before emitting to a sink, <code>emitMessageSafely()</code> checks <code>sink.currentSubscriberCount() == 0</code> and skips the message immediately.</li>
+              <li><b>Slow-client isolation:</b> With <code>directBestEffort()</code> and <code>onBackpressureDrop()</code>, a slow browser tab drops messages instead of causing unbounded memory growth or blocking other subscribers.</li>
+              <li><b>Self-healing cancelled sinks:</b> If a sink returns <code>FAIL_CANCELLED</code>, <code>recreateSinkForType()</code> swaps in a fresh sink so future subscribers keep working.</li>
+              <li><b>Unique broadcast group IDs:</b> Streams append a timestamp to <code>group.id</code> (e.g., <code>streaming-group-{type}-{timestamp}</code>) so every running service instance receives <i>all</i> Kafka messages for its own local SSE clients.</li>
             </ul>
           </details>
         </div>
@@ -969,13 +950,6 @@ Client 2 (t=1ms) ──┘       ├── Client 1 wins: creates TopicStreamSta
           <p class="mask">No — a single <code>KafkaReceiver</code> never consumes multiple topics. Each stream uses <code>Collections.singleton(topicName)</code> and creates its own dedicated <b><code>KafkaReceiver</code> + <code>Sinks.Many</code> multicast sink</b>, which is then shared across all SSE clients subscribed to that stream via <code>.asFlux()</code>.</p>
           <details>
             <summary>Exact receiver &amp; sink breakdown across all streaming services</summary>
-            <table class="ref mask">
-              <tr><th>Service</th><th>When Created</th><th>Receivers &amp; Sinks Created</th><th>Topic(s) Consumed</th></tr>
-              <tr><td><b><code>StreamingService</code></b></td><td><code>@PostConstruct</code> (startup)</td><td><b>1 receiver + 1 sink per <code>NodeType</code></b> (stored in <code>topicSinks</code> map)</td><td>All subscribe to <code>construct-data-1</code>, each with unique <code>streaming-group-{nodeType}-{timestamp}</code></td></tr>
-              <tr><td><b><code>DataStreamingService</code></b></td><td><code>@PostConstruct</code> (startup)</td><td><b>1 receiver + 1 sink</b> (for <code>TF_DB_NAME</code>)</td><td>Single topic <code>mongo-cdc-dlq</code> with <code>streaming-group-{dbName}-{timestamp}</code></td></tr>
-              <tr><td><b><code>GenericStreamingService</code></b> (<code>@PostConstruct</code>)</td><td><code>@PostConstruct</code> (startup)</td><td><b>1 receiver + 1 sink per entry</b> in <code>generic-stream-node-topic-map</code></td><td>Each entry's configured topic (e.g., <code>ingestion-failed-records</code>, <code>lineage-events</code>) with <code>streaming-group-{nodeId}-{timestamp}</code></td></tr>
-              <tr><td><b><code>GenericStreamingService</code></b> (runtime)</td><td>On-demand (first client)</td><td><b>1 receiver + 1 sink per topic</b> (cached in <code>topicStreams</code> as <code>TopicStreamState</code>)</td><td>Requested runtime topic with <code>streaming-group-{topicName}</code></td></tr>
-            </table>
             <div class="walk mask">
               <h4>1:1 mapping &amp; why we still use separate receivers even though Kafka supports multi-topic</h4>
               <p class="prose"><b>Strict 1:1 mapping:</b> There is always <b>1 <code>KafkaReceiver</code> → 1 active <code>Sinks.Many</code></b> for every stream. Even during error recovery, if a sink hits <code>FAIL_CANCELLED</code> or <code>FAIL_TERMINATED</code>, <code>recreateSinkForType()</code> simply replaces the dead sink with a fresh one — keeping the mapping 1:1.</p>
@@ -1071,30 +1045,6 @@ SOLUTION B (Shared Group + Redis Pub/Sub / Routing — scales Kafka reads):
               <li><b>Consumer group nuance</b> — Static group IDs split partitions across pods; unique per-pod groups broadcast all events.</li>
               <li><b>Scale-out options</b> — Use per-pod groups for simple fan-out, or shared groups + Redis Pub/Sub at high volume.</li>
             </ul>
-          </details>
-        </div>
-      </article>
-
-
-<article data-level="Must Know">
-        <h3>8. Why use Spring WebFlux, Reactor Kafka, and <code>Sinks.Many.multicast().directBestEffort()</code>? <small>Must Know</small></h3>
-        <div class="answer">
-          <h4>Interview-ready answer</h4>
-          <p class="mask">SSE connections stay open for minutes or hours. Classic blocking Servlet threads would get tied up one-per-client, while <b>WebFlux</b> serves thousands of concurrent SSE connections on a small event-loop thread pool. <b>Reactor Kafka</b> integrates natively with <code>Flux</code>, and <b><code>directBestEffort()</code></b> delivers live messages to fast subscribers without letting one slow client stall everyone else.</p>
-          <details>
-            <summary>Detailed explanation</summary>
-            <ul class="mask prose">
-              <li><b>Zero wasted work when idle:</b> Before emitting to a sink, <code>emitMessageSafely()</code> checks <code>sink.currentSubscriberCount() == 0</code> and skips the message immediately.</li>
-              <li><b>Slow-client isolation:</b> With <code>directBestEffort()</code> and <code>onBackpressureDrop()</code>, a slow browser tab drops messages instead of causing unbounded memory growth or blocking other subscribers.</li>
-              <li><b>Self-healing cancelled sinks:</b> If a sink returns <code>FAIL_CANCELLED</code>, <code>recreateSinkForType()</code> swaps in a fresh sink so future subscribers keep working.</li>
-              <li><b>Unique broadcast group IDs:</b> Streams append a timestamp to <code>group.id</code> (e.g., <code>streaming-group-{type}-{timestamp}</code>) so every running service instance receives <i>all</i> Kafka messages for its own local SSE clients.</li>
-            </ul>
-            <table class="ref mask">
-              <tr><th>SSE vs WebSockets vs Polling</th><th>Best Fit</th></tr>
-              <tr><td><b>Polling</b></td><td>Simple low-frequency updates; wastes requests when nothing changes.</td></tr>
-              <tr><td><b>SSE (used here)</b></td><td>Server → Client real-time streams over plain HTTP; auto-reconnect built into browsers.</td></tr>
-              <tr><td><b>WebSockets</b></td><td>Full-duplex two-way chat/gaming where client also sends high-frequency frames.</td></tr>
-            </table>
           </details>
         </div>
       </article>
