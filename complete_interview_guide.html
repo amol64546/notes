@@ -6497,7 +6497,9 @@ Failure &amp; Compensation Path (Payment Declined!):
 <h4>Key points to remember</h4><ul class="mask"><li><b>Local transactions</b> — Each service updates its own DB (via Outbox) and emits events.</li><li><b>Compensations</b> — Failures trigger forward undo events (e.g., <code>ReleaseStock</code>, <code>RefundPayment</code>).</li><li><b>Choreography vs Orchestration</b> — Decentralized events for simple flows; central orchestrator for complex ones.</li><li><b>Idempotent &amp; retriable</b> — Give every step/compensation a stable <code>eventId</code> and retry until done.</li></ul></details></div></article>
 
 </section>
-<section id="s7"><h2>SQL and databases</h2><article data-level="Beginner">
+<section id="s7"><h2>SQL and databases</h2>
+<div class="subhead" id="s7-databases">Databases</div>
+<article data-level="Beginner">
 <h3>051 &nbsp;How does an index speed up a query? <small>Beginner</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -6744,7 +6746,46 @@ public class Wallet {
 <ul class="mask"><li><b>Relational = PostgreSQL / MySQL</b> — Best for joins, foreign keys, ledgers, and multi-row ACID.</li><li><b>PostgreSQL versatility</b> — Rich SQL, window functions, partial/GIN indexes, plus <code>JSONB</code>.</li><li><b>MySQL strengths</b> — Fast clustered primary-key lookups and mature InnoDB ops.</li><li><b>MongoDB = document aggregates</b> — Fits nested, evolving schemas fetched as whole documents.</li></ul>
 </details>
 </div>
-</article><article data-level="Beginner">
+</article>
+<article id="s7-q10" data-level="Intermediate">
+<h3>107 &nbsp;SQL vs NoSQL: which one to use when, advantages, and limitations? <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>Use <strong>SQL</strong> (relational) when you need structured schemas, complex joins, and strong ACID transactions (e.g., orders, banking, ERP). Use <strong>NoSQL</strong> when you need flexible schemas, massive horizontal write scaling, or specialized access patterns like key-value caching, documents, wide-column time series, or graphs.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p>Think of <b>SQL</b> like a strict Excel workbook with linked sheets (every row follows the same columns, and relationships are enforced by foreign keys). Think of <b>NoSQL</b> like a collection of flexible JSON folders, sticky notes, or connected index cards tailored for speed and scale rather than strict joins.</p>
+
+<table class="mask"><tr><th>Aspect</th><th>SQL (Relational)</th><th>NoSQL (Non-Relational)</th></tr>
+<tr><td><b>Data model</b></td><td>Tables with fixed rows &amp; columns</td><td>Document (JSON), Key-Value, Wide-Column, or Graph</td></tr>
+<tr><td><b>Schema</b></td><td>Strict / predefined (migrations required)</td><td>Flexible / schema-less (easy to evolve fields)</td></tr>
+<tr><td><b>Transactions</b></td><td>Strong ACID guarantees by default</td><td>Traditionally BASE / eventual consistency (some now offer scoped ACID)</td></tr>
+<tr><td><b>Relationships &amp; joins</b></td><td>Normalized data; rich SQL joins &amp; aggregations</td><td>Denormalized/embedded data; limited or no joins</td></tr>
+<tr><td><b>Scaling</b></td><td>Primarily vertical (bigger box) + read replicas / sharding</td><td>Built for horizontal sharding across many nodes</td></tr>
+<tr><td><b>Examples</b></td><td>PostgreSQL, MySQL, Oracle, SQL Server</td><td>MongoDB, Redis, Cassandra, DynamoDB, Neo4j</td></tr></table>
+
+<p><b>The 4 main NoSQL families (know these for interviews):</b></p>
+<table class="mask"><tr><th>Type</th><th>Examples</th><th>Best fit</th></tr>
+<tr><td><b>Key-Value</b></td><td>Redis, DynamoDB</td><td>Caching, sessions, rate limiting, shopping carts</td></tr>
+<tr><td><b>Document</b></td><td>MongoDB, Couchbase</td><td>Product catalogs, CMS articles, nested user profiles</td></tr>
+<tr><td><b>Wide-Column</b></td><td>Cassandra, ScyllaDB, HBase</td><td>Massive write-heavy logs, IoT, metrics, time series</td></tr>
+<tr><td><b>Graph</b></td><td>Neo4j, Amazon Neptune</td><td>Social networks, fraud rings, permission/ACL graphs</td></tr></table>
+
+<p><b>Advantages &amp; limitations:</b></p>
+<table class="mask"><tr><th>Database</th><th>Key Advantages</th><th>Key Limitations</th></tr>
+<tr><td><b>SQL</b></td><td>Data integrity (constraints/FKs), strong ACID transactions, mature query optimizer &amp; ad-hoc reporting, standard SQL language</td><td>Rigid schema changes on huge tables, harder horizontal write scaling (sharding adds complexity), impedance mismatch with deeply nested objects</td></tr>
+<tr><td><b>NoSQL</b></td><td>Easy horizontal scaling &amp; high throughput, flexible schema for rapid iteration, matches nested/aggregate data directly</td><td>Limited joins &amp; ad-hoc queries (must model data by access pattern), data duplication on updates, eventual consistency complexity, no universal query language</td></tr></table>
+
+<p><b>Which one to use when (e-commerce example):</b> Modern systems use <b>polyglot persistence</b>—picking the right tool per job:</p>
+<ul><li><b>PostgreSQL (SQL):</b> Orders, Payments, Ledger, Inventory—where money and ACID correctness are non-negotiable.</li><li><b>MongoDB (Document):</b> Product Catalog—a laptop has RAM/CPU fields, a shirt has size/color fields.</li><li><b>Redis (Key-Value):</b> Sessions, API caching, rate-limit counters—sub-millisecond lookups.</li><li><b>Cassandra (Wide-Column):</b> Clickstream/audit logs—huge append-only write volume across regions.</li></ul>
+<p><i>Interview tip:</i> Don’t say "NoSQL is faster than SQL" or "SQL can’t scale." Modern Postgres handles billions of rows cleanly, and MongoDB/DynamoDB support multi-document transactions with trade-offs. Always justify your choice by <b>access pattern, consistency requirement, and scale</b>.</p></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>SQL = ACID &amp; relations</b> — Best for structured data, joins, reporting, and financial correctness.</li><li><b>NoSQL = scale &amp; flexibility</b> — Pick by type: Key-Value, Document, Wide-Column, or Graph.</li><li><b>Model by query in NoSQL</b> — Avoid joins by embedding/duplicating data for known read paths.</li><li><b>Polyglot persistence</b> — Real architectures often combine Postgres + Redis + MongoDB/Cassandra.</li></ul>
+</details>
+</div>
+</article>
+<div class="subhead" id="s7-sql">SQL</div>
+<article id="s7-q8" data-level="Beginner">
 <h3>058 &nbsp;INNER JOIN or LEFT JOIN? <small>Beginner</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -6791,7 +6832,8 @@ GROUP BY c.id, c.name;</code></pre></div>
 <ul class="mask"><li><b>INNER = intersection</b> — Drops rows from either side that have no match.</li><li><b>LEFT = keep all left rows</b> — Preserves unmatched left rows with <code>NULL</code> right columns.</li><li><b>Put right filters in ON</b> — Filtering right columns in <code>WHERE</code> drops <code>NULL</code>s like an inner join.</li><li><b>COUNT(col) vs COUNT(*)</b> — Use <code>COUNT(right.id)</code> so unmatched rows count as 0, not 1.</li></ul>
 </details>
 </div>
-</article><article data-level="Intermediate">
+</article>
+<article id="s7-q9" data-level="Intermediate">
 <h3>059 &nbsp;How do you find the second-highest distinct salary? <small>Intermediate</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -6828,44 +6870,7 @@ WHERE rnk = 2;</code></pre></div>
 </details>
 </div>
 </article>
-<article data-level="Intermediate">
-<h3>107 &nbsp;SQL vs NoSQL: which one to use when, advantages, and limitations? <small>Intermediate</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>Use <strong>SQL</strong> (relational) when you need structured schemas, complex joins, and strong ACID transactions (e.g., orders, banking, ERP). Use <strong>NoSQL</strong> when you need flexible schemas, massive horizontal write scaling, or specialized access patterns like key-value caching, documents, wide-column time series, or graphs.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p>Think of <b>SQL</b> like a strict Excel workbook with linked sheets (every row follows the same columns, and relationships are enforced by foreign keys). Think of <b>NoSQL</b> like a collection of flexible JSON folders, sticky notes, or connected index cards tailored for speed and scale rather than strict joins.</p>
-
-<table class="mask"><tr><th>Aspect</th><th>SQL (Relational)</th><th>NoSQL (Non-Relational)</th></tr>
-<tr><td><b>Data model</b></td><td>Tables with fixed rows &amp; columns</td><td>Document (JSON), Key-Value, Wide-Column, or Graph</td></tr>
-<tr><td><b>Schema</b></td><td>Strict / predefined (migrations required)</td><td>Flexible / schema-less (easy to evolve fields)</td></tr>
-<tr><td><b>Transactions</b></td><td>Strong ACID guarantees by default</td><td>Traditionally BASE / eventual consistency (some now offer scoped ACID)</td></tr>
-<tr><td><b>Relationships &amp; joins</b></td><td>Normalized data; rich SQL joins &amp; aggregations</td><td>Denormalized/embedded data; limited or no joins</td></tr>
-<tr><td><b>Scaling</b></td><td>Primarily vertical (bigger box) + read replicas / sharding</td><td>Built for horizontal sharding across many nodes</td></tr>
-<tr><td><b>Examples</b></td><td>PostgreSQL, MySQL, Oracle, SQL Server</td><td>MongoDB, Redis, Cassandra, DynamoDB, Neo4j</td></tr></table>
-
-<p><b>The 4 main NoSQL families (know these for interviews):</b></p>
-<table class="mask"><tr><th>Type</th><th>Examples</th><th>Best fit</th></tr>
-<tr><td><b>Key-Value</b></td><td>Redis, DynamoDB</td><td>Caching, sessions, rate limiting, shopping carts</td></tr>
-<tr><td><b>Document</b></td><td>MongoDB, Couchbase</td><td>Product catalogs, CMS articles, nested user profiles</td></tr>
-<tr><td><b>Wide-Column</b></td><td>Cassandra, ScyllaDB, HBase</td><td>Massive write-heavy logs, IoT, metrics, time series</td></tr>
-<tr><td><b>Graph</b></td><td>Neo4j, Amazon Neptune</td><td>Social networks, fraud rings, permission/ACL graphs</td></tr></table>
-
-<p><b>Advantages &amp; limitations:</b></p>
-<table class="mask"><tr><th>Database</th><th>Key Advantages</th><th>Key Limitations</th></tr>
-<tr><td><b>SQL</b></td><td>Data integrity (constraints/FKs), strong ACID transactions, mature query optimizer &amp; ad-hoc reporting, standard SQL language</td><td>Rigid schema changes on huge tables, harder horizontal write scaling (sharding adds complexity), impedance mismatch with deeply nested objects</td></tr>
-<tr><td><b>NoSQL</b></td><td>Easy horizontal scaling &amp; high throughput, flexible schema for rapid iteration, matches nested/aggregate data directly</td><td>Limited joins &amp; ad-hoc queries (must model data by access pattern), data duplication on updates, eventual consistency complexity, no universal query language</td></tr></table>
-
-<p><b>Which one to use when (e-commerce example):</b> Modern systems use <b>polyglot persistence</b>—picking the right tool per job:</p>
-<ul><li><b>PostgreSQL (SQL):</b> Orders, Payments, Ledger, Inventory—where money and ACID correctness are non-negotiable.</li><li><b>MongoDB (Document):</b> Product Catalog—a laptop has RAM/CPU fields, a shirt has size/color fields.</li><li><b>Redis (Key-Value):</b> Sessions, API caching, rate-limit counters—sub-millisecond lookups.</li><li><b>Cassandra (Wide-Column):</b> Clickstream/audit logs—huge append-only write volume across regions.</li></ul>
-<p><i>Interview tip:</i> Don’t say "NoSQL is faster than SQL" or "SQL can’t scale." Modern Postgres handles billions of rows cleanly, and MongoDB/DynamoDB support multi-document transactions with trade-offs. Always justify your choice by <b>access pattern, consistency requirement, and scale</b>.</p></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>SQL = ACID &amp; relations</b> — Best for structured data, joins, reporting, and financial correctness.</li><li><b>NoSQL = scale &amp; flexibility</b> — Pick by type: Key-Value, Document, Wide-Column, or Graph.</li><li><b>Model by query in NoSQL</b> — Avoid joins by embedding/duplicating data for known read paths.</li><li><b>Polyglot persistence</b> — Real architectures often combine Postgres + Redis + MongoDB/Cassandra.</li></ul>
-</details>
-</div>
-</article>
-<article data-level="Beginner">
+<article id="s7-q11" data-level="Beginner">
 <h3>119 &nbsp;SQL command types (DDL/DML/DQL/DCL/TCL) &amp; DELETE vs TRUNCATE vs DROP <small>Beginner</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -6888,7 +6893,8 @@ WHERE rnk = 2;</code></pre></div>
 <ul class="mask"><li><b>DELETE = row-by-row DML</b> — Fires triggers and allows <code>WHERE</code>.</li><li><b>TRUNCATE = fast reset</b> — Empties table pages without row-by-row logging.</li><li><b>DROP = gone completely</b> — Removes data, indexes, and table definition.</li></ul>
 </details>
 </div>
-</article></section>
+</article>
+</section>
 <section id="production-scenarios"><h2>Production Scenarios</h2>
 <div class="subhead" id="kafka-production-troubleshooting">Kafka</div>
 <article id="s16-q51" data-level="Intermediate"><h3>51. A producer generates 50 lakh messages per hour, but consumers process only 20 lakh. How would you solve this? <small>Intermediate</small></h3><div class="answer"><h4>Interview-ready answer</h4><p class="mask">Inspect per-partition lag for skew, eliminate the processing bottleneck (usually by batching DB or API calls), and scale consumers up to the partition count—targeting throughput above 50 lakh/hour so the existing backlog drains.</p><details><summary>Detailed explanation</summary>
@@ -9078,11 +9084,14 @@ with open("notes.txt", "r") as f:
 <script>
 const all=s=>Array.from(document.querySelectorAll(s)),one=s=>document.querySelector(s),cards=all('article'),parts=studyStateElements('details')
 function studyStateElements(selector){
- // Saved positions use the original order with Production Scenarios at the end.
+ // Keep saved positions stable across section and topic reordering.
  const elements=all(selector)
- const production=document.getElementById('production-scenarios')
- return elements.filter(element=>!production.contains(element))
-  .concat(elements.filter(element=>production.contains(element)))
+ const production=one('#production-scenarios')
+ const comparison=one('#s7-q10')
+ const ordered=elements.filter(element=>!production.contains(element)&&!comparison.contains(element))
+ const sqlCommands=one('#s7-q11 '+selector)
+ ordered.splice(ordered.indexOf(sqlCommands),0,...comparison.querySelectorAll(selector))
+ return ordered.concat(elements.filter(element=>production.contains(element)))
 }
 const uiStateKey='guide_v2_ui_state'
 function loadUiState(){try{const v=JSON.parse(localStorage.getItem(uiStateKey)||'{}');return v&&typeof v==='object'?v:{}}catch{return {}}}
@@ -9110,9 +9119,10 @@ if(!uiState.productionScenariosMoved){
  // Restore existing practice reveals and expanded answers after moving the questions.
  for(const [key,selector] of [['openDetails','details'],['revealed','.mask']]){
   if(!Array.isArray(uiState[key]))continue
-  const newIndex=new Map(studyStateElements(selector).map((element,index)=>[element,index]))
+  const storedOrder=studyStateElements(selector)
+  const newIndex=new Map(storedOrder.map((element,index)=>[element,index]))
   const oldOrder=allSections.filter(section=>section.id!=='production-scenarios').flatMap(section=>{
-   const elements=Array.from(section.querySelectorAll(selector))
+   const elements=storedOrder.filter(element=>section.contains(element))
    if(section.id==='s6'||section.id==='s16'){
     elements.push(...all('#production-scenarios article[id^="'+section.id+'-q"] '+selector))
    }
