@@ -442,7 +442,7 @@ body.theme-kafka.dark .lib-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.4)}
   <div class="lib-grid" id="lib-grid"></div>
   <div class="lib-empty" id="lib-empty">No saved topics yet. Open any section and tap the <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> bookmark button on a question card to bookmark it.</div>
 </div><main>
-<aside aria-label="Topics" id="toc-drawer"><div class="toc-head"><span>Topics</span><button aria-label="Close topics menu" id="toc-close" type="button">&times;</button></div><div id="sec-toc"></div><a href="#s21">01 &nbsp;Projects</a><a href="#s3">02 &nbsp;Java</a><a href="#s5">03 &nbsp;Spring Boot</a><a href="#s6">04 &nbsp;Microservices &amp; Distributed Systems</a><a href="#s16">05 &nbsp;Kafka</a><a href="#s7">06 &nbsp;SQL and databases</a><a href="#production-scenarios">07 &nbsp;Production Scenarios</a><a href="#s10">08 &nbsp;DevOps &amp; Testing</a><a href="#s15">09 &nbsp;System Design</a><a href="#s17">10 &nbsp;JavaScript</a><a href="#s18">11 &nbsp;React</a><a href="#s19">12 &nbsp;Go (Golang)</a><a href="#s20">13 &nbsp;Python</a><a href="#s24">14 &nbsp;AI fundamentals</a></aside><div class="toc-backdrop" hidden="" id="toc-backdrop"></div>
+<aside aria-label="Topics" id="toc-drawer"><div class="toc-head"><span>Topics</span><button aria-label="Close topics menu" id="toc-close" type="button">&times;</button></div><div id="sec-toc"></div><a href="#s21">01 &nbsp;Projects</a><a href="#s3">02 &nbsp;Java</a><a href="#s5">03 &nbsp;Spring Boot</a><a href="#s6">04 &nbsp;Microservices &amp; Distributed Systems</a><a href="#s16">05 &nbsp;Kafka</a><a href="#s7">06 &nbsp;Database</a><a href="#production-scenarios">07 &nbsp;Production Scenarios</a><a href="#s10">08 &nbsp;DevOps &amp; Testing</a><a href="#s15">09 &nbsp;System Design</a><a href="#s17">10 &nbsp;JavaScript</a><a href="#s18">11 &nbsp;React</a><a href="#s19">12 &nbsp;Go (Golang)</a><a href="#s20">13 &nbsp;Python</a><a href="#s24">14 &nbsp;AI fundamentals</a></aside><div class="toc-backdrop" hidden="" id="toc-backdrop"></div>
 <div>
 <section id="s21"><h2>Projects</h2>
 <div class="subhead">ACL · Centralized Authorization Service</div>
@@ -6497,258 +6497,9 @@ Failure &amp; Compensation Path (Payment Declined!):
 <h4>Key points to remember</h4><ul class="mask"><li><b>Local transactions</b> — Each service updates its own DB (via Outbox) and emits events.</li><li><b>Compensations</b> — Failures trigger forward undo events (e.g., <code>ReleaseStock</code>, <code>RefundPayment</code>).</li><li><b>Choreography vs Orchestration</b> — Decentralized events for simple flows; central orchestrator for complex ones.</li><li><b>Idempotent &amp; retriable</b> — Give every step/compensation a stable <code>eventId</code> and retry until done.</li></ul></details></div></article>
 
 </section>
-<section id="s7"><h2>SQL and databases</h2>
-<div class="subhead" id="s7-databases">Databases</div>
-<article data-level="Beginner">
-<h3>051 &nbsp;How does an index speed up a query? <small>Beginner</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>A database index stores selected column values in a sorted structure (usually a B-tree) with row pointers, letting the database locate matches in <b>O(log N)</b> hops instead of scanning the entire table—at the cost of extra disk space and slower writes.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p>Think of a 1,000-page textbook. Finding every mention of "HikariCP" by reading page 1 to page 1,000 is a <b>Sequential Scan</b>. Flipping to the sorted <b>Index</b> at the back of the book jumps straight to "H -&gt; HikariCP -&gt; pages 412, 415" in two seconds! In PostgreSQL/MySQL, the default index is a <b>B-tree</b>: even on a table with 100 million rows, a B-tree is usually only 3–4 levels deep, meaning it finds any key in 3–4 page lookups.</p>
-<figure class="diagram"><figcaption>Diagram: B-tree Index Lookup vs Full Table Scan</figcaption>
-<svg viewBox="0 0 760 170" role="img" aria-label="B-tree root to branch to leaf pages pointing to heap rows vs sequential scan">
-  <rect x="16" y="16" width="445" height="138" class="svg-box-ok" rx="8"/>
-  <text x="238" y="38" text-anchor="middle" class="svg-title">B-Tree Index (3–4 page hops for 100M rows!)</text>
-  <rect x="160" y="48" width="155" height="28" class="svg-box" rx="5"/><text x="237" y="67" text-anchor="middle" class="svg-mono">Root: [&lt;500 | &gt;=500]</text>
-  <line x1="205" y1="76" x2="120" y2="96" class="svg-arrow" marker-end="url(#arr)"/>
-  <line x1="270" y1="76" x2="355" y2="96" class="svg-arrow" marker-end="url(#arr)"/>
-  <rect x="34" y="98" width="170" height="40" class="svg-box-alt" rx="5"/>
-  <text x="119" y="116" text-anchor="middle" class="svg-mono">Leaf: 101..250</text>
-  <text x="119" y="132" text-anchor="middle" class="svg-sub">-&gt; heap ptr (ctid/PK)</text>
-  <rect x="270" y="98" width="170" height="40" class="svg-box-alt" rx="5"/>
-  <text x="355" y="116" text-anchor="middle" class="svg-mono">Leaf: 500..750</text>
-  <text x="355" y="132" text-anchor="middle" class="svg-sub">Linked leaves = fast ranges!</text>
-
-  <rect x="485" y="16" width="258" height="138" class="svg-box-alt" rx="8"/>
-  <text x="614" y="40" text-anchor="middle" class="svg-title">When Planner Skips Index</text>
-  <text x="614" y="68" text-anchor="middle" class="svg-sub">1. Tiny table (fits in 1-2 pages)</text>
-  <text x="614" y="88" text-anchor="middle" class="svg-sub">2. Low selectivity (returns &gt;20% rows)</text>
-  <text x="614" y="108" text-anchor="middle" class="svg-sub">3. Function wraps column:</text>
-  <text x="614" y="128" text-anchor="middle" class="svg-mono">WHERE LOWER(email) = ...</text>
-</svg>
-</figure>
-<table class="ref">
-<thead><tr><th>Scan Type (PostgreSQL <code>EXPLAIN ANALYZE</code>)</th><th>What Happens</th></tr></thead>
-<tbody>
-<tr><td><b>Index Only Scan</b></td><td>All requested columns are inside the index itself (covering index / <code>INCLUDE</code>) + visibility map clean -&gt; skips table heap completely!</td></tr>
-<tr><td><b>Index Scan</b></td><td>Walks B-tree, follows pointers to fetch matching table rows (fastest for few rows).</td></tr>
-<tr><td><b>Bitmap Index Scan</b></td><td>Collects matching row pointers, sorts by disk page, reads heap sequentially (great for medium selectivity).</td></tr>
-<tr><td><b>Seq Scan</b></td><td>Reads entire table page by page (actually faster than index when fetching most rows or tiny tables).</td></tr>
-</tbody>
-</table></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Why an index works for 1 order ID but is skipped for <code>status = 'PAID'</code></h4>
-<ol>
-<li><b>High-selectivity lookup:</b> Table <code>orders</code> has 10 million rows. You run <code>SELECT * FROM orders WHERE order_number = 'ORD-99182'</code>. With a B-tree index on <code>order_number</code>, Postgres traverses 3 index pages (~24 KB) and reads 1 heap page to return the row in <b>0.2 ms</b> instead of scanning 2 GB of table pages!</li>
-<li><b>Low-selectivity query:</b> You run <code>SELECT * FROM orders WHERE status = 'PAID'</code>, where 85% of the 10 million rows are <code>PAID</code>. Reading 8.5 million random heap rows via the index would do millions of extra page hops on top of reading the index. The query optimizer inspects table statistics (<code>pg_stats</code>) and deliberately picks a <b>Seq Scan</b>, which finishes faster!</li>
-<li><b>Accidental index-killing expressions:</b> Writing <code>WHERE LOWER(email) = 'a@b.com'</code> disables a plain index on <code>email</code> because the B-tree sorted raw <code>email</code>, not <code>LOWER(email)</code>. Fix: create an expression index <code>CREATE INDEX idx_email_lower ON users (LOWER(email))</code> or use Postgres <code>citext</code>.</li>
-</ol></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>B-tree = O(log N)</b> — Sorted pages accelerate exact lookups, ranges, and sorting.</li><li><b>Index Only Scan</b> — Covering indexes answer queries without touching table rows.</li><li><b>Low selectivity skips index</b> — Returning most rows makes a sequential scan faster.</li><li><b>Write overhead</b> — Every insert, update, or delete must maintain each index.</li><li><b>Keep predicates sargable</b> — Avoid wrapping indexed columns in functions like <code>LOWER()</code>.</li></ul>
-</details>
-</div>
-</article><article data-level="Intermediate">
-<h3>052 &nbsp;How do you choose a composite index? <small>Intermediate</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>A composite index sorts keys from left to right, so queries must match a leftmost prefix to use it well. Place <b>equality (<code>=</code>) columns first</b> and <b>range or <code>ORDER BY</code> columns last</b>.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p>Think of a phone book sorted by <code>(LastName, FirstName)</code>. Finding <code>LastName = 'Nakhate' AND FirstName = 'Amol'</code> is instant! Finding just <code>LastName = 'Nakhate'</code> is also instant (leftmost prefix!). But trying to find <code>FirstName = 'Amol'</code> without knowing <code>LastName</code> forces you to read the whole phone book because <code>Amol</code> appears scattered under every last name!</p>
-<figure class="diagram"><figcaption>Diagram: Composite Index (tenant_id, status, created_at) — Leftmost Prefix &amp; Equality-Range Rule</figcaption>
-<svg viewBox="0 0 760 175" role="img" aria-label="B-tree sorted by tenant_id then status then created_at showing valid prefix queries vs range stop">
-  <rect x="16" y="16" width="728" height="58" class="svg-box-ok" rx="8"/>
-  <text x="380" y="39" text-anchor="middle" class="svg-title">CREATE INDEX idx_orders_t_s_c ON orders (tenant_id, status, created_at DESC);</text>
-  <text x="380" y="60" text-anchor="middle" class="svg-mono">Sorted by: [1st: tenant_id (=)]  -&gt;  [2nd: status (=)]  -&gt;  [3rd: created_at (&gt; / ORDER BY)]</text>
-
-  <rect x="16" y="92" width="355" height="68" class="svg-box-alt" rx="8"/>
-  <text x="193" y="114" text-anchor="middle" class="svg-title">Uses Full Index Efficiently:</text>
-  <text x="193" y="133" text-anchor="middle" class="svg-mono">WHERE tenant_id=5 AND status='OPEN'</text>
-  <text x="193" y="150" text-anchor="middle" class="svg-mono">ORDER BY created_at DESC LIMIT 20</text>
-
-  <rect x="389" y="92" width="355" height="68" class="svg-box-warn" rx="8"/>
-  <text x="566" y="114" text-anchor="middle" class="svg-title">Breaks / Partial Index Use:</text>
-  <text x="566" y="133" text-anchor="middle" class="svg-mono">WHERE status='OPEN' (skips tenant_id!)</text>
-  <text x="566" y="150" text-anchor="middle" class="svg-sub">Or putting created_at BEFORE status stops fast status filter!</text>
-</svg>
-</figure>
-<table class="ref">
-<thead><tr><th>Query Pattern</th><th>Best Index Order</th><th>Why</th></tr></thead>
-<tbody>
-<tr><td><code>WHERE tenant_id = ? AND status = ? ORDER BY created_at DESC</code></td><td><code>(tenant_id, status, created_at DESC)</code></td><td>Equality narrows to one tenant+status slice where <code>created_at</code> is already pre-sorted (zero sort step!).</td></tr>
-<tr><td><code>WHERE tenant_id = ? AND created_at &gt;= ? AND status = ?</code></td><td>Still <code>(tenant_id, status, created_at)</code>!</td><td>Equality columns (<code>tenant_id, status</code>) go before range column (<code>created_at</code>).</td></tr>
-<tr><td><code>WHERE user_id = ?</code> and <code>WHERE user_id = ? AND status = ?</code></td><td>1 index: <code>(user_id, status)</code></td><td>Covers BOTH queries via leftmost prefix—no separate index needed on <code>user_id</code> alone!</td></tr>
-</tbody>
-</table></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Fixing a slow inbox query by flipping 2 index columns</h4>
-<ol>
-<li><b>The slow query:</b> <code>SELECT * FROM jobs WHERE tenant_id = 42 AND created_at &gt; '2026-12-01' AND status = 'FAILED'</code>.</li>
-<li><b>Wrong index — <code>(tenant_id, created_at, status)</code>:</b> Postgres jumps to <code>tenant_id = 42</code> and scans every job after Dec 1 (say 500,000 <code>SUCCEEDED</code> jobs!). Because <code>created_at</code> is a range, the <code>status</code> values inside that date range are mixed (not contiguous), so Postgres still inspects 500,000 index entries to find the 12 <code>FAILED</code> ones.</li>
-<li><b>Right index — <code>(tenant_id, status, created_at)</code>:</b> Putting equality columns first sends Postgres straight to the tiny slice <code>(42, 'FAILED')</code>, and within that slice entries are already sorted by <code>created_at</code>—jumping straight to <code>&gt; '2026-12-01'</code> and reading only those 12 rows!</li>
-</ol></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Leftmost-prefix rule</b> — <code>(A, B, C)</code> helps <code>(A)</code> and <code>(A, B)</code>, not <code>(B)</code> alone.</li><li><b>Equality before range</b> — Put <code>=</code> filters first; put <code>&gt;</code>, <code>BETWEEN</code>, and <code>ORDER BY</code> last.</li><li><b>Drop redundant prefix indexes</b> — <code>(A, B)</code> usually eliminates needing a separate index on <code>(A)</code>.</li><li><b>Verify with EXPLAIN ANALYZE</b> — Confirm the planner actually chooses your composite index.</li></ul>
-</details>
-</div>
-</article><article data-level="Beginner">
-<h3>053 &nbsp;Explain ACID using a transfer. <small>Beginner</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p><b>ACID</b> guarantees reliable database transactions: <b>Atomicity</b> (debit and credit succeed or roll back together), <b>Consistency</b> (constraints stay valid), <b>Isolation</b> (concurrent transfers don’t interfere), and <b>Durability</b> (committed writes survive crashes via WAL).</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p>Moving money isn’t one step—it’s subtracting $100 from Alice and adding $100 to Bob. Without ACID, a crash or another user reading halfway through could destroy or duplicate money! Here is what each letter prevents:</p>
-<table class="ref">
-<thead><tr><th>ACID Property</th><th>What It Prevents in Our $100 Transfer</th><th>How Databases Enforce It</th></tr></thead>
-<tbody>
-<tr><td><b>A — Atomicity</b><br/>(All or nothing)</td><td>Debiting Alice -$100 and crashing before crediting Bob +$100.</td><td>Undo logs / rollback segments revert Alice’s -$100 if any step fails.</td></tr>
-<tr><td><b>C — Consistency</b><br/>(Valid state to valid state)</td><td>Dropping Alice’s balance to -$50 or breaking foreign keys/constraints.</td><td><code>CHECK (balance &gt;= 0)</code>, <code>NOT NULL</code>, unique/FK constraints + app invariants.</td></tr>
-<tr><td><b>I — Isolation</b><br/>(Concurrent safety)</td><td>Another transfer reading Alice’s balance mid-transfer or causing lost updates.</td><td>MVCC snapshots, row locks (<code>FOR UPDATE</code>), and isolation levels.</td></tr>
-<tr><td><b>D — Durability</b><br/>(Survives crashes)</td><td>Returning "Transfer Complete!" and losing it if the server crashes 1 ms later.</td><td>Write-Ahead Log (WAL) flushed to durable disk (<code>fsync</code>) before acknowledging <code>COMMIT</code>.</td></tr>
-</tbody>
-</table>
-<pre data-lang="SQL"><code>BEGIN;
-  UPDATE accounts SET balance = balance - 100 WHERE id = 'Alice' AND balance &gt;= 100;
-  -- Suppose DB enforces CHECK (balance &gt;= 0) and Bob's UPDATE fails:
-  UPDATE accounts SET balance = balance + 100 WHERE id = 'Bob';
-COMMIT; -- Flushed to WAL on disk before returning success to client!</code></pre></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Tracing a failure and a power outage during Alice -&gt; Bob transfer</h4>
-<ol>
-<li><b>Atomicity in action:</b> Alice has $500, Bob has $200. The app starts <code>BEGIN</code>, updates Alice to $400, and then Bob’s account row turns out to be frozen (or the connection drops). On <code>ROLLBACK</code>, the DB undoes Alice back to $500—money never vanishes into thin air.</li>
-<li><b>Consistency in action:</b> Suppose Alice only had $40 and we try to debit $100. A <code>CHECK (balance &gt;= 0)</code> constraint rejects the update immediately, forcing rollback so the database never enters an illegal state.</li>
-<li><b>Isolation in action:</b> While Alice -&gt; Bob is running, Carol checks total bank funds or initiates a second transfer from Alice. Under proper isolation (or row locking), Carol never sees Alice at $400 while Bob is still at $200, nor can two transfers both pass a $500 check simultaneously and double-spend.</li>
-<li><b>Durability in action:</b> Before PostgreSQL replies <code>COMMIT</code> OK, it writes the transaction record to the sequential Write-Ahead Log (<b>WAL</b>) and flushes to persistent storage. Even if power cuts before the main data pages are written, Postgres replays the WAL on restart and Alice=$400, Bob=$300 is intact.</li>
-</ol></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Atomicity = all or nothing</b> — If Bob’s credit fails, Alice’s debit automatically rolls back.</li><li><b>Consistency = valid invariants</b> — Checks, unique keys, and foreign keys remain unbroken.</li><li><b>Isolation = safe concurrency</b> — MVCC and locks hide partial changes from other transactions.</li><li><b>Durability = WAL on disk</b> — Committed data survives power loss via Write-Ahead Logging.</li></ul>
-</details>
-</div>
-</article><article data-level="Advanced">
-<h3>054 &nbsp;What are isolation levels? <small>Advanced</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p><b>Isolation levels</b> control which concurrent data anomalies a transaction is shielded from—<b>Read Uncommitted, Read Committed, Repeatable Read, and Serializable</b>—trading higher concurrency throughput for stricter consistency guarantees.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p>Running every transaction one-at-a-time (serial) is 100% safe—and horribly slow! Running them with zero protection lets Transaction B read uncommitted junk or change totals mid-query. SQL defines 4 isolation levels based on which concurrency bugs ("anomalies") they forbid:</p>
-<table class="ref">
-<thead><tr><th>Isolation Level</th><th>Dirty Read (uncommitted data)</th><th>Non-Repeatable Read (row changes on re-read)</th><th>Phantom Read (new matching rows appear)</th><th>Notes on PostgreSQL vs MySQL</th></tr></thead>
-<tbody>
-<tr><td><b>Read Uncommitted</b></td><td>Possible (SQL standard)</td><td>Possible</td><td>Possible</td><td>PostgreSQL silently treats this as Read Committed (never dirty-reads!).</td></tr>
-<tr><td><b>Read Committed</b></td><td>Prevented</td><td>Possible</td><td>Possible</td><td><b>PostgreSQL default.</b> Each SQL statement gets a fresh committed snapshot.</td></tr>
-<tr><td><b>Repeatable Read</b></td><td>Prevented</td><td>Prevented</td><td>Prevented in Postgres MVCC / InnoDB gap locks!</td><td><b>MySQL InnoDB default.</b> Note: Postgres Snapshot Isolation still allows <em>Write Skew</em>; throws <code>40001</code> serialization error on concurrent update to same row!</td></tr>
-<tr><td><b>Serializable</b></td><td>Prevented</td><td>Prevented</td><td>Prevented (even Write Skew!)</td><td>Postgres uses SSI (Serializable Snapshot Isolation); apps must retry on <code>SQLState 40001</code>.</td></tr>
-</tbody>
-</table></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Why Read Committed fails on balance check, and what Write Skew is</h4>
-<ol>
-<li><b>Non-repeatable read in Read Committed:</b> Transaction A runs <code>SELECT balance FROM accounts WHERE id=1</code> and sees $500. One millisecond later, Transaction B commits a -$200 withdrawal. Inside the same Transaction A, running that <code>SELECT</code> a second time now sees $300! Under <b>Repeatable Read</b>, Transaction A’s snapshot stays frozen at the start of the transaction, so it keeps seeing $500.</li>
-<li><b>The Write Skew anomaly (why Repeatable Read isn’t Serializable in Postgres):</b> Suppose hospital rules require at least 1 doctor on call. Alice and Bob are both on call. Both open a <code>REPEATABLE READ</code> transaction at the same time: both run <code>SELECT count(*) FROM on_call WHERE shift='night'</code> -&gt; both see <code>2</code>! Alice updates <em>her own</em> row (<code>status='OFF'</code>) and commits. Bob updates <em>his own</em> row (<code>status='OFF'</code>) and commits. Because they touched <b>disjoint rows</b>, Snapshot Isolation allows both commits—leaving <b>0 doctors on call</b>!</li>
-<li><b>How Serializable fixes Write Skew:</b> Under <code>SERIALIZABLE</code>, PostgreSQL detects the read-write dependency cycle (both read the count that the other invalidated) and aborts Bob’s commit with <code>ERROR: could not serialize access due to read/write dependencies</code> (<code>40001</code>), so Bob retries and sees only 1 doctor left!</li>
-</ol></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Four standard levels</b> — Read Uncommitted &lt; Read Committed &lt; Repeatable Read &lt; Serializable.</li><li><b>Engine defaults differ</b> — PostgreSQL defaults to Read Committed; MySQL InnoDB to Repeatable Read.</li><li><b>MVCC snapshots</b> — Readers don’t block writers and writers don’t block readers.</li><li><b>Write skew needs Serializable</b> — Snapshot isolation misses disjoint-row checks; use <code>SERIALIZABLE</code> or locks.</li><li><b>Retry serialization errors</b> — Handle transient <code>SQLState 40001</code> conflicts cleanly.</li></ul>
-</details>
-</div>
-</article><article data-level="Advanced">
-<h3>055 &nbsp;How do you prevent lost updates? <small>Advanced</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>Prevent lost updates—where two concurrent writes overwrite each other—using <b>atomic SQL updates</b> (<code>col = col - 1</code>), <b>optimistic locking</b> with a JPA <code>@Version</code> column, or <b>pessimistic row locks</b> via <code>SELECT ... FOR UPDATE</code>.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p>Why isn’t regular JPA <code>findById()</code> + <code>save()</code> safe under concurrency? Because under Read Committed, Thread 1 reads <code>stock = 5</code>, Thread 2 reads <code>stock = 5</code>, Thread 1 saves <code>4</code>, and Thread 2 saves <code>4</code>—two items sold, stock only dropped by 1! You must never overwrite a row blindly based on a value you read earlier without checking or locking it.</p>
-<table class="ref">
-<thead><tr><th>Strategy</th><th>SQL / JPA Mechanism</th><th>Best When</th></tr></thead>
-<tbody>
-<tr><td><b>1. Atomic SQL update</b></td><td><code>UPDATE inventory SET qty = qty - :n WHERE sku = :s AND qty &gt;= :n</code></td><td>Simple counters, stock decrements, balance checks—fastest, 1 round-trip!</td></tr>
-<tr><td><b>2. Optimistic locking</b></td><td>JPA <code>@Version</code> adds <code>AND version = :oldVer</code>; throws <code>OptimisticLockException</code> if 0 rows updated</td><td>Low contention, or across user HTTP think-time (edit form loaded -&gt; submitted minutes later).</td></tr>
-<tr><td><b>3. Pessimistic locking</b></td><td><code>SELECT * FROM accounts WHERE id = ? FOR UPDATE</code> (<code>@Lock(PESSIMISTIC_WRITE)</code>)</td><td>High contention on hot rows or multi-step checks inside a short DB transaction.</td></tr>
-</tbody>
-</table>
-<pre data-lang="Java"><code>// Optimistic locking with JPA @Version
-@Entity
-public class Wallet {
-    @Id private Long id;
-    private long balanceCents;
-    @Version private long version; // Hibernate checks: UPDATE wallet SET balance=?, version=version+1 WHERE id=? AND version=?
-}</code></pre></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Comparing all 3 fixes on a last-item flash sale</h4>
-<ol>
-<li><b>With Optimistic Locking (<code>@Version</code>):</b> Stock is <code>qty=1, version=7</code>. User A and User B both load <code>version=7</code>. User A’s commit executes <code>UPDATE ... SET qty=0, version=8 WHERE id=10 AND version=7</code> -&gt; 1 row updated (succeeds!). User B’s commit runs <code>WHERE id=10 AND version=7</code> -&gt; <b>0 rows updated!</b> Hibernate throws <code>ObjectOptimisticLockingFailureException</code> -&gt; User B gets <code>409 Conflict</code> ("Item just sold out") without corrupting stock!</li>
-<li><b>With Pessimistic Locking (<code>FOR UPDATE</code>):</b> User A runs <code>SELECT ... FOR UPDATE</code>, acquiring a row-level exclusive write lock in PostgreSQL. User B’s <code>SELECT ... FOR UPDATE</code> pauses cleanly at the database until User A commits, then User B sees <code>qty = 0</code> directly without wasting work that rolls back! (Always acquire <code>FOR UPDATE</code> locks in consistent ID order to avoid DB deadlocks, or use <code>SKIP LOCKED</code> for worker queues.)</li>
-<li><b>With Atomic Conditional Update:</b> For pure decrement, <code>UPDATE items SET qty = qty - 1 WHERE id = 10 AND qty &gt;= 1</code> returns <code>rowsAffected = 1</code> for User A and <code>0</code> for User B—zero Java-side race, zero explicit read needed!</li>
-</ol></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Plain read-then-save loses edits</b> — Two Read Committed transactions overwrite each other silently.</li><li><b>Atomic relative SQL</b> — Use <code>SET qty = qty - 1 WHERE qty &gt;= 1</code> for counters/stock.</li><li><b>Optimistic (@Version)</b> — Great for low contention; rejects stale edits with <code>409</code>/retry.</li><li><b>Pessimistic (FOR UPDATE)</b> — Locks hot rows inside short transactions; lock in ID order.</li></ul>
-</details>
-</div>
-</article><article data-level="Intermediate">
-<h3>056 &nbsp;How does HikariCP help? <small>Intermediate</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p><b>HikariCP</b> is a high-performance JDBC connection pool that reuses pre-opened database connections instead of paying TCP/TLS/auth setup per query. Keeping pools compact (often 10–20 connections) maximizes throughput by avoiding database CPU context-switching.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p>Think of HikariCP like a taxi stand outside a hotel. Instead of building a new car from scratch every time a guest wants a 10 ms ride (creating a raw JDBC connection), 15 cars sit idling ready at the curb: a request borrows a car, runs its fast SQL query, and drops the car right back at the stand for the next request.</p>
-<p><strong>Why smaller pools beat huge pools (Official HikariCP Pool Sizing Wiki):</strong> Databases only have a fixed number of CPU cores and disk IOPS. If 200 app connections execute queries simultaneously against an 8-core Postgres server, Postgres spends more CPU context-switching 200 backend processes and fighting over internal buffer locks than running SQL! Keeping the pool near ~10–20 per service (while keeping total connections across all pods within DB <code>max_connections</code>) maximizes throughput via queuing inside HikariCP rather than thrashing Postgres.</p>
-<table class="ref">
-<thead><tr><th>Key HikariCP Property</th><th>Default / Good Production Setting</th><th>Why It Matters</th></tr></thead>
-<tbody>
-<tr><td><code>maximum-pool-size</code></td><td>10–20 (measure &amp; check <code>pods * pool &lt; DB max_connections</code>!)</td><td>Caps simultaneous DB work; prevents DB overload.</td></tr>
-<tr><td><code>connection-timeout</code></td><td><code>30000</code> ms (often lowered to <code>3000–5000</code> ms)</td><td>Fail fast with <code>SQLTransientConnectionException</code> instead of hanging requests forever.</td></tr>
-<tr><td><code>max-lifetime</code></td><td><code>1800000</code> ms (30 min) — set 2–5 min <em>shorter</em> than DB/NAT idle timeout!</td><td>Gracefully retires old connections before DB/firewall silently drops the TCP socket.</td></tr>
-<tr><td><code>leak-detection-threshold</code></td><td>e.g. <code>5000</code> ms in dev/staging</td><td>Logs a stack trace warning if code borrows a connection and holds it too long without closing!</td></tr>
-</tbody>
-</table></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Diagnosing HikariCP pool exhaustion</h4>
-<ol>
-<li><b>Symptom in logs:</b> Users see 500 errors with <code>HikariPool-1 - Connection is not available, request timed out after 30000ms</code>.</li>
-<li><b>Wrong reaction:</b> Increasing <code>maximum-pool-size</code> from 10 to 100 blindly! Why? Let’s check Micrometer metrics (<code>hikaricp.connections.active</code>, <code>pending</code>, <code>usage</code>). Usually 10 connections didn’t run out because queries were busy—they ran out because:
-  <ul>
-    <li>A service called a slow external HTTP API <b>inside</b> a <code>@Transactional</code> method, holding a DB connection hostage for 10 seconds while doing zero SQL!</li>
-    <li>Or an unindexed table scan caused every query to jump from 2 ms to 2,000 ms (if 10 connections each take 2s, throughput drops to 5 req/s!).</li>
-    <li>Or <code>open-in-view=true</code> kept connections leased during slow client JSON streaming.</li>
-  </ul>
-</li>
-<li><b>Real fix:</b> Turn on <code>leak-detection-threshold</code> to find code holding connections too long, move HTTP calls outside <code>@Transactional</code>, disable OSIV, and fix the slow SQL query—then 10–15 connections handle thousands of requests per second effortlessly!</li>
-</ol></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Reuses open connections</b> — Eliminates per-query connection handshake overhead.</li><li><b>Smaller pools run faster</b> — Avoids DB CPU thrashing; size around 10–20 per app instance.</li><li><b>Check total pod connections</b> — Keep <code>pods * poolSize</code> safely below DB <code>max_connections</code>.</li><li><b>Keep transactions short</b> — Never make external HTTP calls while holding a Hikari connection.</li><li><b>Tune timeouts &amp; lifetime</b> — Set <code>maxLifetime</code> shorter than DB/NAT idle kills.</li></ul>
-</details>
-</div>
-</article><article data-level="Intermediate">
-<h3>057 &nbsp;PostgreSQL, MySQL or MongoDB? <small>Intermediate</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>Choose <b>PostgreSQL</b> or <b>MySQL</b> for structured relational data needing joins, constraints, and multi-row ACID transactions (PostgreSQL adds rich indexing and <code>JSONB</code>), and <b>MongoDB</b> for self-contained, varying-shape documents accessed without heavy joins.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p>Don’t pick a database just because it’s trendy—pick the one that matches the <em>shape of your data</em> and how you query and update it!</p>
-<table class="ref">
-<thead><tr><th>Feature</th><th>PostgreSQL</th><th>MySQL (InnoDB)</th><th>MongoDB</th></tr></thead>
-<tbody>
-<tr><td>Data model</td><td>Relational tables + native <code>JSONB</code></td><td>Relational tables + JSON support</td><td>BSON Documents (nested objects/arrays)</td></tr>
-<tr><td>ACID transactions</td><td>Full multi-table ACID</td><td>Full multi-table ACID (InnoDB)</td><td>Atomic per-document; multi-doc TX supported since 4.0 (extra overhead)</td></tr>
-<tr><td>Joins &amp; complex SQL</td><td><b>Best-in-class</b> (window functions, partial/GIN indexes, CTEs)</td><td>Strong relational joins (fewer index types than PG)</td><td>Limited (<code>$lookup</code> is weaker than SQL joins; prefer embedding)</td></tr>
-<tr><td>Schema</td><td>Strict enforced schema (plus flexible <code>JSONB</code>!)</td><td>Strict enforced schema</td><td>Flexible schema (validation optional)</td></tr>
-<tr><td>Great fit</td><td>Core transactional apps, fintech/ledgers, hybrid relational + JSON</td><td>High-read web apps, existing MySQL ops expertise</td><td>Product catalogs with dynamic specs, CMS, telemetry/logs</td></tr>
-</tbody>
-</table></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Choosing PostgreSQL vs MongoDB for an E-Commerce Platform</h4>
-<ol>
-<li><b>Orders, Payments &amp; Inventory -&gt; PostgreSQL:</b> An order links to a customer, line items, invoices, and refunds, needs strict <code>DECIMAL</code> money types, foreign keys, multi-row ACID updates, and accounting queries with window functions. PostgreSQL fits natively—and if an order needs to store variable gateway webhook metadata, a <code>JSONB</code> column handles that too without needing a separate NoSQL database!</li>
-<li><b>Dynamic Product Catalog / CMS -&gt; MongoDB (or PG JSONB):</b> Laptops have <code>ram_gb</code> and <code>cpu</code>, while shirts have <code>size</code> and <code>fabric</code>, and you always load the entire product page in one read without joining 10 attribute tables. Storing each product as one self-contained MongoDB document matches the access pattern cleanly.</li>
-<li><b>Trap to avoid:</b> Putting highly relational financial data into MongoDB and recreating joins in Java application code (which becomes slower and loses transactional integrity), OR creating 30 sparse EAV tables in SQL for unstructured documents when <code>JSONB</code> or a document store works cleanly.</li>
-</ol></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Relational = PostgreSQL / MySQL</b> — Best for joins, foreign keys, ledgers, and multi-row ACID.</li><li><b>PostgreSQL versatility</b> — Rich SQL, window functions, partial/GIN indexes, plus <code>JSONB</code>.</li><li><b>MySQL strengths</b> — Fast clustered primary-key lookups and mature InnoDB ops.</li><li><b>MongoDB = document aggregates</b> — Fits nested, evolving schemas fetched as whole documents.</li></ul>
-</details>
-</div>
-</article>
+<section id="s7"><h2>Database</h2>
 <article id="s7-q10" data-level="Intermediate">
-<h3>107 &nbsp;SQL vs NoSQL: which one to use when, advantages, and limitations? <small>Intermediate</small></h3>
+<h3>107 &nbsp;SQL vs NoSQL <small>Intermediate</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
 <div class="ir mask"><p>Use <strong>SQL</strong> (relational) when you need structured schemas, complex joins, and strong ACID transactions (e.g., orders, banking, ERP). Use <strong>NoSQL</strong> when you need flexible schemas, massive horizontal write scaling, or specialized access patterns like key-value caching, documents, wide-column time series, or graphs.</p></div>
@@ -6784,97 +6535,11 @@ public class Wallet {
 </details>
 </div>
 </article>
-<div class="subhead" id="s7-sql">SQL</div>
-<article id="s7-q8" data-level="Beginner">
-<h3>058 &nbsp;INNER JOIN or LEFT JOIN? <small>Beginner</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p><code>INNER JOIN</code> returns only rows with matches in both tables. <code>LEFT JOIN</code> returns all rows from the left table and fills missing right-table columns with <code>NULL</code>.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p>Imagine two lists: <code>customers</code> (Alice, Bob, Charlie) and <code>orders</code> (Alice has 2 orders, Bob has 0 orders, Charlie has 1 order). If you want "customers who have placed orders", use <code>INNER JOIN</code> (Bob disappears). If you want "all customers and their order counts, including Bob with 0", use <code>LEFT JOIN</code> (Bob stays, with <code>NULL</code> on the order side).</p>
-<figure class="diagram"><figcaption>Diagram: INNER JOIN vs LEFT JOIN + The WHERE vs ON Trap</figcaption>
-<svg viewBox="0 0 760 155" role="img" aria-label="INNER JOIN intersection vs LEFT JOIN keeping all left rows">
-  <rect x="16" y="16" width="230" height="122" class="svg-box" rx="8"/>
-  <text x="131" y="38" text-anchor="middle" class="svg-title">INNER JOIN</text>
-  <text x="131" y="64" text-anchor="middle" class="svg-mono">Alice -&gt; Ord #1, #2</text>
-  <text x="131" y="84" text-anchor="middle" class="svg-mono">Charlie -&gt; Ord #3</text>
-  <text x="131" y="114" text-anchor="middle" class="svg-sub">(Bob dropped — no orders)</text>
-
-  <rect x="265" y="16" width="230" height="122" class="svg-box-ok" rx="8"/>
-  <text x="380" y="38" text-anchor="middle" class="svg-title">LEFT JOIN</text>
-  <text x="380" y="64" text-anchor="middle" class="svg-mono">Alice -&gt; Ord #1, #2</text>
-  <text x="380" y="84" text-anchor="middle" class="svg-mono">Bob   -&gt; NULL</text>
-  <text x="380" y="104" text-anchor="middle" class="svg-mono">Charlie -&gt; Ord #3</text>
-  <text x="380" y="124" text-anchor="middle" class="svg-sub">All left rows preserved!</text>
-
-  <rect x="514" y="16" width="230" height="122" class="svg-box-warn" rx="8"/>
-  <text x="629" y="38" text-anchor="middle" class="svg-title">COUNT(*) vs COUNT(col)!</text>
-  <text x="629" y="66" text-anchor="middle" class="svg-mono">COUNT(*) on Bob = 1 (!)</text>
-  <text x="629" y="86" text-anchor="middle" class="svg-mono">COUNT(o.id) on Bob = 0</text>
-  <text x="629" y="114" text-anchor="middle" class="svg-sub">COUNT(*) counts NULL row;</text>
-  <text x="629" y="130" text-anchor="middle" class="svg-sub">COUNT(o.id) skips NULLs!</text>
-</svg>
-</figure>
-<pre data-lang="SQL"><code>-- Keep ALL customers, counting only their PAID orders (put filter in ON, not WHERE!)
-SELECT c.id, c.name, COUNT(o.id) AS paid_orders
-FROM customers c
-LEFT JOIN orders o
-  ON o.customer_id = c.id AND o.status = 'PAID'
-GROUP BY c.id, c.name;</code></pre></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Two classic LEFT JOIN bugs in interviews</h4>
-<ol>
-<li><b>Bug 1 — Filtering the right table in <code>WHERE</code>:</b> If you write <code>FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.status = 'PAID'</code>, Bob’s row initially arrives from the <code>LEFT JOIN</code> with <code>o.status = NULL</code>. Then the <code>WHERE</code> clause checks <code>NULL = 'PAID'</code> (which is unknown/falsy) and throws Bob out! Moving <code>AND o.status = 'PAID'</code> into the <code>ON</code> clause matches only paid orders during the join while still keeping Bob with <code>NULL</code>.</li>
-<li><b>Bug 2 — <code>COUNT(*)</code> returning 1 instead of 0:</b> Because Bob exists as one row <code>(Bob, NULL)</code>, <code>COUNT(*)</code> returns <code>1</code>! Counting a non-nullable right column like <code>COUNT(o.id)</code> ignores <code>NULL</code> and correctly returns <code>0</code>.</li>
-<li><b>Anti-join trick:</b> To find customers with <em>zero</em> orders, use <code>LEFT JOIN orders o ON ... WHERE o.id IS NULL</code> (or <code>NOT EXISTS (...)</code>, which handles NULLs safely unlike <code>NOT IN</code>).</li>
-</ol></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>INNER = intersection</b> — Drops rows from either side that have no match.</li><li><b>LEFT = keep all left rows</b> — Preserves unmatched left rows with <code>NULL</code> right columns.</li><li><b>Put right filters in ON</b> — Filtering right columns in <code>WHERE</code> drops <code>NULL</code>s like an inner join.</li><li><b>COUNT(col) vs COUNT(*)</b> — Use <code>COUNT(right.id)</code> so unmatched rows count as 0, not 1.</li></ul>
-</details>
-</div>
-</article>
-<article id="s7-q9" data-level="Intermediate">
-<h3>059 &nbsp;How do you find the second-highest distinct salary? <small>Intermediate</small></h3>
-<div class="answer">
-<h4>Interview-ready answer</h4>
-<div class="ir mask"><p>Find the second-highest distinct salary using <code>SELECT MAX(salary) FROM employees WHERE salary &lt; (SELECT MAX(salary) FROM employees)</code>, or generalize to N-th highest using the <code>DENSE_RANK()</code> window function.</p></div>
-<details>
-<summary>Detailed explanation</summary>
-<div class="basics mask"><p>Why do so many candidates trip on this classic SQL question? Two reasons: <b>ties</b> and <b>empty/single-row tables</b>! Suppose salaries are <code>[100, 100, 80]</code>. If you simply sort descending and grab row #2 with <code>LIMIT 1 OFFSET 1</code>, you get <code>100</code> instead of <code>80</code>! Using <code>DISTINCT</code>, a <code>MAX</code> subquery, or <code>DENSE_RANK()</code> avoids the tie bug cleanly.</p>
-<table class="ref">
-<thead><tr><th>Approach</th><th>SQL Query</th><th>Handles Ties?</th><th>Returns NULL if &lt;2 Distinct?</th></tr></thead>
-<tbody>
-<tr><td><b>1. Subquery <code>MAX</code></b></td><td><code>SELECT MAX(salary) FROM emp WHERE salary &lt; (SELECT MAX(salary) FROM emp);</code></td><td><b>Yes!</b></td><td><b>Yes</b> (<code>MAX</code> of empty set is <code>NULL</code>!)</td></tr>
-<tr><td><b>2. <code>DISTINCT + OFFSET</code></b></td><td><code>SELECT DISTINCT salary FROM emp ORDER BY salary DESC LIMIT 1 OFFSET 1;</code></td><td><b>Yes!</b></td><td>Returns 0 rows (wrap in scalar subquery for <code>NULL</code>).</td></tr>
-<tr><td><b>3. <code>DENSE_RANK()</code> (N-th generic!)</b></td><td><code>SELECT DISTINCT salary FROM (SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) r FROM emp) t WHERE r = 2;</code></td><td><b>Yes!</b></td><td>Returns 0 rows (easy to generalize to N-th!).</td></tr>
-</tbody>
-</table>
-<pre data-lang="SQL"><code>-- Cleanest general approach for N-th highest distinct salary (here N = 2):
-WITH ranked AS (
-    SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) AS rnk
-    FROM employees
-)
-SELECT MAX(salary) AS second_highest_salary -- MAX() ensures 1 row (NULL if &lt; 2 distinct!)
-FROM ranked
-WHERE rnk = 2;</code></pre></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Tracing <code>RANK()</code> vs <code>DENSE_RANK()</code> vs <code>ROW_NUMBER()</code> on ties</h4>
-<p>Suppose table <code>employees</code> has four salaries: <code>120, 120, 95, 70</code>.</p>
-<ol>
-<li><b><code>ROW_NUMBER()</code> gives <code>1, 2, 3, 4</code>:</b> Row 2 is <code>120</code> — wrong!</li>
-<li><b><code>RANK()</code> gives <code>1, 1, 3, 4</code>:</b> Notice <code>RANK()</code> leaves a gap after the tie and jumps straight to <code>3</code>! Filtering <code>WHERE rnk = 2</code> returns <b>nothing</b> — wrong!</li>
-<li><b><code>DENSE_RANK()</code> gives <code>1, 1, 2, 3</code>:</b> No gaps! Both <code>120</code> rows get rank <code>1</code>, and <code>95</code> gets rank <code>2</code>. Filtering <code>WHERE rnk = 2</code> + <code>MAX(salary)</code> returns <code>95</code>!</li>
-<li><b>What if every employee earns <code>120</code> (no second distinct salary)?</b> No rows have <code>rnk = 2</code>. Wrapping in <code>SELECT MAX(salary)</code> returns a single row with <code>NULL</code> instead of an empty result set (matching LeetCode #176 and standard reporting APIs). And for simple 2nd-highest only, <code>WHERE salary &lt; (SELECT MAX(salary) FROM employees)</code> executes in just two fast index/scan passes with zero sorting!</li>
-</ol></div>
-<h4>Key points to remember</h4>
-<ul class="mask"><li><b>Handle duplicate top ties</b> — <code>[100, 100, 80]</code> has second-highest distinct salary <code>80</code>.</li><li><b>MAX &lt; MAX is simplest</b> — Handles ties and returns <code>NULL</code> cleanly when &lt; 2 salaries exist.</li><li><b>DENSE_RANK for N-th</b> — Ranks distinct ties without gaps unlike <code>RANK()</code>.</li><li><b>Index speeds lookup</b> — A descending index on <code>salary</code> avoids full table sorts.</li></ul>
-</details>
-</div>
-</article>
 <article id="s7-q11" data-level="Beginner">
-<h3>119 &nbsp;SQL command types (DDL/DML/DQL/DCL/TCL) &amp; DELETE vs TRUNCATE vs DROP <small>Beginner</small></h3>
+<h3>119 &nbsp;SQL command types (DDL/DML/DQL/DCL/TCL) <small>Beginner</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
-<div class="ir mask"><p>SQL splits into DDL (schema), DML (rows), DQL (<code>SELECT</code>), DCL (permissions), and TCL (transactions). <code>DELETE</code> removes selected rows and can be rolled back; <code>TRUNCATE</code> quickly empties all rows keeping the structure; <code>DROP</code> removes the table structure and data permanently.</p></div>
+<div class="ir mask"><p>SQL commands are grouped into five categories: <b>DDL</b> (schema structure), <b>DML</b> (row data changes), <b>DQL</b> (querying with <code>SELECT</code>), <b>DCL</b> (access permissions), and <b>TCL</b> (transaction control).</p></div>
 <details>
 <summary>Detailed explanation</summary>
 <div class="basics mask"><table class="mask"><tr><th>Category</th><th>Commands</th><th>Purpose</th></tr>
@@ -6883,14 +6548,145 @@ WHERE rnk = 2;</code></pre></div>
 <tr><td><b>DQL</b> (Query)</td><td><code>SELECT</code></td><td>Retrieve data from tables</td></tr>
 <tr><td><b>DCL</b> (Control)</td><td><code>GRANT</code>, <code>REVOKE</code></td><td>Manage user access permissions</td></tr>
 <tr><td><b>TCL</b> (Transaction)</td><td><code>COMMIT</code>, <code>ROLLBACK</code>, <code>SAVEPOINT</code></td><td>Control transaction boundaries</td></tr></table>
-<table class="mask"><tr><th>Command</th><th>Type</th><th><code>WHERE</code> clause?</th><th>Rollback?</th><th>Table Structure</th></tr>
+<p><b>Primary Key vs Foreign Key &amp; Self Join:</b> A Primary Key uniquely identifies each row (non-null). A Foreign Key references another table’s Primary Key to enforce referential integrity. A <b>Self Join</b> joins a table to itself (e.g., matching each employee row to their manager’s row).</p></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>DDL = schema</b> — <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, <code>TRUNCATE</code> define or change structure.</li><li><b>DML = rows</b> — <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> modify table data.</li><li><b>DQL = reads</b> — <code>SELECT</code> retrieves data without modifying it.</li><li><b>DCL &amp; TCL = access &amp; transactions</b> — <code>GRANT</code>/<code>REVOKE</code> for permissions; <code>COMMIT</code>/<code>ROLLBACK</code>/<code>SAVEPOINT</code> for transactions.</li></ul>
+</details>
+</div>
+</article>
+<article id="s7-q12" data-level="Beginner">
+<h3>120 &nbsp;DELETE vs TRUNCATE vs DROP <small>Beginner</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p><code>DELETE</code> removes selected rows and can be rolled back; <code>TRUNCATE</code> quickly empties all rows while keeping the table structure; <code>DROP</code> removes both the table structure and its data permanently.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><table class="mask"><tr><th>Command</th><th>Type</th><th><code>WHERE</code> clause?</th><th>Rollback?</th><th>Table Structure</th></tr>
 <tr><td><code>DELETE</code></td><td>DML</td><td>Yes</td><td>Yes (in txn)</td><td>Kept</td></tr>
 <tr><td><code>TRUNCATE</code></td><td>DDL</td><td>No (all rows)</td><td>No in MySQL/Oracle*</td><td>Kept</td></tr>
 <tr><td><code>DROP</code></td><td>DDL</td><td>No</td><td>No in MySQL/Oracle*</td><td>Deleted</td></tr></table>
-<p><i>*PostgreSQL uniquely supports transactional DDL, so even <code>TRUNCATE</code>/<code>DROP</code> can roll back inside a Postgres transaction.</i></p>
-<p><b>Primary Key vs Foreign Key &amp; Self Join:</b> A Primary Key uniquely identifies each row (non-null). A Foreign Key references another table’s Primary Key to enforce referential integrity. A <b>Self Join</b> joins a table to itself (e.g., matching each employee row to their manager’s row).</p></div>
+<p><i>*PostgreSQL uniquely supports transactional DDL, so even <code>TRUNCATE</code>/<code>DROP</code> can roll back inside a Postgres transaction.</i></p></div>
 <h4>Key points to remember</h4>
 <ul class="mask"><li><b>DELETE = row-by-row DML</b> — Fires triggers and allows <code>WHERE</code>.</li><li><b>TRUNCATE = fast reset</b> — Empties table pages without row-by-row logging.</li><li><b>DROP = gone completely</b> — Removes data, indexes, and table definition.</li></ul>
+</details>
+</div>
+</article>
+<article id="s7-q13" data-level="Beginner">
+<h3>121 &nbsp;Explain index in database <small>Beginner</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>A database <b>index</b> is a separate sorted lookup structure (usually a <b>B-tree</b>) built on one or more table columns with pointers to the actual rows. It speeds up reads from a full table scan <b>O(N)</b> to roughly <b>O(log N)</b> lookups, at the cost of extra disk space and slightly slower writes (<code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>).</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p>Think of the index at the back of a textbook. Without an index, finding every mention of a term forces the database to read every row page by page (a <b>Sequential / Full Table Scan</b>). With an index, it jumps straight through a small sorted tree to the exact row locations.</p>
+<pre data-lang="SQL"><code>CREATE INDEX idx_users_email ON users (email);
+
+-- Uses idx_users_email instead of scanning the entire table:
+SELECT id, name FROM users WHERE email = 'alice@example.com';</code></pre>
+<table class="ref">
+<thead><tr><th>Index Type</th><th>Best For</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><b>B-tree</b> (default)</td><td>Equality (<code>=</code>), ranges (<code>&lt;</code>, <code>&gt;</code>, <code>BETWEEN</code>), <code>ORDER BY</code></td><td>Used by default in PostgreSQL and MySQL (InnoDB).</td></tr>
+<tr><td><b>Unique / Primary Key</b></td><td>IDs, emails, preventing duplicates</td><td>Automatically created when you define a <code>PRIMARY KEY</code> or <code>UNIQUE</code> constraint.</td></tr>
+<tr><td><b>Composite</b></td><td>Queries filtering on multiple columns together</td><td>Follows the <b>leftmost-prefix rule</b>: <code>(a, b)</code> helps <code>a</code> and <code>(a, b)</code>, not <code>b</code> alone.</td></tr>
+<tr><td><b>Hash</b></td><td>Exact equality (<code>=</code>) only</td><td>Does not support range queries or sorting.</td></tr>
+</tbody>
+</table>
+<p><b>Trade-offs &amp; when not to index:</b> Every index takes extra disk/memory and must be updated whenever a row is inserted, updated, or deleted. Avoid over-indexing write-heavy tables, very small tables, or low-cardinality columns (like a boolean <code>is_active</code> column) where the planner will likely scan the table anyway.</p></div>
+<div class="walk mask"><h4>Detailed example walkthrough · Finding one user among 10 million rows</h4>
+<ol>
+<li><b>Without an index:</b> <code>WHERE email = 'alice@example.com'</code> scans up to 10,000,000 rows page by page to find a single match (or verify no match exists).</li>
+<li><b>With a B-tree index:</b> Even with 10 million rows, a B-tree is typically only 3–4 levels deep—the database checks the root page, follows 2 internal branch pages, lands on the leaf node for <code>'alice@example.com'</code>, and fetches that single row directly.</li>
+<li><b>Verify with <code>EXPLAIN ANALYZE</code>:</b> Always check the query plan to confirm the database uses an <code>Index Scan</code> instead of a <code>Seq Scan</code>.</li>
+</ol></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Faster reads, slower writes</b> — Indexes speed up <code>SELECT</code>/<code>WHERE</code>/<code>JOIN</code>/<code>ORDER BY</code>, but add work on <code>INSERT</code>/<code>UPDATE</code>/<code>DELETE</code>.</li><li><b>B-tree is the default</b> — Supports both exact lookups and range queries in <b>O(log N)</b>.</li><li><b>Leftmost-prefix rule</b> — A composite index <code>(A, B)</code> serves queries on <code>A</code> and <code>(A, B)</code>, not <code>B</code> alone.</li><li><b>Don’t over-index</b> — Index high-selectivity columns used in frequent queries and confirm with <code>EXPLAIN ANALYZE</code>.</li></ul>
+</details>
+</div>
+</article>
+<article id="s7-q14" data-level="Beginner">
+<h3>122 &nbsp;Join and its types <small>Beginner</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>A SQL <b>JOIN</b> combines rows from two or more tables based on a related column (usually a foreign key). The main types are <b>INNER JOIN</b> (matches only), <b>LEFT JOIN</b> (all left + matching right), <b>RIGHT JOIN</b> (all right + matching left), <b>FULL OUTER JOIN</b> (all rows from both), <b>CROSS JOIN</b> (Cartesian product), and <b>SELF JOIN</b> (a table joined with itself).</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p>Data in relational databases is split across normalized tables to avoid duplication (for example, <code>customers</code> and <code>orders</code>). A <code>JOIN</code> stitches those tables back together at query time using a matching condition like <code>c.id = o.customer_id</code>.</p>
+<table class="ref">
+<thead><tr><th>Join Type</th><th>What It Returns</th><th>Unmatched Rows</th><th>Common Use Case</th></tr></thead>
+<tbody>
+<tr><td><b>INNER JOIN</b></td><td>Only rows with a match in <b>both</b> tables</td><td>Excluded</td><td>Customers who have placed at least one order.</td></tr>
+<tr><td><b>LEFT JOIN</b><br/>(<code>LEFT OUTER</code>)</td><td><b>All</b> rows from the left table + matching right rows</td><td>Right columns become <code>NULL</code></td><td>All customers, including those with 0 orders.</td></tr>
+<tr><td><b>RIGHT JOIN</b><br/>(<code>RIGHT OUTER</code>)</td><td><b>All</b> rows from the right table + matching left rows</td><td>Left columns become <code>NULL</code></td><td>Rare—usually rewritten as a <code>LEFT JOIN</code> by swapping table order.</td></tr>
+<tr><td><b>FULL OUTER JOIN</b></td><td><b>All</b> rows from <b>both</b> tables</td><td>Missing side becomes <code>NULL</code></td><td>Reconciling two lists (e.g., finding unmatched rows on either side).</td></tr>
+<tr><td><b>CROSS JOIN</b></td><td>Every row in A paired with every row in B (<code>M × N</code>)</td><td>N/A (no <code>ON</code> clause)</td><td>Generating combinations (e.g., every size × every color).</td></tr>
+<tr><td><b>SELF JOIN</b></td><td>A table joined to <b>itself</b> using two aliases</td><td>Depends on inner/left</td><td>Hierarchical data like employee → manager in one table.</td></tr>
+</tbody>
+</table>
+<pre data-lang="SQL"><code>-- INNER JOIN: only matching customers &amp; orders
+SELECT c.name, o.id FROM customers c INNER JOIN orders o ON c.id = o.customer_id;
+
+-- LEFT JOIN: all customers (NULL order id if none)
+SELECT c.name, o.id FROM customers c LEFT JOIN orders o ON c.id = o.customer_id;
+
+-- RIGHT JOIN: all orders (NULL customer name if unmatched)
+SELECT c.name, o.id FROM customers c RIGHT JOIN orders o ON c.id = o.customer_id;
+
+-- FULL OUTER JOIN: all rows from both tables (not directly supported in MySQL; use UNION)
+SELECT c.name, o.id FROM customers c FULL OUTER JOIN orders o ON c.id = o.customer_id;
+
+-- CROSS JOIN: every possible pair
+SELECT s.size, col.color FROM sizes s CROSS JOIN colors col;
+
+-- SELF JOIN: employee with their manager
+SELECT e.name AS employee, m.name AS manager
+FROM employees e LEFT JOIN employees m ON e.manager_id = m.id;</code></pre>
+<p><i>Classic interview trap (<code>WHERE</code> vs <code>ON</code> with <code>LEFT JOIN</code>):</i> Putting a filter on the right table inside <code>WHERE</code> (like <code>WHERE o.status = 'PAID'</code>) discards the <code>NULL</code> rows and silently turns your <code>LEFT JOIN</code> into an <code>INNER JOIN</code>. Put right-table filters in the <code>ON</code> clause instead if you want to keep unmatched left rows.</p></div>
+<div class="walk mask"><h4>Detailed example walkthrough · Same 2 tables across each join</h4>
+<p>Suppose <code>customers</code> has <b>Alice</b>, <b>Bob</b>, <b>Charlie</b>; and <code>orders</code> has <b>#1 (Alice)</b>, <b>#2 (Charlie)</b>, and orphan <b>#99 (no matching customer)</b>:</p>
+<ol>
+<li><b>INNER JOIN:</b> Returns 2 rows — <code>(Alice, #1)</code> and <code>(Charlie, #2)</code>. Bob and #99 are dropped.</li>
+<li><b>LEFT JOIN:</b> Returns 3 rows — <code>(Alice, #1)</code>, <code>(Bob, NULL)</code>, <code>(Charlie, #2)</code>.</li>
+<li><b>RIGHT JOIN:</b> Returns 3 rows — <code>(Alice, #1)</code>, <code>(Charlie, #2)</code>, <code>(NULL, #99)</code>.</li>
+<li><b>FULL OUTER JOIN:</b> Returns 4 rows — both matches, plus <code>(Bob, NULL)</code> and <code>(NULL, #99)</code>.</li>
+<li><b>CROSS JOIN:</b> Returns <code>3 × 3 = 9</code> rows — every customer paired with every order.</li>
+</ol></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>INNER = intersection</b> — Returns only rows that match in both tables.</li><li><b>LEFT = keep all left</b> — Unmatched right columns are filled with <code>NULL</code> (use <code>WHERE r.id IS NULL</code> to find missing records).</li><li><b>FULL OUTER = union of both</b> — Keeps unmatched rows from both sides (emulate with <code>LEFT JOIN ... UNION RIGHT JOIN</code> in MySQL).</li><li><b>SELF JOIN = alias the same table twice</b> — Great for org charts and parent/child relationships.</li></ul>
+</details>
+</div>
+</article>
+<article data-level="Beginner">
+<h3>053 &nbsp;Explain ACID <small>Beginner</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p><b>ACID</b> guarantees reliable database transactions: <b>Atomicity</b> (debit and credit succeed or roll back together), <b>Consistency</b> (constraints stay valid), <b>Isolation</b> (concurrent transfers don’t interfere), and <b>Durability</b> (committed writes survive crashes via WAL).</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p>Moving money isn’t one step—it’s subtracting $100 from Alice and adding $100 to Bob. Without ACID, a crash or another user reading halfway through could destroy or duplicate money! Here is what each letter prevents:</p>
+<table class="ref">
+<thead><tr><th>ACID Property</th><th>What It Prevents in Our $100 Transfer</th><th>How Databases Enforce It</th></tr></thead>
+<tbody>
+<tr><td><b>A — Atomicity</b><br/>(All or nothing)</td><td>Debiting Alice -$100 and crashing before crediting Bob +$100.</td><td>Undo logs / rollback segments revert Alice’s -$100 if any step fails.</td></tr>
+<tr><td><b>C — Consistency</b><br/>(Valid state to valid state)</td><td>Dropping Alice’s balance to -$50 or breaking foreign keys/constraints.</td><td><code>CHECK (balance &gt;= 0)</code>, <code>NOT NULL</code>, unique/FK constraints + app invariants.</td></tr>
+<tr><td><b>I — Isolation</b><br/>(Concurrent safety)</td><td>Another transfer reading Alice’s balance mid-transfer or causing lost updates.</td><td>MVCC snapshots, row locks (<code>FOR UPDATE</code>), and isolation levels.</td></tr>
+<tr><td><b>D — Durability</b><br/>(Survives crashes)</td><td>Returning "Transfer Complete!" and losing it if the server crashes 1 ms later.</td><td>Write-Ahead Log (WAL) flushed to durable disk (<code>fsync</code>) before acknowledging <code>COMMIT</code>.</td></tr>
+</tbody>
+</table>
+<pre data-lang="SQL"><code>BEGIN;
+  UPDATE accounts SET balance = balance - 100 WHERE id = 'Alice' AND balance &gt;= 100;
+  -- Suppose DB enforces CHECK (balance &gt;= 0) and Bob's UPDATE fails:
+  UPDATE accounts SET balance = balance + 100 WHERE id = 'Bob';
+COMMIT; -- Flushed to WAL on disk before returning success to client!</code></pre></div>
+<div class="walk mask"><h4>Detailed example walkthrough · Tracing a failure and a power outage during Alice -&gt; Bob transfer</h4>
+<ol>
+<li><b>Atomicity in action:</b> Alice has $500, Bob has $200. The app starts <code>BEGIN</code>, updates Alice to $400, and then Bob’s account row turns out to be frozen (or the connection drops). On <code>ROLLBACK</code>, the DB undoes Alice back to $500—money never vanishes into thin air.</li>
+<li><b>Consistency in action:</b> Suppose Alice only had $40 and we try to debit $100. A <code>CHECK (balance &gt;= 0)</code> constraint rejects the update immediately, forcing rollback so the database never enters an illegal state.</li>
+<li><b>Isolation in action:</b> While Alice -&gt; Bob is running, Carol checks total bank funds or initiates a second transfer from Alice. Under proper isolation (or row locking), Carol never sees Alice at $400 while Bob is still at $200, nor can two transfers both pass a $500 check simultaneously and double-spend.</li>
+<li><b>Durability in action:</b> Before PostgreSQL replies <code>COMMIT</code> OK, it writes the transaction record to the sequential Write-Ahead Log (<b>WAL</b>) and flushes to persistent storage. Even if power cuts before the main data pages are written, Postgres replays the WAL on restart and Alice=$400, Bob=$300 is intact.</li>
+</ol></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Atomicity = all or nothing</b> — If Bob’s credit fails, Alice’s debit automatically rolls back.</li><li><b>Consistency = valid invariants</b> — Checks, unique keys, and foreign keys remain unbroken.</li><li><b>Isolation = safe concurrency</b> — MVCC and locks hide partial changes from other transactions.</li><li><b>Durability = WAL on disk</b> — Committed data survives power loss via Write-Ahead Logging.</li></ul>
 </details>
 </div>
 </article>
@@ -7327,6 +7123,43 @@ jcmd &lt;pid&gt; VM.native_memory summary          # check off-heap/Direct buffe
 <section id="s10"><h2>DevOps &amp; Testing</h2>
 <div class="subhead" id="s10-docker">Docker</div>
 <article data-level="Beginner">
+<h3>137 &nbsp;What is Docker? <small>Beginner</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p><b>Docker</b> is a containerization platform that packages an application along with its runtime, libraries, and configuration into a lightweight, portable unit called a <b>container</b>. It solves the "works on my machine" problem by running identically across laptops, CI, and production while sharing the host OS kernel (making containers much faster and lighter than VMs).</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p>Think of a <b>shipping container</b>: before shipping containers existed, movers packed each item differently for ships, trains, and trucks. Docker puts your app, its exact Java/Node/Python version, dependencies, and config into one standardized box that runs the exact same way everywhere.</p>
+<table class="ref">
+<thead><tr><th>Core Concept</th><th>What It Is</th><th>Analogy</th></tr></thead>
+<tbody>
+<tr><td><b>Dockerfile</b></td><td>Text file with step-by-step build instructions (<code>FROM</code>, <code>COPY</code>, <code>RUN</code>, <code>CMD</code>).</td><td>Recipe</td></tr>
+<tr><td><b>Docker Image</b></td><td>Read-only, layered template built from a Dockerfile.</td><td>Blueprint / class</td></tr>
+<tr><td><b>Docker Container</b></td><td>Running (isolated) instance of an image with its own thin writable layer.</td><td>Running house / object</td></tr>
+<tr><td><b>Docker Registry</b></td><td>Storage for images (e.g., Docker Hub, AWS ECR, GHCR).</td><td>App store for images</td></tr>
+<tr><td><b>Volume</b></td><td>Persistent storage mounted into a container so data survives restarts.</td><td>External hard drive</td></tr>
+</tbody>
+</table>
+<table class="ref">
+<thead><tr><th>Aspect</th><th>Docker Container</th><th>Virtual Machine (VM)</th></tr></thead>
+<tbody>
+<tr><td><b>OS Kernel</b></td><td>Shares the host OS kernel</td><td>Includes its own full Guest OS</td></tr>
+<tr><td><b>Size</b></td><td>Tens to hundreds of MB</td><td>Several GB</td></tr>
+<tr><td><b>Startup Time</b></td><td>Milliseconds to ~1–2 seconds</td><td>Tens of seconds to minutes</td></tr>
+<tr><td><b>Isolation</b></td><td>Process-level (namespaces + cgroups)</td><td>Hardware-level (hypervisor)</td></tr>
+</tbody>
+</table>
+<pre data-lang="bash"><code># Build an image from the current directory's Dockerfile
+docker build -t my-app:1.0 .
+
+# Run a container mapping host port 8080 -&gt; container port 8080
+docker run -d -p 8080:8080 --name my-app my-app:1.0</code></pre></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Solves "works on my machine"</b> — Bundles app + runtime + dependencies into one portable image.</li><li><b>Image vs Container</b> — An image is a read-only template; a container is a running instance of it.</li><li><b>Lighter than VMs</b> — Containers share the host OS kernel via Linux namespaces (isolation) and cgroups (CPU/memory limits).</li><li><b>Ephemeral by default</b> — Use volumes or external DBs for data that must survive container restarts.</li></ul>
+</details>
+</div>
+</article>
+<article data-level="Beginner">
 <h3>075 &nbsp;How do you package a Spring Boot app? <small>Beginner</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
@@ -7423,6 +7256,43 @@ ENTRYPOINT ["java", "-jar", "app.jar"]</code></pre>
 </div>
 </article>
 <div class="subhead" id="s10-kubernetes">Kubernetes</div>
+<article data-level="Beginner">
+<h3>138 &nbsp;What is Kubernetes? <small>Beginner</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p><b>Kubernetes (K8s)</b> is an open-source <b>container orchestration</b> platform that automates deploying, scaling, networking, and self-healing containerized applications across a cluster of servers. Instead of managing containers manually on individual machines, you declare the <b>desired state</b> in YAML and Kubernetes continuously keeps the cluster matching it.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p><b>Docker</b> builds and runs a container on <i>one</i> machine. Once you have 20 microservices and 100 containers across multiple servers, you need someone to decide which server runs what, restart crashed containers, roll out new versions with zero downtime, and add more copies during traffic spikes. That manager is <b>Kubernetes</b>.</p>
+<table class="ref">
+<thead><tr><th>Core Capability</th><th>What Kubernetes Does</th></tr></thead>
+<tbody>
+<tr><td><b>Scheduling</b></td><td>Automatically places containers (Pods) on worker nodes with enough CPU/memory.</td></tr>
+<tr><td><b>Self-healing</b></td><td>Restarts failed containers, replaces dead nodes, and stops sending traffic to unhealthy pods.</td></tr>
+<tr><td><b>Service discovery &amp; load balancing</b></td><td>Gives sets of pods a stable DNS name/IP and balances traffic across healthy replicas.</td></tr>
+<tr><td><b>Scaling</b></td><td>Scales replicas up or down manually or automatically with <b>HPA</b> based on CPU/metrics.</td></tr>
+<tr><td><b>Rolling updates &amp; rollbacks</b></td><td>Updates app versions gradually with zero downtime and lets you roll back quickly if something breaks.</td></tr>
+<tr><td><b>Config &amp; secrets</b></td><td>Injects environment config (<code>ConfigMap</code>) and sensitive values (<code>Secret</code>) without rebuilding images.</td></tr>
+</tbody>
+</table>
+<table class="ref">
+<thead><tr><th>Architecture Layer</th><th>Key Components</th><th>Role</th></tr></thead>
+<tbody>
+<tr><td><b>Control Plane</b><br/>(The brain)</td><td><code>API Server</code>, <code>etcd</code>, <code>Scheduler</code>, <code>Controller Manager</code></td><td>Stores desired state, exposes the API (<code>kubectl</code>), decides placement, and reconciles drift.</td></tr>
+<tr><td><b>Worker Nodes</b><br/>(The muscle)</td><td><code>kubelet</code>, <code>kube-proxy</code>, container runtime (e.g., containerd)</td><td>Runs your application <b>Pods</b> and routes network traffic to them.</td></tr>
+</tbody>
+</table></div>
+<div class="walk mask"><h4>Detailed example walkthrough · Declarative desired state</h4>
+<ol>
+<li>You apply a YAML Deployment saying: <i>"Keep <b>3 replicas</b> of <code>order-service:v2</code> running."</i></li>
+<li>The <b>API Server</b> saves that desired state in <b>etcd</b>, and the <b>Scheduler</b> places the 3 Pods across healthy worker nodes.</li>
+<li>If one node crashes, only 2 replicas remain—the <b>Controller Manager</b> detects the mismatch (actual 2 vs desired 3) and automatically schedules a replacement Pod on a healthy node.</li>
+</ol></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Docker vs Kubernetes</b> — Docker packages and runs containers; Kubernetes orchestrates them across a cluster.</li><li><b>Declarative model</b> — You define desired state in YAML; controllers continuously reconcile actual state to match it.</li><li><b>Control Plane vs Worker Nodes</b> — Control plane manages the cluster (<code>API Server</code>, <code>etcd</code>, <code>Scheduler</code>, <code>Controller Manager</code>); worker nodes run Pods (<code>kubelet</code>, <code>kube-proxy</code>).</li><li><b>Built for production resilience</b> — Self-healing, rolling updates, load balancing, and autoscaling out of the box.</li></ul>
+</details>
+</div>
+</article>
 <article data-level="Beginner">
 <h3>076 &nbsp;Pod, Deployment or Service? <small>Beginner</small></h3>
 <div class="answer">
