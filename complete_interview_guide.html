@@ -857,6 +857,46 @@ definition entity {
         </div>
       </article>
 
+<article data-level="Advanced">
+        <h3>3. How did you deliver real-time events from Kafka to browsers? <small>Advanced</small></h3>
+        <div class="answer">
+          <h4>Interview-ready answer</h4>
+          <p class="mask">I built a reactive streaming service using Spring Boot WebFlux and <code>reactor-kafka</code> that consumes Kafka topics and pushes matching JSON updates to browsers over Server-Sent Events (SSE). A shared <code>KafkaReceiver</code> feeds a Reactor multicast sink where each subscriber applies filters and drops slow-client backpressure—supporting 1,000+ concurrent clients and 8,000+ events/sec.</p>
+          <details>
+            <summary>Detailed explanation</summary>
+            <p class="mask prose">Browsers can't connect directly to Apache Kafka. Normally, teams use either polling (the browser keeps asking <i>"anything new?"</i> every 2 seconds, wasting bandwidth) or WebSockets (two-way chat). For live dashboards and event feeds where data only flows <b>server → browser</b>, <b>Server-Sent Events (SSE)</b> is simpler and cleaner: it runs over standard HTTP, automatically reconnects in browsers via <code>EventSource</code>, and streams text events continuously.</p>
+            <p class="mask prose">Why didn't we create one Kafka consumer per browser tab? Because if 1,000 users open a dashboard, spinning up 1,000 Kafka consumers would crush Kafka group coordination and JVM memory! Instead, <b>one Kafka receiver fans out in-memory to 1,000+ lightweight WebFlux SSE connections</b>:</p>
+            <pre class="mask">Kafka Topic ──▶ reactor-kafka KafkaReceiver (1 shared stream per topic/nodeType)
+                     │
+                     ▼  emitMessageSafely()
+             Sinks.Many&lt;String&gt; (multicast().directBestEffort())
+               ├──▶ SSE Client 1 (/v1.0/events/{id}/stream/generic?status=FAILED)
+               │       └─ validateEventSubscription ─▶ ReactiveJsonParser matchFilters ─▶ onBackpressureDrop
+               ├──▶ SSE Client 2 (/v1.0/events/{topic}/stream/runtime?tenant=acme)
+               └──▶ SSE Client N (non-blocking Netty WebFlux response stream)</pre>
+            <table class="ref mask">
+              <tr><th>SSE Endpoint (<code>EventController</code>)</th><th>Backed By</th><th>Purpose &amp; Filtering</th></tr>
+              <tr><td><code>GET /v1.0/events/{id}/stream</code></td><td><code>StreamingService</code></td><td>Construct events by <code>NodeType</code>; auto-injects <code>nodeId</code> + <code>nodeType</code> filters</td></tr>
+              <tr><td><code>GET /v1.0/events/{id}/stream/data</code></td><td><code>DataStreamingService</code></td><td>Data/table events (<code>dataTopic</code>); auto-injects <code>table = "t_&lt;nodeId&gt;_t"</code> filter</td></tr>
+              <tr><td><code>GET /v1.0/events/{id}/stream/generic</code></td><td><code>GenericStreamingService</code></td><td>Node-to-topic mapped streams (<code>event.property.generic-stream-node-topic-map</code>)</td></tr>
+              <tr><td><code>GET /v1.0/events/{topic}/stream/runtime</code></td><td><code>GenericStreamingService</code></td><td>On-demand runtime topic streaming with <code>Sinks.One</code> readiness signal</td></tr>
+            </table>
+            <div class="walk mask">
+              <h4>Detailed example · End-to-end event push from Kafka to two filtered browsers</h4>
+              <p class="prose">Suppose a client opens <code>GET /v1.0/events/lineage-events/stream/runtime?type=INGESTION</code> with a Bearer JWT. First, <code>RequestFilter</code> (WebFilter) extracts and decodes the JWT payload into exchange attributes, and <code>HeaderUtils.createHeaderResponse</code> builds the requester context. (For registered event IDs, <code>ValidationUtils.validateEventSubscription</code> also confirms <code>AccessType.EXECUTE</code> and <code>event.isActive()</code>.)</p>
+              <p class="prose">Next, <code>GenericStreamingService.streamFromRuntimeTopic</code> obtains the shared <code>TopicStreamState</code> for <code>lineage-events</code> and attaches a per-subscriber Flux onto <code>state.getSink().asFlux()</code>. When a Kafka record arrives at <code>KafkaReceiver</code>, <code>emitMessageSafely</code> publishes it to the multicast sink. Each subscriber calls <code>matchFilters</code>—which uses <code>ReactiveJsonParser.parseReactive</code> (running Jackson <code>readTree</code> on <code>Schedulers.boundedElastic()</code>) and recursively matches keys/values case-insensitively—emitting only matching JSON payloads as SSE frames to the browser without blocking Netty event-loop threads. Because <code>directBestEffort()</code> drops updates only for slow subscribers, one stalled browser never freezes the other 999+ live dashboards.</p>
+            </div>
+            <h4>Key points to remember</h4>
+            <ul class="mask">
+              <li><b>WebFlux + reactor-kafka</b> — Non-blocking stack holds 1,000+ SSE streams without one thread per client.</li>
+              <li><b>Shared multicast sink</b> — One Kafka receiver fans out via <code>Sinks.many().multicast().directBestEffort()</code>.</li>
+              <li><b>Per-client JSON filters</b> — Parses and filters payloads asynchronously on <code>Schedulers.boundedElastic()</code>.</li>
+              <li><b>Live dashboard fit</b> — Handles 8,000+ events/sec with best-effort per-subscriber backpressure.</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+
 <article data-level="Must Know">
         <h3>2. Explain the architecture of the Event Streaming Service. <small>Must Know</small></h3>
         <div class="answer">
@@ -894,46 +934,6 @@ definition entity {
                 <li>If the client disconnects (<code>doOnCancel</code>), Reactor cleanly unsubscribes that client without interrupting the shared Kafka consumer.</li>
               </ol>
             </div>
-          </details>
-        </div>
-      </article>
-
-<article data-level="Advanced">
-        <h3>3. How did you deliver real-time events from Kafka to browsers? <small>Advanced</small></h3>
-        <div class="answer">
-          <h4>Interview-ready answer</h4>
-          <p class="mask">I built a reactive streaming service using Spring Boot WebFlux and <code>reactor-kafka</code> that consumes Kafka topics and pushes matching JSON updates to browsers over Server-Sent Events (SSE). A shared <code>KafkaReceiver</code> feeds a Reactor multicast sink where each subscriber applies filters and drops slow-client backpressure—supporting 1,000+ concurrent clients and 8,000+ events/sec.</p>
-          <details>
-            <summary>Detailed explanation</summary>
-            <p class="mask prose">Browsers can't connect directly to Apache Kafka. Normally, teams use either polling (the browser keeps asking <i>"anything new?"</i> every 2 seconds, wasting bandwidth) or WebSockets (two-way chat). For live dashboards and event feeds where data only flows <b>server → browser</b>, <b>Server-Sent Events (SSE)</b> is simpler and cleaner: it runs over standard HTTP, automatically reconnects in browsers via <code>EventSource</code>, and streams text events continuously.</p>
-            <p class="mask prose">Why didn't we create one Kafka consumer per browser tab? Because if 1,000 users open a dashboard, spinning up 1,000 Kafka consumers would crush Kafka group coordination and JVM memory! Instead, <b>one Kafka receiver fans out in-memory to 1,000+ lightweight WebFlux SSE connections</b>:</p>
-            <pre class="mask">Kafka Topic ──▶ reactor-kafka KafkaReceiver (1 shared stream per topic/nodeType)
-                     │
-                     ▼  emitMessageSafely()
-             Sinks.Many&lt;String&gt; (multicast().directBestEffort())
-               ├──▶ SSE Client 1 (/v1.0/events/{id}/stream/generic?status=FAILED)
-               │       └─ validateEventSubscription ─▶ ReactiveJsonParser matchFilters ─▶ onBackpressureDrop
-               ├──▶ SSE Client 2 (/v1.0/events/{topic}/stream/runtime?tenant=acme)
-               └──▶ SSE Client N (non-blocking Netty WebFlux response stream)</pre>
-            <table class="ref mask">
-              <tr><th>SSE Endpoint (<code>EventController</code>)</th><th>Backed By</th><th>Purpose &amp; Filtering</th></tr>
-              <tr><td><code>GET /v1.0/events/{id}/stream</code></td><td><code>StreamingService</code></td><td>Construct events by <code>NodeType</code>; auto-injects <code>nodeId</code> + <code>nodeType</code> filters</td></tr>
-              <tr><td><code>GET /v1.0/events/{id}/stream/data</code></td><td><code>DataStreamingService</code></td><td>Data/table events (<code>dataTopic</code>); auto-injects <code>table = "t_&lt;nodeId&gt;_t"</code> filter</td></tr>
-              <tr><td><code>GET /v1.0/events/{id}/stream/generic</code></td><td><code>GenericStreamingService</code></td><td>Node-to-topic mapped streams (<code>event.property.generic-stream-node-topic-map</code>)</td></tr>
-              <tr><td><code>GET /v1.0/events/{topic}/stream/runtime</code></td><td><code>GenericStreamingService</code></td><td>On-demand runtime topic streaming with <code>Sinks.One</code> readiness signal</td></tr>
-            </table>
-            <div class="walk mask">
-              <h4>Detailed example · End-to-end event push from Kafka to two filtered browsers</h4>
-              <p class="prose">Suppose a client opens <code>GET /v1.0/events/lineage-events/stream/runtime?type=INGESTION</code> with a Bearer JWT. First, <code>RequestFilter</code> (WebFilter) extracts and decodes the JWT payload into exchange attributes, and <code>HeaderUtils.createHeaderResponse</code> builds the requester context. (For registered event IDs, <code>ValidationUtils.validateEventSubscription</code> also confirms <code>AccessType.EXECUTE</code> and <code>event.isActive()</code>.)</p>
-              <p class="prose">Next, <code>GenericStreamingService.streamFromRuntimeTopic</code> obtains the shared <code>TopicStreamState</code> for <code>lineage-events</code> and attaches a per-subscriber Flux onto <code>state.getSink().asFlux()</code>. When a Kafka record arrives at <code>KafkaReceiver</code>, <code>emitMessageSafely</code> publishes it to the multicast sink. Each subscriber calls <code>matchFilters</code>—which uses <code>ReactiveJsonParser.parseReactive</code> (running Jackson <code>readTree</code> on <code>Schedulers.boundedElastic()</code>) and recursively matches keys/values case-insensitively—emitting only matching JSON payloads as SSE frames to the browser without blocking Netty event-loop threads. Because <code>directBestEffort()</code> drops updates only for slow subscribers, one stalled browser never freezes the other 999+ live dashboards.</p>
-            </div>
-            <h4>Key points to remember</h4>
-            <ul class="mask">
-              <li><b>WebFlux + reactor-kafka</b> — Non-blocking stack holds 1,000+ SSE streams without one thread per client.</li>
-              <li><b>Shared multicast sink</b> — One Kafka receiver fans out via <code>Sinks.many().multicast().directBestEffort()</code>.</li>
-              <li><b>Per-client JSON filters</b> — Parses and filters payloads asynchronously on <code>Schedulers.boundedElastic()</code>.</li>
-              <li><b>Live dashboard fit</b> — Handles 8,000+ events/sec with best-effort per-subscriber backpressure.</li>
-            </ul>
           </details>
         </div>
       </article>
