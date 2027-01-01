@@ -8998,12 +8998,13 @@ if(!uiState.productionScenariosMoved){
  saveUiState()
 }
 // Assign stable per-section IDs & renumber visible question headings starting from 1
+const perTopicSections=new Set(['s3','s21','s6','s16','production-scenarios','s10'])
 allSections.forEach(s=>{
  const items=Array.from(s.querySelectorAll('article'))
  let localNum=0,lastSubhead=null
  items.forEach((c,i)=>{
   if(!c.id)c.id=s.id+'-q'+(i+1)
-  if(s.id==='s3'){
+  if(perTopicSections.has(s.id)){
    let prev=c.previousElementSibling
    while(prev&&!prev.classList.contains('subhead')&&prev.tagName!=='ARTICLE')prev=prev.previousElementSibling
    if(prev&&prev.classList.contains('subhead')&&prev!==lastSubhead){localNum=0;lastSubhead=prev}
@@ -9017,7 +9018,7 @@ allSections.forEach(s=>{
   }
   const badge=document.createElement('span')
   badge.className='q-num-badge'
-  badge.textContent=(s.id==='s3'?localNum:(i+1))+'.'
+  badge.textContent=(perTopicSections.has(s.id)?localNum:(i+1))+'.'
   h3.insertBefore(badge,h3.firstChild)
  })
 })
@@ -9038,7 +9039,7 @@ function renderSectionToc(secId){
   const addedCs=new Set()
   const openNavArr=(uiState.openNav&&Array.isArray(uiState.openNav[secId]))?uiState.openNav[secId]:[]
   subheads.forEach((sh,shIdx)=>{
-   if(sec.id==='s3')qCounter=0
+   if(perTopicSections.has(sec.id))qCounter=0
    const det=document.createElement('details')
    det.className='proj-nav'
    det.open=openNavArr.includes(shIdx)
