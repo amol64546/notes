@@ -947,20 +947,6 @@ Client 2 (t=1ms) ──┘       ├── Client 1 wins: creates TopicStreamSta
                            │     └─ addAssignListener (partitions non-empty) ──▶ readySignal.tryEmitValue(true)
                            └── Client 2 gets same TopicStreamState from topicStreams map!
                                  └─ Both wait on readySignal.asMono().timeout(15s) ──▶ sink.asFlux()</pre>
-            <pre class="mask"><code>// From GenericStreamingService.java (mobius-event-service)
-public synchronized TopicStreamState enableStreamForTopic(String topic) {
-  return topicStreams.computeIfAbsent(topic, this::initializeStreamForTopic);
-}
-// Inside streamFromRuntimeTopic(topic, filters, headerResponse):
-TopicStreamState state = enableStreamForTopic(topic);
-return state.getReadySignal().asMono()
-    .timeout(Duration.ofSeconds(15))
-    .thenMany(
-        state.getSink().asFlux()
-            .flatMap(record -&gt; matchFilters(record, filters)
-                .filter(Boolean.TRUE::equals).map(__ -&gt; record))
-            .onBackpressureDrop(dropped -&gt;
-                log.warn("Dropped message due to backpressure. topic={}", topic)));</code></pre>
             <div class="walk mask">
               <h4>Detailed example · First subscriber vs second subscriber &amp; cleanup nuance</h4>
               <p class="prose">When Subscriber 1 arrives for topic <code>orders</code>, <code>enableStreamForTopic("orders")</code> creates one <code>Sinks.Many</code>, one <code>Sinks.One&lt;Boolean&gt; readySignal</code>, and subscribes a <code>KafkaReceiver</code> with consumer group <code>"streaming-group-orders"</code> and manual offset acknowledgement inside <code>subscribe</code> (<code>record.receiverOffset().acknowledge()</code>). While Kafka takes ~300 ms to join the group and get partitions assigned, Subscriber 1 suspends non-blockingly on <code>readySignal.asMono()</code>.</p>
