@@ -203,7 +203,7 @@ body.dark .lib-card:hover{box-shadow:0 8px 22px rgba(0,0,0,.35)}
 body.dark .lib-save.saved{color:#ffd166}
 .lib-card h4{font:bold 17.5px Georgia;margin:4px 0 0;color:var(--ink);line-height:1.3}
 .lib-card p{border:0;padding:0;margin:0;font-size:13.5px;line-height:1.45;opacity:.82;flex:1}
-.lib-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--accent)}
+.lib-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--accent)}
 .lib-empty{text-align:center;padding:34px 18px;background:var(--paper);border:1px dashed var(--line);border-radius:12px;color:var(--ink);opacity:.8;display:none}
 .lib-grid.saved-layout{grid-template-columns:250px minmax(0,1fr);gap:25px;align-items:start}
 .lib-grid.saved-layout.is-empty{display:none}
@@ -8970,10 +8970,10 @@ let printing=false,isRestoringScroll=false
 function saveUiState(){try{localStorage.setItem(uiStateKey,JSON.stringify(uiState))}catch{}}
 const secMeta={
  s21:{num:'01',desc:'ACL, Event Streaming, Idempotency Lib, MSF & ETL Orchestration.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>'},
- s3:{num:'02',desc:'Core Java, Collections (List, Set, HashMap, ConcurrentHashMap, Iterators), Concurrency, JMM & JVM/GC.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>'},
- s5:{num:'03',desc:'IoC/DI, bean lifecycle, annotations, AOP, @Transactional, MVC flow & JPA N+1.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>'},
+ s3:{num:'02',desc:'Core Java, Collections (List, Set, HashMap, ConcurrentHashMap, Iterators), Concurrency, JMM & JVM/GC.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.1 7.5c0-1.2 1.2-1.8 1.2-3S9.1 2.8 9.1 1.8"/><path d="M12.5 7.5c0-1.2 1.2-1.8 1.2-3s-1.2-1.7-1.2-2.7"/><path d="M5.5 10H16v5a4.5 4.5 0 0 1-4.5 4.5H10A4.5 4.5 0 0 1 5.5 15v-5z"/><path d="M16 11h1.5a2 2 0 0 1 0 4H16"/><path d="M4 21.3c3.5 1 10 1 13.5 0"/></svg>'},
+ s5:{num:'03',desc:'IoC/DI, bean lifecycle, annotations, AOP, @Transactional, MVC flow & JPA N+1.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="7 3.3 17 3.3 22 12 17 20.7 7 20.7 2 12"/><line x1="12" y1="7.5" x2="12" y2="12"/><path d="M14.9 8.6a4.5 4.5 0 1 1-5.8 0"/></svg>'},
  s6:{num:'04',desc:'Microservices, resilience, CAP, Saga, outbox, tracing, security & APIs.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>'},
- s16:{num:'05',desc:'Brokers, partitions, replication, ISR, producers, consumer groups, offsets & Spring Kafka.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M8.3 7.2L15.7 10.8M8.3 16.8L15.7 13.2"/></svg>'},
+ s16:{num:'05',desc:'Brokers, partitions, replication, ISR, producers, consumer groups, offsets & Spring Kafka.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="3.2"/><circle cx="8" cy="4" r="2.1"/><circle cx="8" cy="20" r="2.1"/><circle cx="17" cy="6.8" r="2.1"/><circle cx="17" cy="17.2" r="2.1"/><line x1="8" y1="6.1" x2="8" y2="8.8"/><line x1="8" y1="15.2" x2="8" y2="17.9"/><line x1="10.8" y1="10.4" x2="15.2" y2="7.85"/><line x1="10.8" y1="13.6" x2="15.2" y2="16.15"/></svg>'},
  s7:{num:'06',desc:'Indexes, ACID, isolation levels, HikariCP, joins, SQL vs NoSQL & DDL/DML/DROP.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>'},
  'production-scenarios':{num:'07',desc:'Kafka production troubleshooting and microservices incident scenarios.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>'},
  s10:{num:'08',desc:'Docker, Kubernetes pods/probes/HPA, CI/CD, JUnit/Mockito, Sonar, OTel & AWS.',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>'},
@@ -9362,7 +9362,7 @@ function renderLibrary(){
   const timeBadge=`<span class="lib-time" title="Estimated reading time at ~200 words/min">~${getSectionMinutes(s)} min</span>`
   card.innerHTML=
    `<div class="lib-card-top"><span class="lib-icon">${meta.icon}</span>${timeBadge}</div>`+
-   `<h4>${title}</h4><p>${meta.desc}</p>`+
+   `<h4>${title}</h4>`+
    `<div class="lib-card-foot"><span>${count}</span><span>Open →</span></div>`
   card.onclick=()=>openSection(id)
   card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSection(id)}}
