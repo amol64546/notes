@@ -4818,7 +4818,7 @@ Step 4: Retire old monolith modules safely</pre>
 </article>
 <div class="subhead" id="s6-resilience">Resilience Patterns</div>
 <article data-level="Intermediate">
-<h3>163 &nbsp;What is a Timeout? <small>Intermediate</small></h3>
+<h3>163 &nbsp;Timeout <small>Intermediate</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
 <div class="ir mask"><p>A <b>timeout</b> is a maximum time limit for waiting on another service to respond. If the service takes too long, your app stops waiting and fails cleanly instead of getting stuck forever.</p></div>
@@ -4838,7 +4838,7 @@ Step 4: Retire old monolith modules safely</pre>
 </div>
 </article>
 <article data-level="Intermediate">
-<h3>164 &nbsp;What is a Retry? <small>Intermediate</small></h3>
+<h3>164 &nbsp;Retry <small>Intermediate</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
 <div class="ir mask"><p>A <b>retry</b> means automatically trying a failed request again after a short wait. It helps recover from brief glitches—like a momentary network blip or a restarting server—without making the user see an error.</p></div>
@@ -4858,7 +4858,7 @@ Step 4: Retire old monolith modules safely</pre>
 </div>
 </article>
 <article data-level="Intermediate">
-<h3>165 &nbsp;What is a Circuit Breaker? <small>Intermediate</small></h3>
+<h3>165 &nbsp;Circuit Breaker <small>Intermediate</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
 <div class="ir mask"><p>A <b>circuit breaker</b> watches calls to another service and temporarily stops sending requests when that service keeps failing. Instead of waiting for every call to fail slowly, it responds immediately with a fallback or error so the broken service gets time to recover.</p></div>
@@ -4884,6 +4884,67 @@ Step 4: Retire old monolith modules safely</pre>
 <p>If 50% of the last 20 calls to a Recommendation service fail, the circuit breaker opens for 30 seconds. During that time, users immediately get default recommendations (or a fast error) instead of waiting seconds for every page load—and the struggling service stops getting flooded while it recovers.</p></div>
 <h4>Key points to remember</h4>
 <ul class="mask"><li><b>Fail fast</b> — Returns a quick fallback or error instead of making users wait on a broken service.</li><li><b>Stops cascading failures</b> — Keeps one down service from dragging down the rest of your app.</li><li><b>Three states</b> — CLOSED (normal), OPEN (blocked), and HALF-OPEN (testing recovery).</li></ul>
+</details>
+</div>
+</article>
+<article data-level="Intermediate">
+<h3>166 &nbsp;Fallback <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>A <b>fallback</b> is your backup response (Plan B) when another service fails, times out, or its circuit breaker is open. Instead of showing the user a broken page or raw error, you return something safe and useful so the app keeps working smoothly.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p>Think of a restaurant that runs out of your favorite dish. Instead of closing the kitchen, the waiter offers a good alternative—like a similar dish from the menu. A fallback does the same thing for API calls.</p>
+<p>Common fallback options:</p>
+<ul>
+<li><b>Cached or slightly old data:</b> Return the last known good response from Redis or memory.</li>
+<li><b>Default values:</b> Show popular items instead of personalized recommendations.</li>
+<li><b>Friendly message:</b> Let non-critical features degrade gracefully (e.g., “Reviews are temporarily unavailable”).</li>
+</ul></div>
+<div class="walk mask"><h4>Simple example</h4>
+<p>When a user opens a product page, your app calls the Reviews service and the Price service. If Reviews is down, a fallback hides reviews or shows a short message—so the user can still view the price and buy the product instead of seeing an entire page error.</p></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Plan B for failures</b> — Used when a call fails, times out, or a circuit breaker is <code>OPEN</code>.</li><li><b>Graceful degradation</b> — Keeps core features working even when helper services fail.</li><li><b>Keep it simple &amp; fast</b> — A fallback should never depend on another fragile network call.</li></ul>
+</details>
+</div>
+</article>
+<article data-level="Intermediate">
+<h3>167 &nbsp;Rate Limiter <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>A <b>rate limiter</b> caps how many requests a user, client, or service can make in a fixed time window (for example, 100 requests per minute). Once the limit is reached, extra requests are rejected with <code>429 Too Many Requests</code> so the server stays fast and protected from traffic spikes or abuse.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p>Think of a bouncer at a small café who only lets 50 people inside at a time. Everyone else waits or comes back in a minute. Without a limit, a sudden crowd would overwhelm the staff and ruin the experience for everyone inside.</p>
+<p>It protects your system in two ways:</p>
+<ul>
+<li><b>Prevents overload &amp; abuse:</b> Stops bots, buggy retry loops, or one noisy customer from slowing down the whole service.</li>
+<li><b>Protects downstream APIs:</b> Limits how fast your app calls paid or strict third-party APIs (like SMS or payment gateways).</li>
+</ul></div>
+<div class="walk mask"><h4>Simple example</h4>
+<p>Suppose a free-tier user is allowed <code>100 requests per minute</code>. If a buggy script sends 5,000 requests in 10 seconds, the rate limiter allows the first 100 and quickly rejects the rest with <code>HTTP 429 Too Many Requests</code>—keeping the API responsive for every other user.</p></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Limits traffic over time</b> — Controls requests per second/minute per user, IP, or API key.</li><li><b>Returns HTTP 429</b> — Tells clients to slow down and try again shortly.</li><li><b>Fairness &amp; safety</b> — Stops one noisy client or traffic spike from crashing the server.</li></ul>
+</details>
+</div>
+</article>
+<article data-level="Intermediate">
+<h3>168 &nbsp;Bulkhead <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>A <b>bulkhead</b> isolates resources—like separate thread pools or connection limits—for each dependency or feature. That way, if one slow service gets overloaded and uses up its share, it can’t eat up all resources and crash the rest of your application.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p>The name comes from ships. Big ships are divided into separate watertight compartments called <b>bulkheads</b>. If water leaks into one compartment, the doors seal it off so the flood doesn’t spread and sink the entire ship.</p>
+<p>In microservices, you usually isolate calls in one of two ways:</p>
+<ul>
+<li><b>Semaphore (max concurrent calls):</b> Limits how many requests can call a slow service at the same time (e.g., max 20).</li>
+<li><b>Separate thread pool:</b> Gives each dependency its own small pool of threads so one stuck service only blocks its own pool.</li>
+</ul></div>
+<div class="walk mask"><h4>Simple example</h4>
+<p>Imagine your app has <code>100 threads</code> total and calls both Payments and Reports. If Reports gets super slow and takes all 100 threads, Payments stops working too! With a bulkhead, you cap Reports at <code>20 threads</code>. Even if Reports stalls completely, the other 80 threads stay free so Payments and core APIs keep running normally.</p></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Contain the blast radius</b> — One failing or slow service can’t take down healthy features.</li><li><b>Separate pools or limits</b> — Cap concurrent calls or threads per dependency.</li><li><b>Pairs well with timeouts</b> — Bulkheads limit <i>how many</i> calls run; timeouts limit <i>how long</i> they wait.</li></ul>
 </details>
 </div>
 </article>
