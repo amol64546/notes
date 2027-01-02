@@ -4797,7 +4797,7 @@ Step 4: Retire old monolith modules safely</pre>
   <line x1="131" y1="77" x2="188" y2="77" class="svg-arrow" marker-end="url(#arr)"/>
   <rect x="192" y="34" width="185" height="86" class="svg-box" rx="8"/>
   <text x="284" y="65" text-anchor="middle" class="svg-title">Load Balancer</text>
-  <text x="284" y="84" text-anchor="middle" class="svg-sub">L4 (TCP) / L7 (HTTP/gRPC)</text>
+  <text x="284" y="84" text-anchor="middle" class="svg-sub">Routes across healthy pods</text>
   <text x="284" y="102" text-anchor="middle" class="svg-sub">Health checks · TLS · Routing</text>
   <line x1="377" y1="54" x2="462" y2="30" class="svg-arrow" marker-end="url(#arr)"/>
   <line x1="377" y1="77" x2="462" y2="77" class="svg-arrow" marker-end="url(#arr)"/>
@@ -4810,84 +4810,80 @@ Step 4: Retire old monolith modules safely</pre>
   <text x="556" y="130" text-anchor="middle" class="svg-title">Order Pod 3 (Unhealthy)</text>
   <text x="698" y="130" text-anchor="middle" class="svg-sub">Removed</text>
 </svg>
-</figure>
-<p><b>1. Layer 4 (Transport) vs Layer 7 (Application) Load Balancing:</b></p>
-<table class="ref mask"><thead><tr><th>Dimension</th><th>L4 Load Balancer (Transport)</th><th>L7 Load Balancer (Application)</th></tr></thead>
-<tbody>
-<tr><td><b>Inspects</b></td><td>IP address &amp; TCP/UDP port only</td><td>HTTP method, URL path, headers, cookies, gRPC frame</td></tr>
-<tr><td><b>Routing</b></td><td>Fast packet/connection forwarding</td><td>Smart routing (e.g., <code>/orders</code> → Order svc, canary % splits)</td></tr>
-<tr><td><b>TLS termination</b></td><td>Optional pass-through (very low overhead)</td><td>Commonly terminates TLS and inspects decrypted traffic</td></tr>
-<tr><td><b>gRPC / HTTP/2</b></td><td><b>Pitfall:</b> pins one long-lived TCP connection to 1 pod</td><td>Balances individual RPC streams across all pods</td></tr>
-<tr><td><b>Latency / Cost</b></td><td>Ultra-low latency, very high throughput</td><td>Slightly higher CPU/latency due to protocol parsing</td></tr>
-<tr><td><b>Examples</b></td><td>AWS NLB, HAProxy (TCP mode), IPVS / kube-proxy</td><td>AWS ALB, Nginx, Envoy, Istio, Traefik</td></tr>
-</tbody></table>
-<p><b>2. Common Load Balancing Algorithms:</b></p>
-<table class="ref mask"><thead><tr><th>Algorithm</th><th>How it picks the next server</th><th>Best for</th></tr></thead>
-<tbody>
-<tr><td><b>Round Robin</b></td><td>Cycles through instances sequentially (1 → 2 → 3 → 1)</td><td>Uniform, stateless requests &amp; identical pods</td></tr>
-<tr><td><b>Weighted Round Robin</b></td><td>Sends more traffic to higher-capacity instances</td><td>Mixed instance sizes or gradual canary rollouts</td></tr>
-<tr><td><b>Least Connections</b></td><td>Picks the instance with the fewest active connections</td><td>Varying request durations (e.g., slow DB/report calls)</td></tr>
-<tr><td><b>Least Response Time</b></td><td>Combines active connections with recent latency</td><td>Latency-sensitive APIs across heterogeneous nodes</td></tr>
-<tr><td><b>IP Hash / Consistent Hash</b></td><td>Hashes client IP or key (e.g., <code>userId</code>) to a server</td><td>Cache locality, sharded in-memory state, sticky routing</td></tr>
-<tr><td><b>Random / Power of Two Choices</b></td><td>Picks 2 random nodes and chooses the less loaded one</td><td>Large clusters with low coordination overhead</td></tr>
-</tbody></table>
-<p><b>3. Server-side vs Client-side Load Balancing:</b></p>
-<ul><li><b>Server-side (Proxy/LB):</b> Client calls a single DNS/VIP; a dedicated load balancer (AWS ALB/NLB, Nginx, Envoy) forwards traffic to a healthy pod. Simpler clients, central observability.</li>
-<li><b>Client-side:</b> Caller fetches live pod IPs from a registry (Eureka, Consul, K8s Endpoints) and balances requests directly in-process (Spring Cloud LoadBalancer, gRPC client LB). Eliminates an extra network hop.</li></ul>
-<p><b>4. Essential Production Features:</b></p>
-<ul><li><b>Health checks (active &amp; passive):</b> Periodically probe <code>/actuator/health/readiness</code> (active) and eject pods after consecutive timeouts/5xx responses (passive).</li>
-<li><b>Connection draining:</b> Stop sending <i>new</i> traffic to a terminating pod while giving in-flight requests time to finish during rolling deploys.</li>
-<li><b>Sticky sessions:</b> Pins a user to one pod via cookie/IP hash—avoid when possible because it creates uneven load and loses state on pod crashes; prefer <b>stateless services + Redis</b> instead.</li>
-<li><b>Load Balancer vs API Gateway:</b> A load balancer focuses on <i>traffic distribution &amp; availability</i>; an API Gateway sits alongside/on top of it for <i>API concerns</i> (JWT auth, rate limiting, aggregation, routing policies).</li></ul></div>
+</figure></div>
 <h4>Key points to remember</h4>
-<ul class="mask"><li><b>Even traffic + high availability</b> — Distributes requests and automatically drops unhealthy pods via health checks.</li><li><b>L4 vs L7</b> — L4 routes fast by IP/port; L7 inspects HTTP/gRPC for path/header routing and per-stream balancing.</li><li><b>Pick the right algorithm</b> — Round Robin for uniform requests; Least Connections for uneven latency; Consistent Hashing for cache locality.</li><li><b>gRPC needs L7 or client-side LB</b> — L4 pins long-lived HTTP/2 connections to a single pod.</li><li><b>Stateless beats sticky</b> — Use external session stores (Redis) and graceful connection draining during deploys.</li></ul>
+<ul class="mask"><li><b>Even traffic + high availability</b> — Distributes requests and automatically drops unhealthy pods via health checks.</li></ul>
 </details>
 </div>
 </article>
 <div class="subhead" id="s6-resilience">Resilience Patterns</div>
-<article data-level="Advanced">
-<h3>045 &nbsp;How do timeouts, retries and circuit breakers fit together? <small>Advanced</small></h3>
+<article data-level="Intermediate">
+<h3>163 &nbsp;What is a Timeout? <small>Intermediate</small></h3>
 <div class="answer">
 <h4>Interview-ready answer</h4>
-<div class="ir mask"><p>They work as three layers of protection: <b>timeouts</b> stop a request from waiting forever, <b>retries</b> (with a growing delay and randomness) re-send brief failures on safe calls, and <b>circuit breakers</b> temporarily block calls when a service keeps failing so you fail fast instead of overloading it.</p></div>
+<div class="ir mask"><p>A <b>timeout</b> is a maximum time limit for waiting on another service to respond. If the service takes too long, your app stops waiting and fails cleanly instead of getting stuck forever.</p></div>
 <details>
 <summary>Detailed explanation</summary>
-<div class="basics mask"><p>Imagine calling a restaurant whose phone line is broken. First, you don’t stay on hold for 2 hours—you hang up after 10 seconds (<b>Timeout</b>). If it dropped once, you wait a few seconds and redial once or twice (<b>Retry with jitter</b>). But if 10 calls in a row fail because the restaurant’s system is down, you stop redialing every second and check back in 5 minutes (<b>Circuit Breaker</b>) so you don’t waste your time or flood their phone switchboard!</p>
-<figure class="diagram"><figcaption>Diagram: Layered Call Flow + Circuit Breaker State Machine</figcaption>
-<svg viewBox="0 0 760 180" role="img" aria-label="Caller through Circuit Breaker and Retry and Timeout to Downstream, plus Closed Open Half-Open states">
-  <rect x="14" y="20" width="95" height="54" class="svg-box-alt" rx="8"/><text x="61" y="52" text-anchor="middle" class="svg-title">Caller</text>
-  <line x1="109" y1="47" x2="142" y2="47" class="svg-arrow" marker-end="url(#arr)"/>
-  <rect x="146" y="16" width="150" height="62" class="svg-box" rx="8"/>
-  <text x="221" y="42" text-anchor="middle" class="svg-title">Circuit Breaker</text>
-  <text x="221" y="61" text-anchor="middle" class="svg-sub">Fails fast if OPEN</text>
-  <line x1="296" y1="47" x2="329" y2="47" class="svg-arrow" marker-end="url(#arr)"/>
-  <rect x="333" y="16" width="155" height="62" class="svg-box" rx="8"/>
-  <text x="410" y="42" text-anchor="middle" class="svg-title">Retry (Idempotent)</text>
-  <text x="410" y="61" text-anchor="middle" class="svg-sub">Exp. backoff + jitter</text>
-  <line x1="488" y1="47" x2="521" y2="47" class="svg-arrow" marker-end="url(#arr)"/>
-  <rect x="525" y="16" width="115" height="62" class="svg-box-warn" rx="8"/>
-  <text x="582" y="42" text-anchor="middle" class="svg-title">Timeout</text>
-  <text x="582" y="61" text-anchor="middle" class="svg-sub">e.g. 500 ms max</text>
-  <line x1="640" y1="47" x2="668" y2="47" class="svg-arrow" marker-end="url(#arr)"/>
-  <rect x="672" y="20" width="76" height="54" class="svg-box-alt" rx="8"/><text x="710" y="52" text-anchor="middle" class="svg-title">API</text>
-
-  <rect x="130" y="108" width="120" height="48" class="svg-box-ok" rx="8"/><text x="190" y="137" text-anchor="middle" class="svg-title">CLOSED (Normal)</text>
-  <line x1="250" y1="132" x2="308" y2="132" class="svg-arrow" marker-end="url(#arr)"/>
-  <rect x="312" y="108" width="136" height="48" class="svg-box-warn" rx="8"/><text x="380" y="137" text-anchor="middle" class="svg-title">OPEN (Fast Fail)</text>
-  <line x1="448" y1="132" x2="506" y2="132" class="svg-arrow" marker-end="url(#arr)"/>
-  <rect x="510" y="108" width="145" height="48" class="svg-box" rx="8"/><text x="582" y="137" text-anchor="middle" class="svg-title">HALF-OPEN (Probe)</text>
-  <path d="M 582 108 L 582 92 L 190 92 L 190 106" class="svg-arrow-m" marker-end="url(#arr-m)"/>
-</svg>
-</figure></div>
-<div class="walk mask"><h4>Detailed example walkthrough · Why retries WITHOUT jitter and circuit breakers cause retry storms</h4>
-<ol>
-<li><b>The timeout budget math:</b> Suppose your API SLA is <code>2 seconds</code>. You set per-attempt timeout to <code>500 ms</code> and max 2 retries (3 attempts total: 500 + 100ms backoff + 500 + 200ms backoff + 500 = ~1.8s). Without a timeout, one hung socket keeps a Tomcat thread stuck for 60+ seconds!</li>
-<li><b>Why jitter is mandatory:</b> Imagine 5,000 clients fail at 12:00:00 because a downstream pod restarted. If every client uses a fixed 1,000 ms retry, all 5,000 slam the recovering server together at 12:00:01 ("thundering herd") and knock it right back down! Adding random jitter spreads retries smoothly across 12:00:00.5–12:00:02.0.</li>
-<li><b>Only retry safe operations:</b> Retrying <code>GET /users/1</code> or an idempotent <code>POST /payments</code> (with an <code>Idempotency-Key</code>) is safe on <code>503</code> or socket timeout. Never blindly retry a non-idempotent <code>POST /charge</code> or a client error like <code>400 Bad Request</code>!</li>
-<li><b>Circuit breaker stops cascading failure:</b> Once 50% of the last 20 calls fail, Resilience4j flips <b>OPEN</b> for 30 seconds. Incoming calls immediately get a cached/graceful fallback (or fast <code>503</code>) in 1 ms instead of waiting 1.8s per request and starving your entire server.</li>
-</ol></div>
+<div class="basics mask"><p>Think of calling someone on the phone. You don’t stay on the line for an hour waiting for them to pick up—you hang up after 30 seconds. A timeout does the same thing for API calls so one slow service doesn’t freeze your whole app.</p>
+<p>There are two common types:</p>
+<ul>
+<li><b>Connect timeout:</b> How long to wait just to reach the other server.</li>
+<li><b>Read timeout:</b> How long to wait for the answer after connecting.</li>
+</ul></div>
+<div class="walk mask"><h4>Simple example</h4>
+<p>If your page needs to respond within <code>2 seconds</code>, you might set a <code>500 ms</code> timeout per call to the Payment service. Without a timeout, one hung request can keep a server thread busy for a minute or more—and when many requests pile up, the entire server slows down or crashes.</p></div>
 <h4>Key points to remember</h4>
-<ul class="mask"><li><b>Timeouts bound waiting</b> — Always set connect and read timeouts—never wait indefinitely.</li><li><b>Retry safely only</b> — Retry transient faults only on idempotent operations.</li><li><b>Backoff + jitter</b> — Randomize retry delays to prevent synchronized thundering herds.</li><li><b>Circuit breaker fails fast</b> — Trips OPEN on high failure rates and probes recovery in HALF-OPEN.</li></ul>
+<ul class="mask"><li><b>Never wait forever</b> — Always set timeouts on every outgoing network call.</li><li><b>Protects threads</b> — Frees up busy threads so healthy requests keep working.</li><li><b>Match your SLA</b> — Keep each call’s timeout shorter than your overall response time goal.</li></ul>
+</details>
+</div>
+</article>
+<article data-level="Intermediate">
+<h3>164 &nbsp;What is a Retry? <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>A <b>retry</b> means automatically trying a failed request again after a short wait. It helps recover from brief glitches—like a momentary network blip or a restarting server—without making the user see an error.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p>If your phone call drops for a second, you wait a moment and redial once or twice. In microservices, retries handle temporary failures in the same way—as long as you follow three simple rules:</p>
+<ul>
+<li><b>Wait longer each time (backoff):</b> Don’t hammer the server immediately—for example, wait 100 ms, then 200 ms, then 400 ms.</li>
+<li><b>Add a little randomness (jitter):</b> So thousands of failed clients don’t all retry at the exact same second and knock the server back down.</li>
+<li><b>Only retry safe calls:</b> Retrying a <code>GET</code> (reading data) or an idempotent request (with an <code>Idempotency-Key</code>) is safe. Never blindly retry a payment charge or a bad request like <code>400 Bad Request</code>.</li>
+</ul></div>
+<div class="walk mask"><h4>Simple example</h4>
+<p>A service restarts and 5,000 requests fail at 12:00:00. If everyone retries after an exact <code>1 second</code>, all 5,000 hit the server together at 12:00:01 and crash it again. Adding a small random delay spreads those retries out so the server recovers smoothly.</p></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Use a small limit</b> — Typically 2–3 attempts max so requests don’t drag on.</li><li><b>Backoff + jitter</b> — Increase wait time and add randomness to avoid overwhelming a recovering service.</li><li><b>Only retry temporary, safe errors</b> — Retry timeouts or <code>503</code> on idempotent operations only.</li></ul>
+</details>
+</div>
+</article>
+<article data-level="Intermediate">
+<h3>165 &nbsp;What is a Circuit Breaker? <small>Intermediate</small></h3>
+<div class="answer">
+<h4>Interview-ready answer</h4>
+<div class="ir mask"><p>A <b>circuit breaker</b> watches calls to another service and temporarily stops sending requests when that service keeps failing. Instead of waiting for every call to fail slowly, it responds immediately with a fallback or error so the broken service gets time to recover.</p></div>
+<details>
+<summary>Detailed explanation</summary>
+<div class="basics mask"><p>It works like the electrical breaker in your home. If too much goes wrong, the switch trips to protect everything else. Once the problem is fixed, you turn it back on. In microservices, a circuit breaker moves between three simple states:</p>
+<figure class="diagram"><figcaption>Diagram: Circuit Breaker States</figcaption>
+<svg viewBox="0 0 600 92" role="img" aria-label="Circuit Breaker states: Closed to Open to Half-Open and back to Closed">
+  <rect x="20" y="24" width="145" height="48" class="svg-box-ok" rx="8"/><text x="92" y="53" text-anchor="middle" class="svg-title">CLOSED (Normal)</text>
+  <line x1="165" y1="48" x2="223" y2="48" class="svg-arrow" marker-end="url(#arr)"/>
+  <rect x="227" y="24" width="145" height="48" class="svg-box-warn" rx="8"/><text x="299" y="53" text-anchor="middle" class="svg-title">OPEN (Fast Fail)</text>
+  <line x1="372" y1="48" x2="430" y2="48" class="svg-arrow" marker-end="url(#arr)"/>
+  <rect x="434" y="24" width="146" height="48" class="svg-box" rx="8"/><text x="507" y="53" text-anchor="middle" class="svg-title">HALF-OPEN (Test)</text>
+  <path d="M 507 24 L 507 10 L 92 10 L 92 22" class="svg-arrow-m" marker-end="url(#arr-m)"/>
+</svg>
+</figure>
+<ul>
+<li><b>CLOSED:</b> Everything is healthy. Requests go through normally.</li>
+<li><b>OPEN:</b> Too many calls failed. Requests are blocked right away and return a quick fallback or error.</li>
+<li><b>HALF-OPEN:</b> After a short pause, a few test requests are allowed through. If they succeed, it closes back to normal; if they fail, it opens again.</li>
+</ul></div>
+<div class="walk mask"><h4>Simple example</h4>
+<p>If 50% of the last 20 calls to a Recommendation service fail, the circuit breaker opens for 30 seconds. During that time, users immediately get default recommendations (or a fast error) instead of waiting seconds for every page load—and the struggling service stops getting flooded while it recovers.</p></div>
+<h4>Key points to remember</h4>
+<ul class="mask"><li><b>Fail fast</b> — Returns a quick fallback or error instead of making users wait on a broken service.</li><li><b>Stops cascading failures</b> — Keeps one down service from dragging down the rest of your app.</li><li><b>Three states</b> — CLOSED (normal), OPEN (blocked), and HALF-OPEN (testing recovery).</li></ul>
 </details>
 </div>
 </article>
